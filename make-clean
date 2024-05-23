@@ -1,0 +1,9 @@
+## clean files
+clean:
+	rm -f $(BUILD_DIR)/*.o
+	rm -f $(BUILD_DIR)/*.d
+	rm -f $(BUILD_DIR)/*.a
+	rm -f $(BUILD_DIR)/*.hex
+	rm -f $(BUILD_DIR)/*.eep
+	rm -f $(BUILD_DIR)/*.elf
+

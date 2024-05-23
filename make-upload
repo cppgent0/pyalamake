@@ -1,0 +1,12 @@
+PORT = /dev/ttyUSB0
+AVRDUDE_SPEED = 57600
+
+AVRDUDE_DIR = /usr/share/arduino/hardware/tools
+AVRDUDE = $(AVRDUDE_DIR)/avrdude
+AVRDUDE_CONF = $(AVRDUDE_DIR)/avrdude.conf
+AVRDUDE_PROTOCOL = arduino
+AVRDUDE_ARGS = -C$(AVRDUDE_CONF) -p$(MCU) -c$(AVRDUDE_PROTOCOL) -P$(PORT) -b$(AVRDUDE_SPEED)
+
+## upload to arduino
+upload: link
+	$(AVRDUDE) -v $(AVRDUDE_ARGS) -D -Uflash:w:$(HEX):i -Ueeprom:w:$(EEP):i

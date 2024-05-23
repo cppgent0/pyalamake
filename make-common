@@ -1,0 +1,33 @@
+ARDUINO_DIR = /usr/share/arduino
+
+CC = $(ARDUINO_DIR)/hardware/tools/avr/bin/avr-gcc
+CPP = $(ARDUINO_DIR)/hardware/tools/avr/bin/avr-g++
+AR = $(ARDUINO_DIR)/hardware/tools/avr/bin/avr-ar
+OBJ_COPY = $(ARDUINO_DIR)/hardware/tools/avr/bin/avr-objcopy
+
+F_CPU = 16000000
+MCU = atmega328p
+
+GENERAL_FLAGS = -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=$(MCU) -DF_CPU=$(F_CPU)L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106
+CPP_FLAGS = $(GENERAL_FLAGS) -fno-exceptions -std=c++11
+CC_FLAGS  = $(GENERAL_FLAGS)
+INCLUDE_FILES = "-I$(ARDUINO_DIR)/hardware/arduino/avr/cores/arduino" "-I$(ARDUINO_DIR)/hardware/arduino/avr/variants/standard"
+LIBRARY_DIR = $(ARDUINO_DIR)/hardware/arduino/avr/cores/arduino
+
+BUILD_DIR=debug
+
+## this help screen
+help:
+	@printf "Available targets:\n"
+	@awk '/^[a-zA-Z\-\0-9%:\\]+/ { \
+          helpMessage = match(lastLine, /^## (.*)/); \
+          if (helpMessage) { \
+            helpCommand = $$1; \
+            helpMessage = substr(lastLine, RSTART + 3, RLENGTH); \
+            gsub("\\\\", "", helpCommand); \
+            gsub(":+$$", "", helpCommand); \
+            printf "  \x1b[32;01m%-35s\x1b[0m %s\n", helpCommand, helpMessage; \
+          } \
+       } \
+       { lastLine = $$0 }' $(MAKEFILE_LIST) | sort -u
+	@printf "\n"

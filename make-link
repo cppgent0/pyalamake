@@ -1,0 +1,15 @@
+ELF = $(BUILD_DIR)/$(MAIN_SKETCH).elf
+EEP = $(BUILD_DIR)/$(MAIN_SKETCH).eep
+HEX = $(BUILD_DIR)/$(MAIN_SKETCH).hex
+
+## link sketch and core
+link: $(APPBIN) core_link $(HEX)
+
+$(ELF):
+	$(CC) -Os -Wl,--gc-sections -mmcu=$(MCU) $(APPBIN) $(CORELIB) -lm -o $(ELF)
+
+$(EEP):
+	$(OBJ_COPY) -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 $(ELF) $(EEP)
+
+$(HEX): $(ELF) $(EEP)
+	$(OBJ_COPY) -O ihex -R .eeprom $(ELF) $(HEX)
