@@ -2,7 +2,6 @@
 
 #### hi:
 
-* fix: allow multiple src files; currently uses APPBIN as a single object for linking
 * fix: allow subdirs in source file names e.g. src/blink.cpp needs debug/src/blink.o
 * gen.py calls another .py that defines:
     * target

@@ -1,6 +1,10 @@
 TARGET = tgt_blink
 default: all
 
+.PHONY : all clean init build link build_core link_core
+## build all
+all: init build core link
+
 ARDUINO_DIR = /usr/share/arduino
 
 CC = $(ARDUINO_DIR)/hardware/tools/avr/bin/avr-gcc
@@ -126,29 +130,30 @@ $(CORELIB): $(BUILD_DIR)/Stream.cpp.o $(BUILD_DIR)/WMath.cpp.o $(BUILD_DIR)/Hard
 	$(AR) rcs $(CORELIB) $(BUILD_DIR)/wiring_digital.c.o
 	$(AR) rcs $(CORELIB) $(BUILD_DIR)/WInterrupts.c.o
 
-SRCFILE=blink.cpp
-APPBIN = $(BUILD_DIR)/$(SRCFILE).o
+$(BUILD_DIR)/blink.cpp.o: blink.cpp
+	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) blink.cpp -o $(BUILD_DIR)/blink.cpp.o
+$(BUILD_DIR)/common.cpp.o: common.cpp
+	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) common.cpp -o $(BUILD_DIR)/common.cpp.o
 
 ## build sketch
-build: $(APPBIN)
+build: blink.cpp common.cpp 
 
-$(APPBIN): $(SRC)
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(SRCFILE) -o $(APPBIN)
 ELF = $(BUILD_DIR)/$(TARGET).elf
 EEP = $(BUILD_DIR)/$(TARGET).eep
 HEX = $(BUILD_DIR)/$(TARGET).hex
 
 ## link sketch and core
-link: $(APPBIN) core_link $(HEX)
+link: $(APPLIB) core_link $(HEX)
 
-$(ELF):
-	$(CC) -Os -Wl,--gc-sections -mmcu=$(MCU) $(APPBIN) $(CORELIB) -lm -o $(ELF)
+$(ELF): $(BUILD_DIR)/blink.cpp.o $(BUILD_DIR)/common.cpp.o 
+	$(CC) -Os -Wl,--gc-sections -mmcu=$(MCU) -o $(ELF) $(BUILD_DIR)/blink.cpp.o $(BUILD_DIR)/common.cpp.o  $(CORELIB) -lm
 
-$(EEP):
+$(EEP): $(APPLIB)
 	$(OBJ_COPY) -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 $(ELF) $(EEP)
 
-$(HEX): $(ELF) $(EEP)
+$(HEX): $(APPLIB) $(ELF) $(EEP)
 	$(OBJ_COPY) -O ihex -R .eeprom $(ELF) $(HEX)
+
 PORT = /dev/ttyUSB0
 AVRDUDE_SPEED = 57600
 
@@ -161,6 +166,7 @@ AVRDUDE_ARGS = -C$(AVRDUDE_CONF) -p$(MCU) -c$(AVRDUDE_PROTOCOL) -P$(PORT) -b$(AV
 ## upload to arduino
 upload: link
 	$(AVRDUDE) -v $(AVRDUDE_ARGS) -D -Uflash:w:$(HEX):i -Ueeprom:w:$(EEP):i
+
 ## clean files
 clean:
 	rm -f $(BUILD_DIR)/*.o
@@ -170,5 +176,3 @@ clean:
 	rm -f $(BUILD_DIR)/*.eep
 	rm -f $(BUILD_DIR)/*.elf
 
-## build all
-all: init build core link

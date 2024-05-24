@@ -8,12 +8,18 @@ class App:
         self.fp = None
         self.library_dir = '/usr/share/arduino/hardware/arduino/avr/cores/arduino'
         self.objs = []
+        self.app_deps = None
+        self.src_files = []
 
     # --------------------
     def run(self):
         with open('Makefile', 'w', encoding='utf-8') as self.fp:
             self._writeln('TARGET = tgt_blink')
             self._writeln('default: all')
+            self._writeln('')
+            self._writeln('.PHONY : all clean init build link build_core link_core')
+            self._writeln('## build all')
+            self._writeln('all: init build core link')
             self._writeln('')
 
             self._gen_args()
@@ -24,10 +30,6 @@ class App:
             self._gen_link()
             self._gen_upload()
             self._gen_clean()
-
-            # TODO delete? self._writeln('.PHONY : all clean init build link build_core link_core')
-            self._writeln('## build all')
-            self._writeln('all: init build core link')
 
     # --------------------
     def _gen_args(self):
@@ -177,14 +179,23 @@ class App:
 
     # --------------------
     def _gen_app(self):
-        self._writeln('SRCFILE=blink.cpp')
-        self._writeln('APPBIN = $(BUILD_DIR)/$(SRCFILE).o')
+        self.src_files = [
+            'blink.cpp',
+            'common.cpp',
+        ]
+
+        self.app_deps = ''
+        build_deps = ''
+        for file in self.src_files:
+            obj = f'$(BUILD_DIR)/{file}.o'
+            self._writeln(f'{obj}: {file}')
+            self._writeln(f'\t$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) {file} -o {obj}')
+            self.app_deps += f'{obj} '
+            build_deps += f'{file} '
         self._writeln('')
         self._writeln('## build sketch')
-        self._writeln('build: $(APPBIN)')
+        self._writeln(f'build: {build_deps}')
         self._writeln('')
-        self._writeln('$(APPBIN): $(SRC)')
-        self._writeln('\t$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(SRCFILE) -o $(APPBIN)')
 
     # --------------------
     def _gen_link(self):
@@ -193,23 +204,24 @@ class App:
         self._writeln('HEX = $(BUILD_DIR)/$(TARGET).hex')
         self._writeln('')
         self._writeln('## link sketch and core')
-        self._writeln('link: $(APPBIN) core_link $(HEX)')
+        self._writeln('link: $(APPLIB) core_link $(HEX)')
 
         # creates the ELF
         self._writeln('')
-        self._writeln('$(ELF):')
-        self._writeln('\t$(CC) -Os -Wl,--gc-sections -mmcu=$(MCU) $(APPBIN) $(CORELIB) -lm -o $(ELF)')
+        self._writeln(f'$(ELF): {self.app_deps}')
+        self._writeln(f'\t$(CC) -Os -Wl,--gc-sections -mmcu=$(MCU) -o $(ELF) {self.app_deps} $(CORELIB) -lm')
 
         # creates the EEP
         self._writeln('')
-        self._writeln('$(EEP):')
+        self._writeln('$(EEP): $(APPLIB)')
         self._writeln('\t$(OBJ_COPY) -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load '
                       '--no-change-warnings --change-section-lma .eeprom=0 $(ELF) $(EEP)')
 
         # creates the HEX
         self._writeln('')
-        self._writeln('$(HEX): $(ELF) $(EEP)')
+        self._writeln('$(HEX): $(APPLIB) $(ELF) $(EEP)')
         self._writeln('\t$(OBJ_COPY) -O ihex -R .eeprom $(ELF) $(HEX)')
+        self._writeln('')
 
     # --------------------
     def _gen_upload(self):
@@ -225,6 +237,7 @@ class App:
         self._writeln('## upload to arduino')
         self._writeln('upload: link')
         self._writeln('\t$(AVRDUDE) -v $(AVRDUDE_ARGS) -D -Uflash:w:$(HEX):i -Ueeprom:w:$(EEP):i')
+        self._writeln('')
 
     # --------------------
     def _writeln(self, line):
