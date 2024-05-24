@@ -11,24 +11,26 @@ class App:
 
     # --------------------
     def run(self):
-        with open('make-common', 'w', encoding='utf-8') as self.fp:
+        with open('Makefile', 'w', encoding='utf-8') as self.fp:
+            self._writeln('TARGET = tgt_blink')
+            self._writeln('default: all')
+            self._writeln('')
+
+            self._gen_args()
             self._gen_init()
             self._gen_help()
-
-        with open('make-core', 'w', encoding='utf-8') as self.fp:
             self._gen_core()
-
-        with open('make-link', 'w', encoding='utf-8') as self.fp:
+            self._gen_app()
             self._gen_link()
-
-        with open('make-upload', 'w', encoding='utf-8') as self.fp:
             self._gen_upload()
-
-        with open('make-clean', 'w', encoding='utf-8') as self.fp:
             self._gen_clean()
 
+            # TODO delete? self._writeln('.PHONY : all clean init build link build_core link_core')
+            self._writeln('## build all')
+            self._writeln('all: init build core link')
+
     # --------------------
-    def _gen_init(self):
+    def _gen_args(self):
         # where you installed Arduino
         self._writeln('ARDUINO_DIR = /usr/share/arduino')
         self._writeln('')
@@ -59,6 +61,13 @@ class App:
         # output build directory
         # TODO allow release as well
         self._writeln('BUILD_DIR=debug')
+        self._writeln('')
+
+    # --------------------
+    def _gen_init(self):
+        self._writeln('## initialize for debug build')
+        self._writeln('init:')
+        self._writeln('\tmkdir -p debug')
         self._writeln('')
 
     # --------------------
@@ -167,10 +176,21 @@ class App:
             self._writeln(f'\t$(AR) rcs $(CORELIB) {obj}')
 
     # --------------------
+    def _gen_app(self):
+        self._writeln('SRCFILE=blink.cpp')
+        self._writeln('APPBIN = $(BUILD_DIR)/$(SRCFILE).o')
+        self._writeln('')
+        self._writeln('## build sketch')
+        self._writeln('build: $(APPBIN)')
+        self._writeln('')
+        self._writeln('$(APPBIN): $(SRC)')
+        self._writeln('\t$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(SRCFILE) -o $(APPBIN)')
+
+    # --------------------
     def _gen_link(self):
-        self._writeln('ELF = $(BUILD_DIR)/$(MAIN_SKETCH).elf')
-        self._writeln('EEP = $(BUILD_DIR)/$(MAIN_SKETCH).eep')
-        self._writeln('HEX = $(BUILD_DIR)/$(MAIN_SKETCH).hex')
+        self._writeln('ELF = $(BUILD_DIR)/$(TARGET).elf')
+        self._writeln('EEP = $(BUILD_DIR)/$(TARGET).eep')
+        self._writeln('HEX = $(BUILD_DIR)/$(TARGET).hex')
         self._writeln('')
         self._writeln('## link sketch and core')
         self._writeln('link: $(APPBIN) core_link $(HEX)')
