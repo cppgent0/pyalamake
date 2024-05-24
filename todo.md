@@ -27,7 +27,7 @@
     * use os.path.getmtime(file) to get epoch seconds of file modify times
     * use XOR of each time in a running total
     * save to debug/cfg.json
-    * if XOR of this run is different than XOR of prev run, then gen Makefile, otherwise no changes
+    * if XOR of this run is different from XOR of prev run, then gen Makefile, otherwise no changes
 
 * get release mode
 

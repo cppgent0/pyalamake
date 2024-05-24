@@ -1,5 +1,4 @@
 TARGET = tgt_blink
-default: all
 
 .PHONY : all clean init build link build_core link_core
 ## build all

@@ -15,7 +15,7 @@ class App:
     def run(self):
         with open('Makefile', 'w', encoding='utf-8') as self.fp:
             self._writeln('TARGET = tgt_blink')
-            self._writeln('default: all')
+            # self._writeln('default: all')
             self._writeln('')
             self._writeln('.PHONY : all clean init build link build_core link_core')
             self._writeln('## build all')
