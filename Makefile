@@ -1,4 +1,4 @@
-TARGET = tgt_blink
+TARGET = tgt_blink2
 
 .PHONY : all clean init build link build_core link_core
 ## build all
@@ -17,7 +17,7 @@ MCU = atmega328p
 GENERAL_FLAGS = -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=$(MCU) -DF_CPU=$(F_CPU)L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106
 CPP_FLAGS = $(GENERAL_FLAGS) -fno-exceptions -std=c++11
 CC_FLAGS  = $(GENERAL_FLAGS)
-INCLUDE_FILES = "-I$(ARDUINO_DIR)/hardware/arduino/avr/cores/arduino" "-I$(ARDUINO_DIR)/hardware/arduino/avr/variants/standard"
+INCLUDE_FILES = "-I$(ARDUINO_DIR)/hardware/arduino/avr/cores/arduino" "-I$(ARDUINO_DIR)/hardware/arduino/avr/variants/standard" "-Isrc" 
 LIBRARY_DIR = $(ARDUINO_DIR)/hardware/arduino/avr/cores/arduino
 
 BUILD_DIR=debug
@@ -129,13 +129,13 @@ $(CORELIB): $(BUILD_DIR)/Stream.cpp.o $(BUILD_DIR)/WMath.cpp.o $(BUILD_DIR)/Hard
 	$(AR) rcs $(CORELIB) $(BUILD_DIR)/wiring_digital.c.o
 	$(AR) rcs $(CORELIB) $(BUILD_DIR)/WInterrupts.c.o
 
-$(BUILD_DIR)/blink.cpp.o: blink.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) blink.cpp -o $(BUILD_DIR)/blink.cpp.o
-$(BUILD_DIR)/common.cpp.o: common.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) common.cpp -o $(BUILD_DIR)/common.cpp.o
+$(BUILD_DIR)/src/blink.cpp.o: src/blink.cpp
+	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) src/blink.cpp -o $(BUILD_DIR)/src/blink.cpp.o
+$(BUILD_DIR)/src/common.cpp.o: src/common.cpp
+	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) src/common.cpp -o $(BUILD_DIR)/src/common.cpp.o
 
 ## build sketch
-build: blink.cpp common.cpp 
+build: src/blink.cpp src/common.cpp 
 
 ELF = $(BUILD_DIR)/$(TARGET).elf
 EEP = $(BUILD_DIR)/$(TARGET).eep
@@ -144,8 +144,8 @@ HEX = $(BUILD_DIR)/$(TARGET).hex
 ## link sketch and core
 link: $(APPLIB) core_link $(HEX)
 
-$(ELF): $(BUILD_DIR)/blink.cpp.o $(BUILD_DIR)/common.cpp.o 
-	$(CC) -Os -Wl,--gc-sections -mmcu=$(MCU) -o $(ELF) $(BUILD_DIR)/blink.cpp.o $(BUILD_DIR)/common.cpp.o  $(CORELIB) -lm
+$(ELF): $(BUILD_DIR)/src/blink.cpp.o $(BUILD_DIR)/src/common.cpp.o 
+	$(CC) -Os -Wl,--gc-sections -mmcu=$(MCU) -o $(ELF) $(BUILD_DIR)/src/blink.cpp.o $(BUILD_DIR)/src/common.cpp.o  $(CORELIB) -lm
 
 $(EEP): $(APPLIB)
 	$(OBJ_COPY) -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 $(ELF) $(EEP)
@@ -153,14 +153,11 @@ $(EEP): $(APPLIB)
 $(HEX): $(APPLIB) $(ELF) $(EEP)
 	$(OBJ_COPY) -O ihex -R .eeprom $(ELF) $(HEX)
 
-PORT = /dev/ttyUSB0
-AVRDUDE_SPEED = 57600
-
 AVRDUDE_DIR = /usr/share/arduino/hardware/tools
 AVRDUDE = $(AVRDUDE_DIR)/avrdude
 AVRDUDE_CONF = $(AVRDUDE_DIR)/avrdude.conf
 AVRDUDE_PROTOCOL = arduino
-AVRDUDE_ARGS = -C$(AVRDUDE_CONF) -p$(MCU) -c$(AVRDUDE_PROTOCOL) -P$(PORT) -b$(AVRDUDE_SPEED)
+AVRDUDE_ARGS = -C$(AVRDUDE_CONF) -p$(MCU) -c$(AVRDUDE_PROTOCOL) -P/dev/ttyUSB0 -b57600
 
 ## upload to arduino
 upload: link

@@ -1,4 +1,5 @@
 import glob
+import os
 
 
 # --------------------
@@ -9,15 +10,63 @@ class App:
         self.library_dir = '/usr/share/arduino/hardware/arduino/avr/cores/arduino'
         self.objs = []
         self.app_deps = None
-        self.src_files = []
+
+        self._arduino_port = 'unset'
+        self._avrdude_baudrate = 0
+
+        self._src_files = []
+        self._target = 'unset'
 
     # --------------------
-    def run(self):
+    @property
+    def target(self):
+        return self._target
+
+    # --------------------
+    @target.setter
+    def target(self, val):
+        # TODO check it is a string; any invalid chars?
+        self._target = val
+
+    # --------------------
+    @property
+    def source(self):
+        return self._src_files
+
+    # --------------------
+    @source.setter
+    def source(self, val):
+        # TODO check it is a list of strings
+        self._src_files = val
+
+    # --------------------
+    @property
+    def port(self):
+        return self._arduino_port
+
+    # --------------------
+    @port.setter
+    def port(self, val):
+        self._arduino_port = val
+
+    @property
+    def avrdude_baudrate(self):
+        return self._avrdude_baudrate
+
+    @avrdude_baudrate.setter
+    def avrdude_baudrate(self, val):
+        self._avrdude_baudrate = val
+
+    # --------------------
+    def makefile(self):
+        print('app: makefile')
         with open('Makefile', 'w', encoding='utf-8') as self.fp:
-            self._writeln('TARGET = tgt_blink')
+            # TODO replace TARGET with self._target everywhere
+            self._writeln(f'TARGET = {self._target}')
             # self._writeln('default: all')
             self._writeln('')
             self._writeln('.PHONY : all clean init build link build_core link_core')
+            # has to be first target found or clion can't parse it
             self._writeln('## build all')
             self._writeln('all: init build core link')
             self._writeln('')
@@ -54,15 +103,20 @@ class App:
         self._writeln('CC_FLAGS  = $(GENERAL_FLAGS)')
 
         # include directories
-        self._writeln('INCLUDE_FILES = "-I$(ARDUINO_DIR)/hardware/arduino/avr/cores/arduino" '
-                      '"-I$(ARDUINO_DIR)/hardware/arduino/avr/variants/standard"')
+        self._writeln('INCLUDE_FILES = '
+                      '"-I$(ARDUINO_DIR)/hardware/arduino/avr/cores/arduino" '
+                      '"-I$(ARDUINO_DIR)/hardware/arduino/avr/variants/standard" '
+                      '"-Isrc" '
+                      )
         # library sources
         self._writeln('LIBRARY_DIR = $(ARDUINO_DIR)/hardware/arduino/avr/cores/arduino')
         self._writeln('')
 
         # output build directory
         # TODO allow release as well
-        self._writeln('BUILD_DIR=debug')
+        self.build_dir = 'debug'
+        os.makedirs(self.build_dir, exist_ok=True)
+        self._writeln(f'BUILD_DIR={self.build_dir}')
         self._writeln('')
 
     # --------------------
@@ -179,15 +233,16 @@ class App:
 
     # --------------------
     def _gen_app(self):
-        self.src_files = [
-            'blink.cpp',
-            'common.cpp',
-        ]
-
         self.app_deps = ''
         build_deps = ''
-        for file in self.src_files:
+        for file in self._src_files:
             obj = f'$(BUILD_DIR)/{file}.o'
+            objpath = obj.replace('$(BUILD_DIR)', self.build_dir)
+            dst_dir = os.path.dirname(objpath)
+            if not os.path.isdir(dst_dir):
+                os.makedirs(dst_dir, exist_ok=True)
+            # TODO can this be moved to makefile in init: target?
+
             self._writeln(f'{obj}: {file}')
             self._writeln(f'\t$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) {file} -o {obj}')
             self.app_deps += f'{obj} '
@@ -225,14 +280,12 @@ class App:
 
     # --------------------
     def _gen_upload(self):
-        self._writeln('PORT = /dev/ttyUSB0')
-        self._writeln('AVRDUDE_SPEED = 57600')
-        self._writeln('')
         self._writeln('AVRDUDE_DIR = /usr/share/arduino/hardware/tools')
         self._writeln('AVRDUDE = $(AVRDUDE_DIR)/avrdude')
         self._writeln('AVRDUDE_CONF = $(AVRDUDE_DIR)/avrdude.conf')
         self._writeln('AVRDUDE_PROTOCOL = arduino')
-        self._writeln('AVRDUDE_ARGS = -C$(AVRDUDE_CONF) -p$(MCU) -c$(AVRDUDE_PROTOCOL) -P$(PORT) -b$(AVRDUDE_SPEED)')
+        self._writeln('AVRDUDE_ARGS = -C$(AVRDUDE_CONF) -p$(MCU) -c$(AVRDUDE_PROTOCOL) '
+                      f'-P{self._arduino_port} -b{self._avrdude_baudrate}')
         self._writeln('')
         self._writeln('## upload to arduino')
         self._writeln('upload: link')
@@ -242,3 +295,7 @@ class App:
     # --------------------
     def _writeln(self, line):
         self.fp.write(line + '\n')
+
+
+# TODO rename to a cool name
+app = App()

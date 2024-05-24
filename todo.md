@@ -2,21 +2,21 @@
 
 #### hi:
 
-* fix: allow subdirs in source file names e.g. src/blink.cpp needs debug/src/blink.o
 * gen.py calls another .py that defines:
-    * target
-    * source files
-    * PORT
     * board id
     * overrides or adds compilation args
     * gen: warns if any of these are missing
 
+* move port and avrdude_baudrate to Arduino subclass?
+
+* move core objects to debug/core/*
 * call make from gen.py; pass args to gen.py to make
 
 * add 2nd target e.g. ut
     * uses another compiler and linker
     * how to do GTEST?
 
+* move creation of build subdirs to makefile in init: target?
 * fix -j 6 issue
 * get .h in core and src dirs; make them dependencies
 
@@ -38,3 +38,37 @@
 #### lo:
 
 * None
+
+```text
+# make       -> compile the shared library "libfoo.so"
+# make clean -> remove the library file and all object files (.o)
+# make all   -> clean and compile
+SONAME  = libfoo.so
+SRC     = lib.c   \
+          aa/a1.c \
+          aa/a2.c \
+          bb/b1.c \
+          cc/c1.c
+# compilation options
+CFLAGS  = -O2 -g -W -Wall -Wno-unused-parameter -Wbad-function-cast -fPIC
+# linking options
+LDFLAGS = -shared -Wl,-soname,$(SONAME)
+
+# how to compile individual object files
+OBJS    = $(SRC:.c=.o)     <=== TRICK
+.c.o:                      <=== TRICK 
+    $(CC) $(CFLAGS) -c $< -o $@
+
+.PHONY: all clean
+
+# library compilation
+$(SONAME): $(OBJS) $(SRC)
+    $(CC) $(OBJS) $(LDFLAGS) -o $(SONAME)
+
+# cleaning rule
+clean:
+    rm -f $(OBJS) $(SONAME) *~
+
+# additional rule
+all: clean lib
+```

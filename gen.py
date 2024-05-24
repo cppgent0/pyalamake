@@ -1,12 +1,14 @@
 #! /usr/bin/python3
+from tools.app import app
 
-from tools.app import App
+app.target = 'tgt_blink'
 
+app.source = [
+    'src/blink.cpp',
+    'src/common.cpp',
+]
 
-# --------------------
-def main():
-    app = App()
-    app.run()
+app.port = '/dev/ttyUSB0'
+app.avrdude_baudrate = 57600
 
-
-main()
+app.makefile()
