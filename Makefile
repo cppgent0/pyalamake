@@ -1,18 +1,22 @@
-.PHONY : all clean blink-init blink-core blink-core-compile blink-core-link blink-build blink-link hello-init hello-build hello-link
+.PHONY : all clean help  blink blink-init blink-core blink-core-compile blink-core-link blink-build blink-link hello hello-init hello-build hello-link
 ## build all
-all: blink-init blink-core blink-core-compile blink-core-link blink-build blink-link hello-init hello-build hello-link
+all:  blink blink-init blink-core blink-core-compile blink-core-link blink-build blink-link hello hello-init hello-build hello-link
+## build blink
+blink: blink-init blink-core blink-core-compile blink-core-link blink-build blink-link
+## build hello
+hello: hello-init hello-build hello-link
 
 -include Makefile-blink
 -include Makefile-hello
 
 ## clean files
 clean:
-	rm -f $(BUILD_DIR)/*.o
-	rm -f $(BUILD_DIR)/*.d
-	rm -f $(BUILD_DIR)/*.a
-	rm -f $(BUILD_DIR)/*.hex
-	rm -f $(BUILD_DIR)/*.eep
-	rm -f $(BUILD_DIR)/*.elf
+	rm -f debug/*.o
+	rm -f debug/*.d
+	rm -f debug/*.a
+	rm -f debug/*.hex
+	rm -f debug/*.eep
+	rm -f debug/*.elf
 
 ## this help screen
 help:

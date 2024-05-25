@@ -10,6 +10,15 @@ class CppTarget(TargetBase):
         super().__init__(target_name)
 
         self._objs = ''
+        self._cxx = 'g++'
+        self._cpp_flags = '-std=c++20'
+        self._ld_flags = ''
+        self._includes = [
+            'src'
+        ]
+        self._inc_dirs = ''
+        for incdir in self._includes:
+            self._inc_dirs += f' "-I{incdir}" '
 
     # --------------------
     @property
@@ -25,24 +34,8 @@ class CppTarget(TargetBase):
 
     # --------------------
     def _gen_args(self):
-        # compile flags
-        self._writeln('CPP = g++')
-        # self._writeln('GENERAL_FLAGS = -c -g -Wall -ffunction-sections -fdata-sections')
-        # TODO move std c++ to base
-        self._writeln('CPP_FLAGS = -std=c++20')
-        # TODO handle LD_FLAGS
-
-        # include directories
-        # TODO move to base
-        self._writeln('INCLUDE_FILES = '
-                      '"-Isrc" '
-                      )
-        # library sources
-        self._writeln('')
-
-        # output build directory
+        # create output build directory
         os.makedirs(self.build_dir, exist_ok=True)
-        self._writeln(f'BUILD_DIR={self.build_dir}')
         self._writeln('')
 
     # --------------------
@@ -62,15 +55,14 @@ class CppTarget(TargetBase):
 
         build_deps = ''
         for file in self.source:
-            obj = f'$(BUILD_DIR)/{file}.o'
-            objpath = obj.replace('$(BUILD_DIR)', self.build_dir)
-            dst_dir = os.path.dirname(objpath)
+            obj = f'{self.build_dir}/{file}.o'
+            dst_dir = os.path.dirname(obj)
             if not os.path.isdir(dst_dir):
                 os.makedirs(dst_dir, exist_ok=True)
             # TODO can this be moved to makefile in init: target?
 
             self._writeln(f'{obj}: {file}')
-            self._writeln(f'\t$(CPP) -c $(CPP_FLAGS) $(INCLUDE_FILES) {file} -o {obj}')
+            self._writeln(f'\t{self._cxx} -c {self._cpp_flags} {self._inc_dirs} {file} -o {obj}')
             self._objs += f'{obj} '
             build_deps += f'{file} '
 
@@ -84,9 +76,10 @@ class CppTarget(TargetBase):
         rule = f'{self.target}-link'
         self.add_rule(rule)
 
-        exe = f'$(BUILD_DIR)/{self.target}'
+        exe = f'{self.build_dir}/{self.target}'
         self._writeln(f'{exe}: {self._objs}')
-        self._writeln(f'\t$(CPP) $(CPP_FLAGS) $(LD_FLAGS) {self._objs} -o {exe}')
+        self._writeln(f'\t{self._cxx} {self._cpp_flags} {self._ld_flags} {self._objs} -o {exe}')
+        self._writeln('')
 
         self._writeln(f'## {self.target}: link')
         self._writeln(f'{rule}: {exe} {self.target}-build')

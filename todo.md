@@ -1,29 +1,27 @@
 # TODO
 
+make --just-print all
+
 #### hi:
 
-* add rule for each target that compiles and builds it
-    * all does  "all:  target1 target2"
-    * target1: target1-init target1- etc.
-  
 * clean rule:
     * add target exe, elf, etc to list in clean rule
     * add src/*.o files
 
-* add new rule: run, e.g. make hello-run (equiv to upload?)
+* arduino: move core objects to debug/core/*
+    * ensure i.e. build once
 
 * add gtest target; how to do GTEST?
 
 * arduino: add board id
-* arduino: fix -j 6 issue
 * move creation of build subdirs to makefile in init: target?
 
 * get .h in core and src dirs; make them dependencies
+
 * get release mode
-
 * call make from gen.py; pass args to gen.py to make
-
 * arduino: get link and upload params from arduino/boards.txt
+* add new rule: run, e.g. make hello-run (equiv to upload?)
 
 #### med
 
@@ -35,8 +33,6 @@
     * use XOR of each time in a running total
     * save to debug/cfg.json
     * if XOR of this run is different from XOR of prev run, then gen Makefile, otherwise no changes
-
-* arduino: move core objects to debug/core/*
 
 #### lo:
 

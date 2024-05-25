@@ -48,7 +48,7 @@ class App:
         self._build_dir = 'debug'
 
         with open('Makefile', 'w', encoding='utf-8') as self._fp:
-            rules = []
+            rules = {}
             for tgt in self._targets:
                 svc.log.dbg(f'target   : {tgt.target}')
                 svc.log.dbg(f'type     : {tgt.target_type}')
@@ -58,13 +58,25 @@ class App:
                     svc.log.dbg(f'baud_rate: {tgt.avrdude_baudrate}')
 
                 self._gen_target(tgt)
-                rules.extend(tgt.rules)
+                rules[tgt.target] = tgt.rules
 
-            rules_str = ' '.join(rules)
-            self._writeln(f'.PHONY : all clean {rules_str}')
-            # has to be first target found or clion can't parse it
+            # gen rule for all
+            rules_str = ''
+            for tgt in rules:
+                rules_str += f' {tgt} '
+                rules_str += ' '.join(rules[tgt])
+            self._writeln(f'.PHONY : all clean help {rules_str}')
+
+            # has to be first target found otherwise clion can't parse it
             self._writeln('## build all')
             self._writeln(f'all: {rules_str}')
+
+            # generate a single rule to build each target in total
+            for tgt in rules:
+                self._writeln(f'## build {tgt}')
+                rules_str = ' '.join(rules[tgt])
+                self._writeln(f'{tgt}: {rules_str}')
+
             self._writeln('')
 
             for mkfile in self._makefiles:
@@ -111,12 +123,12 @@ class App:
         # TODO add quiet to add "@" on commands
         self._writeln('## clean files')
         self._writeln(f'clean:')
-        self._writeln('\trm -f $(BUILD_DIR)/*.o')
-        self._writeln('\trm -f $(BUILD_DIR)/*.d')
-        self._writeln('\trm -f $(BUILD_DIR)/*.a')
-        self._writeln('\trm -f $(BUILD_DIR)/*.hex')
-        self._writeln('\trm -f $(BUILD_DIR)/*.eep')
-        self._writeln('\trm -f $(BUILD_DIR)/*.elf')
+        self._writeln(f'\trm -f {self._build_dir}/*.o')
+        self._writeln(f'\trm -f {self._build_dir}/*.d')
+        self._writeln(f'\trm -f {self._build_dir}/*.a')
+        self._writeln(f'\trm -f {self._build_dir}/*.hex')
+        self._writeln(f'\trm -f {self._build_dir}/*.eep')
+        self._writeln(f'\trm -f {self._build_dir}/*.elf')
         self._writeln('')
 
     # --------------------

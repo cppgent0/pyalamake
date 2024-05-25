@@ -1,144 +1,116 @@
-ARDUINO_DIR = /usr/share/arduino
-
-CC = $(ARDUINO_DIR)/hardware/tools/avr/bin/avr-gcc
-CPP = $(ARDUINO_DIR)/hardware/tools/avr/bin/avr-g++
-AR = $(ARDUINO_DIR)/hardware/tools/avr/bin/avr-ar
-OBJ_COPY = $(ARDUINO_DIR)/hardware/tools/avr/bin/avr-objcopy
-
-F_CPU = 16000000
-MCU = atmega328p
-
-GENERAL_FLAGS = -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=$(MCU) -DF_CPU=$(F_CPU)L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106
-CPP_FLAGS = $(GENERAL_FLAGS) -fno-exceptions -std=c++11
-CC_FLAGS  = $(GENERAL_FLAGS)
-INCLUDE_FILES = "-I$(ARDUINO_DIR)/hardware/arduino/avr/cores/arduino" "-I$(ARDUINO_DIR)/hardware/arduino/avr/variants/standard" "-Isrc" 
-LIBRARY_DIR = $(ARDUINO_DIR)/hardware/arduino/avr/cores/arduino
-
-BUILD_DIR=debug
 
 ## blink: initialize for debug build
 blink-init:
 	mkdir -p debug
 
-CORELIB=$(BUILD_DIR)/core.a
-
 ## blink: build arduino core
 blink-core: blink-core-compile blink-core-link
 
-$(BUILD_DIR)/Stream.cpp.o: $(LIBRARY_DIR)/Stream.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/Stream.cpp -o $(BUILD_DIR)/Stream.cpp.o
-$(BUILD_DIR)/WMath.cpp.o: $(LIBRARY_DIR)/WMath.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/WMath.cpp -o $(BUILD_DIR)/WMath.cpp.o
-$(BUILD_DIR)/HardwareSerial3.cpp.o: $(LIBRARY_DIR)/HardwareSerial3.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/HardwareSerial3.cpp -o $(BUILD_DIR)/HardwareSerial3.cpp.o
-$(BUILD_DIR)/main.cpp.o: $(LIBRARY_DIR)/main.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/main.cpp -o $(BUILD_DIR)/main.cpp.o
-$(BUILD_DIR)/Print.cpp.o: $(LIBRARY_DIR)/Print.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/Print.cpp -o $(BUILD_DIR)/Print.cpp.o
-$(BUILD_DIR)/IPAddress.cpp.o: $(LIBRARY_DIR)/IPAddress.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/IPAddress.cpp -o $(BUILD_DIR)/IPAddress.cpp.o
-$(BUILD_DIR)/PluggableUSB.cpp.o: $(LIBRARY_DIR)/PluggableUSB.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/PluggableUSB.cpp -o $(BUILD_DIR)/PluggableUSB.cpp.o
-$(BUILD_DIR)/HardwareSerial2.cpp.o: $(LIBRARY_DIR)/HardwareSerial2.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/HardwareSerial2.cpp -o $(BUILD_DIR)/HardwareSerial2.cpp.o
-$(BUILD_DIR)/new.cpp.o: $(LIBRARY_DIR)/new.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/new.cpp -o $(BUILD_DIR)/new.cpp.o
-$(BUILD_DIR)/USBCore.cpp.o: $(LIBRARY_DIR)/USBCore.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/USBCore.cpp -o $(BUILD_DIR)/USBCore.cpp.o
-$(BUILD_DIR)/HardwareSerial1.cpp.o: $(LIBRARY_DIR)/HardwareSerial1.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/HardwareSerial1.cpp -o $(BUILD_DIR)/HardwareSerial1.cpp.o
-$(BUILD_DIR)/WString.cpp.o: $(LIBRARY_DIR)/WString.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/WString.cpp -o $(BUILD_DIR)/WString.cpp.o
-$(BUILD_DIR)/CDC.cpp.o: $(LIBRARY_DIR)/CDC.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/CDC.cpp -o $(BUILD_DIR)/CDC.cpp.o
-$(BUILD_DIR)/HardwareSerial0.cpp.o: $(LIBRARY_DIR)/HardwareSerial0.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/HardwareSerial0.cpp -o $(BUILD_DIR)/HardwareSerial0.cpp.o
-$(BUILD_DIR)/HardwareSerial.cpp.o: $(LIBRARY_DIR)/HardwareSerial.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/HardwareSerial.cpp -o $(BUILD_DIR)/HardwareSerial.cpp.o
-$(BUILD_DIR)/Tone.cpp.o: $(LIBRARY_DIR)/Tone.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/Tone.cpp -o $(BUILD_DIR)/Tone.cpp.o
-$(BUILD_DIR)/abi.cpp.o: $(LIBRARY_DIR)/abi.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/abi.cpp -o $(BUILD_DIR)/abi.cpp.o
+debug/Stream.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/Stream.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/Stream.cpp -o debug/Stream.cpp.o
+debug/WMath.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/WMath.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/WMath.cpp -o debug/WMath.cpp.o
+debug/HardwareSerial3.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial3.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial3.cpp -o debug/HardwareSerial3.cpp.o
+debug/main.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/main.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/main.cpp -o debug/main.cpp.o
+debug/Print.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/Print.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/Print.cpp -o debug/Print.cpp.o
+debug/IPAddress.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/IPAddress.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/IPAddress.cpp -o debug/IPAddress.cpp.o
+debug/PluggableUSB.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/PluggableUSB.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/PluggableUSB.cpp -o debug/PluggableUSB.cpp.o
+debug/HardwareSerial2.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial2.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial2.cpp -o debug/HardwareSerial2.cpp.o
+debug/new.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/new.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/new.cpp -o debug/new.cpp.o
+debug/USBCore.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/USBCore.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/USBCore.cpp -o debug/USBCore.cpp.o
+debug/HardwareSerial1.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial1.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial1.cpp -o debug/HardwareSerial1.cpp.o
+debug/WString.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/WString.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/WString.cpp -o debug/WString.cpp.o
+debug/CDC.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/CDC.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/CDC.cpp -o debug/CDC.cpp.o
+debug/HardwareSerial0.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial0.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial0.cpp -o debug/HardwareSerial0.cpp.o
+debug/HardwareSerial.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial.cpp -o debug/HardwareSerial.cpp.o
+debug/Tone.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/Tone.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/Tone.cpp -o debug/Tone.cpp.o
+debug/abi.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/abi.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/abi.cpp -o debug/abi.cpp.o
 
-$(BUILD_DIR)/wiring_shift.c.o: $(LIBRARY_DIR)/wiring_shift.c
-	$(CC) $(CC_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/wiring_shift.c -o $(BUILD_DIR)/wiring_shift.c.o
-$(BUILD_DIR)/hooks.c.o: $(LIBRARY_DIR)/hooks.c
-	$(CC) $(CC_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/hooks.c -o $(BUILD_DIR)/hooks.c.o
-$(BUILD_DIR)/wiring_analog.c.o: $(LIBRARY_DIR)/wiring_analog.c
-	$(CC) $(CC_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/wiring_analog.c -o $(BUILD_DIR)/wiring_analog.c.o
-$(BUILD_DIR)/wiring_pulse.c.o: $(LIBRARY_DIR)/wiring_pulse.c
-	$(CC) $(CC_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/wiring_pulse.c -o $(BUILD_DIR)/wiring_pulse.c.o
-$(BUILD_DIR)/wiring.c.o: $(LIBRARY_DIR)/wiring.c
-	$(CC) $(CC_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/wiring.c -o $(BUILD_DIR)/wiring.c.o
-$(BUILD_DIR)/wiring_digital.c.o: $(LIBRARY_DIR)/wiring_digital.c
-	$(CC) $(CC_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/wiring_digital.c -o $(BUILD_DIR)/wiring_digital.c.o
-$(BUILD_DIR)/WInterrupts.c.o: $(LIBRARY_DIR)/WInterrupts.c
-	$(CC) $(CC_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/WInterrupts.c -o $(BUILD_DIR)/WInterrupts.c.o
+debug/wiring_shift.c.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring_shift.c
+	avr-gcc -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring_shift.c -o debug/wiring_shift.c.o
+debug/hooks.c.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/hooks.c
+	avr-gcc -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/hooks.c -o debug/hooks.c.o
+debug/wiring_analog.c.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring_analog.c
+	avr-gcc -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring_analog.c -o debug/wiring_analog.c.o
+debug/wiring_pulse.c.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring_pulse.c
+	avr-gcc -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring_pulse.c -o debug/wiring_pulse.c.o
+debug/wiring.c.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring.c
+	avr-gcc -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring.c -o debug/wiring.c.o
+debug/wiring_digital.c.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring_digital.c
+	avr-gcc -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring_digital.c -o debug/wiring_digital.c.o
+debug/WInterrupts.c.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/WInterrupts.c
+	avr-gcc -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/WInterrupts.c -o debug/WInterrupts.c.o
 
 ## blink: compile arduino core source files
-blink-core-compile:  $(LIBRARY_DIR)/Stream.cpp $(LIBRARY_DIR)/WMath.cpp $(LIBRARY_DIR)/HardwareSerial3.cpp $(LIBRARY_DIR)/main.cpp $(LIBRARY_DIR)/Print.cpp $(LIBRARY_DIR)/IPAddress.cpp $(LIBRARY_DIR)/PluggableUSB.cpp $(LIBRARY_DIR)/HardwareSerial2.cpp $(LIBRARY_DIR)/new.cpp $(LIBRARY_DIR)/USBCore.cpp $(LIBRARY_DIR)/HardwareSerial1.cpp $(LIBRARY_DIR)/WString.cpp $(LIBRARY_DIR)/CDC.cpp $(LIBRARY_DIR)/HardwareSerial0.cpp $(LIBRARY_DIR)/HardwareSerial.cpp $(LIBRARY_DIR)/Tone.cpp $(LIBRARY_DIR)/abi.cpp $(LIBRARY_DIR)/wiring_shift.c $(LIBRARY_DIR)/hooks.c $(LIBRARY_DIR)/wiring_analog.c $(LIBRARY_DIR)/wiring_pulse.c $(LIBRARY_DIR)/wiring.c $(LIBRARY_DIR)/wiring_digital.c $(LIBRARY_DIR)/WInterrupts.c
+blink-core-compile:  /usr/share/arduino/hardware/arduino/avr/cores/arduino/Stream.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/WMath.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial3.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/main.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/Print.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/IPAddress.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/PluggableUSB.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial2.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/new.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/USBCore.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial1.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/WString.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/CDC.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial0.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/Tone.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/abi.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring_shift.c /usr/share/arduino/hardware/arduino/avr/cores/arduino/hooks.c /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring_analog.c /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring_pulse.c /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring.c /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring_digital.c /usr/share/arduino/hardware/arduino/avr/cores/arduino/WInterrupts.c
 
 ## blink: create arduino core library
-blink-core-link: $(CORELIB)
+blink-core-link: debug/core.a
 
-$(CORELIB): $(BUILD_DIR)/Stream.cpp.o $(BUILD_DIR)/WMath.cpp.o $(BUILD_DIR)/HardwareSerial3.cpp.o $(BUILD_DIR)/main.cpp.o $(BUILD_DIR)/Print.cpp.o $(BUILD_DIR)/IPAddress.cpp.o $(BUILD_DIR)/PluggableUSB.cpp.o $(BUILD_DIR)/HardwareSerial2.cpp.o $(BUILD_DIR)/new.cpp.o $(BUILD_DIR)/USBCore.cpp.o $(BUILD_DIR)/HardwareSerial1.cpp.o $(BUILD_DIR)/WString.cpp.o $(BUILD_DIR)/CDC.cpp.o $(BUILD_DIR)/HardwareSerial0.cpp.o $(BUILD_DIR)/HardwareSerial.cpp.o $(BUILD_DIR)/Tone.cpp.o $(BUILD_DIR)/abi.cpp.o $(BUILD_DIR)/wiring_shift.c.o $(BUILD_DIR)/hooks.c.o $(BUILD_DIR)/wiring_analog.c.o $(BUILD_DIR)/wiring_pulse.c.o $(BUILD_DIR)/wiring.c.o $(BUILD_DIR)/wiring_digital.c.o $(BUILD_DIR)/WInterrupts.c.o
-	rm -f $(BUILD_DIR)/core.a
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/Stream.cpp.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/WMath.cpp.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/HardwareSerial3.cpp.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/main.cpp.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/Print.cpp.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/IPAddress.cpp.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/PluggableUSB.cpp.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/HardwareSerial2.cpp.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/new.cpp.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/USBCore.cpp.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/HardwareSerial1.cpp.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/WString.cpp.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/CDC.cpp.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/HardwareSerial0.cpp.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/HardwareSerial.cpp.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/Tone.cpp.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/abi.cpp.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/wiring_shift.c.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/hooks.c.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/wiring_analog.c.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/wiring_pulse.c.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/wiring.c.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/wiring_digital.c.o
-	$(AR) rcs $(CORELIB) $(BUILD_DIR)/WInterrupts.c.o
+debug/core.a: debug/Stream.cpp.o debug/WMath.cpp.o debug/HardwareSerial3.cpp.o debug/main.cpp.o debug/Print.cpp.o debug/IPAddress.cpp.o debug/PluggableUSB.cpp.o debug/HardwareSerial2.cpp.o debug/new.cpp.o debug/USBCore.cpp.o debug/HardwareSerial1.cpp.o debug/WString.cpp.o debug/CDC.cpp.o debug/HardwareSerial0.cpp.o debug/HardwareSerial.cpp.o debug/Tone.cpp.o debug/abi.cpp.o debug/wiring_shift.c.o debug/hooks.c.o debug/wiring_analog.c.o debug/wiring_pulse.c.o debug/wiring.c.o debug/wiring_digital.c.o debug/WInterrupts.c.o
+	rm -f debug/core.a
+	avr-ar rcs debug/core.a debug/Stream.cpp.o
+	avr-ar rcs debug/core.a debug/WMath.cpp.o
+	avr-ar rcs debug/core.a debug/HardwareSerial3.cpp.o
+	avr-ar rcs debug/core.a debug/main.cpp.o
+	avr-ar rcs debug/core.a debug/Print.cpp.o
+	avr-ar rcs debug/core.a debug/IPAddress.cpp.o
+	avr-ar rcs debug/core.a debug/PluggableUSB.cpp.o
+	avr-ar rcs debug/core.a debug/HardwareSerial2.cpp.o
+	avr-ar rcs debug/core.a debug/new.cpp.o
+	avr-ar rcs debug/core.a debug/USBCore.cpp.o
+	avr-ar rcs debug/core.a debug/HardwareSerial1.cpp.o
+	avr-ar rcs debug/core.a debug/WString.cpp.o
+	avr-ar rcs debug/core.a debug/CDC.cpp.o
+	avr-ar rcs debug/core.a debug/HardwareSerial0.cpp.o
+	avr-ar rcs debug/core.a debug/HardwareSerial.cpp.o
+	avr-ar rcs debug/core.a debug/Tone.cpp.o
+	avr-ar rcs debug/core.a debug/abi.cpp.o
+	avr-ar rcs debug/core.a debug/wiring_shift.c.o
+	avr-ar rcs debug/core.a debug/hooks.c.o
+	avr-ar rcs debug/core.a debug/wiring_analog.c.o
+	avr-ar rcs debug/core.a debug/wiring_pulse.c.o
+	avr-ar rcs debug/core.a debug/wiring.c.o
+	avr-ar rcs debug/core.a debug/wiring_digital.c.o
+	avr-ar rcs debug/core.a debug/WInterrupts.c.o
 
-$(BUILD_DIR)/src/blink.cpp.o: src/blink.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) src/blink.cpp -o $(BUILD_DIR)/src/blink.cpp.o
-$(BUILD_DIR)/src/common.cpp.o: src/common.cpp
-	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) src/common.cpp -o $(BUILD_DIR)/src/common.cpp.o
+debug/src/blink.cpp.o: src/blink.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src/blink.cpp -o debug/src/blink.cpp.o
+debug/src/common.cpp.o: src/common.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src/common.cpp -o debug/src/common.cpp.o
 
 ## blink: build sketch
 blink-build: src/blink.cpp src/common.cpp 
 
-ELF = $(BUILD_DIR)/blink.elf
-EEP = $(BUILD_DIR)/blink.eep
-HEX = $(BUILD_DIR)/blink.hex
-
 ## blink: link sketch and core
-blink-link: $(APPLIB) blink-core-link $(HEX)
+blink-link: blink-core-link debug/blink.hex
 
-$(ELF): $(BUILD_DIR)/src/blink.cpp.o $(BUILD_DIR)/src/common.cpp.o 
-	$(CC) -Os -Wl,--gc-sections -mmcu=$(MCU) -o $(ELF) $(BUILD_DIR)/src/blink.cpp.o $(BUILD_DIR)/src/common.cpp.o  $(CORELIB) -lm
+debug/blink.elf: debug/src/blink.cpp.o debug/src/common.cpp.o  debug/core.a
+	avr-gcc -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink.elf debug/src/blink.cpp.o debug/src/common.cpp.o  debug/core.a -lm
 
-$(EEP): $(APPLIB)
-	$(OBJ_COPY) -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 $(ELF) $(EEP)
+debug/blink.eep: debug/blink.elf
+	avr-objcopy -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 debug/blink.elf debug/blink.eep
 
-$(HEX): $(APPLIB) $(ELF) $(EEP)
-	$(OBJ_COPY) -O ihex -R .eeprom $(ELF) $(HEX)
+debug/blink.hex: debug/blink.elf debug/blink.eep
+	avr-objcopy -O ihex -R .eeprom debug/blink.elf debug/blink.hex
 
-AVRDUDE_DIR = /usr/share/arduino/hardware/tools
-AVRDUDE = $(AVRDUDE_DIR)/avrdude
-AVRDUDE_CONF = $(AVRDUDE_DIR)/avrdude.conf
-AVRDUDE_PROTOCOL = arduino
-AVRDUDE_ARGS = -C$(AVRDUDE_CONF) -p$(MCU) -c$(AVRDUDE_PROTOCOL) -P/dev/ttyUSB0 -b57600
 
 ## blink: upload to arduino
 blink-upload: blink-link
-	$(AVRDUDE) -v $(AVRDUDE_ARGS) -D -Uflash:w:$(HEX):i -Ueeprom:w:$(EEP):i
+	avrdude -v -C/usr/share/arduino/hardware/tools/avrdude.conf -patmega328p -carduino -P/dev/ttyUSB0 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
 

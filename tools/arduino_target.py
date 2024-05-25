@@ -13,10 +13,40 @@ class ArduinoTarget(TargetBase):
         self._avrdude_port = 'unset'
         self._avrdude_baudrate = 0
 
-        # TODO move these?
-        self.library_dir = '/usr/share/arduino/hardware/arduino/avr/cores/arduino'
-        self.objs = []
-        self.app_deps = None
+        # where you installed Arduino
+        self._arduino_dir = '/usr/share/arduino'
+        self._cc = 'avr-gcc'
+        self._cpp = 'avr-g++'
+        self._ar = 'avr-ar'
+        self._obj_copy = 'avr-objcopy'
+        self._f_cpu = '16000000'
+        self._mcu = 'atmega328p'
+        self._common_flags = f'-c -g -Os -Wall -ffunction-sections -fdata-sections ' \
+                             f'-mmcu={self._mcu} -DF_CPU={self._f_cpu}L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106'
+        self._cpp_flags = f'{self._common_flags} -fno-exceptions -std=c++11'
+        self._cc_flags = self._common_flags
+
+        self._includes = [
+            'src',
+            f'{self._arduino_dir}/hardware/arduino/avr/cores/arduino',
+            f'{self._arduino_dir}/hardware/arduino/avr/variants/standard',
+        ]
+        self._inc_dirs = ''
+        for incdir in self._includes:
+            self._inc_dirs += f' "-I{incdir}" '
+
+        self._libdir = f'{self._arduino_dir}/hardware/arduino/avr/cores/arduino'
+
+        self._avrdude_dir = '/usr/share/arduino/hardware/tools'
+        self._avrdude = 'avrdude'
+
+        # these need to be set below
+        self._corelib = None
+        self._elffile = None
+        self._eepfile = None
+        self._hexfile = None
+        self._app_deps = None
+        self._objs = []
 
     # --------------------
     @property
@@ -43,6 +73,11 @@ class ArduinoTarget(TargetBase):
 
     # --------------------
     def gen_target(self):
+        self._corelib = f'{self.build_dir}/core.a'
+        self._elffile = f'{self.build_dir}/{self.target}.elf'
+        self._eepfile = f'{self.build_dir}/{self.target}.eep'
+        self._hexfile = f'{self.build_dir}/{self.target}.hex'
+
         self._gen_args()
         self._gen_init()
         self._gen_core()
@@ -52,39 +87,8 @@ class ArduinoTarget(TargetBase):
 
     # --------------------
     def _gen_args(self):
-        # where you installed Arduino
-        self._writeln('ARDUINO_DIR = /usr/share/arduino')
-        self._writeln('')
-        # various tools
-        self._writeln('CC = $(ARDUINO_DIR)/hardware/tools/avr/bin/avr-gcc')
-        self._writeln('CPP = $(ARDUINO_DIR)/hardware/tools/avr/bin/avr-g++')
-        self._writeln('AR = $(ARDUINO_DIR)/hardware/tools/avr/bin/avr-ar')
-        self._writeln('OBJ_COPY = $(ARDUINO_DIR)/hardware/tools/avr/bin/avr-objcopy')
-        self._writeln('')
-        # compile flags for avr-g++ and avr-gcc for Nano
-        self._writeln('F_CPU = 16000000')
-        self._writeln('MCU = atmega328p')
-        self._writeln('')
-
-        # compile flags
-        self._writeln('GENERAL_FLAGS = -c -g -Os -Wall -ffunction-sections -fdata-sections '
-                      '-mmcu=$(MCU) -DF_CPU=$(F_CPU)L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106')
-        self._writeln('CPP_FLAGS = $(GENERAL_FLAGS) -fno-exceptions -std=c++11')
-        self._writeln('CC_FLAGS  = $(GENERAL_FLAGS)')
-
-        # include directories
-        self._writeln('INCLUDE_FILES = '
-                      '"-I$(ARDUINO_DIR)/hardware/arduino/avr/cores/arduino" '
-                      '"-I$(ARDUINO_DIR)/hardware/arduino/avr/variants/standard" '
-                      '"-Isrc" '
-                      )
-        # library sources
-        self._writeln('LIBRARY_DIR = $(ARDUINO_DIR)/hardware/arduino/avr/cores/arduino')
-        self._writeln('')
-
-        # output build directory
+        # create output build directory
         os.makedirs(self.build_dir, exist_ok=True)
-        self._writeln(f'BUILD_DIR={self.build_dir}')
         self._writeln('')
 
     # --------------------
@@ -102,8 +106,6 @@ class ArduinoTarget(TargetBase):
         rule = f'{self.target}-core'
         self.add_rule(rule)
 
-        self._writeln(f'CORELIB=$(BUILD_DIR)/core.a')
-        self._writeln('')
         self._writeln(f'## {self.target}: build arduino core')
         self._writeln(f'{rule}: {self.target}-core-compile {self.target}-core-link')
         self._writeln('')
@@ -130,16 +132,16 @@ class ArduinoTarget(TargetBase):
     # --------------------
     def _gen_cpp_compile(self):
         src_files = []
-        for file in glob.glob(f'{self.library_dir}/*.cpp', recursive=True):
-            src = file.replace(self.library_dir, '$(LIBRARY_DIR)')
-            obj = file.replace(self.library_dir, '$(BUILD_DIR)') + '.o'
+        for file in glob.glob(f'{self._libdir}/*.cpp', recursive=True):
+            src = file.replace(self._libdir, self._libdir)
+            obj = file.replace(self._libdir, f'{self.build_dir}') + '.o'
             src_files.append((src, obj))
 
         for src, obj in src_files:
             # TODO how to do these without conflict across targets?
             self._writeln(f'{obj}: {src}')
-            self._writeln(f'\t$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) {src} -o {obj}')
-            self.objs.append(obj)
+            self._writeln(f'\t{self._cpp} {self._cpp_flags} {self._inc_dirs} {src} -o {obj}')
+            self._objs.append(obj)
 
         self._writeln('')
 
@@ -148,16 +150,15 @@ class ArduinoTarget(TargetBase):
     # --------------------
     def _gen_c_compile(self):
         src_files = []
-        for file in glob.glob(f'{self.library_dir}/*.c', recursive=True):
-            src = file.replace(self.library_dir, '$(LIBRARY_DIR)')
-            obj = file.replace(self.library_dir, '$(BUILD_DIR)') + '.o'
-            src_files.append((src, obj))
+        for file in glob.glob(f'{self._libdir}/*.c', recursive=True):
+            obj = file.replace(self._libdir, self.build_dir) + '.o'
+            src_files.append((file, obj))
 
         for src, obj in src_files:
             # TODO how to do these without conflict across targets
             self._writeln(f'{obj}: {src}')
-            self._writeln(f'\t$(CC) $(CC_FLAGS) $(INCLUDE_FILES) {src} -o {obj}')
-            self.objs.append(obj)
+            self._writeln(f'\t{self._cc} {self._cc_flags} {self._inc_dirs} {src} -o {obj}')
+            self._objs.append(obj)
 
         self._writeln('')
 
@@ -169,33 +170,32 @@ class ArduinoTarget(TargetBase):
         self.add_rule(rule)
 
         self._writeln(f'## {self.target}: create arduino core library')
-        self._writeln(f'{rule}: $(CORELIB)')
+        self._writeln(f'{rule}: {self._corelib}')
         self._writeln('')
 
-        obj_deps = ' '.join(self.objs)
-        self._writeln(f'$(CORELIB): {obj_deps}')
-        self._writeln(f'\trm -f $(BUILD_DIR)/core.a')
-        for obj in self.objs:
-            self._writeln(f'\t$(AR) rcs $(CORELIB) {obj}')
+        obj_deps = ' '.join(self._objs)
+        self._writeln(f'{self._corelib}: {obj_deps}')
+        self._writeln(f'\trm -f {self.build_dir}/core.a')
+        for obj in self._objs:
+            self._writeln(f'\t{self._ar} rcs {self._corelib} {obj}')
 
     # --------------------
     def _gen_app(self):
         rule = f'{self.target}-build'
         self.add_rule(rule)
 
-        self.app_deps = ''
+        self._app_deps = ''
         build_deps = ''
         for file in self.source:
-            obj = f'$(BUILD_DIR)/{file}.o'
-            objpath = obj.replace('$(BUILD_DIR)', self.build_dir)
-            dst_dir = os.path.dirname(objpath)
+            obj = f'{self.build_dir}/{file}.o'
+            dst_dir = os.path.dirname(obj)
             if not os.path.isdir(dst_dir):
                 os.makedirs(dst_dir, exist_ok=True)
             # TODO can this be moved to makefile in init: target?
 
             self._writeln(f'{obj}: {file}')
-            self._writeln(f'\t$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) {file} -o {obj}')
-            self.app_deps += f'{obj} '
+            self._writeln(f'\t{self._cpp} {self._cpp_flags} {self._inc_dirs} {file} -o {obj}')
+            self._app_deps += f'{obj} '
             build_deps += f'{file} '
         self._writeln('')
         self._writeln(f'## {self.target}: build sketch')
@@ -207,28 +207,24 @@ class ArduinoTarget(TargetBase):
         rule = f'{self.target}-link'
         self.add_rule(rule)
 
-        self._writeln(f'ELF = $(BUILD_DIR)/{self.target}.elf')
-        self._writeln(f'EEP = $(BUILD_DIR)/{self.target}.eep')
-        self._writeln(f'HEX = $(BUILD_DIR)/{self.target}.hex')
-        self._writeln('')
         self._writeln(f'## {self.target}: link sketch and core')
-        self._writeln(f'{rule}: $(APPLIB) {self.target}-core-link $(HEX)')
+        self._writeln(f'{rule}: {self.target}-core-link {self._hexfile}')
 
         # creates the ELF
         self._writeln('')
-        self._writeln(f'$(ELF): {self.app_deps}')
-        self._writeln(f'\t$(CC) -Os -Wl,--gc-sections -mmcu=$(MCU) -o $(ELF) {self.app_deps} $(CORELIB) -lm')
+        self._writeln(f'{self._elffile}: {self._app_deps} {self._corelib}')
+        self._writeln(f'\t{self._cc} -Os -Wl,--gc-sections -mmcu={self._mcu} -o {self._elffile} {self._app_deps} {self._corelib} -lm')
 
         # creates the EEP
         self._writeln('')
-        self._writeln('$(EEP): $(APPLIB)')
-        self._writeln('\t$(OBJ_COPY) -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load '
-                      '--no-change-warnings --change-section-lma .eeprom=0 $(ELF) $(EEP)')
+        self._writeln(f'{self._eepfile}: {self._elffile}')
+        self._writeln(f'\t{self._obj_copy} -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load '
+                      f'--no-change-warnings --change-section-lma .eeprom=0 {self._elffile} {self._eepfile}')
 
         # creates the HEX
         self._writeln('')
-        self._writeln('$(HEX): $(APPLIB) $(ELF) $(EEP)')
-        self._writeln('\t$(OBJ_COPY) -O ihex -R .eeprom $(ELF) $(HEX)')
+        self._writeln(f'{self._hexfile}: {self._elffile} {self._eepfile}')
+        self._writeln(f'\t{self._obj_copy} -O ihex -R .eeprom {self._elffile} {self._hexfile}')
         self._writeln('')
 
     # --------------------
@@ -236,14 +232,11 @@ class ArduinoTarget(TargetBase):
         rule = f'{self.target}-upload'
         # don't add rule
 
-        self._writeln('AVRDUDE_DIR = /usr/share/arduino/hardware/tools')
-        self._writeln('AVRDUDE = $(AVRDUDE_DIR)/avrdude')
-        self._writeln('AVRDUDE_CONF = $(AVRDUDE_DIR)/avrdude.conf')
-        self._writeln('AVRDUDE_PROTOCOL = arduino')
-        self._writeln('AVRDUDE_ARGS = -C$(AVRDUDE_CONF) -p$(MCU) -c$(AVRDUDE_PROTOCOL) '
-                      f'-P{self.avrdude_port} -b{self.avrdude_baudrate}')
+        avrdude_conf = f'{self._avrdude_dir}/avrdude.conf'
+        avrdude_protocol = 'arduino'
+        avrdude_args = f'-C{avrdude_conf} -p{self._mcu} -c{avrdude_protocol} -P{self.avrdude_port} -b{self.avrdude_baudrate}'
         self._writeln('')
         self._writeln(f'## {self.target}: upload to arduino')
         self._writeln(f'{rule}: {self.target}-link')
-        self._writeln('\t$(AVRDUDE) -v $(AVRDUDE_ARGS) -D -Uflash:w:$(HEX):i -Ueeprom:w:$(EEP):i')
+        self._writeln(f'\t{self._avrdude} -v {avrdude_args} -D -Uflash:w:{self._hexfile}:i -Ueeprom:w:{self._eepfile}:i')
         self._writeln('')
