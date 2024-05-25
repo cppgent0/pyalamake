@@ -40,8 +40,12 @@ class ArduinoTarget(TargetBase):
         self._avrdude_dir = '/usr/share/arduino/hardware/tools'
         self._avrdude = 'avrdude'
 
-        # these need to be set below
+        # info for core
+        self._coredir = 'arduino_core'
+        self._corelib_name = 'arduino_core.a'
         self._corelib = None
+
+        # these need to be set below
         self._elffile = None
         self._eepfile = None
         self._hexfile = None
@@ -73,8 +77,8 @@ class ArduinoTarget(TargetBase):
 
     # --------------------
     def gen_target(self):
-        self._corelib = f'{self.build_dir}/core.a'
-        self.add_clean('core.a')
+        self._corelib = f'{self.build_dir}/{self._corelib_name}'
+        self.add_clean(self._corelib_name)
 
         self._elffile = f'{self.build_dir}/{self.target}.elf'
         self.add_clean(f'{self.target}.elf')
@@ -107,88 +111,6 @@ class ArduinoTarget(TargetBase):
         self._writeln(f'{rule}:')
         self._writeln('\tmkdir -p debug')
         self._writeln('')
-
-    # --------------------
-    def _gen_core(self):
-        rule = f'{self.target}-core'
-        self.add_rule(rule)
-
-        self._writeln(f'## {self.target}: build arduino core')
-        self._writeln(f'{rule}: {self.target}-core-compile {self.target}-core-link')
-        self._writeln('')
-        self._gen_core_compile()
-        self._gen_core_link()
-        self._writeln('')
-
-    # --------------------
-    def _gen_core_compile(self):
-        rule = f'{self.target}-core-compile'
-        self.add_rule(rule)
-
-        cpp_files = self._gen_cpp_compile()
-        c_files = self._gen_c_compile()
-
-        # add clean rules
-        self.add_clean('*.o')
-        self.add_clean('*.d')
-
-        src_deps = ''
-        for (src, obj) in cpp_files + c_files:
-            src_deps += f' {src}'
-
-        self._writeln(f'## {self.target}: compile arduino core source files')
-        self._writeln(f'{rule}: {src_deps}')
-        self._writeln('')
-
-    # --------------------
-    def _gen_cpp_compile(self):
-        src_files = []
-        for file in glob.glob(f'{self._libdir}/*.cpp', recursive=True):
-            obj = file.replace(self._libdir, f'{self.build_dir}') + '.o'
-            src_files.append((file, obj))
-
-        for src, obj in src_files:
-            # TODO how to do these without conflict across targets?
-            self._writeln(f'{obj}: {src}')
-            self._writeln(f'\t{self._cpp} {self._cpp_flags} {self._inc_dirs} {src} -o {obj}')
-            self._objs.append(obj)
-
-        self._writeln('')
-
-        return src_files
-
-    # --------------------
-    def _gen_c_compile(self):
-        src_files = []
-        for file in glob.glob(f'{self._libdir}/*.c', recursive=True):
-            obj = file.replace(self._libdir, self.build_dir) + '.o'
-            src_files.append((file, obj))
-
-        for src, obj in src_files:
-            # TODO how to do these without conflict across targets
-            self._writeln(f'{obj}: {src}')
-            self._writeln(f'\t{self._cc} {self._cc_flags} {self._inc_dirs} {src} -o {obj}')
-            self._objs.append(obj)
-
-        self._writeln('')
-
-        return src_files
-
-    # --------------------
-    def _gen_core_link(self):
-        rule = f'{self.target}-core-link'
-        self.add_rule(rule)
-
-        self._writeln(f'## {self.target}: create arduino core library')
-        self._writeln(f'{rule}: {self._corelib}')
-        self._writeln('')
-
-        obj_deps = ' '.join(self._objs)
-        self._writeln(f'{self._corelib}: {obj_deps}')
-        self._writeln(f'\trm -f {self.build_dir}/core.a')
-        for obj in self._objs:
-            self._writeln(f'\t{self._ar} rcs {self._corelib} {obj}')
-        self.add_clean(f'core.a')
 
     # --------------------
     def _gen_app(self):
@@ -226,20 +148,20 @@ class ArduinoTarget(TargetBase):
 
         self._writeln(f'## {self.target}: link sketch and core')
         self._writeln(f'{rule}: {self.target}-core-link {self._hexfile}')
+        self._writeln('')
 
         # creates the ELF
-        self._writeln('')
         self._writeln(f'{self._elffile}: {self._app_deps} {self._corelib}')
         self._writeln(f'\t{self._cc} -Os -Wl,--gc-sections -mmcu={self._mcu} -o {self._elffile} {self._app_deps} {self._corelib} -lm')
+        self._writeln('')
 
         # creates the EEP
-        self._writeln('')
         self._writeln(f'{self._eepfile}: {self._elffile}')
         self._writeln(f'\t{self._obj_copy} -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load '
                       f'--no-change-warnings --change-section-lma .eeprom=0 {self._elffile} {self._eepfile}')
+        self._writeln('')
 
         # creates the HEX
-        self._writeln('')
         self._writeln(f'{self._hexfile}: {self._elffile} {self._eepfile}')
         self._writeln(f'\t{self._obj_copy} -O ihex -R .eeprom {self._elffile} {self._hexfile}')
         self._writeln('')
@@ -252,8 +174,98 @@ class ArduinoTarget(TargetBase):
         avrdude_conf = f'{self._avrdude_dir}/avrdude.conf'
         avrdude_protocol = 'arduino'
         avrdude_args = f'-C{avrdude_conf} -p{self._mcu} -c{avrdude_protocol} -P{self.avrdude_port} -b{self.avrdude_baudrate}'
-        self._writeln('')
+
         self._writeln(f'## {self.target}: upload to arduino')
         self._writeln(f'{rule}: {self.target}-link')
         self._writeln(f'\t{self._avrdude} -v {avrdude_args} -D -Uflash:w:{self._hexfile}:i -Ueeprom:w:{self._eepfile}:i')
         self._writeln('')
+
+    # === arduino core related
+
+    # TODO put into separate class?
+
+    # --------------------
+    def _gen_core(self):
+        rule = f'{self.target}-core'
+        self.add_rule(rule)
+
+        # create dst core dir
+        core_dir = f'{self.build_dir}/{self._coredir}'
+        if not os.path.isdir(core_dir):
+            os.makedirs(core_dir, exist_ok=True)
+
+        self._writeln(f'## {self.target}: build arduino core')
+        self._writeln(f'{rule}: {self.target}-core-compile {self.target}-core-link')
+        self._writeln('')
+        self._gen_core_compile()
+        self._gen_core_link()
+        self._writeln('')
+
+    # --------------------
+    def _gen_core_compile(self):
+        rule = f'{self.target}-core-compile'
+        self.add_rule(rule)
+
+        cpp_files = self._gen_core_cpp_compile()
+        c_files = self._gen_core_c_compile()
+
+        # add clean rules
+        self.add_clean(f'{self._coredir}/*.o')
+        self.add_clean(f'{self._coredir}/*.d')
+
+        src_deps = ''
+        for (src, obj) in cpp_files + c_files:
+            src_deps += f' {src}'
+
+        self._writeln(f'## {self.target}: compile arduino core source files')
+        self._writeln(f'{rule}: {src_deps}')
+        self._writeln('')
+
+    # --------------------
+    def _gen_core_cpp_compile(self):
+        src_files = []
+        for src in glob.glob(f'{self._libdir}/*.cpp', recursive=True):
+            obj = src.replace(self._libdir, f'{self.build_dir}/{self._coredir}') + '.o'
+            src_files.append((src, obj))
+
+        for src, obj in src_files:
+            # TODO how to do these without conflict across targets?
+            self._writeln(f'{obj}: {src}')
+            self._writeln(f'\t{self._cpp} {self._cpp_flags} {self._inc_dirs} {src} -o {obj}')
+            self._objs.append(obj)
+
+        self._writeln('')
+
+        return src_files
+
+    # --------------------
+    def _gen_core_c_compile(self):
+        src_files = []
+        for src in glob.glob(f'{self._libdir}/*.c', recursive=True):
+            obj = src.replace(self._libdir, f'{self.build_dir}/{self._coredir}') + '.o'
+            src_files.append((src, obj))
+
+        for src, obj in src_files:
+            # TODO how to do these without conflict across targets
+            self._writeln(f'{obj}: {src}')
+            self._writeln(f'\t{self._cc} {self._cc_flags} {self._inc_dirs} {src} -o {obj}')
+            self._objs.append(obj)
+
+        self._writeln('')
+
+        return src_files
+
+    # --------------------
+    def _gen_core_link(self):
+        rule = f'{self.target}-core-link'
+        self.add_rule(rule)
+
+        self._writeln(f'## {self.target}: create arduino core library')
+        self._writeln(f'{rule}: {self._corelib}')
+        self._writeln('')
+
+        obj_deps = ' '.join(self._objs)
+        self._writeln(f'{self._corelib}: {obj_deps}')
+        self._writeln(f'\trm -f {self.build_dir}/{self._corelib_name}')
+        for obj in self._objs:
+            self._writeln(f'\t{self._ar} rcs {self._corelib} {obj}')

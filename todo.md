@@ -6,18 +6,24 @@ make --just-print all
 
 * arduino: move core objects to debug/core/*
     * ensure i.e. build once
-    * debug dir should have hello, blink.eep, blink.elf and blink.hex only
 
-* move some/all from arduino_target to gen.py functions
+* add 2nd arduino target
+    * ensure only 1 core
+    * ensure target objs and rules don't conflict
 
 * add gtest target; how to do GTEST?
 
+* add README
+
+* refactor common cpp_target and arduino_target to target_base
+
+* move some/all from arduino_target to gen.py functions
 * arduino: add board id
 * move creation of build subdirs to makefile in init: target?
 
-* get .h in core and src dirs; make them dependencies
+* get .h in core and app dirs; make them dependencies (if possible)
 
-* get release mode
+* add release mode
 * call make from gen.py; pass args to gen.py to make
 * arduino: get link and upload params from arduino/boards.txt
 * add new rule: run, e.g. make hello-run (equiv to upload?)
