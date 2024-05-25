@@ -2,24 +2,32 @@
 
 #### hi:
 
-* add 2nd target e.g. ut
-    * uses another compiler and linker
-    * how to do GTEST?
+* add rule for each target that compiles and builds it
+    * all does  "all:  target1 target2"
+    * target1: target1-init target1- etc.
+  
+* clean rule:
+    * add target exe, elf, etc to list in clean rule
+    * add src/*.o files
 
-* gen.py calls another .py that defines:
-    * board id
-    * overrides or adds compilation args
-    * gen: warns if any of these are missing
+* add new rule: run, e.g. make hello-run (equiv to upload?)
 
+* add gtest target; how to do GTEST?
 
-* move core objects to debug/core/*
+* arduino: add board id
+* arduino: fix -j 6 issue
+* move creation of build subdirs to makefile in init: target?
+
+* get .h in core and src dirs; make them dependencies
+* get release mode
+
 * call make from gen.py; pass args to gen.py to make
 
-* move creation of build subdirs to makefile in init: target?
-* fix -j 6 issue
-* get .h in core and src dirs; make them dependencies
+* arduino: get link and upload params from arduino/boards.txt
 
-* get link and upload params from arduino/boards.txt
+#### med
+
+* gen: warns if any of calls are missing; unique per target type
 
 * check if Makefile needs to be genned:
     * gather all source files first; then gen all .o lines
@@ -28,11 +36,7 @@
     * save to debug/cfg.json
     * if XOR of this run is different from XOR of prev run, then gen Makefile, otherwise no changes
 
-* get release mode
-
-#### med
-
-* None
+* arduino: move core objects to debug/core/*
 
 #### lo:
 

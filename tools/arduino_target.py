@@ -20,6 +20,11 @@ class ArduinoTarget(TargetBase):
 
     # --------------------
     @property
+    def target_type(self):
+        return 'arduino'
+
+    # --------------------
+    @property
     def avrdude_port(self):
         return self._avrdude_port
 
@@ -37,7 +42,16 @@ class ArduinoTarget(TargetBase):
         self._avrdude_baudrate = val
 
     # --------------------
-    def gen_args(self):
+    def gen_target(self):
+        self._gen_args()
+        self._gen_init()
+        self._gen_core()
+        self._gen_app()
+        self._gen_link()
+        self._gen_upload()
+
+    # --------------------
+    def _gen_args(self):
         # where you installed Arduino
         self._writeln('ARDUINO_DIR = /usr/share/arduino')
         self._writeln('')
@@ -74,47 +88,47 @@ class ArduinoTarget(TargetBase):
         self._writeln('')
 
     # --------------------
-    def gen_init(self):
+    def _gen_init(self):
         rule = f'{self.target}-init'
         self.add_rule(rule)
 
-        self._writeln(f'## initialize for debug build for {self.target}')
+        self._writeln(f'## {self.target}: initialize for debug build')
         self._writeln(f'{rule}:')
         self._writeln('\tmkdir -p debug')
         self._writeln('')
 
     # --------------------
-    def gen_core(self):
+    def _gen_core(self):
         rule = f'{self.target}-core'
         self.add_rule(rule)
 
         self._writeln(f'CORELIB=$(BUILD_DIR)/core.a')
         self._writeln('')
-        self._writeln(f'## build core for {self.target}')
+        self._writeln(f'## {self.target}: build arduino core')
         self._writeln(f'{rule}: {self.target}-core-compile {self.target}-core-link')
         self._writeln('')
-        self.gen_core_compile()
-        self.gen_core_link()
+        self._gen_core_compile()
+        self._gen_core_link()
         self._writeln('')
 
     # --------------------
-    def gen_core_compile(self):
+    def _gen_core_compile(self):
         rule = f'{self.target}-core-compile'
         self.add_rule(rule)
 
-        cpp_files = self.gen_cpp_compile()
-        c_files = self.gen_c_compile()
+        cpp_files = self._gen_cpp_compile()
+        c_files = self._gen_c_compile()
 
         src_deps = ''
         for (src, obj) in cpp_files + c_files:
             src_deps += f' {src}'
 
-        self._writeln(f'## compile core source files for {self.target}')
+        self._writeln(f'## {self.target}: compile arduino core source files')
         self._writeln(f'{rule}: {src_deps}')
         self._writeln('')
 
     # --------------------
-    def gen_cpp_compile(self):
+    def _gen_cpp_compile(self):
         src_files = []
         for file in glob.glob(f'{self.library_dir}/*.cpp', recursive=True):
             src = file.replace(self.library_dir, '$(LIBRARY_DIR)')
@@ -132,7 +146,7 @@ class ArduinoTarget(TargetBase):
         return src_files
 
     # --------------------
-    def gen_c_compile(self):
+    def _gen_c_compile(self):
         src_files = []
         for file in glob.glob(f'{self.library_dir}/*.c', recursive=True):
             src = file.replace(self.library_dir, '$(LIBRARY_DIR)')
@@ -150,11 +164,11 @@ class ArduinoTarget(TargetBase):
         return src_files
 
     # --------------------
-    def gen_core_link(self):
+    def _gen_core_link(self):
         rule = f'{self.target}-core-link'
         self.add_rule(rule)
 
-        self._writeln(f'## create core library for {self.target}')
+        self._writeln(f'## {self.target}: create arduino core library')
         self._writeln(f'{rule}: $(CORELIB)')
         self._writeln('')
 
@@ -165,7 +179,7 @@ class ArduinoTarget(TargetBase):
             self._writeln(f'\t$(AR) rcs $(CORELIB) {obj}')
 
     # --------------------
-    def gen_app(self):
+    def _gen_app(self):
         rule = f'{self.target}-build'
         self.add_rule(rule)
 
@@ -184,12 +198,12 @@ class ArduinoTarget(TargetBase):
             self.app_deps += f'{obj} '
             build_deps += f'{file} '
         self._writeln('')
-        self._writeln(f'## build sketch for {self.target}')
+        self._writeln(f'## {self.target}: build sketch')
         self._writeln(f'{rule}: {build_deps}')
         self._writeln('')
 
     # --------------------
-    def gen_link(self):
+    def _gen_link(self):
         rule = f'{self.target}-link'
         self.add_rule(rule)
 
@@ -218,7 +232,7 @@ class ArduinoTarget(TargetBase):
         self._writeln('')
 
     # --------------------
-    def gen_upload(self):
+    def _gen_upload(self):
         rule = f'{self.target}-upload'
         # don't add rule
 

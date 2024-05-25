@@ -18,6 +18,7 @@ class App:
     def create(self, target_name, target_type):
         valid_types = [
             'arduino',
+            'cpp',
             'gtest',
         ]
 
@@ -26,7 +27,11 @@ class App:
                 svc.abort(f'target name is already in use: {target_name}')
                 return None
 
-        if target_type == 'arduino':
+        if target_type == 'cpp':
+            from .cpp_target import CppTarget
+            impl = CppTarget(target_name)
+            self._targets.append(impl)
+        elif target_type == 'arduino':
             from .arduino_target import ArduinoTarget
             impl = ArduinoTarget(target_name)
             self._targets.append(impl)
@@ -46,9 +51,11 @@ class App:
             rules = []
             for tgt in self._targets:
                 svc.log.dbg(f'target   : {tgt.target}')
-                svc.log.dbg(f'port     : {tgt.avrdude_port}')
-                svc.log.dbg(f'baud_rate: {tgt.avrdude_baudrate}')
+                svc.log.dbg(f'type     : {tgt.target_type}')
                 svc.log.dbg(f'source   : {tgt.source}')
+                if tgt.target_type == 'arduino':
+                    svc.log.dbg(f'port     : {tgt.avrdude_port}')
+                    svc.log.dbg(f'baud_rate: {tgt.avrdude_baudrate}')
 
                 self._gen_target(tgt)
                 rules.extend(tgt.rules)
@@ -75,12 +82,7 @@ class App:
             tgt.set_fp(fp)
             tgt.set_build_dir(self._build_dir)
 
-            tgt.gen_args()
-            tgt.gen_init()
-            tgt.gen_core()
-            tgt.gen_app()
-            tgt.gen_link()
-            tgt.gen_upload()
+            tgt.gen_target()
 
     # --------------------
     def gen_help(self):

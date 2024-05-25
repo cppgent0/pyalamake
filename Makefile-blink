@@ -16,13 +16,13 @@ LIBRARY_DIR = $(ARDUINO_DIR)/hardware/arduino/avr/cores/arduino
 
 BUILD_DIR=debug
 
-## initialize for debug build for blink
+## blink: initialize for debug build
 blink-init:
 	mkdir -p debug
 
 CORELIB=$(BUILD_DIR)/core.a
 
-## build core for blink
+## blink: build arduino core
 blink-core: blink-core-compile blink-core-link
 
 $(BUILD_DIR)/Stream.cpp.o: $(LIBRARY_DIR)/Stream.cpp
@@ -75,10 +75,10 @@ $(BUILD_DIR)/wiring_digital.c.o: $(LIBRARY_DIR)/wiring_digital.c
 $(BUILD_DIR)/WInterrupts.c.o: $(LIBRARY_DIR)/WInterrupts.c
 	$(CC) $(CC_FLAGS) $(INCLUDE_FILES) $(LIBRARY_DIR)/WInterrupts.c -o $(BUILD_DIR)/WInterrupts.c.o
 
-## compile core source files for blink
+## blink: compile arduino core source files
 blink-core-compile:  $(LIBRARY_DIR)/Stream.cpp $(LIBRARY_DIR)/WMath.cpp $(LIBRARY_DIR)/HardwareSerial3.cpp $(LIBRARY_DIR)/main.cpp $(LIBRARY_DIR)/Print.cpp $(LIBRARY_DIR)/IPAddress.cpp $(LIBRARY_DIR)/PluggableUSB.cpp $(LIBRARY_DIR)/HardwareSerial2.cpp $(LIBRARY_DIR)/new.cpp $(LIBRARY_DIR)/USBCore.cpp $(LIBRARY_DIR)/HardwareSerial1.cpp $(LIBRARY_DIR)/WString.cpp $(LIBRARY_DIR)/CDC.cpp $(LIBRARY_DIR)/HardwareSerial0.cpp $(LIBRARY_DIR)/HardwareSerial.cpp $(LIBRARY_DIR)/Tone.cpp $(LIBRARY_DIR)/abi.cpp $(LIBRARY_DIR)/wiring_shift.c $(LIBRARY_DIR)/hooks.c $(LIBRARY_DIR)/wiring_analog.c $(LIBRARY_DIR)/wiring_pulse.c $(LIBRARY_DIR)/wiring.c $(LIBRARY_DIR)/wiring_digital.c $(LIBRARY_DIR)/WInterrupts.c
 
-## create core library for blink
+## blink: create arduino core library
 blink-core-link: $(CORELIB)
 
 $(CORELIB): $(BUILD_DIR)/Stream.cpp.o $(BUILD_DIR)/WMath.cpp.o $(BUILD_DIR)/HardwareSerial3.cpp.o $(BUILD_DIR)/main.cpp.o $(BUILD_DIR)/Print.cpp.o $(BUILD_DIR)/IPAddress.cpp.o $(BUILD_DIR)/PluggableUSB.cpp.o $(BUILD_DIR)/HardwareSerial2.cpp.o $(BUILD_DIR)/new.cpp.o $(BUILD_DIR)/USBCore.cpp.o $(BUILD_DIR)/HardwareSerial1.cpp.o $(BUILD_DIR)/WString.cpp.o $(BUILD_DIR)/CDC.cpp.o $(BUILD_DIR)/HardwareSerial0.cpp.o $(BUILD_DIR)/HardwareSerial.cpp.o $(BUILD_DIR)/Tone.cpp.o $(BUILD_DIR)/abi.cpp.o $(BUILD_DIR)/wiring_shift.c.o $(BUILD_DIR)/hooks.c.o $(BUILD_DIR)/wiring_analog.c.o $(BUILD_DIR)/wiring_pulse.c.o $(BUILD_DIR)/wiring.c.o $(BUILD_DIR)/wiring_digital.c.o $(BUILD_DIR)/WInterrupts.c.o
@@ -113,7 +113,7 @@ $(BUILD_DIR)/src/blink.cpp.o: src/blink.cpp
 $(BUILD_DIR)/src/common.cpp.o: src/common.cpp
 	$(CPP) $(CPP_FLAGS) $(INCLUDE_FILES) src/common.cpp -o $(BUILD_DIR)/src/common.cpp.o
 
-## build sketch for blink
+## blink: build sketch
 blink-build: src/blink.cpp src/common.cpp 
 
 ELF = $(BUILD_DIR)/blink.elf

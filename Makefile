@@ -1,8 +1,9 @@
-.PHONY : all clean blink-init blink-core blink-core-compile blink-core-link blink-build blink-link
+.PHONY : all clean blink-init blink-core blink-core-compile blink-core-link blink-build blink-link hello-init hello-build hello-link
 ## build all
-all: blink-init blink-core blink-core-compile blink-core-link blink-build blink-link
+all: blink-init blink-core blink-core-compile blink-core-link blink-build blink-link hello-init hello-build hello-link
 
 -include Makefile-blink
+-include Makefile-hello
 
 ## clean files
 clean:
