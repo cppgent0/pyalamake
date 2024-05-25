@@ -61,6 +61,11 @@ class CppTarget(TargetBase):
                 os.makedirs(dst_dir, exist_ok=True)
             # TODO can this be moved to makefile in init: target?
 
+            # gen clean paths
+            clean_path = dst_dir.replace(f'{self.build_dir}/', '')
+            self.add_clean(f'{clean_path}/*.o')
+            self.add_clean(f'{clean_path}/*.d')
+
             self._writeln(f'{obj}: {file}')
             self._writeln(f'\t{self._cxx} -c {self._cpp_flags} {self._inc_dirs} {file} -o {obj}')
             self._objs += f'{obj} '
@@ -80,6 +85,7 @@ class CppTarget(TargetBase):
         self._writeln(f'{exe}: {self._objs}')
         self._writeln(f'\t{self._cxx} {self._cpp_flags} {self._ld_flags} {self._objs} -o {exe}')
         self._writeln('')
+        self.add_clean(self.target)
 
         self._writeln(f'## {self.target}: link')
         self._writeln(f'{rule}: {exe} {self.target}-build')

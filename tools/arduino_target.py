@@ -74,9 +74,16 @@ class ArduinoTarget(TargetBase):
     # --------------------
     def gen_target(self):
         self._corelib = f'{self.build_dir}/core.a'
+        self.add_clean('core.a')
+
         self._elffile = f'{self.build_dir}/{self.target}.elf'
+        self.add_clean(f'{self.target}.elf')
+
         self._eepfile = f'{self.build_dir}/{self.target}.eep'
+        self.add_clean(f'{self.target}.eep')
+
         self._hexfile = f'{self.build_dir}/{self.target}.hex'
+        self.add_clean(f'{self.target}.hex')
 
         self._gen_args()
         self._gen_init()
@@ -121,6 +128,10 @@ class ArduinoTarget(TargetBase):
         cpp_files = self._gen_cpp_compile()
         c_files = self._gen_c_compile()
 
+        # add clean rules
+        self.add_clean('*.o')
+        self.add_clean('*.d')
+
         src_deps = ''
         for (src, obj) in cpp_files + c_files:
             src_deps += f' {src}'
@@ -133,9 +144,8 @@ class ArduinoTarget(TargetBase):
     def _gen_cpp_compile(self):
         src_files = []
         for file in glob.glob(f'{self._libdir}/*.cpp', recursive=True):
-            src = file.replace(self._libdir, self._libdir)
             obj = file.replace(self._libdir, f'{self.build_dir}') + '.o'
-            src_files.append((src, obj))
+            src_files.append((file, obj))
 
         for src, obj in src_files:
             # TODO how to do these without conflict across targets?
@@ -178,6 +188,7 @@ class ArduinoTarget(TargetBase):
         self._writeln(f'\trm -f {self.build_dir}/core.a')
         for obj in self._objs:
             self._writeln(f'\t{self._ar} rcs {self._corelib} {obj}')
+        self.add_clean(f'core.a')
 
     # --------------------
     def _gen_app(self):
@@ -193,10 +204,16 @@ class ArduinoTarget(TargetBase):
                 os.makedirs(dst_dir, exist_ok=True)
             # TODO can this be moved to makefile in init: target?
 
+            # gen clean paths
+            clean_path = dst_dir.replace(f'{self.build_dir}/', '')
+            self.add_clean(f'{clean_path}/*.o')
+            self.add_clean(f'{clean_path}/*.d')
+
             self._writeln(f'{obj}: {file}')
             self._writeln(f'\t{self._cpp} {self._cpp_flags} {self._inc_dirs} {file} -o {obj}')
             self._app_deps += f'{obj} '
             build_deps += f'{file} '
+
         self._writeln('')
         self._writeln(f'## {self.target}: build sketch')
         self._writeln(f'{rule}: {build_deps}')

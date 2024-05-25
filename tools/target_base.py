@@ -10,6 +10,7 @@ class TargetBase:
         self._fp = None
         self._build_dir = None
         self._rules = []
+        self._clean = {}
 
     # --------------------
     @property
@@ -24,6 +25,16 @@ class TargetBase:
     @property
     def rules(self):
         return self._rules
+
+    # --------------------
+    def add_clean(self, pattern):
+        if pattern not in self._clean:
+            self._clean[pattern] = 1
+
+    # --------------------
+    @property
+    def clean(self):
+        return self._clean
 
     # --------------------
     def add_source(self, srcs):

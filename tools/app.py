@@ -123,12 +123,13 @@ class App:
         # TODO add quiet to add "@" on commands
         self._writeln('## clean files')
         self._writeln(f'clean:')
-        self._writeln(f'\trm -f {self._build_dir}/*.o')
-        self._writeln(f'\trm -f {self._build_dir}/*.d')
-        self._writeln(f'\trm -f {self._build_dir}/*.a')
-        self._writeln(f'\trm -f {self._build_dir}/*.hex')
-        self._writeln(f'\trm -f {self._build_dir}/*.eep')
-        self._writeln(f'\trm -f {self._build_dir}/*.elf')
+        patterns = {}
+        for tgt in self._targets:
+            for pattern in tgt.clean:
+                patterns[pattern] = 1
+        for pattern in patterns:
+            self._writeln(f'\trm -f {self._build_dir}/{pattern}')
+
         self._writeln('')
 
     # --------------------

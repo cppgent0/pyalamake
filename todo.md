@@ -4,12 +4,11 @@ make --just-print all
 
 #### hi:
 
-* clean rule:
-    * add target exe, elf, etc to list in clean rule
-    * add src/*.o files
-
 * arduino: move core objects to debug/core/*
     * ensure i.e. build once
+    * debug dir should have hello, blink.eep, blink.elf and blink.hex only
+
+* move some/all from arduino_target to gen.py functions
 
 * add gtest target; how to do GTEST?
 

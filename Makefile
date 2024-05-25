@@ -11,12 +11,15 @@ hello: hello-init hello-build hello-link
 
 ## clean files
 clean:
+	rm -f debug/core.a
+	rm -f debug/blink.elf
+	rm -f debug/blink.eep
+	rm -f debug/blink.hex
 	rm -f debug/*.o
 	rm -f debug/*.d
-	rm -f debug/*.a
-	rm -f debug/*.hex
-	rm -f debug/*.eep
-	rm -f debug/*.elf
+	rm -f debug/src/*.o
+	rm -f debug/src/*.d
+	rm -f debug/hello
 
 ## this help screen
 help:
