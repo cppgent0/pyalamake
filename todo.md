@@ -2,19 +2,18 @@
 
 #### hi:
 
+* add 2nd target e.g. ut
+    * uses another compiler and linker
+    * how to do GTEST?
+
 * gen.py calls another .py that defines:
     * board id
     * overrides or adds compilation args
     * gen: warns if any of these are missing
 
-* move port and avrdude_baudrate to Arduino subclass?
 
 * move core objects to debug/core/*
 * call make from gen.py; pass args to gen.py to make
-
-* add 2nd target e.g. ut
-    * uses another compiler and linker
-    * how to do GTEST?
 
 * move creation of build subdirs to makefile in init: target?
 * fix -j 6 issue
