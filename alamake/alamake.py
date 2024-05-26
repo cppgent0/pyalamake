@@ -1,5 +1,5 @@
-from .logger import Logger
-from .svc import svc
+from alamake.logger import Logger
+from alamake.svc import svc
 
 
 # --------------------

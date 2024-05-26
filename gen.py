@@ -1,5 +1,5 @@
 #! /usr/bin/python3
-from tools.alamake import alamake
+from alamake.alamake import alamake
 
 # === arduino blink
 blink = alamake.create('blink', 'arduino')

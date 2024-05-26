@@ -6,7 +6,6 @@ make --just-print all
 
 * add gtest target; how to do GTEST?
 * refactor common cpp_target, arduino_target, etc. to target_base
-* add README
 
 * move some/all from arduino_target to gen.py calls
 * arduino: add board id

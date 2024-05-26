@@ -1,8 +1,8 @@
 import os
 from dataclasses import dataclass
 
-from .svc import svc
-from .target_base import TargetBase
+from alamake.svc import svc
+from alamake.target_base import TargetBase
 
 
 # --------------------
