@@ -28,6 +28,8 @@ make --just-print all
     * save to debug/cfg.json
     * if XOR of this run is different from XOR of prev run, then gen Makefile, otherwise no changes
 
+* convert to a Pypi module
+
 #### lo:
 
 * move creation of build subdirs to makefile in init: target?

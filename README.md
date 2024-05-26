@@ -1,16 +1,16 @@
-website: <https://arrizza.com/alamake>
+website: <https://arrizza.com/python-alamake>
 
 ## Summary
 
-This app uses Python to generate a multi-target Makefile for cross-platform projects all of which is compatible with JetBrain's Clion IDE.
+This Python module generates a multi-target Makefile for cross-platform projects all of which is compatible with JetBrain's Clion IDE.
 
-For example, it can generate:
+For example, see gen.py for an example Python script that generates:
 
 * two Arduino projects
 * a GTest project to run UTs against the Arduino Projects
 * a C/++ project
 
-all in one Makefile.
+into one Makefile.
 
 ## Why not CMake?
 
