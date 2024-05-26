@@ -1,10 +1,12 @@
-.PHONY : all clean help  arduino-core arduino-core-compile arduino-core-link blink blink-init blink-build blink-link hello hello-init hello-build hello-link
+.PHONY : all clean help  arduino-core arduino-core-compile arduino-core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link hello hello-init hello-build hello-link
 ## build all
-all:  arduino-core arduino-core-compile arduino-core-link blink blink-init blink-build blink-link hello hello-init hello-build hello-link
+all:  arduino-core arduino-core-compile arduino-core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link hello hello-init hello-build hello-link
 ## build arduino-core
 arduino-core: arduino-core-compile arduino-core-link
 ## build blink
 blink: blink-init blink-build blink-link
+## build blink2
+blink2: blink2-init blink2-build blink2-link
 ## build hello
 hello: hello-init hello-build hello-link
 
@@ -122,6 +124,34 @@ debug/blink.hex: debug/blink.elf debug/blink.eep
 blink-upload: blink-link
 	avrdude -v -C/usr/share/arduino/hardware/tools/avrdude.conf -patmega328p -carduino -P/dev/ttyUSB0 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
 
+# ==== blink2
+
+## blink2: initialize for debug build
+blink2-init:
+	mkdir -p debug
+
+debug/src2/blink.cpp.o: src2/blink.cpp
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src2/blink.cpp -o debug/src2/blink.cpp.o
+
+## blink2: build sketch
+blink2-build: src2/blink.cpp 
+
+## blink2: link sketch and core
+blink2-link: arduino-core debug/blink2.hex
+
+debug/blink2.elf: debug/src2/blink.cpp.o  debug/arduino-core.a
+	avr-gcc -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink2.elf debug/src2/blink.cpp.o  debug/arduino-core.a -lm
+
+debug/blink2.eep: debug/blink2.elf
+	avr-objcopy -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 debug/blink2.elf debug/blink2.eep
+
+debug/blink2.hex: debug/blink2.elf debug/blink2.eep
+	avr-objcopy -O ihex -R .eeprom debug/blink2.elf debug/blink2.hex
+
+## blink2: upload to arduino
+blink2-upload: blink2-link
+	avrdude -v -C/usr/share/arduino/hardware/tools/avrdude.conf -patmega328p -carduino -P/dev/ttyUSB0 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
+
 # ==== hello
 
 ## hello: initialize for debug build
@@ -150,6 +180,11 @@ clean:
 	rm -f debug/blink.hex
 	rm -f debug/src/*.o
 	rm -f debug/src/*.d
+	rm -f debug/blink2.elf
+	rm -f debug/blink2.eep
+	rm -f debug/blink2.hex
+	rm -f debug/src2/*.o
+	rm -f debug/src2/*.d
 	rm -f debug/hello
 
 ## this help screen

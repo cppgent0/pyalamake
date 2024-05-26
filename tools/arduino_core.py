@@ -34,7 +34,7 @@ class ArduinoCore(TargetBase):
 
     # --------------------
     def gen_target(self):
-        svc.log.dbg('ArduinoCore: gen_target')
+        svc.log.highlight(f'gen target {self.target}, type:{self.target_type}')
 
         self._libdir = f'{self.shared_info.arduino_dir}/hardware/arduino/avr/cores/arduino'
 

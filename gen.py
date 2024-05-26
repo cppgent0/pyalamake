@@ -13,11 +13,12 @@ blink.set_avrdude_port('/dev/ttyUSB0')
 blink.set_avrdude_baudrate(57600)
 
 # === arduino blink2
-# blink2 = alamake.create('blink2', 'arduino')
-# blink2.add_source([
-#     'src/blink.cpp',
-#     'src/common.cpp',
-# ])
+blink2 = alamake.create('blink2', 'arduino')
+blink2.add_source([
+    'src2/blink.cpp',
+])
+blink2.set_avrdude_port('/dev/ttyUSB0')
+blink2.set_avrdude_baudrate(57600)
 
 # === hello
 hello = alamake.create('hello', 'cpp')

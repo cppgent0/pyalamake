@@ -1,5 +1,6 @@
 import os
 
+from .svc import svc
 from .target_base import TargetBase
 
 
@@ -34,6 +35,8 @@ class CppTarget(TargetBase):
 
     # --------------------
     def gen_target(self):
+        svc.log.highlight(f'gen target {self.target}, type:{self.target_type}')
+
         self._gen_args()
         self._gen_init()
         self._gen_app()

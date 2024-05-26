@@ -13,6 +13,7 @@ class AlaMake:
         self._tgt = None
         self._build_dir = None
         self._rules = {}
+        svc.log.highlight(f'creating targets...')
 
     # --------------------
     def create(self, target_name, target_type):
@@ -30,8 +31,10 @@ class AlaMake:
 
         if target_type == 'cpp':
             from .cpp_target import CppTarget
+            svc.log.line(f'create: {target_name}')
             impl = CppTarget.create(self._targets, target_name)
         elif target_type == 'arduino':
+            svc.log.line(f'create: {target_name}')
             from .arduino_target import ArduinoTarget
             impl = ArduinoTarget.create(self._targets, target_name)
         else:
@@ -47,23 +50,21 @@ class AlaMake:
         self._build_dir = 'debug'
 
         with open('Makefile', 'w', encoding='utf-8') as self._fp:
+            svc.log.highlight('generating targets...')
             self._gather_targets()
+            svc.log.highlight('generating makefile...')
             self._gen_rules()
             self._gen_targets()
-            self.gen_clean()
-            self.gen_help()
+            self._gen_clean()
+            self._gen_help()
+        svc.log.line('done')
 
     # --------------------
     def _gather_targets(self):
         self._rules = {}
         for tgt in self._targets:
             # uncomment to debug
-            svc.log.dbg(f'-> target   : {tgt.target}')
-            svc.log.dbg(f'   type     : {tgt.target_type}')
-            svc.log.dbg(f'   source   : {tgt.source}')
-            if tgt.target_type == 'arduino':
-                svc.log.dbg(f'   port     : {tgt.avrdude_port}')
-                svc.log.dbg(f'   baud_rate: {tgt.avrdude_baudrate}')
+            # svc.log.dbg(f'   source   : {tgt.source}')
 
             tgt.set_build_dir(self._build_dir)
             tgt.gen_target()
@@ -100,7 +101,8 @@ class AlaMake:
         self._writeln('')
 
     # --------------------
-    def gen_help(self):
+    def _gen_help(self):
+        # TODO gather this during gen
         bslash = '\\'
         fslash = '/'
         openb = '{'
@@ -122,7 +124,7 @@ class AlaMake:
         self._writeln(f'\t@printf "{bslash}n"')
 
     # --------------------
-    def gen_clean(self):
+    def _gen_clean(self):
         # TODO add quiet to add "@" on commands
         self._writeln('## clean files')
         self._writeln(f'clean:')

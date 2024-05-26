@@ -37,13 +37,13 @@ class ArduinoTarget(TargetBase):
         core_name = 'arduino-core'
         for tgt in targets:
             if core_name == tgt.target:
-                svc.log.dbg(f'{core_name}: already installed')
+                exists = True
+                svc.log.line(f'{core_name}: already created, skipping')
                 shared_info = tgt.shared_info
-                exists = False
                 break
 
         if not exists:
-            svc.log.dbg(f'{core_name}: creating...')
+            svc.log.line(f'create: {core_name}')
             from .arduino_core import ArduinoCore
             core = ArduinoCore(core_name)
             core.set_shared_info(shared_info)
@@ -113,7 +113,10 @@ class ArduinoTarget(TargetBase):
 
     # --------------------
     def gen_target(self):
-        svc.log.dbg(f'ArduinoTarget: gen_target')
+        svc.log.highlight(f'gen target {self.target}, type:{self.target_type}')
+        svc.log.line(f'   port     : {self.avrdude_port}')
+        svc.log.line(f'   baud_rate: {self.avrdude_baudrate}')
+        # TODO boardid
 
         self._inc_dirs = ''
         for incdir in self._includes:

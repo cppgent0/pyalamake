@@ -4,31 +4,23 @@ make --just-print all
 
 #### hi:
 
-* add some output during gen
-
-* add 2nd arduino target
-    * ensure target objs and rules don't conflict
-
 * add gtest target; how to do GTEST?
-
+* refactor common cpp_target, arduino_target, etc. to target_base
 * add README
 
-* refactor common cpp_target, arduino_target, etc. to target_base
-
-* move some/all from arduino_target to gen.py functions
+* move some/all from arduino_target to gen.py calls
 * arduino: add board id
-* move creation of build subdirs to makefile in init: target?
-
-* get .h in core and app dirs; make them dependencies (if possible)
-
 * add release mode
-* call make from gen.py; pass args to gen.py to make
-* arduino: get link and upload params from arduino/boards.txt
-* add new rule: run, e.g. make hello-run (equiv to upload?)
+
+* arduino: current only nano; get link and upload params from arduino/boards.txt
 
 #### med
 
+* get .h in core and app dirs; make them dependencies; if possible use .d files? see arduinco-core
+
+* call make from gen.py; pass args to gen.py to make
 * gen: warns if any of calls are missing; unique per target type
+* cpp_target: add new rule: run, e.g. make hello-run (equiv to upload?)
 
 * check if Makefile needs to be genned:
     * gather all source files first; then gen all .o lines
@@ -39,7 +31,7 @@ make --just-print all
 
 #### lo:
 
-* None
+* move creation of build subdirs to makefile in init: target?
 
 ```text
 # make       -> compile the shared library "libfoo.so"
