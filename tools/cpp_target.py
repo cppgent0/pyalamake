@@ -6,6 +6,13 @@ from .target_base import TargetBase
 # --------------------
 class CppTarget(TargetBase):
     # --------------------
+    @classmethod
+    def create(cls, targets, target_name):
+        impl = CppTarget(target_name)
+        targets.append(impl)
+        return impl
+
+    # --------------------
     def __init__(self, target_name):
         super().__init__(target_name)
 

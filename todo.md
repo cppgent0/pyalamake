@@ -4,8 +4,8 @@ make --just-print all
 
 #### hi:
 
-* arduino: move core objects to debug/core/*
-    * ensure i.e. build once
+* gen only 1 Makefile; targets publish to lines list; app gens file from lines list
+* add some output during gen
 
 * add 2nd arduino target
     * ensure only 1 core

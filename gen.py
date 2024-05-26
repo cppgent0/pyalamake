@@ -1,8 +1,8 @@
 #! /usr/bin/python3
-from tools.app import app
+from tools.alamake import alamake
 
 # === arduino blink
-blink = app.create('blink', 'arduino')
+blink = alamake.create('blink', 'arduino')
 blink.add_source([
     'src/blink.cpp',
     'src/common.cpp',
@@ -12,12 +12,18 @@ blink.add_source([
 blink.set_avrdude_port('/dev/ttyUSB0')
 blink.set_avrdude_baudrate(57600)
 
+# === arduino blink2
+# blink2 = alamake.create('blink2', 'arduino')
+# blink2.add_source([
+#     'src/blink.cpp',
+#     'src/common.cpp',
+# ])
+
 # === hello
-hello = app.create('hello', 'cpp')
+hello = alamake.create('hello', 'cpp')
 hello.add_source([
     'src/hello.cpp',
 ])
-
 
 # TODO create ut target
 # ut = app.create('ut', 'gtest')
@@ -33,4 +39,4 @@ hello.add_source([
 # app.avrdude_baudrate = 57600
 
 # generate makefiles for all targets
-app.makefile()
+alamake.makefile()

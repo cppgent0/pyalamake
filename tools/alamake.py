@@ -3,7 +3,7 @@ from .svc import svc
 
 
 # --------------------
-class App:
+class AlaMake:
     # --------------------
     def __init__(self):
         svc.log = Logger()
@@ -17,6 +17,7 @@ class App:
     # --------------------
     def create(self, target_name, target_type):
         valid_types = [
+            # do not put arduino_core here
             'arduino',
             'cpp',
             'gtest',
@@ -29,12 +30,10 @@ class App:
 
         if target_type == 'cpp':
             from .cpp_target import CppTarget
-            impl = CppTarget(target_name)
-            self._targets.append(impl)
+            impl = CppTarget.create(self._targets, target_name)
         elif target_type == 'arduino':
             from .arduino_target import ArduinoTarget
-            impl = ArduinoTarget(target_name)
-            self._targets.append(impl)
+            impl = ArduinoTarget.create(self._targets, target_name)
         else:
             svc.log.err(f'unknown target type: {target_type}')
             svc.abort(f'valid target types: {" ".join(valid_types)} ')
@@ -50,12 +49,12 @@ class App:
         with open('Makefile', 'w', encoding='utf-8') as self._fp:
             rules = {}
             for tgt in self._targets:
-                svc.log.dbg(f'target   : {tgt.target}')
-                svc.log.dbg(f'type     : {tgt.target_type}')
-                svc.log.dbg(f'source   : {tgt.source}')
+                svc.log.dbg(f'-> target   : {tgt.target}')
+                svc.log.dbg(f'   type     : {tgt.target_type}')
+                svc.log.dbg(f'   source   : {tgt.source}')
                 if tgt.target_type == 'arduino':
-                    svc.log.dbg(f'port     : {tgt.avrdude_port}')
-                    svc.log.dbg(f'baud_rate: {tgt.avrdude_baudrate}')
+                    svc.log.dbg(f'   port     : {tgt.avrdude_port}')
+                    svc.log.dbg(f'   baud_rate: {tgt.avrdude_baudrate}')
 
                 self._gen_target(tgt)
                 rules[tgt.target] = tgt.rules
@@ -137,5 +136,5 @@ class App:
         self._fp.write(line + '\n')
 
 
-# TODO rename to a cool name
-app = App()
+# create singleton
+alamake = AlaMake()
