@@ -12,7 +12,7 @@ class AlaMake:
         self._fp = None
         self._tgt = None
         self._build_dir = None
-        self._makefiles = []
+        self._rules = {}
 
     # --------------------
     def create(self, target_name, target_type):
@@ -47,53 +47,57 @@ class AlaMake:
         self._build_dir = 'debug'
 
         with open('Makefile', 'w', encoding='utf-8') as self._fp:
-            rules = {}
-            for tgt in self._targets:
-                svc.log.dbg(f'-> target   : {tgt.target}')
-                svc.log.dbg(f'   type     : {tgt.target_type}')
-                svc.log.dbg(f'   source   : {tgt.source}')
-                if tgt.target_type == 'arduino':
-                    svc.log.dbg(f'   port     : {tgt.avrdude_port}')
-                    svc.log.dbg(f'   baud_rate: {tgt.avrdude_baudrate}')
-
-                self._gen_target(tgt)
-                rules[tgt.target] = tgt.rules
-
-            # gen rule for all
-            rules_str = ''
-            for tgt in rules:
-                rules_str += f' {tgt} '
-                rules_str += ' '.join(rules[tgt])
-            self._writeln(f'.PHONY : all clean help {rules_str}')
-
-            # has to be first target found otherwise clion can't parse it
-            self._writeln('## build all')
-            self._writeln(f'all: {rules_str}')
-
-            # generate a single rule to build each target in total
-            for tgt in rules:
-                self._writeln(f'## build {tgt}')
-                rules_str = ' '.join(rules[tgt])
-                self._writeln(f'{tgt}: {rules_str}')
-
-            self._writeln('')
-
-            for mkfile in self._makefiles:
-                self._writeln(f'-include {mkfile}')
-            self._writeln('')
-
+            self._gather_targets()
+            self._gen_rules()
+            self._gen_targets()
             self.gen_clean()
             self.gen_help()
 
     # --------------------
-    def _gen_target(self, tgt):
-        path = f'Makefile-{tgt.target}'
-        with open(path, 'w', encoding='utf-8') as fp:
-            self._makefiles.append(path)
-            tgt.set_fp(fp)
-            tgt.set_build_dir(self._build_dir)
+    def _gather_targets(self):
+        self._rules = {}
+        for tgt in self._targets:
+            # uncomment to debug
+            svc.log.dbg(f'-> target   : {tgt.target}')
+            svc.log.dbg(f'   type     : {tgt.target_type}')
+            svc.log.dbg(f'   source   : {tgt.source}')
+            if tgt.target_type == 'arduino':
+                svc.log.dbg(f'   port     : {tgt.avrdude_port}')
+                svc.log.dbg(f'   baud_rate: {tgt.avrdude_baudrate}')
 
+            tgt.set_build_dir(self._build_dir)
             tgt.gen_target()
+            self._rules[tgt.target] = tgt.rules
+
+    # --------------------
+    def _gen_rules(self):
+        # gen rule for all
+        rules_str = ''
+        for tgt in self._rules:
+            rules_str += f' {tgt} '
+            rules_str += ' '.join(self._rules[tgt])
+        self._writeln(f'.PHONY : all clean help {rules_str}')
+
+        # has to be first target found otherwise clion can't parse it
+        self._writeln('## build all')
+        self._writeln(f'all: {rules_str}')
+
+        # generate a single rule to build each target in total
+        for tgt in self._rules:
+            self._writeln(f'## build {tgt}')
+            rules_str = ' '.join(self._rules[tgt])
+            self._writeln(f'{tgt}: {rules_str}')
+
+        self._writeln('')
+
+    # --------------------
+    def _gen_targets(self):
+        for tgt in self._targets:
+            self._writeln(f'# ==== {tgt.target}')
+            for line in tgt.lines:
+                self._writeln(line)
+
+        self._writeln('')
 
     # --------------------
     def gen_help(self):

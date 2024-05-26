@@ -4,18 +4,16 @@ make --just-print all
 
 #### hi:
 
-* gen only 1 Makefile; targets publish to lines list; app gens file from lines list
 * add some output during gen
 
 * add 2nd arduino target
-    * ensure only 1 core
     * ensure target objs and rules don't conflict
 
 * add gtest target; how to do GTEST?
 
 * add README
 
-* refactor common cpp_target and arduino_target to target_base
+* refactor common cpp_target, arduino_target, etc. to target_base
 
 * move some/all from arduino_target to gen.py functions
 * arduino: add board id

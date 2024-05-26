@@ -7,15 +7,20 @@ class TargetBase:
     def __init__(self, target_name):
         self._target = target_name
         self._src_files = []
-        self._fp = None
         self._build_dir = None
         self._rules = []
         self._clean = {}
+        self._lines = []
 
     # --------------------
     @property
     def target(self):
         return self._target
+
+    # --------------------
+    @property
+    def lines(self):
+        return self._lines
 
     # --------------------
     def add_rule(self, rule):
@@ -61,9 +66,5 @@ class TargetBase:
         return self._build_dir
 
     # --------------------
-    def set_fp(self, fp):
-        self._fp = fp
-
-    # --------------------
     def _writeln(self, line):
-        self._fp.write(line + '\n')
+        self._lines.append(line)
