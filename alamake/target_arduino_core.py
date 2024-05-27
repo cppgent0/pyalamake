@@ -6,7 +6,7 @@ from alamake.target_base import TargetBase
 
 
 # --------------------
-class ArduinoCore(TargetBase):
+class TargetArduinoCore(TargetBase):
     # --------------------
     def __init__(self, target_name):
         super().__init__(target_name)

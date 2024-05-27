@@ -6,7 +6,7 @@ from alamake.target_base import TargetBase
 
 
 # --------------------
-class ArduinoTarget(TargetBase):
+class TargetArduino(TargetBase):
     # --------------------
     @classmethod
     def create(cls, targets, target_name):
@@ -44,8 +44,8 @@ class ArduinoTarget(TargetBase):
 
         if not exists:
             svc.log.line(f'create: {core_name}')
-            from .arduino_core import ArduinoCore
-            core = ArduinoCore(core_name)
+            from .target_arduino_core import TargetArduinoCore
+            core = TargetArduinoCore(core_name)
             core.set_shared_info(shared_info)
             targets.append(core)
 
@@ -53,7 +53,7 @@ class ArduinoTarget(TargetBase):
         # either way, there is only one shared_info dict. It is either shared with all previous arduino's
         # or it was created now.
 
-        impl = ArduinoTarget(target_name)
+        impl = TargetArduino(target_name)
         impl.set_shared_info(shared_info)
         targets.append(impl)
 

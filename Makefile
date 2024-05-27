@@ -1,6 +1,6 @@
-.PHONY : all clean help  arduino-core arduino-core-compile arduino-core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link hello hello-init hello-build hello-link
+.PHONY : all clean help  arduino-core arduino-core-compile arduino-core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link hello hello-init hello-build hello-link ut ut-init ut-build ut-link
 ## build all
-all:  arduino-core arduino-core-compile arduino-core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link hello hello-init hello-build hello-link
+all:  arduino-core arduino-core-compile arduino-core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link hello hello-init hello-build hello-link ut ut-init ut-build ut-link
 ## build arduino-core
 arduino-core: arduino-core-compile arduino-core-link
 ## build blink
@@ -9,6 +9,8 @@ blink: blink-init blink-build blink-link
 blink2: blink2-init blink2-build blink2-link
 ## build hello
 hello: hello-init hello-build hello-link
+## build ut
+ut: ut-init ut-build ut-link
 
 # ==== arduino-core
 debug/arduino_core/Stream.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/Stream.cpp
@@ -169,6 +171,23 @@ debug/hello: debug/src/hello.cpp.o
 
 ## hello: link
 hello-link: debug/hello hello-build
+# ==== ut
+
+## ut: initialize for debug build
+ut-init:
+	mkdir -p debug
+
+debug/ut-src/ut_test1.cpp.o: ut-src/ut_test1.cpp
+	g++ -c -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20  "-Isrc"  ut-src/ut_test1.cpp -o debug/ut-src/ut_test1.cpp.o
+
+## ut: build source files
+ut-build: debug/ut-src/ut_test1.cpp.o 
+
+debug/ut: debug/ut-src/ut_test1.cpp.o 
+	g++ debug/ut-src/ut_test1.cpp.o  /usr/lib/x86_64-linux-gnu/libgtest.a -lpthread -lgcov -o debug/ut
+
+## ut: link
+ut-link: debug/ut ut-build
 
 ## clean files
 clean:
@@ -186,6 +205,9 @@ clean:
 	rm -f debug/src2/*.o
 	rm -f debug/src2/*.d
 	rm -f debug/hello
+	rm -f debug/ut-src/*.o
+	rm -f debug/ut-src/*.d
+	rm -f debug/ut
 
 ## this help screen
 help:

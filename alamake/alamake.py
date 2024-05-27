@@ -30,13 +30,17 @@ class AlaMake:
                 return None
 
         if target_type == 'cpp':
-            from .cpp_target import CppTarget
+            from .target_cpp import TargetCpp
             svc.log.line(f'create: {target_name}')
-            impl = CppTarget.create(self._targets, target_name)
+            impl = TargetCpp.create(self._targets, target_name)
+        elif target_type == 'gtest':
+            from .target_gtest import TargetGtest
+            svc.log.line(f'create: {target_name}')
+            impl = TargetGtest.create(self._targets, target_name)
         elif target_type == 'arduino':
             svc.log.line(f'create: {target_name}')
-            from .arduino_target import ArduinoTarget
-            impl = ArduinoTarget.create(self._targets, target_name)
+            from .target_arduino import TargetArduino
+            impl = TargetArduino.create(self._targets, target_name)
         else:
             svc.log.err(f'unknown target type: {target_type}')
             svc.abort(f'valid target types: {" ".join(valid_types)} ')

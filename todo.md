@@ -1,17 +1,24 @@
 # TODO
 
-make --just-print all
-
 #### hi:
 
 * add gtest target; how to do GTEST?
+    * ut show coverage
+
+
 * refactor common cpp_target, arduino_target, etc. to target_base
 
 * move some/all from arduino_target to gen.py calls
-* arduino: add board id
+    * arduino: add board id
+    * others?
 * add release mode
 
 * arduino: current only nano; get link and upload params from arduino/boards.txt
+
+* rename alamake to pyalamake for generating pypi
+* convert to a Pypi module
+
+* add test? "make --just-print all"
 
 #### med
 
@@ -28,42 +35,24 @@ make --just-print all
     * save to debug/cfg.json
     * if XOR of this run is different from XOR of prev run, then gen Makefile, otherwise no changes
 
-* convert to a Pypi module
-
 #### lo:
 
 * move creation of build subdirs to makefile in init: target?
 
 ```text
-# make       -> compile the shared library "libfoo.so"
-# make clean -> remove the library file and all object files (.o)
-# make all   -> clean and compile
-SONAME  = libfoo.so
-SRC     = lib.c   \
-          aa/a1.c \
-          aa/a2.c \
-          bb/b1.c \
-          cc/c1.c
-# compilation options
-CFLAGS  = -O2 -g -W -Wall -Wno-unused-parameter -Wbad-function-cast -fPIC
-# linking options
-LDFLAGS = -shared -Wl,-soname,$(SONAME)
-
-# how to compile individual object files
-OBJS    = $(SRC:.c=.o)     <=== TRICK
-.c.o:                      <=== TRICK 
-    $(CC) $(CFLAGS) -c $< -o $@
-
-.PHONY: all clean
-
-# library compilation
-$(SONAME): $(OBJS) $(SRC)
-    $(CC) $(OBJS) $(LDFLAGS) -o $(SONAME)
-
-# cleaning rule
-clean:
-    rm -f $(OBJS) $(SONAME) *~
-
-# additional rule
-all: clean lib
+cmake -S. -B./cmake-build-debug --check-build-system CMakeFiles/Makefile.cmake 0
+gmake -f CMakeFiles/Makefile2 ut
+cmake -S. -B./cmake-build-debug --check-build-system CMakeFiles/Makefile.cmake 0
+cmake -E cmake_progress_start ./cmake-build-debug/CMakeFiles 2
+gmake -f CMakeFiles/Makefile2 CMakeFiles/ut.dir/all
+gmake -f CMakeFiles/ut.dir/build.make CMakeFiles/ut.dir/depend
+cd ./cmake-build-debug 
+cmake -E cmake_depends "Unix Makefiles" . . ./cmake-build-debug ./cmake-build-debug ./cmake-build-debug/CMakeFiles/ut.dir/DependInfo.cmake --color=
+gmake  -f CMakeFiles/ut.dir/build.make CMakeFiles/ut.dir/build
+[ 50%] Building CXX object CMakeFiles/ut.dir/ut/ut_test1.cpp.o
+c++   -g -fdiagnostics-color=always -g -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -MD -MT CMakeFiles/ut.dir/ut/ut_test1.cpp.o -MF CMakeFiles/ut.dir/ut/ut_test1.cpp.o.d -o CMakeFiles/ut.dir/ut/ut_test1.cpp.o -c ./ut/ut_test1.cpp
+[100%] Linking CXX executable ut
+cmake -E cmake_link_script CMakeFiles/ut.dir/link.txt --verbose=1
+c++ -g CMakeFiles/ut.dir/ut/ut_test1.cpp.o -o ut  /usr/lib/x86_64-linux-gnu/libgtest.a -lpthread -lgcov 
+cmake -E cmake_progress_start ./cmake-build-debug/CMakeFiles 0
 ```

@@ -26,18 +26,12 @@ hello.add_source([
     'src/hello.cpp',
 ])
 
-# TODO create ut target
-# ut = app.create('ut', 'gtest')
+# === gtest
+ut = alamake.create('ut', 'gtest')
 
-# app.target = 'tgt_blink'
-#
-# app.source = [
-#     'src/blink.cpp',
-#     'src/common.cpp',
-# ]
-#
-# app.port = '/dev/ttyUSB0'
-# app.avrdude_baudrate = 57600
+ut.add_source([
+    'ut-src/ut_test1.cpp',
+])
 
-# generate makefiles for all targets
+# === generate makefiles for all targets
 alamake.makefile()

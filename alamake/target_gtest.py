@@ -5,11 +5,11 @@ from alamake.target_base import TargetBase
 
 
 # --------------------
-class CppTarget(TargetBase):
+class TargetGtest(TargetBase):
     # --------------------
     @classmethod
     def create(cls, targets, target_name):
-        impl = CppTarget(target_name)
+        impl = TargetGtest(target_name)
         targets.append(impl)
         return impl
 
@@ -17,10 +17,15 @@ class CppTarget(TargetBase):
     def __init__(self, target_name):
         super().__init__(target_name)
 
+        # c++   -fdiagnostics-color=always -g -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20
+        # -MD -MT ut/ut_test1.cpp.o -MF xx/ut_test1.cpp.o.d -o ut/ut_test1.cpp.o -c ./ut/ut_test1.cpp
+
         self._objs = ''
         self._cxx = 'g++'
-        self._cpp_flags = '-std=c++20'
-        self._ld_flags = ''
+        self._cpp_flags = '-g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20'
+        # c++ -g debug/ut/ut_test1.cpp.o -o ut  /usr/lib/x86_64-linux-gnu/libgtest.a -lpthread -lgcov
+        self._ld_flags = '/usr/lib/x86_64-linux-gnu/libgtest.a -lpthread -lgcov'
+
         self._includes = [
             'src'
         ]
@@ -31,7 +36,7 @@ class CppTarget(TargetBase):
     # --------------------
     @property
     def target_type(self):
-        return 'cpp'
+        return 'gtest'
 
     # --------------------
     def gen_target(self):
@@ -93,7 +98,7 @@ class CppTarget(TargetBase):
 
         exe = f'{self.build_dir}/{self.target}'
         self._writeln(f'{exe}: {self._objs}')
-        self._writeln(f'\t{self._cxx} {self._cpp_flags} {self._ld_flags} {self._objs} -o {exe}')
+        self._writeln(f'\t{self._cxx} {self._objs} {self._ld_flags} -o {exe}')
         self._writeln('')
         self.add_clean(self.target)
 
