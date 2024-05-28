@@ -1,8 +1,8 @@
 import glob
 import os
 
-from alamake.svc import svc
-from alamake.target_base import TargetBase
+from pyalamake.lib.svc import svc
+from pyalamake.lib.target_base import TargetBase
 
 
 # --------------------
@@ -70,7 +70,7 @@ class TargetArduinoCore(TargetBase):
         self.add_clean(f'{self._coredir}/*.d')
 
         src_deps = ''
-        for (src, obj) in cpp_files + c_files:
+        for (src, _) in cpp_files + c_files:
             src_deps += f' {src}'
 
         self._writeln(f'## {self.target}: compile arduino core source files')

@@ -1,7 +1,7 @@
 import os
 
-from alamake.svc import svc
-from alamake.target_base import TargetBase
+from pyalamake.lib.svc import svc
+from pyalamake.lib.target_base import TargetBase
 
 
 # --------------------
@@ -35,18 +35,18 @@ class TargetGtest(TargetBase):
         return 'gtest'
 
     # --------------------
-    def add_include_dirs(self, inc_list):
+    def add_include_directories(self, inc_list):
         if isinstance(inc_list, list):
             pass
         elif isinstance(inc_list, str):
             # convert to a list
             inc_list = [inc_list]
         else:
-            svc.abort(f'add_include() accepts only str or list of str')
+            svc.abort('add_include(): accepts only str or list of str')
 
         for inc_dir in inc_list:
             if not isinstance(inc_dir, str):
-                svc.abort(f'add_include() accepts only str or list of str, {inc_dir} is {type(inc_dir)}')
+                svc.abort(f'add_include(): accepts only str or list of str, {inc_dir} is {type(inc_dir)}')
             self._includes.append(inc_dir)
 
         self._update_inc_dirs()
@@ -65,11 +65,11 @@ class TargetGtest(TargetBase):
             # convert to a list
             cov_list = [cov_list]
         else:
-            svc.abort(f'add_coverage() accepts only str or list of str')
+            svc.abort('add_coverage(): accepts only str or list of str')
 
         for cov_dir in cov_list:
             if not isinstance(cov_dir, str):
-                svc.abort(f'add_coverage() accepts only str or list of str, {cov_dir} is {type(cov_dir)}')
+                svc.abort(f'add_coverage(): accepts only str or list of str, {cov_dir} is {type(cov_dir)}')
             self._cov_dirs.append(cov_dir)
 
     # --------------------

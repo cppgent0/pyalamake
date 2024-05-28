@@ -1,8 +1,8 @@
 import os
 from dataclasses import dataclass
 
-from alamake.svc import svc
-from alamake.target_base import TargetBase
+from pyalamake.lib.svc import svc
+from pyalamake.lib.target_base import TargetBase
 
 
 # --------------------
@@ -11,7 +11,7 @@ class TargetArduino(TargetBase):
     @classmethod
     def create(cls, targets, target_name):
         @dataclass
-        class shared_info:
+        class shared_info:  # pylint: disable=invalid-name
             arduino_dir = '/usr/share/arduino'
             cpp = 'avr-g++'
             cc = 'avr-gcc'
@@ -69,6 +69,7 @@ class TargetArduino(TargetBase):
         self._avrdude_baudrate = 0
 
         self._includes = []
+        self._inc_dirs = ''
 
         # these need to be set below
         self._elffile = None
@@ -82,18 +83,18 @@ class TargetArduino(TargetBase):
         return 'arduino'
 
     # --------------------
-    def add_include_dirs(self, inc_list):
+    def add_include_directories(self, inc_list):
         if isinstance(inc_list, list):
             pass
         elif isinstance(inc_list, str):
             # convert to a list
             inc_list = [inc_list]
         else:
-            svc.abort(f'add_include() accepts only str or list of str')
+            svc.abort('add_include(): accepts only str or list of str')
 
         for inc_dir in inc_list:
             if not isinstance(inc_dir, str):
-                svc.abort(f'add_include() accepts only str or list of str, {inc_dir} is {type(inc_dir)}')
+                svc.abort(f'add_include(): accepts only str or list of str, {inc_dir} is {type(inc_dir)}')
             self._includes.append(inc_dir)
 
         self._update_inc_dirs()

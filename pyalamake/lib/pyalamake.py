@@ -1,5 +1,5 @@
-from alamake.logger import Logger
-from alamake.svc import svc
+from .logger import Logger
+from .svc import svc
 
 
 # --------------------
@@ -13,7 +13,7 @@ class AlaMake:
         self._tgt = None
         self._build_dir = None
         self._rules = {}
-        svc.log.highlight(f'creating targets...')
+        svc.log.highlight('creating targets...')
 
     # --------------------
     def create(self, target_name, target_type):
@@ -78,9 +78,9 @@ class AlaMake:
     def _gen_rules(self):
         # gen rule for all
         rules_str = ''
-        for tgt in self._rules:
+        for tgt, rules in self._rules.items():
             rules_str += f' {tgt} '
-            rules_str += ' '.join(self._rules[tgt])
+            rules_str += ' '.join(rules)
         self._writeln(f'.PHONY : all clean help {rules_str}')
 
         # has to be first target found otherwise clion can't parse it
@@ -88,9 +88,9 @@ class AlaMake:
         self._writeln(f'all: {rules_str}')
 
         # generate a single rule to build each target in total
-        for tgt in self._rules:
+        for tgt, rules in self._rules.items():
             self._writeln(f'## build {tgt}')
-            rules_str = ' '.join(self._rules[tgt])
+            rules_str = ' '.join(rules)
             self._writeln(f'{tgt}: {rules_str}')
 
         self._writeln('')
@@ -110,7 +110,7 @@ class AlaMake:
         openb = '{'
         closeb = '}'
         self._writeln('## this help screen')
-        self._writeln(f'help:')
+        self._writeln('help:')
         self._writeln(f'\t@printf "Available targets:{bslash}n"')
         self._writeln(f'\t@awk \'{fslash}^[a-zA-Z{bslash}-{bslash}0-9%:{bslash}{bslash}]+/ {openb} {bslash}')
         self._writeln(f'          helpMessage = match(lastLine, {fslash}^## (.*){fslash}); {bslash}')
@@ -129,7 +129,7 @@ class AlaMake:
     def _gen_clean(self):
         # TODO add quiet to add "@" on commands
         self._writeln('## clean files')
-        self._writeln(f'clean:')
+        self._writeln('clean:')
         patterns = {}
         for tgt in self._targets:
             for pattern in tgt.clean:

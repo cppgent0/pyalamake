@@ -42,14 +42,14 @@ class TargetBase:
         return self._clean
 
     # --------------------
-    def add_source(self, srcs):
+    def add_sources(self, srcs):
         if isinstance(srcs, list):
             for src in srcs:
                 self._src_files.append(src)
         elif isinstance(srcs, str):
             self._src_files.append(srcs)
         else:
-            svc.abort(f'add_source: can only add strings: {srcs}')
+            svc.abort(f'add_sources: can only add strings: {srcs}')
 
     # --------------------
     @property
