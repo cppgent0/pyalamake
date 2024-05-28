@@ -17,26 +17,60 @@ class TargetGtest(TargetBase):
     def __init__(self, target_name):
         super().__init__(target_name)
 
-        # c++   -fdiagnostics-color=always -g -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20
-        # -MD -MT ut/ut_test1.cpp.o -MF xx/ut_test1.cpp.o.d -o ut/ut_test1.cpp.o -c ./ut/ut_test1.cpp
-
         self._objs = ''
         self._cxx = 'g++'
         self._cpp_flags = '-g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20'
-        # c++ -g debug/ut/ut_test1.cpp.o -o ut  /usr/lib/x86_64-linux-gnu/libgtest.a -lpthread -lgcov
+        # TODO add pthread and gcov using separate gen:fn
+
+        self._includes = []
+        self._update_inc_dirs()
+
         self._ld_flags = '/usr/lib/x86_64-linux-gnu/libgtest.a -lpthread -lgcov'
 
-        self._includes = [
-            'src'
-        ]
-        self._inc_dirs = ''
-        for incdir in self._includes:
-            self._inc_dirs += f' "-I{incdir}" '
+        self._cov_dirs = []
 
     # --------------------
     @property
     def target_type(self):
         return 'gtest'
+
+    # --------------------
+    def add_include_dirs(self, inc_list):
+        if isinstance(inc_list, list):
+            pass
+        elif isinstance(inc_list, str):
+            # convert to a list
+            inc_list = [inc_list]
+        else:
+            svc.abort(f'add_include() accepts only str or list of str')
+
+        for inc_dir in inc_list:
+            if not isinstance(inc_dir, str):
+                svc.abort(f'add_include() accepts only str or list of str, {inc_dir} is {type(inc_dir)}')
+            self._includes.append(inc_dir)
+
+        self._update_inc_dirs()
+
+    # --------------------
+    def _update_inc_dirs(self):
+        self._inc_dirs = ''
+        for incdir in self._includes:
+            self._inc_dirs += f' "-I{incdir}" '
+
+    # --------------------
+    def add_coverage(self, cov_list):
+        if isinstance(cov_list, list):
+            pass
+        elif isinstance(cov_list, str):
+            # convert to a list
+            cov_list = [cov_list]
+        else:
+            svc.abort(f'add_coverage() accepts only str or list of str')
+
+        for cov_dir in cov_list:
+            if not isinstance(cov_dir, str):
+                svc.abort(f'add_coverage() accepts only str or list of str, {cov_dir} is {type(cov_dir)}')
+            self._cov_dirs.append(cov_dir)
 
     # --------------------
     def gen_target(self):
@@ -46,6 +80,7 @@ class TargetGtest(TargetBase):
         self._gen_init()
         self._gen_app()
         self._gen_link()
+        self._gen_coverage()
 
     # --------------------
     def _gen_args(self):
@@ -70,7 +105,7 @@ class TargetGtest(TargetBase):
 
         build_deps = ''
         for file in self.source:
-            obj = f'{self.build_dir}/{file}.o'
+            obj = f'{self.build_dir}/{self.target}-dir/{file}.o'
             dst_dir = os.path.dirname(obj)
             if not os.path.isdir(dst_dir):
                 os.makedirs(dst_dir, exist_ok=True)
@@ -80,6 +115,9 @@ class TargetGtest(TargetBase):
             clean_path = dst_dir.replace(f'{self.build_dir}/', '')
             self.add_clean(f'{clean_path}/*.o')
             self.add_clean(f'{clean_path}/*.d')
+            # for coverage
+            self.add_clean(f'{clean_path}/*.gcno')
+            self.add_clean(f'{clean_path}/*.gcda')
 
             self._writeln(f'{obj}: {file}')
             self._writeln(f'\t{self._cxx} -c {self._cpp_flags} {self._inc_dirs} {file} -o {obj}')
@@ -104,3 +142,29 @@ class TargetGtest(TargetBase):
 
         self._writeln(f'## {self.target}: link')
         self._writeln(f'{rule}: {exe} {self.target}-build')
+        self._writeln('')
+
+    # --------------------
+    def _gen_coverage(self):
+        rule = f'{self.target}-cov'
+        # don't add to rules
+
+        utdir = f'{self.build_dir}/{self.target}-dir'
+        report_page = f'{self.build_dir}/{self.target}.html'
+        cmd = ('gcovr --html-details '  # show individual source files
+               f'-r {utdir} '  # default to debug for unit test coverage
+               '--sort=uncovered-percent '  # sort source files based on percentage uncovered lines
+               '--print-summary '  # print summary to stdout
+               f'-o {report_page} ')  # location of report main page
+
+        for cov_dir in self._cov_dirs:
+            cmd += f'--filter {cov_dir} '
+
+        self.add_clean(f'{self.target}.html')
+        self.add_clean(f'{self.target}.css')
+        self.add_clean(f'{self.target}.**.html')
+
+        self._writeln(f'## {self.target}: show coverage')
+        self._writeln(f'{rule}: ')
+        self._writeln(f'\t{cmd}')
+        self._writeln('')

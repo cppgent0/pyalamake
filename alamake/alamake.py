@@ -102,8 +102,6 @@ class AlaMake:
             for line in tgt.lines:
                 self._writeln(line)
 
-        self._writeln('')
-
     # --------------------
     def _gen_help(self):
         # TODO gather this during gen

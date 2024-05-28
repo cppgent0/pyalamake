@@ -68,10 +68,7 @@ class TargetArduino(TargetBase):
         self._avrdude_port = 'unset'
         self._avrdude_baudrate = 0
 
-        self._includes = [
-            'src',
-        ]
-        self._inc_dirs = ''
+        self._includes = []
 
         # these need to be set below
         self._elffile = None
@@ -85,6 +82,31 @@ class TargetArduino(TargetBase):
         return 'arduino'
 
     # --------------------
+    def add_include_dirs(self, inc_list):
+        if isinstance(inc_list, list):
+            pass
+        elif isinstance(inc_list, str):
+            # convert to a list
+            inc_list = [inc_list]
+        else:
+            svc.abort(f'add_include() accepts only str or list of str')
+
+        for inc_dir in inc_list:
+            if not isinstance(inc_dir, str):
+                svc.abort(f'add_include() accepts only str or list of str, {inc_dir} is {type(inc_dir)}')
+            self._includes.append(inc_dir)
+
+        self._update_inc_dirs()
+
+    # --------------------
+    def _update_inc_dirs(self):
+        self._inc_dirs = ''
+        for incdir in self._includes:
+            self._inc_dirs += f' "-I{incdir}" '
+        for incdir in self.shared_info.core_includes:
+            self._inc_dirs += f' "-I{incdir}" '
+
+    # --------------------
     @property
     def shared_info(self):
         return self._shared_info
@@ -92,6 +114,7 @@ class TargetArduino(TargetBase):
     # --------------------
     def set_shared_info(self, shared_info):
         self._shared_info = shared_info
+        self._update_inc_dirs()
 
     # --------------------
     @property
@@ -117,12 +140,6 @@ class TargetArduino(TargetBase):
         svc.log.line(f'   port     : {self.avrdude_port}')
         svc.log.line(f'   baud_rate: {self.avrdude_baudrate}')
         # TODO boardid
-
-        self._inc_dirs = ''
-        for incdir in self._includes:
-            self._inc_dirs += f' "-I{incdir}" '
-        for incdir in self.shared_info.core_includes:
-            self._inc_dirs += f' "-I{incdir}" '
 
         self._elffile = f'{self.build_dir}/{self.target}.elf'
         self.add_clean(f'{self.target}.elf')

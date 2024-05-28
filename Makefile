@@ -133,7 +133,7 @@ blink2-init:
 	mkdir -p debug
 
 debug/src2/blink.cpp.o: src2/blink.cpp
-	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src2/blink.cpp -o debug/src2/blink.cpp.o
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc2"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src2/blink.cpp -o debug/src2/blink.cpp.o
 
 ## blink2: build sketch
 blink2-build: src2/blink.cpp 
@@ -160,14 +160,14 @@ blink2-upload: blink2-link
 hello-init:
 	mkdir -p debug
 
-debug/src/hello.cpp.o: src/hello.cpp
-	g++ -c -std=c++20  "-Isrc"  src/hello.cpp -o debug/src/hello.cpp.o
+debug/hello-dir/src/hello.cpp.o: src/hello.cpp
+	g++ -c -std=c++20  "-Isrc"  src/hello.cpp -o debug/hello-dir/src/hello.cpp.o
 
 ## hello: build source files
-hello-build: debug/src/hello.cpp.o 
+hello-build: debug/hello-dir/src/hello.cpp.o 
 
-debug/hello: debug/src/hello.cpp.o 
-	g++ -std=c++20  debug/src/hello.cpp.o  -o debug/hello
+debug/hello: debug/hello-dir/src/hello.cpp.o 
+	g++ debug/hello-dir/src/hello.cpp.o   -o debug/hello
 
 ## hello: link
 hello-link: debug/hello hello-build
@@ -177,17 +177,23 @@ hello-link: debug/hello hello-build
 ut-init:
 	mkdir -p debug
 
-debug/ut-src/ut_test1.cpp.o: ut-src/ut_test1.cpp
-	g++ -c -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20  "-Isrc"  ut-src/ut_test1.cpp -o debug/ut-src/ut_test1.cpp.o
+debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o: ut/mock_arduino/mock_arduino.cpp
+	g++ -c -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20  "-Isrc2"  "-Iut/mock_arduino"  ut/mock_arduino/mock_arduino.cpp -o debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o
+debug/ut-dir/ut/ut_test1.cpp.o: ut/ut_test1.cpp
+	g++ -c -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20  "-Isrc2"  "-Iut/mock_arduino"  ut/ut_test1.cpp -o debug/ut-dir/ut/ut_test1.cpp.o
 
 ## ut: build source files
-ut-build: debug/ut-src/ut_test1.cpp.o 
+ut-build: debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
 
-debug/ut: debug/ut-src/ut_test1.cpp.o 
-	g++ debug/ut-src/ut_test1.cpp.o  /usr/lib/x86_64-linux-gnu/libgtest.a -lpthread -lgcov -o debug/ut
+debug/ut: debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
+	g++ debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o  /usr/lib/x86_64-linux-gnu/libgtest.a -lpthread -lgcov -o debug/ut
 
 ## ut: link
 ut-link: debug/ut ut-build
+
+## ut: show coverage
+ut-cov: 
+	gcovr --html-details -r debug/ut-dir --sort=uncovered-percent --print-summary -o debug/ut.html --filter src2 
 
 ## clean files
 clean:
@@ -204,10 +210,21 @@ clean:
 	rm -f debug/blink2.hex
 	rm -f debug/src2/*.o
 	rm -f debug/src2/*.d
+	rm -f debug/hello-dir/src/*.o
+	rm -f debug/hello-dir/src/*.d
 	rm -f debug/hello
-	rm -f debug/ut-src/*.o
-	rm -f debug/ut-src/*.d
+	rm -f debug/ut-dir/ut/mock_arduino/*.o
+	rm -f debug/ut-dir/ut/mock_arduino/*.d
+	rm -f debug/ut-dir/ut/mock_arduino/*.gcno
+	rm -f debug/ut-dir/ut/mock_arduino/*.gcda
+	rm -f debug/ut-dir/ut/*.o
+	rm -f debug/ut-dir/ut/*.d
+	rm -f debug/ut-dir/ut/*.gcno
+	rm -f debug/ut-dir/ut/*.gcda
 	rm -f debug/ut
+	rm -f debug/ut.html
+	rm -f debug/ut.css
+	rm -f debug/ut.**.html
 
 ## this help screen
 help:

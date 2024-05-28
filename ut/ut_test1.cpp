@@ -1,5 +1,8 @@
+#include "mock_arduino.h"
+#include "gtest/gtest.h"
+
 #include "../src/version.h"
-#include <gtest/gtest.h>
+#include "../src2/blink.cpp"
 
 // ---------------------
 TEST(test1, version)
@@ -7,15 +10,14 @@ TEST(test1, version)
     ASSERT_STREQ("0.0.1", version);
 }
 
-// TODO any others?
-// // ---------------------
-// TEST(test1, something_true) {
-//     bool val = do_something_true();
-//     ASSERT_TRUE(val);
-//
-//     val = do_something_false();
-//     ASSERT_FALSE(val);
-// }
+// --------------------
+TEST(setup, simple)
+{
+    mock_init();
+    setup();
+    EXPECT_EQ(2, flashcount);
+    EXPECT_EQ(255, delaycount);
+}
 
 // ---------------------
 int main(int argc, char** argv)

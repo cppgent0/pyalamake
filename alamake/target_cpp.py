@@ -20,18 +20,39 @@ class TargetCpp(TargetBase):
         self._objs = ''
         self._cxx = 'g++'
         self._cpp_flags = '-std=c++20'
+
+        self._includes = []
+        self._update_inc_dirs()
+
         self._ld_flags = ''
-        self._includes = [
-            'src'
-        ]
-        self._inc_dirs = ''
-        for incdir in self._includes:
-            self._inc_dirs += f' "-I{incdir}" '
 
     # --------------------
     @property
     def target_type(self):
         return 'cpp'
+
+    # --------------------
+    def add_include_dirs(self, inc_list):
+        if isinstance(inc_list, list):
+            pass
+        elif isinstance(inc_list, str):
+            # convert to a list
+            inc_list = [inc_list]
+        else:
+            svc.abort(f'add_include() accepts only str or list of str')
+
+        for inc_dir in inc_list:
+            if not isinstance(inc_dir, str):
+                svc.abort(f'add_include() accepts only str or list of str, {inc_dir} is {type(inc_dir)}')
+            self._includes.append(inc_dir)
+
+        self._update_inc_dirs()
+
+    # --------------------
+    def _update_inc_dirs(self):
+        self._inc_dirs = ''
+        for incdir in self._includes:
+            self._inc_dirs += f' "-I{incdir}" '
 
     # --------------------
     def gen_target(self):
@@ -65,7 +86,7 @@ class TargetCpp(TargetBase):
 
         build_deps = ''
         for file in self.source:
-            obj = f'{self.build_dir}/{file}.o'
+            obj = f'{self.build_dir}/{self.target}-dir/{file}.o'
             dst_dir = os.path.dirname(obj)
             if not os.path.isdir(dst_dir):
                 os.makedirs(dst_dir, exist_ok=True)
@@ -93,7 +114,7 @@ class TargetCpp(TargetBase):
 
         exe = f'{self.build_dir}/{self.target}'
         self._writeln(f'{exe}: {self._objs}')
-        self._writeln(f'\t{self._cxx} {self._cpp_flags} {self._ld_flags} {self._objs} -o {exe}')
+        self._writeln(f'\t{self._cxx} {self._objs} {self._ld_flags} -o {exe}')
         self._writeln('')
         self.add_clean(self.target)
 
