@@ -3,27 +3,6 @@
 #### hi:
 
 * arduino: add board id
-
-* set_executable: change the final executable's filename. Current: the target name.
-* set_sources: overrides current source list (including global ones)
-* [DONE] add_sources: append additional source files for this target
-* sources: returns source file list
-* set_include_directories: overrides current include libraries (including global ones)
-* [DONE] add_include_directories: append additional include libraries for this target
-* include_directories: returns current compile options
-* set_compile_options: overrides current compile options (including global ones)
-* add_compile_options: append additional compile options for this target
-* compile_options: returns current compile options
-* set_link_options: overrides current link options (including global ones)
-* add_link_options: append additional link options for this target
-* link_options: returns current link options
-* set_link_libraries: overrides current link options (including any previously set)
-* add_link_libraries: append additional link libraries for this target
-* link_libraries: returns current link libraries
-
-* add do_ver
-    * add test? "make --just-print all"
-
 * arduino: current only nano; get link and upload params from arduino/boards.txt
 * arduino: add ability to name an arduino library
 * gtest: add more UTs get to 100% coverage
@@ -36,6 +15,34 @@
     * ability to override compiler (c++ vs g++)
     * add release mode
 * convert to a Pypi module
+
+#### ver
+
+* set_executable: change the final executable's filename. Current: the target name.
+* set_compiler: sets compiler (e.g. 'g++') for the current target
+    * handle c++ and c in one target
+
+* set_sources: overrides current source list (including global ones)
+* [DONE] add_sources: append additional source files for this target
+* [DONE] sources: returns source file list
+
+* set_include_directories: overrides current include libraries (including global ones)
+* [DONE] add_include_directories: append additional include libraries for this target
+* [DONE] include_directories: returns current compile options
+
+* set_compile_options: overrides current compile options (including global ones)
+* add_compile_options: append additional compile options for this target
+* compile_options: returns current compile options
+
+* set_link_options: overrides current link options (including global ones)
+* add_link_options: append additional link options for this target
+* link_options: returns current link options
+
+* set_link_libraries: overrides current link options (including any previously set)
+* add_link_libraries: append additional link libraries for this target
+* link_libraries: returns current link libraries
+
+* do_ver: add test? "make --just-print all"
 
 #### med
 

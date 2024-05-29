@@ -1,3 +1,6 @@
+import json
+import os
+
 from .logger import Logger
 from .svc import svc
 
@@ -14,6 +17,14 @@ class AlaMake:
         self._build_dir = None
         self._rules = {}
         svc.log.highlight('creating targets...')
+
+    # --------------------
+    @property
+    def version(self):
+        path = os.path.join(os.path.abspath(os.path.dirname(__file__)), 'version.json')
+        with open(path, 'r', encoding='utf-8') as fp:
+            vers = json.load(fp)
+        return vers['version']
 
     # --------------------
     def create(self, target_name, target_type):
@@ -68,7 +79,7 @@ class AlaMake:
         self._rules = {}
         for tgt in self._targets:
             # uncomment to debug
-            # svc.log.dbg(f'   source   : {tgt.source}')
+            # svc.log.dbg(f'   source   : {tgt.sources}')
 
             tgt.set_build_dir(self._build_dir)
             tgt.gen_target()

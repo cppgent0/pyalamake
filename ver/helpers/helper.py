@@ -3,6 +3,7 @@ from tools.xplat_utils.utils_logger import UtilsLogger as logger
 from ver.helpers import svc
 from ver.helpers.logger_mock import Logger
 from ver.helpers.cmd_runner import CmdRunner
+from pyalamake.lib.pyalamake import alamake
 
 # --------------------
 ## helper functions for verification tests
@@ -19,6 +20,7 @@ class Helper:
     # @return None
     def init(self):
         svc.log = Logger()
+        svc.mut = alamake
 
     # --------------------
     ## terminate

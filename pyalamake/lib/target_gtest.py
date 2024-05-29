@@ -104,7 +104,7 @@ class TargetGtest(TargetBase):
         self.add_rule(rule)
 
         build_deps = ''
-        for file in self.source:
+        for file in self.sources:
             obj = f'{self.build_dir}/{self.target}-dir/{file}.o'
             dst_dir = os.path.dirname(obj)
             if not os.path.isdir(dst_dir):

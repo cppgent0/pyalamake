@@ -18,11 +18,8 @@ class TargetCpp(TargetBase):
         super().__init__(target_name)
 
         self._objs = ''
-        self._cxx = 'g++'
+        self._cxx = 'c++'
         self._cpp_flags = '-std=c++20'
-
-        self._includes = []
-        self._update_inc_dirs()
 
         self._ld_flags = ''
 
@@ -30,29 +27,6 @@ class TargetCpp(TargetBase):
     @property
     def target_type(self):
         return 'cpp'
-
-    # --------------------
-    def add_include_directories(self, inc_list):
-        if isinstance(inc_list, list):
-            pass
-        elif isinstance(inc_list, str):
-            # convert to a list
-            inc_list = [inc_list]
-        else:
-            svc.abort('add_include(): accepts only str or list of str')
-
-        for inc_dir in inc_list:
-            if not isinstance(inc_dir, str):
-                svc.abort(f'add_include(): accepts only str or list of str, {inc_dir} is {type(inc_dir)}')
-            self._includes.append(inc_dir)
-
-        self._update_inc_dirs()
-
-    # --------------------
-    def _update_inc_dirs(self):
-        self._inc_dirs = ''
-        for incdir in self._includes:
-            self._inc_dirs += f' "-I{incdir}" '
 
     # --------------------
     def gen_target(self):
@@ -85,7 +59,7 @@ class TargetCpp(TargetBase):
         self.add_rule(rule)
 
         build_deps = ''
-        for file in self.source:
+        for file in self.sources:
             obj = f'{self.build_dir}/{self.target}-dir/{file}.o'
             dst_dir = os.path.dirname(obj)
             if not os.path.isdir(dst_dir):

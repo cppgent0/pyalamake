@@ -1,11 +1,27 @@
 {
     //
-    // === 001 - 009 TODO
+    // === 001 - 049 common compile targets
     "SRS-001": {
         "tester": "auto",
-        "group": "todo",
-        "desc": "TODO The module shall provide something"
-    }
+        "group": "common",
+        "desc": "The module shall default to the debug build"
+    },
+    "SRS-002": {
+        "tester": "auto",
+        "group": "common",
+        "desc": "The module shall provide an add_sources() to add one or more source files"
+    },
+    "SRS-003": {
+        "tester": "auto",
+        "group": "common",
+        "desc": "The module shall provide an add_include_directories() to add one or more include directories"
+    },
+
     //
-    // === Next 10 TODO update as needed
+    // === Next 50 - cpp module
+    "SRS-050": {
+        "tester": "auto",
+        "group": "cpp",
+        "desc": "The module shall provide a cpp target"
+    }
 }

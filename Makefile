@@ -161,13 +161,13 @@ hello-init:
 	mkdir -p debug
 
 debug/hello-dir/src/hello.cpp.o: src/hello.cpp
-	g++ -c -std=c++20  "-Isrc"  src/hello.cpp -o debug/hello-dir/src/hello.cpp.o
+	c++ -c -std=c++20  "-Isrc"  src/hello.cpp -o debug/hello-dir/src/hello.cpp.o
 
 ## hello: build source files
 hello-build: debug/hello-dir/src/hello.cpp.o 
 
 debug/hello: debug/hello-dir/src/hello.cpp.o 
-	g++ debug/hello-dir/src/hello.cpp.o   -o debug/hello
+	c++ debug/hello-dir/src/hello.cpp.o   -o debug/hello
 
 ## hello: link
 hello-link: debug/hello hello-build
