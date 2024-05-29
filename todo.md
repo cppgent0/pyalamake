@@ -2,14 +2,13 @@
 
 #### hi:
 
-* arduino: add board id; check with MEGA board
-* arduino: current only nano; get link and upload params from arduino/boards.txt
+* arduino: check with MEGA board
 * arduino: add ability to name an arduino library
+* convert to a Pypi module; publish
 
 * add cfg.gbl to hold global values for targets
     * ability to override compiler (c++ vs g++)
     * add release mode
-* convert to a Pypi module
 
 #### ver
 

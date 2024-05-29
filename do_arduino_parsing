@@ -1,0 +1,18 @@
+#! /bin/bash
+
+pyexe="unset"
+source tools/xplat_utils/set_common.sh
+
+# --------------------
+# ---- Main
+tag="do_arduino_parsing"
+
+# run tests
+cmn_main_setup "$tag"
+cmn_set_pythonpath
+
+$pyexe tools/arduino_parsing.py
+cmn_check_rc_nolog
+
+cmn_log_overall "$tag"
+exit "${OVERALLRC}"

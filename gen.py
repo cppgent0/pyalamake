@@ -3,24 +3,25 @@ from pyalamake.lib.pyalamake import alamake
 
 # === arduino blink
 blink = alamake.create('blink', 'arduino')
+# blink.print_board_list()
+blink.set_boardid('nano-atmega328old')
+blink.set_avrdude_port('/dev/ttyUSB0')
+
 blink.add_sources([
     'src/blink.cpp',
     'src/common.cpp',
 ])
 blink.add_include_directories(['src'])
-# TODO add board_id
-blink.set_avrdude_port('/dev/ttyUSB0')
-blink.set_avrdude_baudrate(57600)
 
 # === arduino blink2
 blink2 = alamake.create('blink2', 'arduino')
+blink2.set_boardid('nano-atmega328old')
+blink2.set_avrdude_port('/dev/ttyUSB0')
+
 blink2.add_sources([
     'src2/blink.cpp',
 ])
 blink2.add_include_directories(['src2'])
-# TODO add board_id
-blink2.set_avrdude_port('/dev/ttyUSB0')
-blink2.set_avrdude_baudrate(57600)
 
 # === hello
 hello = alamake.create('hello', 'cpp')
