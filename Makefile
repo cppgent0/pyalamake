@@ -96,6 +96,12 @@ debug/arduino-core.a: debug/arduino_core/Stream.cpp.o debug/arduino_core/WMath.c
 	avr-ar rcs debug/arduino-core.a debug/arduino_core/wiring_digital.c.o
 	avr-ar rcs debug/arduino-core.a debug/arduino_core/WInterrupts.c.o
 
+## arduino-core-clean: clean files in this target
+arduino-core-clean:
+	rm -f debug/arduino-core.a
+	rm -f debug/arduino_core/*.o
+	rm -f debug/arduino_core/*.d
+
 # ==== blink
 
 ## blink: initialize for debug build
@@ -126,6 +132,14 @@ debug/blink.hex: debug/blink.elf debug/blink.eep
 blink-upload: blink-link
 	avrdude -v -C/usr/share/arduino/hardware/tools/avrdude.conf -patmega328p -carduino -P/dev/ttyUSB0 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
 
+## blink-clean: clean files in this target
+blink-clean:
+	rm -f debug/blink.elf
+	rm -f debug/blink.eep
+	rm -f debug/blink.hex
+	rm -f debug/src/*.o
+	rm -f debug/src/*.d
+
 # ==== blink2
 
 ## blink2: initialize for debug build
@@ -154,6 +168,14 @@ debug/blink2.hex: debug/blink2.elf debug/blink2.eep
 blink2-upload: blink2-link
 	avrdude -v -C/usr/share/arduino/hardware/tools/avrdude.conf -patmega328p -carduino -P/dev/ttyUSB0 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
 
+## blink2-clean: clean files in this target
+blink2-clean:
+	rm -f debug/blink2.elf
+	rm -f debug/blink2.eep
+	rm -f debug/blink2.hex
+	rm -f debug/src2/*.o
+	rm -f debug/src2/*.d
+
 # ==== hello
 
 ## hello: initialize for debug build
@@ -171,6 +193,24 @@ debug/hello: debug/hello-dir/src/hello.cpp.o
 
 ## hello: link
 hello-link: debug/hello hello-build
+
+define fetch_parameter
+  $(eval target_name:= $(firstword $(MAKECMDGOALS)))
+  $(eval varname := $(target_name)_value)
+  $(eval $(varname) := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS)))
+  $(eval $($(varname))::;@:)
+endef
+hello-run: res := $(call fetch_parameter)
+## hello: run executable, use "--" if any args use a dash
+hello-run: hello-link
+	debug/hello $($@_value)
+
+## hello-clean: clean files in this target
+hello-clean:
+	rm -f debug/hello-dir/src/*.o
+	rm -f debug/hello-dir/src/*.d
+	rm -f debug/hello
+
 # ==== ut
 
 ## ut: initialize for debug build
@@ -195,24 +235,8 @@ ut-link: debug/ut ut-build
 ut-cov: 
 	gcovr --html-details -r debug/ut-dir --sort=uncovered-percent --print-summary -o debug/ut.html --filter src2 
 
-## clean files
-clean:
-	rm -f debug/arduino-core.a
-	rm -f debug/arduino_core/*.o
-	rm -f debug/arduino_core/*.d
-	rm -f debug/blink.elf
-	rm -f debug/blink.eep
-	rm -f debug/blink.hex
-	rm -f debug/src/*.o
-	rm -f debug/src/*.d
-	rm -f debug/blink2.elf
-	rm -f debug/blink2.eep
-	rm -f debug/blink2.hex
-	rm -f debug/src2/*.o
-	rm -f debug/src2/*.d
-	rm -f debug/hello-dir/src/*.o
-	rm -f debug/hello-dir/src/*.d
-	rm -f debug/hello
+## ut-clean: clean files in this target
+ut-clean:
 	rm -f debug/ut-dir/ut/mock_arduino/*.o
 	rm -f debug/ut-dir/ut/mock_arduino/*.d
 	rm -f debug/ut-dir/ut/mock_arduino/*.gcno
@@ -225,6 +249,9 @@ clean:
 	rm -f debug/ut.html
 	rm -f debug/ut.css
 	rm -f debug/ut.**.html
+
+## clean files
+clean: arduino-core-clean blink-clean blink2-clean hello-clean ut-clean 
 
 ## this help screen
 help:

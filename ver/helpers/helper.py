@@ -1,9 +1,10 @@
+from pyalamake.lib.pyalamake import alamake
 from tools.xplat_utils.os_specific import OsSpecific
 from tools.xplat_utils.utils_logger import UtilsLogger as logger
 from ver.helpers import svc
-from ver.helpers.logger_mock import Logger
 from ver.helpers.cmd_runner import CmdRunner
-from pyalamake.lib.pyalamake import alamake
+from ver.helpers.logger_mock import Logger
+
 
 # --------------------
 ## helper functions for verification tests

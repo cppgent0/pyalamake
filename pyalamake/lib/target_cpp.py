@@ -36,6 +36,7 @@ class TargetCpp(TargetBase):
         self._gen_init()
         self._gen_app()
         self._gen_link()
+        self._gen_run()
 
     # --------------------
     def _gen_args(self):
@@ -94,3 +95,25 @@ class TargetCpp(TargetBase):
 
         self._writeln(f'## {self.target}: link')
         self._writeln(f'{rule}: {exe} {self.target}-build')
+        self._writeln('')
+
+    # --------------------
+    def _gen_run(self):
+        rule = f'{self.target}-run'
+        # don't add rule
+
+        exe = f'{self.build_dir}/{self.target}'
+
+        # TODO gen this only once in the Makefile
+        self._writeln('define fetch_parameter')
+        self._writeln('  $(eval target_name:= $(firstword $(MAKECMDGOALS)))')
+        self._writeln('  $(eval varname := $(target_name)_value)')
+        self._writeln('  $(eval $(varname) := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS)))')
+        self._writeln('  $(eval $($(varname))::;@:)')
+        self._writeln('endef')
+
+        self._writeln(f'{rule}: res := $(call fetch_parameter)')
+        self._writeln(f'## {self.target}: run executable, use "--" if any args use a dash')
+        self._writeln(f'{rule}: {self.target}-link')
+        self._writeln(f'\t{exe} $($@_value)')
+        self._writeln('')

@@ -2,13 +2,9 @@
 
 #### hi:
 
-* arduino: add board id
+* arduino: add board id; check with MEGA board
 * arduino: current only nano; get link and upload params from arduino/boards.txt
 * arduino: add ability to name an arduino library
-
-* add rule target-clean (i.e. per target) and then the global clean is just naming those rules
-* cpp_target: add new rule: target-run, e.g. make hello-run (equiv to upload?)
-    * can CLI args be passed on to the make invocation?
 
 * add cfg.gbl to hold global values for targets
     * ability to override compiler (c++ vs g++)

@@ -83,6 +83,7 @@ class AlaMake:
 
             tgt.set_build_dir(self._build_dir)
             tgt.gen_target()
+            tgt.gen_clean()
             self._rules[tgt.target] = tgt.rules
 
     # --------------------
@@ -140,13 +141,10 @@ class AlaMake:
     def _gen_clean(self):
         # TODO add quiet to add "@" on commands
         self._writeln('## clean files')
-        self._writeln('clean:')
-        patterns = {}
+        clean_tgts = ''
         for tgt in self._targets:
-            for pattern in tgt.clean:
-                patterns[pattern] = 1
-        for pattern in patterns:
-            self._writeln(f'\trm -f {self._build_dir}/{pattern}')
+            clean_tgts += f'{tgt.target}-clean '
+        self._writeln(f'clean: {clean_tgts}')
 
         self._writeln('')
 

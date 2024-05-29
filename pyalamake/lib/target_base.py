@@ -15,8 +15,10 @@ class TargetBase:
         self._includes = []
         self._inc_dirs = ''
 
-        self._rules = []
+        # === clean rules for this target
         self._clean = {}
+
+        self._rules = []
         self._lines = []
 
     # --------------------
@@ -104,6 +106,20 @@ class TargetBase:
         self._inc_dirs = ''
         for incdir in self._includes:
             self._inc_dirs += f' "-I{incdir}" '
+
+    # === gen functions
+
+    # --------------------
+    def gen_clean(self):
+        self._writeln(f'## {self.target}-clean: clean files in this target')
+        self._writeln(f'{self.target}-clean:')
+
+        patterns = {}
+        for pattern in self.clean:
+            patterns[pattern] = 1
+        for pattern in patterns:
+            self._writeln(f'\trm -f {self._build_dir}/{pattern}')
+        self._writeln('')
 
     # === for writing to Makefile
 
