@@ -15,6 +15,9 @@ class TargetBase:
         self._includes = []
         self._inc_dirs = ''
 
+        # === link libaries
+        self._libs = []
+
         # === clean rules for this target
         self._clean = {}
 

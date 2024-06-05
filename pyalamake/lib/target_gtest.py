@@ -73,6 +73,11 @@ class TargetGtest(TargetBase):
             self._cov_dirs.append(cov_dir)
 
     # --------------------
+    def check(self):
+        # TODO add checks
+        pass
+
+    # --------------------
     def gen_target(self):
         svc.log.highlight(f'gen target {self.target}, type:{self.target_type}')
 
@@ -81,6 +86,7 @@ class TargetGtest(TargetBase):
         self._gen_app()
         self._gen_link()
         self._gen_coverage()
+        self._gen_run()
 
     # --------------------
     def _gen_args(self):
@@ -167,4 +173,16 @@ class TargetGtest(TargetBase):
         self._writeln(f'## {self.target}: show coverage')
         self._writeln(f'{rule}: ')
         self._writeln(f'\t{cmd}')
+        self._writeln('')
+
+    # --------------------
+    def _gen_run(self):
+        rule = f'{self.target}-run'
+        # don't add rule
+
+        exe = f'{self.build_dir}/{self.target}'
+
+        self._writeln(f'## {self.target}: run executable, use s="args_here" to pass in args')
+        self._writeln(f'{rule}: {self.target}-link')
+        self._writeln(f'\t{exe} $(if $s, $s, )')
         self._writeln('')

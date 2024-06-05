@@ -33,6 +33,11 @@ class TargetArduinoCore(TargetBase):
         self._shared_info = shared_info
 
     # --------------------
+    def check(self):
+        # TODO add checks
+        pass
+
+    # --------------------
     def gen_target(self):
         svc.log.highlight(f'gen target {self.target}, type:{self.target_type}')
 

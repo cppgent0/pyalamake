@@ -1,6 +1,8 @@
 import json
 import os
 
+from .arduino_shared import ArduinoShared
+from .gbl import Gbl
 from .logger import Logger
 from .svc import svc
 
@@ -10,6 +12,8 @@ class AlaMake:
     # --------------------
     def __init__(self):
         svc.log = Logger()
+        svc.gbl = Gbl()
+
         self._targets = []
 
         self._fp = None
@@ -27,7 +31,16 @@ class AlaMake:
         return vers['version']
 
     # --------------------
-    def create(self, target_name, target_type):
+    @property
+    def gbl(self):
+        return svc.gbl
+
+    # --------------------
+    def create_arduino_shared(self):
+        return ArduinoShared()
+
+    # --------------------
+    def create(self, target_name, target_type, shared = None):
         valid_types = [
             # do not put arduino_core here
             'arduino',
@@ -51,7 +64,7 @@ class AlaMake:
         elif target_type == 'arduino':
             svc.log.line(f'create: {target_name}')
             from .target_arduino import TargetArduino
-            impl = TargetArduino.create(self._targets, target_name)
+            impl = TargetArduino.create(self._targets, target_name, shared=shared)
         else:
             svc.log.err(f'unknown target type: {target_type}')
             svc.abort(f'valid target types: {" ".join(valid_types)} ')
@@ -82,6 +95,7 @@ class AlaMake:
             # svc.log.dbg(f'   source   : {tgt.sources}')
 
             tgt.set_build_dir(self._build_dir)
+            tgt.check()
             tgt.gen_target()
             tgt.gen_clean()
             self._rules[tgt.target] = tgt.rules

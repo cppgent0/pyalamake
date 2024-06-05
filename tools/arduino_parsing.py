@@ -114,6 +114,8 @@ class App:
             self._info['upload.tool'] = value
         elif arg2 == 'upload.speed':
             self._info['upload.speed'] = value
+        elif arg2 == 'upload.protocol':
+            self._info['upload.protocol'] = value
         elif arg2 == 'build.mcu':
             self._info['build.mcu'] = value
         elif arg2 == 'build.f_cpu':

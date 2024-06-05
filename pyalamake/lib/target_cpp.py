@@ -29,6 +29,11 @@ class TargetCpp(TargetBase):
         return 'cpp'
 
     # --------------------
+    def check(self):
+        # TODO add checks
+        pass
+
+    # --------------------
     def gen_target(self):
         svc.log.highlight(f'gen target {self.target}, type:{self.target_type}')
 
@@ -104,16 +109,7 @@ class TargetCpp(TargetBase):
 
         exe = f'{self.build_dir}/{self.target}'
 
-        # TODO gen this only once in the Makefile
-        self._writeln('define fetch_parameter')
-        self._writeln('  $(eval target_name:= $(firstword $(MAKECMDGOALS)))')
-        self._writeln('  $(eval varname := $(target_name)_value)')
-        self._writeln('  $(eval $(varname) := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS)))')
-        self._writeln('  $(eval $($(varname))::;@:)')
-        self._writeln('endef')
-
-        self._writeln(f'{rule}: res := $(call fetch_parameter)')
-        self._writeln(f'## {self.target}: run executable, use "--" if any args use a dash')
+        self._writeln(f'## {self.target}: run executable, use s="args_here" to pass in args')
         self._writeln(f'{rule}: {self.target}-link')
-        self._writeln(f'\t{exe} $($@_value)')
+        self._writeln(f'\t{exe} $(if $s, $s, )')
         self._writeln('')
