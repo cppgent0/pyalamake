@@ -73,5 +73,10 @@
         "tester": "auto",
         "group": "gtest",
         "desc": "The module shall provide a gtest target"
+    },
+    "SRS-131": {
+        "tester": "auto",
+        "group": "gtest",
+        "desc": "The gtest target shall check a single or an array of include directories given and abort otherwise"
     }
 }

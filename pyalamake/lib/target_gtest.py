@@ -35,29 +35,6 @@ class TargetGtest(TargetBase):
         return 'gtest'
 
     # --------------------
-    def add_include_directories(self, inc_list):
-        if isinstance(inc_list, list):
-            pass
-        elif isinstance(inc_list, str):
-            # convert to a list
-            inc_list = [inc_list]
-        else:
-            svc.abort('add_include(): accepts only str or list of str')
-
-        for inc_dir in inc_list:
-            if not isinstance(inc_dir, str):
-                svc.abort(f'add_include(): accepts only str or list of str, {inc_dir} is {type(inc_dir)}')
-            self._includes.append(inc_dir)
-
-        self._update_inc_dirs()
-
-    # --------------------
-    def _update_inc_dirs(self):
-        self._inc_dirs = ''
-        for incdir in self._includes:
-            self._inc_dirs += f' "-I{incdir}" '
-
-    # --------------------
     def add_coverage(self, cov_list):
         if isinstance(cov_list, list):
             pass

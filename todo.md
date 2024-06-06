@@ -3,7 +3,6 @@
 #### hi:
 
 * do_ver: add more
-    * add target_gtest
     * add arduino_shared
     * add target_arduino_core
     * add target_arduino

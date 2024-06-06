@@ -96,7 +96,7 @@ debug/core.a: debug/core-dir/Stream.cpp.o debug/core-dir/WMath.cpp.o debug/core-
 	avr-ar rcs debug/core.a debug/core-dir/wiring_digital.c.o
 	avr-ar rcs debug/core.a debug/core-dir/WInterrupts.c.o
 
-## core-clean: clean files in this target
+## core: clean files in this target
 core-clean:
 	rm -f debug/core.a
 	rm -f debug/core/*.o
@@ -132,7 +132,7 @@ debug/blink.hex: debug/blink.elf debug/blink.eep
 blink-upload: blink-link
 	avrdude -v -C/usr/share/arduino/hardware/tools/avrdude.conf -patmega2560 -cwiring -P/dev/ttyACM0 -b115200 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
 
-## blink-clean: clean files in this target
+## blink: clean files in this target
 blink-clean:
 	rm -f debug/blink.elf
 	rm -f debug/blink.eep
@@ -168,7 +168,7 @@ debug/blink2.hex: debug/blink2.elf debug/blink2.eep
 blink2-upload: blink2-link
 	avrdude -v -C/usr/share/arduino/hardware/tools/avrdude.conf -patmega2560 -cwiring -P/dev/ttyACM0 -b115200 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
 
-## blink2-clean: clean files in this target
+## blink2: clean files in this target
 blink2-clean:
 	rm -f debug/blink2.elf
 	rm -f debug/blink2.eep
@@ -198,7 +198,7 @@ hello-link: debug/hello hello-build
 hello-run: hello-link
 	debug/hello $(if $s, $s, )
 
-## hello-clean: clean files in this target
+## hello: clean files in this target
 hello-clean:
 	rm -f debug/hello-dir/src/*.o
 	rm -f debug/hello-dir/src/*.d
@@ -232,7 +232,7 @@ ut-cov:
 ut-run: ut-link
 	debug/ut $(if $s, $s, )
 
-## ut-clean: clean files in this target
+## ut: clean files in this target
 ut-clean:
 	rm -f debug/ut-dir/ut/mock_arduino/*.o
 	rm -f debug/ut-dir/ut/mock_arduino/*.d
@@ -250,7 +250,7 @@ ut-clean:
 ## clean files
 clean: core-clean blink-clean blink2-clean hello-clean ut-clean 
 
-## this help screen
+## this help info
 help:
 	@printf "Available targets:\n"
 	@awk '/^[a-zA-Z\-\0-9%:\\]+/ { \
