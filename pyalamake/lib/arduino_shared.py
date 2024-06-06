@@ -28,9 +28,11 @@ class ArduinoShared:
     obj_copy = 'avr-objcopy'
     avrdude_dir = '/usr/share/arduino/hardware/tools'
 
-    # TODO temp.
-    corelib = None
-    corelib_name = 'arduino-core.a'
+    # core related
+    core_tgt = None  # name of core target
+    corelib = None  # path to core lib
+    corelib_name = None # name of the lib
+    coredir = None  # the build dir
     core_includes = [
         f'{arduino_dir}/hardware/arduino/avr/cores/arduino',
         f'{arduino_dir}/hardware/arduino/avr/variants/standard',
@@ -54,37 +56,32 @@ class ArduinoShared:
     # --------------------
     def check(self):
         errs = 0
-        # TODO refactor
-        if self.boardid is None:
-            errs += 1
-            svc.log.err('arduino: boardid is not set')
-        if self.avrdude_baudrate is None:
-            errs += 1
-            svc.log.err('arduino: avrdude_baudrate is not set')
-        if self.avrdude_port is None:
-            errs += 1
-            svc.log.err('arduino: avrdude_port is not set')
-        if self.f_cpu is None:
-            errs += 1
-            svc.log.err('arduino: f_cpu is not set')
-        if self.mcu is None:
-            errs += 1
-            svc.log.err('arduino: mcu is not set')
-        if self.avrdude is None:
-            errs += 1
-            svc.log.err('arduino: avrdude is not set')
-        if self.common_flags is None:
-            errs += 1
-            svc.log.err('arduino: common_flags is not set')
-        if self.cpp_flags is None:
-            errs += 1
-            svc.log.err('arduino: cpp_flags is not set')
-        if self.cc_flags is None:
-            errs += 1
-            svc.log.err('arduino: cc_flags is not set')
+        errs = self._check_arg(errs, 'boardid')
+        errs = self._check_arg(errs, 'avrdude_port')
+        errs = self._check_arg(errs, 'f_cpu')
+        errs = self._check_arg(errs, 'mcu')
+        errs = self._check_arg(errs, 'avrdude')
+        errs = self._check_arg(errs, 'avrdude_baudrate')
+        errs = self._check_arg(errs, 'avrdude_protocol')
+        errs = self._check_arg(errs, 'common_flags')
+        errs = self._check_arg(errs, 'cpp_flags')
+        errs = self._check_arg(errs, 'cc_flags')
+
+        errs = self._check_arg(errs, 'core_tgt')
+        errs = self._check_arg(errs, 'coredir')
+        errs = self._check_arg(errs, 'corelib')
+        errs = self._check_arg(errs, 'corelib_name')
 
         if errs > 0:
             svc.abort('arduino: resolve errors')
+
+    # --------------------
+    def _check_arg(self, errs, arg):
+        selfarg = getattr(self, arg, None)
+        if selfarg is None:
+            errs += 1
+            svc.log.err(f'arduino: {arg} is not set')
+        return errs
 
     # --------------------
     def set_boardid(self, boardid):

@@ -6,7 +6,6 @@ class TargetBase:
     # --------------------
     def __init__(self, target_name):
         self._target = target_name
-        self._build_dir = None
 
         # === source files
         self._src_files = []
@@ -28,17 +27,6 @@ class TargetBase:
     @property
     def target(self):
         return self._target
-
-    # === build dir related
-
-    # --------------------
-    def set_build_dir(self, build_dir):
-        self._build_dir = build_dir
-
-    # --------------------
-    @property
-    def build_dir(self):
-        return self._build_dir
 
     # === target rules
 
@@ -121,7 +109,7 @@ class TargetBase:
         for pattern in self.clean:
             patterns[pattern] = 1
         for pattern in patterns:
-            self._writeln(f'\trm -f {self._build_dir}/{pattern}')
+            self._writeln(f'\trm -f {svc.gbl.build_dir}/{pattern}')
         self._writeln('')
 
     # === for writing to Makefile

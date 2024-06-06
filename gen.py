@@ -2,26 +2,20 @@
 from pyalamake.lib.pyalamake import alamake
 
 sh1 = alamake.create_arduino_shared()
-# sh1.set_boardid('nano-atmega328old')
+sh1.set_boardid('nano-atmega328old')
 # sh1.set_boardid('uno')
-sh1.set_boardid('megaadk')
+# sh1.set_boardid('megaadk')
 if sh1.boardid in ['uno', 'megaadk']:
     sh1.set_avrdude_port('/dev/ttyACM0')
 else:
     sh1.set_avrdude_port('/dev/ttyUSB0')
-
-sh1.check()
+# at this point sh1 is only missing core related settings
 
 # === arduino core
+core = alamake.create('core', 'arduino-core', shared=sh1)
+# no additional directories, libs, etc. needed
 
-# === common arduino - both arduino images are the same board
-# alamake.arduino.set_boardid('nano-atmega328old')
-# # alamake.arduino.set_boardid('uno')
-# # alamake.arduino.set_boardid('megaadk')
-# if alamake.arduino.boardid in ['uno', 'megaadk']:
-#     alamake.arduino.set_avrdude_port('/dev/ttyACM0')
-# else:
-#     alamake.arduino.set_avrdude_port('/dev/ttyUSB0')
+sh1.check()
 
 # === arduino blink
 blink = alamake.create('blink', 'arduino', shared=sh1)
@@ -32,7 +26,7 @@ blink.add_sources([
 blink.add_include_directories(['src'])
 
 # === arduino blink2
-blink2 = alamake.create('blink2', 'arduino')
+blink2 = alamake.create('blink2', 'arduino', shared=sh1)
 blink2.add_sources([
     'src2/blink.cpp',
 ])

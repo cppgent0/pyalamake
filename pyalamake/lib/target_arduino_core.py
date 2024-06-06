@@ -8,12 +8,22 @@ from pyalamake.lib.target_base import TargetBase
 # --------------------
 class TargetArduinoCore(TargetBase):
     # --------------------
-    def __init__(self, target_name):
+    @classmethod
+    def create(cls, targets, target_name, shared=None):
+        impl = TargetArduinoCore(target_name, shared)
+        targets.append(impl)
+        return impl
+
+    # --------------------
+    def __init__(self, target_name, shared):
         super().__init__(target_name)
 
-        self._shared_info = None
+        self._shared = shared
+        self._shared.core_tgt = target_name
+        self._shared.coredir = f'{svc.gbl.build_dir}/{self._shared.core_tgt}-dir'
+        self._shared.corelib_name = f'{self._shared.core_tgt}.a'
+        self._shared.corelib = f'{svc.gbl.build_dir}/{self._shared.corelib_name}'
 
-        self._coredir = 'arduino_core'
         self._libdir = None
         self._objs = []
         self._inc_dirs = []
@@ -24,29 +34,21 @@ class TargetArduinoCore(TargetBase):
         return 'arduino_core'
 
     # --------------------
-    @property
-    def shared_info(self):
-        return self._shared_info
-
-    # --------------------
-    def set_shared_info(self, shared_info):
-        self._shared_info = shared_info
-
-    # --------------------
     def check(self):
-        # TODO add checks
-        pass
+        errs = 0
+        self._shared.check()
+        if errs > 0:
+            svc.abort('target_arduino_core: resolve errors')
 
     # --------------------
     def gen_target(self):
         svc.log.highlight(f'gen target {self.target}, type:{self.target_type}')
 
-        self._libdir = f'{self.shared_info.arduino_dir}/hardware/arduino/avr/cores/arduino'
+        self._libdir = f'{self._shared.arduino_dir}/hardware/arduino/avr/cores/arduino'
 
-        self.shared_info.corelib = f'{self.build_dir}/{self.shared_info.corelib_name}'
-        self.add_clean(self.shared_info.corelib_name)
+        self.add_clean(self._shared.corelib_name)
         self._inc_dirs = ''
-        for incdir in self.shared_info.core_includes:
+        for incdir in self._shared.core_includes:
             self._inc_dirs += f' "-I{incdir}" '
 
         self._gen_core()
@@ -54,9 +56,8 @@ class TargetArduinoCore(TargetBase):
     # --------------------
     def _gen_core(self):
         # create dst core dir
-        core_dir = f'{self.build_dir}/{self._coredir}'
-        if not os.path.isdir(core_dir):
-            os.makedirs(core_dir, exist_ok=True)
+        if not os.path.isdir(self._shared.coredir):
+            os.makedirs(self._shared.coredir, exist_ok=True)
 
         self._gen_core_compile()
         self._gen_core_link()
@@ -70,9 +71,9 @@ class TargetArduinoCore(TargetBase):
         cpp_files = self._gen_core_cpp_compile()
         c_files = self._gen_core_c_compile()
 
-        # add clean rules
-        self.add_clean(f'{self._coredir}/*.o')
-        self.add_clean(f'{self._coredir}/*.d')
+        # add clean rules; the clean function automatically adds the build_dir
+        self.add_clean(f'{self._shared.core_tgt}/*.o')
+        self.add_clean(f'{self._shared.core_tgt}/*.d')
 
         src_deps = ''
         for (src, _) in cpp_files + c_files:
@@ -86,13 +87,13 @@ class TargetArduinoCore(TargetBase):
     def _gen_core_cpp_compile(self):
         src_files = []
         for src in glob.glob(f'{self._libdir}/*.cpp', recursive=True):
-            obj = src.replace(self._libdir, f'{self.build_dir}/{self._coredir}') + '.o'
+            obj = src.replace(self._libdir, self._shared.coredir) + '.o'
             src_files.append((src, obj))
 
         for src, obj in src_files:
             # TODO how to do these without conflict across targets?
             self._writeln(f'{obj}: {src}')
-            self._writeln(f'\t{self.shared_info.cpp} {self.shared_info.cpp_flags} {self._inc_dirs} {src} -o {obj}')
+            self._writeln(f'\t{self._shared.cpp} {self._shared.cpp_flags} {self._inc_dirs} {src} -o {obj}')
             self._objs.append(obj)
 
         self._writeln('')
@@ -103,13 +104,13 @@ class TargetArduinoCore(TargetBase):
     def _gen_core_c_compile(self):
         src_files = []
         for src in glob.glob(f'{self._libdir}/*.c', recursive=True):
-            obj = src.replace(self._libdir, f'{self.build_dir}/{self._coredir}') + '.o'
+            obj = src.replace(self._libdir, self._shared.coredir) + '.o'
             src_files.append((src, obj))
 
         for src, obj in src_files:
             # TODO how to do these without conflict across targets
             self._writeln(f'{obj}: {src}')
-            self._writeln(f'\t{self.shared_info.cc} {self.shared_info.cc_flags} {self._inc_dirs} {src} -o {obj}')
+            self._writeln(f'\t{self._shared.cc} {self._shared.cc_flags} {self._inc_dirs} {src} -o {obj}')
             self._objs.append(obj)
 
         self._writeln('')
@@ -122,11 +123,11 @@ class TargetArduinoCore(TargetBase):
         self.add_rule(rule)
 
         self._writeln(f'## {self.target}: create arduino core library')
-        self._writeln(f'{rule}: {self.shared_info.corelib}')
+        self._writeln(f'{rule}: {self._shared.corelib}')
         self._writeln('')
 
         obj_deps = ' '.join(self._objs)
-        self._writeln(f'{self.shared_info.corelib}: {obj_deps}')
-        self._writeln(f'\trm -f {self.build_dir}/{self.shared_info.corelib_name}')
+        self._writeln(f'{self._shared.corelib}: {obj_deps}')
+        self._writeln(f'\trm -f {self._shared.corelib}')
         for obj in self._objs:
-            self._writeln(f'\t{self.shared_info.ar} rcs {self.shared_info.corelib} {obj}')
+            self._writeln(f'\t{self._shared.ar} rcs {self._shared.corelib} {obj}')

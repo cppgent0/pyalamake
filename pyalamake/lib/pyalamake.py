@@ -18,7 +18,6 @@ class AlaMake:
 
         self._fp = None
         self._tgt = None
-        self._build_dir = None
         self._rules = {}
         svc.log.highlight('creating targets...')
 
@@ -40,7 +39,7 @@ class AlaMake:
         return ArduinoShared()
 
     # --------------------
-    def create(self, target_name, target_type, shared = None):
+    def create(self, target_name, target_type, shared=None):
         valid_types = [
             # do not put arduino_core here
             'arduino',
@@ -65,6 +64,10 @@ class AlaMake:
             svc.log.line(f'create: {target_name}')
             from .target_arduino import TargetArduino
             impl = TargetArduino.create(self._targets, target_name, shared=shared)
+        elif target_type == 'arduino-core':
+            svc.log.line(f'create: {target_name}')
+            from .target_arduino_core import TargetArduinoCore
+            impl = TargetArduinoCore.create(self._targets, target_name, shared=shared)
         else:
             svc.log.err(f'unknown target type: {target_type}')
             svc.abort(f'valid target types: {" ".join(valid_types)} ')
@@ -74,9 +77,6 @@ class AlaMake:
 
     # --------------------
     def makefile(self):
-        # TODO allow release as well
-        self._build_dir = 'debug'
-
         with open('Makefile', 'w', encoding='utf-8') as self._fp:
             svc.log.highlight('generating targets...')
             self._gather_targets()
@@ -94,7 +94,6 @@ class AlaMake:
             # uncomment to debug
             # svc.log.dbg(f'   source   : {tgt.sources}')
 
-            tgt.set_build_dir(self._build_dir)
             tgt.check()
             tgt.gen_target()
             tgt.gen_clean()

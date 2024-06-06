@@ -91,7 +91,7 @@ class TargetGtest(TargetBase):
     # --------------------
     def _gen_args(self):
         # create output build directory
-        os.makedirs(self.build_dir, exist_ok=True)
+        os.makedirs(svc.gbl.build_dir, exist_ok=True)
         self._writeln('')
 
     # --------------------
@@ -111,14 +111,14 @@ class TargetGtest(TargetBase):
 
         build_deps = ''
         for file in self.sources:
-            obj = f'{self.build_dir}/{self.target}-dir/{file}.o'
+            obj = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.o'
             dst_dir = os.path.dirname(obj)
             if not os.path.isdir(dst_dir):
                 os.makedirs(dst_dir, exist_ok=True)
             # TODO can this be moved to makefile in init: target?
 
             # gen clean paths
-            clean_path = dst_dir.replace(f'{self.build_dir}/', '')
+            clean_path = dst_dir.replace(f'{svc.gbl.build_dir}/', '')
             self.add_clean(f'{clean_path}/*.o')
             self.add_clean(f'{clean_path}/*.d')
             # for coverage
@@ -140,7 +140,7 @@ class TargetGtest(TargetBase):
         rule = f'{self.target}-link'
         self.add_rule(rule)
 
-        exe = f'{self.build_dir}/{self.target}'
+        exe = f'{svc.gbl.build_dir}/{self.target}'
         self._writeln(f'{exe}: {self._objs}')
         self._writeln(f'\t{self._cxx} {self._objs} {self._ld_flags} -o {exe}')
         self._writeln('')
@@ -155,8 +155,8 @@ class TargetGtest(TargetBase):
         rule = f'{self.target}-cov'
         # don't add to rules
 
-        utdir = f'{self.build_dir}/{self.target}-dir'
-        report_page = f'{self.build_dir}/{self.target}.html'
+        utdir = f'{svc.gbl.build_dir}/{self.target}-dir'
+        report_page = f'{svc.gbl.build_dir}/{self.target}.html'
         cmd = ('gcovr --html-details '  # show individual source files
                f'-r {utdir} '  # default to debug for unit test coverage
                '--sort=uncovered-percent '  # sort source files based on percentage uncovered lines
@@ -180,7 +180,7 @@ class TargetGtest(TargetBase):
         rule = f'{self.target}-run'
         # don't add rule
 
-        exe = f'{self.build_dir}/{self.target}'
+        exe = f'{svc.gbl.build_dir}/{self.target}'
 
         self._writeln(f'## {self.target}: run executable, use s="args_here" to pass in args')
         self._writeln(f'{rule}: {self.target}-link')

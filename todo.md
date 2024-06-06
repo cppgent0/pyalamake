@@ -3,10 +3,8 @@
 #### hi:
 
 * arduino: check with MEGA board
-  * add: add_link_libraries
   * add: ability to add_dependency([targets])
-  * move arduino_core to be user generated
-  * share common args for core and other target(s)
+  * add: add_link_libraries
 
 * convert to a Pypi module; publish
 * arduino: add ability to name & compile an arduino library
