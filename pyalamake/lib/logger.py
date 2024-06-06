@@ -16,14 +16,13 @@ class Logger:
     #
     # @param ok      the check state
     # @param msg     the message to print
-    # @param prefix  (optional) prefix for each line printed
     # @return None
     @staticmethod
-    def check(ok, msg, prefix=None):
+    def check(ok, msg):
         if ok:
-            Logger.ok(msg, prefix)
+            Logger.ok(msg)
         else:
-            Logger.err(msg, prefix)
+            Logger.err(msg)
 
     # --------------------
     ## log a series of messages. Use ok() or err() as appropriate.
@@ -31,108 +30,98 @@ class Logger:
     # @param ok      the check state
     # @param title   the line indicating what the check is about
     # @param msgs    individual list of lines to print
-    # @param prefix  (optional) prefix for each line printed
     # @return None
     @staticmethod
-    def check_all(ok, title, msgs, prefix=None):
-        Logger.check(ok, f'{title}: {ok}', prefix)
+    def check_all(ok, title, msgs):
+        Logger.check(ok, f'{title}: {ok}')
         for msg in msgs:
-            Logger.check(ok, f'   - {msg}', prefix)
+            Logger.check(ok, f'   - {msg}')
 
     # -------------------
     ## write a "====" line with the given message
     #
     # @param msg     the message to write
-    # @param prefix  (optional) prefix for each line printed
     # @return None
     @staticmethod
-    def start(msg, prefix=None):
-        Logger._write_line('====', msg, prefix)
+    def start(msg):
+        Logger._write_line('====', msg)
 
     # -------------------
     ## write a "line" line with the given message
     #
     # @param msg     the message to write
-    # @param prefix  (optional) prefix for each line printed
     # @return None
     @staticmethod
-    def line(msg, prefix=None):
-        Logger._write_line(' ', msg, prefix)
+    def line(msg):
+        Logger._write_line(' ', msg)
 
     # -------------------
     ## write a "highlight" line with the given message
     #
     # @param msg     the message to write
-    # @param prefix  (optional) prefix for each line printed
     # @return None
     @staticmethod
-    def highlight(msg, prefix=None):
-        Logger._write_line('  ->', msg, prefix)
+    def highlight(msg):
+        Logger._write_line('  ->', msg)
 
     # -------------------
     ## write a "ok" line with the given message
     #
     # @param msg     the message to write
-    # @param prefix  (optional) prefix for each line printed
     # @return None
     @staticmethod
-    def ok(msg, prefix=None):
-        Logger._write_line('OK', msg, prefix)
+    def ok(msg):
+        Logger._write_line('OK', msg)
 
     # -------------------
     ## write a "err" line with the given message
     #
     # @param msg     the message to write
-    # @param prefix  (optional) prefix for each line printed
     # @return None
     @staticmethod
-    def err(msg, prefix=None):
-        Logger._write_line('ERR', msg, prefix)
+    def err(msg):
+        Logger._write_line('ERR', msg, always_print=True)
 
     # -------------------
     ## write a "bug" line with the given message
     #
     # @param msg     the message to write
-    # @param prefix  (optional) prefix for each line printed
     # @return None
     @staticmethod
-    def bug(msg, prefix=None):
-        Logger._write_line('BUG', msg, prefix)
+    def bug(msg):
+        Logger._write_line('BUG', msg, always_print=True)
 
     # -------------------
     ## write an output line with the given message
     #
     # @param msg     the message to write
-    # @param prefix  (optional) prefix for each line printed
     # @param lineno  (optional) the current line number for each line printed
     # @return None
     @staticmethod
-    def output(msg, prefix=None, lineno=None):
+    def output(msg, lineno=None):
         if lineno is None:
             tag = ' --    '
         else:
-            tag = f' --{lineno: >3}] '
-        Logger._write_line(tag, msg, prefix)
+            tag = f' --{lineno: >3}]'
+        Logger._write_line(tag, msg)
 
     # -------------------
     ## write a "warn" line with the given message
     #
     # @param msg     the message to write
-    # @param prefix  (optional) prefix for each line printed
     # @return None
     @staticmethod
-    def warn(msg, prefix=None):
-        Logger._write_line('WARN', msg, prefix)
+    def warn(msg):
+        Logger._write_line('WARN', msg)
 
     # -------------------
     ## write a "err" line with the given message
     #
     # @param msg     the message to write
-    # @param prefix  (optional) prefix for each line printed
     # @return None
     @staticmethod
-    def dbg(msg, prefix=None):
-        Logger._write_line('DBG', msg, prefix)
+    def dbg(msg):
+        Logger._write_line('DBG', msg)
 
     # -------------------
     ## write a raw line (no tag) with the given message
@@ -146,21 +135,19 @@ class Logger:
     # -------------------
     ## write the given line to stdout
     #
-    # @param tag     the prefix tag
-    # @param msg     the message to write
-    # @param prefix  (optional) prefix for line
+    # @param tag           the prefix tag
+    # @param msg           the message to write
+    # @param always_print  print the message even if verbose is False
     # @return None
     @staticmethod
-    def _write_line(tag, msg, prefix=None):
-        if not Logger.verbose:
+    def _write_line(tag, msg, always_print=False):
+        if not Logger.verbose and not always_print:
             return
 
         # TODO add ability to optionally save to file
 
         if tag is None:
             line = msg
-        elif prefix:
-            line = f'{prefix} {tag: <4} {msg}'
         else:
             line = f'{tag: <4} {msg}'
 
@@ -168,4 +155,4 @@ class Logger:
             Logger.ut_lines.append(line)
         else:
             print(line)  # print okay
-        sys.stdout.flush()
+            sys.stdout.flush()

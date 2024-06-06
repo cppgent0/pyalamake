@@ -3,6 +3,10 @@
 #### hi:
 
 * do_ver: add more
+    * add target_gtest
+    * add arduino_shared
+    * add target_arduino_core
+    * add target_arduino
 * convert to a Pypi module; publish
 * arduino: add ability to name & compile an arduino library
 

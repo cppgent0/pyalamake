@@ -76,8 +76,8 @@ class AlaMake:
         return impl
 
     # --------------------
-    def makefile(self):
-        with open('Makefile', 'w', encoding='utf-8') as self._fp:
+    def makefile(self, path='Makefile'):
+        with open(path, 'w', encoding='utf-8') as self._fp:
             svc.log.highlight('generating targets...')
             self._gather_targets()
             svc.log.highlight('generating makefile...')
@@ -134,7 +134,7 @@ class AlaMake:
         fslash = '/'
         openb = '{'
         closeb = '}'
-        self._writeln('## this help screen')
+        self._writeln('## this help info')
         self._writeln('help:')
         self._writeln(f'\t@printf "Available targets:{bslash}n"')
         self._writeln(f'\t@awk \'{fslash}^[a-zA-Z{bslash}-{bslash}0-9%:{bslash}{bslash}]+/ {openb} {bslash}')

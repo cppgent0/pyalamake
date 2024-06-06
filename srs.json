@@ -1,6 +1,6 @@
 {
     //
-    // === 001 - 049 common compile targets
+    // === 001 - 049: common compile targets
     "SRS-001": {
         "tester": "auto",
         "group": "common",
@@ -17,10 +17,61 @@
         "desc": "The module shall provide an add_include_directories() to add one or more include directories"
     },
     //
-    // === Next 50 - cpp module
+    // === 50 - 99: cpp module
     "SRS-050": {
         "tester": "auto",
         "group": "cpp",
         "desc": "The module shall provide a cpp target"
+    },
+    //
+    // === 100 - 119: Target Base
+    "SRS-100": {
+        "tester": "auto",
+        "group": "target-base",
+        "desc": "The initial values in common settings is empty"
+    },
+    "SRS-101": {
+        "tester": "auto",
+        "group": "target-base",
+        "desc": "The module shall generate dependency rules as needed"
+    },
+    "SRS-102": {
+        "tester": "auto",
+        "group": "target-base",
+        "desc": "The module shall generate rules to clean generated files as needed"
+    },
+    "SRS-103": {
+        "tester": "auto",
+        "group": "target-base",
+        "desc": "The module shall check a single or an array of sources given and abort otherwise"
+    },
+    "SRS-104": {
+        "tester": "auto",
+        "group": "target-base",
+        "desc": "The module shall check a single or an array of include directories given and abort otherwise"
+    },
+    "SRS-105": {
+        "tester": "auto",
+        "group": "target-base",
+        "desc": "The module shall check for duplicate target names and abort"
+    },
+    //
+    // === 120 - 129: Logger
+    "SRS-120": {
+        "tester": "auto",
+        "group": "logger",
+        "desc": "The module shall provide a mechanism to log information to stdout"
+    },
+    "SRS-121": {
+        "tester": "auto",
+        "group": "logger",
+        "desc": "The module shall provide a mechanism to turn of log information except for errors and bug lines"
+    },
+    //
+    // === 130 - 149: gtest targets
+    "SRS-130": {
+        "tester": "auto",
+        "group": "gtest",
+        "desc": "The module shall provide a gtest target"
     }
 }

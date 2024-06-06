@@ -102,7 +102,7 @@ class TargetBase:
 
     # --------------------
     def gen_clean(self):
-        self._writeln(f'## {self.target}-clean: clean files in this target')
+        self._writeln(f'## {self.target}: clean files in this target')
         self._writeln(f'{self.target}-clean:')
 
         patterns = {}

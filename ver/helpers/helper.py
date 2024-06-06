@@ -1,3 +1,6 @@
+import os
+import shutil
+
 from pyalamake.lib.pyalamake import alamake
 from tools.xplat_utils.os_specific import OsSpecific
 from tools.xplat_utils.utils_logger import UtilsLogger as logger
@@ -9,6 +12,7 @@ from ver.helpers.logger_mock import Logger
 # --------------------
 ## helper functions for verification tests
 class Helper:
+    makefile_path = 'out/Makefile'
 
     # --------------------
     ## constructor
@@ -54,5 +58,20 @@ class Helper:
     # @return None
     def run_make(self, args):
         crun = CmdRunner()
-        cmd = f'make {args}'
+        cmd = f'make -f {self.makefile_path} {args}'
         return crun.run_cmd(cmd)
+
+    # --------------------
+    ## delete build directory (default: debug)
+    #
+    # @return None
+    def del_build_dir(self):
+        shutil.rmtree('debug', ignore_errors=True)
+
+    # --------------------
+    ## delete makefile
+    #
+    # @return None
+    def del_makefile(self):
+        if os.path.isfile(self.makefile_path):
+            os.remove(self.makefile_path)
