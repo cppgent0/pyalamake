@@ -51,6 +51,7 @@ class TestTp005ArduinoShared(unittest.TestCase):
         sh1.set_avrdude_port('/dev/ttyUT')
         pth.ver.verify_equal('/dev/ttyUT', sh1.avrdude_port)
 
+        pth.proto.step('create core')
         svc.mut.create('utcore', 'arduino-core', shared=sh1)
         svc.mut.ut_svc.log.ut_mode = True
         svc.mut.ut_svc.log.ut_lines = []
@@ -62,6 +63,7 @@ class TestTp005ArduinoShared(unittest.TestCase):
         pth.ver.verify_false(failed, reqids=['srs-154'])  # check() should not abort
         pth.ver.verify_equal(0, len(svc.mut.ut_svc.log.ut_lines))
 
+        pth.proto.step('print board list')
         svc.mut.ut_svc.log.ut_mode = True
         svc.mut.ut_svc.log.ut_lines = []
         sh4 = svc.mut.create_arduino_shared()
@@ -73,6 +75,7 @@ class TestTp005ArduinoShared(unittest.TestCase):
         # pth.ver.verify_equal('        yun                 : Arduino Yún', svc.mut.ut_svc.log.ut_lines[1])
         # pth.ver.verify_equal('        uno                 : Arduino Uno', svc.mut.ut_svc.log.ut_lines[2])
 
+        pth.proto.step('ensure check() fails when missing core')
         sh2 = svc.mut.create_arduino_shared()
         sh2.set_boardid('uno')
         sh2.set_avrdude_port('/dev/ttyUT2')
@@ -88,6 +91,7 @@ class TestTp005ArduinoShared(unittest.TestCase):
         pth.ver.verify_equal('ERR  arduino: corelib is not set', svc.mut.ut_svc.log.ut_lines[2])
         pth.ver.verify_equal('ERR  arduino: corelib_name is not set', svc.mut.ut_svc.log.ut_lines[3])
 
+        pth.proto.step('ensure invalid boardid() fails')
         svc.mut.ut_svc.log.ut_mode = True
         svc.mut.ut_svc.log.ut_lines = []
         sh3 = svc.mut.create_arduino_shared()

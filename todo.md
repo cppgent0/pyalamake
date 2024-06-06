@@ -3,9 +3,9 @@
 #### hi:
 
 * do_ver: add more
-    * add target_arduino_core
     * add arduino_shared
     * add target_arduino
+    * run makefile and check files created and cleaned in debug/*
 * convert to a Pypi module; publish
 
 * check existence of all dirs/files named

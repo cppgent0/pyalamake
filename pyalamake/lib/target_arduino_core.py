@@ -65,15 +65,15 @@ class TargetArduinoCore(TargetBase):
 
     # --------------------
     def _gen_core_compile(self):
-        rule = f'{self.target}-compile'
+        rule = f'{self.target}-build'
         self.add_rule(rule)
 
         cpp_files = self._gen_core_cpp_compile()
         c_files = self._gen_core_c_compile()
 
         # add clean rules; the clean function automatically adds the build_dir
-        self.add_clean(f'{self._shared.core_tgt}/*.o')
-        self.add_clean(f'{self._shared.core_tgt}/*.d')
+        self.add_clean(f'{self._shared.core_tgt}-dir/*.o')
+        self.add_clean(f'{self._shared.core_tgt}-dir/*.d')
 
         src_deps = ''
         for (src, _) in cpp_files + c_files:

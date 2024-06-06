@@ -115,5 +115,17 @@
         "tester": "auto",
         "group": "arduino_shared",
         "desc": "Specifying an invalid boardid shall abort"
+    },
+    //
+    // === 160 - 169: arduino core target
+    "SRS-160": {
+        "tester": "auto",
+        "group": "arduino_core",
+        "desc": "The module shall provide an Arduino core target"
+    },
+    "SRS-161": {
+        "tester": "auto",
+        "group": "arduino_core",
+        "desc": "The arduino_shared component with a boardid and port value shall not abort when core is created and check() is called"
     }
 }
