@@ -2,9 +2,9 @@
 from pyalamake.lib.pyalamake import alamake
 
 sh1 = alamake.create_arduino_shared()
-sh1.set_boardid('nano-atmega328old')
+# sh1.set_boardid('nano-atmega328old')
 # sh1.set_boardid('uno')
-# sh1.set_boardid('megaadk')
+sh1.set_boardid('megaadk')
 if sh1.boardid in ['uno', 'megaadk']:
     sh1.set_avrdude_port('/dev/ttyACM0')
 else:
@@ -54,5 +54,5 @@ ut.add_sources([
 
 ut.add_coverage(['src2'])
 
-# === generate makefiles for all targets
+# === generate makefile for all targets
 alamake.makefile()

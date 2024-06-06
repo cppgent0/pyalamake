@@ -21,7 +21,7 @@ TEST(setup, bounce1)
     // initially set the pin to low
     int i = 0;
     EXPECT_EQ(0, mock_values.digital_write[i++]);
-    EXPECT_EQ(i,mock_values.digital_posn);
+    EXPECT_EQ(i, mock_values.digital_posn);
 
     // should bounce pin to high then back to low, twice
     loop();
@@ -30,7 +30,7 @@ TEST(setup, bounce1)
     EXPECT_EQ(0, mock_values.digital_write[i++]);
     EXPECT_EQ(1, mock_values.digital_write[i++]);
     EXPECT_EQ(0, mock_values.digital_write[i++]);
-    EXPECT_EQ(i,mock_values.digital_posn);
+    EXPECT_EQ(i, mock_values.digital_posn);
 }
 
 // ---------------------

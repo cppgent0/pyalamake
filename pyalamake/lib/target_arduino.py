@@ -20,6 +20,7 @@ class TargetArduino(TargetBase):
         self._shared = shared
 
         # these need to be set below
+        self.tgt_build_dir = None
         self._elffile = None
         self._eepfile = None
         self._hexfile = None
@@ -45,14 +46,16 @@ class TargetArduino(TargetBase):
 
     # --------------------
     def gen_target(self):
+        self.tgt_build_dir = f'{svc.gbl.build_dir}/{self.target}-dir'
+
         svc.log.highlight(f'gen target {self.target}, type:{self.target_type}')
         svc.log.line(f'   boardid  : {self._shared.boardid}')
         svc.log.line(f'   port     : {self._shared.avrdude_port}')
         svc.log.line(f'   baud_rate: {self._shared.avrdude_baudrate}')
         svc.log.line(f'   mcu      : {self._shared.mcu}')
+        svc.log.line(f'   tgt dir  : {self.tgt_build_dir}')
         svc.log.line(f'   corelib  : {self._shared.corelib}')
         svc.log.line(f'   coredir  : {self._shared.coredir}')
-
 
         self._elffile = f'{svc.gbl.build_dir}/{self.target}.elf'
         self.add_clean(f'{self.target}.elf')
@@ -93,7 +96,7 @@ class TargetArduino(TargetBase):
         self._app_deps = ''
         build_deps = ''
         for file in self.sources:
-            obj = f'{svc.gbl.build_dir}/{file}.o'
+            obj = f'{self.tgt_build_dir}/{file}.o'
             dst_dir = os.path.dirname(obj)
             if not os.path.isdir(dst_dir):
                 os.makedirs(dst_dir, exist_ok=True)

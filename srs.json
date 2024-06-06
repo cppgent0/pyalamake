@@ -16,7 +16,6 @@
         "group": "common",
         "desc": "The module shall provide an add_include_directories() to add one or more include directories"
     },
-
     //
     // === Next 50 - cpp module
     "SRS-050": {

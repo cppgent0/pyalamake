@@ -31,7 +31,7 @@ class ArduinoShared:
     # core related
     core_tgt = None  # name of core target
     corelib = None  # path to core lib
-    corelib_name = None # name of the lib
+    corelib_name = None  # name of the lib
     coredir = None  # the build dir
     core_includes = [
         f'{arduino_dir}/hardware/arduino/avr/cores/arduino',

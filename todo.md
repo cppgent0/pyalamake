@@ -2,22 +2,11 @@
 
 #### hi:
 
-* arduino: check with MEGA board
-  * add: ability to add_dependency([targets])
-  * add: add_link_libraries
-
+* do_ver: add more
 * convert to a Pypi module; publish
 * arduino: add ability to name & compile an arduino library
 
-* add cfg.gbl to hold global values for targets
-    * ability to override compiler (c++ vs g++)
-    * add release mode
-
 #### ver
-
-* set_executable: change the final executable's filename. Current: the target name.
-* set_compiler: sets compiler (e.g. 'g++') for the current target
-    * handle c++ and c in one target
 
 * set_sources: overrides current source list (including global ones)
 * [DONE] add_sources: append additional source files for this target
@@ -43,13 +32,26 @@
 
 #### med
 
+* cfg.gbl: ability to override compiler (c++ vs g++)
+* cfg.gbl: add release mode
+* add: ability to add_dependency([targets])
+* add: add_link_libraries
+
+* set_executable: change the final executable's filename. Current: the target name.
+* set_compiler: sets compiler (e.g. 'g++') for the current target
+    * handle c++ and c in one target
+
 * get .h in core and app dirs; make them dependencies; if possible use .d files? see arduinco-core
     * touch .h; should cause recompile
 * refactor common cpp_target, arduino_target, etc. to target_base
-* add equiv to find_package to find Arduino and gtest
 * gen: warns if any of calls are missing; unique per target type
 
 #### lo:
+
+* cross-platform:
+    * updates for macos
+    * updates for win/msys2
+    * add equiv. to find_package to find Arduino and gtest
 
 * call make from gen.py; pass args to gen.py to make
 * check if Makefile needs to be genned:
