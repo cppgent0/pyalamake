@@ -11,7 +11,7 @@ from .svc import svc
 class AlaMake:
     # --------------------
     def __init__(self):
-        svc.log = Logger()
+        svc.log = Logger  # not an instance, it is the class
         svc.gbl = Gbl()
 
         self._targets = []
@@ -33,6 +33,11 @@ class AlaMake:
     @property
     def gbl(self):
         return svc.gbl
+
+    # --------------------
+    @property
+    def ut_svc(self):
+        return svc
 
     # --------------------
     def create_arduino_shared(self):

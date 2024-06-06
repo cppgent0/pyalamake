@@ -87,9 +87,9 @@ class TestTp004GtestTarget(unittest.TestCase):
         # --- invalide coverage dirs
         with pytest.raises(SystemExit) as excp:
             tgt.add_coverage(1)  # invalid
-        pth.ver.verify_equal(excp.type, SystemExit, reqids=['srs-131'])  # sys.exit abort
+        pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-131'])  # sys.exit abort
 
         tgt = svc.mut.create('gtest2', 'gtest')  # use a unique target name
         with pytest.raises(SystemExit) as excp:
             tgt.add_coverage([1, 'src4'])  # invalid
-        pth.ver.verify_equal(excp.type, SystemExit, reqids=['srs-131'])  # sys.exit abort
+        pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-131'])  # sys.exit abort

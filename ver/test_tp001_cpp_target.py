@@ -2,9 +2,9 @@ import unittest
 
 from medver_pytest import pth
 
+from pyalamake.lib.svc import svc as pamsvc
 from ver.helpers import svc
 from ver.helpers.helper import Helper
-from pyalamake.lib.svc import svc as pamsvc
 
 
 # -------------------
@@ -38,7 +38,7 @@ class TestTp001CppTarget(unittest.TestCase):
         pth.proto.add_precondition('do_install has been run')
 
         pth.proto.step('check current version')
-        pth.ver.verify_equal('0.0.1', svc.mut.version)
+        pth.ver.verify_equal('0.0.1', svc.mut.version, reqids=['srs-004'])
 
         # clean up from previous run
         svc.helper.del_build_dir()
@@ -93,8 +93,12 @@ class TestTp001CppTarget(unittest.TestCase):
         pth.ver.verify_equal('  \x1b[32;01mclean                              \x1b[0m clean files', svc.log.lines[2])
         pth.ver.verify_equal('  \x1b[32;01mcpp_name                           \x1b[0m build cpp_name', svc.log.lines[3])
         pth.ver.verify_equal('  \x1b[32;01mcpp_name-build                     \x1b[0m cpp_name: build source files', svc.log.lines[4])
-        pth.ver.verify_equal('  \x1b[32;01mcpp_name-clean                     \x1b[0m cpp_name: clean files in this target', svc.log.lines[5])
-        pth.ver.verify_equal('  \x1b[32;01mcpp_name-init                      \x1b[0m cpp_name: initialize for debug build', svc.log.lines[6])
+        pth.ver.verify_equal('  \x1b[32;01mcpp_name-clean                     \x1b[0m cpp_name: clean files in this target',
+                             svc.log.lines[5])
+        pth.ver.verify_equal('  \x1b[32;01mcpp_name-init                      \x1b[0m cpp_name: initialize for debug build',
+                             svc.log.lines[6])
         pth.ver.verify_equal('  \x1b[32;01mcpp_name-link                      \x1b[0m cpp_name: link', svc.log.lines[7])
-        pth.ver.verify_equal('  \x1b[32;01mcpp_name-run                       \x1b[0m cpp_name: run executable, use s="args_here" to pass in args', svc.log.lines[8])
+        pth.ver.verify_equal(
+            '  \x1b[32;01mcpp_name-run                       \x1b[0m cpp_name: run executable, use s="args_here" to pass in args',
+            svc.log.lines[8])
         pth.ver.verify_equal('  \x1b[32;01mhelp                               \x1b[0m this help info', svc.log.lines[9])

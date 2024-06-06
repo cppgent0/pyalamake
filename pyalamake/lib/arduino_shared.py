@@ -43,11 +43,8 @@ class ArduinoShared:
         self.avrdude_port = val
 
     # --------------------
-    def set_avrdude_baudrate(self, val):
-        self.avrdude_baudrate = val
-
-    # --------------------
     def print_board_list(self):
+        print(f'DBG svc.log.ut_mode:{svc.log.ut_mode}')
         boards = self._get_board_json()
         svc.log.line('Available boards:')
         for name, info in boards.items():

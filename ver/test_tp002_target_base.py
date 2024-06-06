@@ -74,13 +74,13 @@ class TestTp002TargetBase(unittest.TestCase):
         pth.ver.verify_equal(['src1', 'src2', 'src3'], tgt.sources, reqids=['srs-002'])  # has added source
         with pytest.raises(SystemExit) as excp:
             tgt.add_sources(1)  # should abort
-        pth.ver.verify_equal(excp.type, SystemExit, reqids=['srs-103'])  # sys.exit abort
+        pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-103'])  # sys.exit abort
         # TODO set_sources()
 
         # --- duplicate target
         with pytest.raises(SystemExit) as excp:
             tgt = svc.mut.create('cpp2', 'cpp')
-        pth.ver.verify_equal(excp.type, SystemExit, reqids=['srs-105'])  # sys.exit abort
+        pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-105'])  # sys.exit abort
 
         # --- include dirs
         tgt = svc.mut.create('cpp2a', 'cpp')  # use a unique target name
@@ -90,10 +90,10 @@ class TestTp002TargetBase(unittest.TestCase):
         pth.ver.verify_equal(['inc1', 'inc2', 'inc3'], tgt.include_directories, reqids=['srs-003'])  # has added include dirs
         with pytest.raises(SystemExit) as excp:
             tgt.add_include_directories(1)  # should abort
-        pth.ver.verify_equal(excp.type, SystemExit, reqids=['srs-104'])  # sys.exit abort
+        pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-104'])  # sys.exit abort
 
         tgt = svc.mut.create('cpp2b', 'cpp')  # use a unique target name
         with pytest.raises(SystemExit) as excp:
             tgt.add_include_directories(['inc4', 1])  # add a list with a bad value
-        pth.ver.verify_equal(excp.type, SystemExit, reqids=['srs-104'])  # sys.exit abort
+        pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-104'])  # sys.exit abort
         # TODO set_include_directories()

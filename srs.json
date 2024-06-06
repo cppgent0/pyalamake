@@ -16,6 +16,11 @@
         "group": "common",
         "desc": "The module shall provide an add_include_directories() to add one or more include directories"
     },
+    "SRS-004": {
+        "tester": "auto",
+        "group": "common",
+        "desc": "The module shall provide a method to get the pyalamake version"
+    },
     //
     // === 50 - 99: cpp module
     "SRS-050": {
@@ -78,5 +83,37 @@
         "tester": "auto",
         "group": "gtest",
         "desc": "The gtest target shall check a single or an array of include directories given and abort otherwise"
+    },
+    //
+    // === 150 - 159: arduino shared component
+    "SRS-150": {
+        "tester": "auto",
+        "group": "arduino_shared",
+        "desc": "The module shall provide an arduino_shared component"
+    },
+    "SRS-151": {
+        "tester": "auto",
+        "group": "arduino_shared",
+        "desc": "The initial values of arduino_shared component shall be None for all board, core and derived values"
+    },
+    "SRS-152": {
+        "tester": "auto",
+        "group": "arduino_shared",
+        "desc": "The initial values of arduino_shared component shall be set for platform specific directories"
+    },
+    "SRS-153": {
+        "tester": "auto",
+        "group": "arduino_shared",
+        "desc": "Setting the boardid() shall set all board related values and derived values"
+    },
+    "SRS-154": {
+        "tester": "auto",
+        "group": "arduino_shared",
+        "desc": "Creating an Arduino Core shall set all cored related values"
+    },
+    "SRS-155": {
+        "tester": "auto",
+        "group": "arduino_shared",
+        "desc": "Specifying an invalid boardid shall abort"
     }
 }

@@ -3,10 +3,15 @@
 #### hi:
 
 * do_ver: add more
-    * add arduino_shared
     * add target_arduino_core
+    * add arduino_shared
     * add target_arduino
 * convert to a Pypi module; publish
+
+* check existence of all dirs/files named
+    * include dirs
+    * source files
+    * source dirs
 * arduino: add ability to name & compile an arduino library
 
 #### ver
