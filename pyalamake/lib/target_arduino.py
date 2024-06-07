@@ -17,6 +17,9 @@ class TargetArduino(TargetBase):
     def __init__(self, target_name, shared):
         super().__init__(target_name)
 
+        if shared is None:
+            svc.abort('Arduino Targets must have a shared Arduino component passed in')
+
         self._shared = shared
 
         # these need to be set below

@@ -127,5 +127,29 @@
         "tester": "auto",
         "group": "arduino_core",
         "desc": "The arduino_shared component with a boardid and port value shall not abort when core is created and check() is called"
+    },
+    //
+    // === 170 - 179: arduino target
+    "SRS-170": {
+        "tester": "auto",
+        "group": "arduino",
+        "desc": "The module shall provide an Arduino target"
+    },
+    "SRS-171": {
+        "tester": "auto",
+        "group": "arduino",
+        "desc": "The module shall abort without an Arduino shared component"
+    },
+    //
+    // === 180 - 189: pyalamake, gbl, etc.
+    "SRS-180": {
+        "tester": "auto",
+        "group": "pyalamake",
+        "desc": "The module shall provide a method to name the build directory"
+    },
+    "SRS-181": {
+        "tester": "auto",
+        "group": "pyalamake",
+        "desc": "If given an invalid target type, the module shall abort"
     }
 }

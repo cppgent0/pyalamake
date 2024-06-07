@@ -2,13 +2,9 @@
 
 #### hi:
 
-* do_ver: add more
-    * add arduino_shared
-    * add target_arduino
-    * run makefile and check files created and cleaned in debug/*
 * convert to a Pypi module; publish
 
-* check existence of all dirs/files named
+* in check()?: check existence of all dirs/files named; use WARN
     * include dirs
     * source files
     * source dirs
@@ -37,6 +33,7 @@
 * link_libraries: returns current link libraries
 
 * do_ver: add test? "make --just-print all"
+* do_ver: run makefile and check files created and cleaned in debug/*
 
 #### med
 

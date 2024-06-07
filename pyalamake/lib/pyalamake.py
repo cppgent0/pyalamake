@@ -55,7 +55,7 @@ class AlaMake:
         for tgt in self._targets:
             if target_name == tgt.target:
                 svc.abort(f'target name is already in use: {target_name}')
-                return None
+                return None  # pragma: no cover
 
         if target_type == 'cpp':
             from .target_cpp import TargetCpp
@@ -76,7 +76,7 @@ class AlaMake:
         else:
             svc.log.err(f'unknown target type: {target_type}')
             svc.abort(f'valid target types: {" ".join(valid_types)} ')
-            return None
+            return None  # pragma: no cover
 
         return impl
 

@@ -44,7 +44,6 @@ class ArduinoShared:
 
     # --------------------
     def print_board_list(self):
-        print(f'DBG svc.log.ut_mode:{svc.log.ut_mode}')
         boards = self._get_board_json()
         svc.log.line('Available boards:')
         for name, info in boards.items():
