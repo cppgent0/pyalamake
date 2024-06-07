@@ -26,6 +26,8 @@ class TargetGtest(TargetBase):
         self._update_inc_dirs()
 
         self._ld_flags = '/usr/lib/x86_64-linux-gnu/libgtest.a -lpthread -lgcov'
+        # libgtest.a
+        # libgtest_main.a
 
         self._cov_dirs = []
 

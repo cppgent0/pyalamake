@@ -1,5 +1,4 @@
-#! /usr/bin/python3
-from pyalamake.lib.pyalamake import alamake
+from pyalamake import alamake
 
 sh1 = alamake.create_arduino_shared()
 sh1.set_boardid('nano-atmega328old')

@@ -2,10 +2,10 @@
 
 #### hi:
 
-* convert to a Pypi module; publish
-
+* all: add_libary (e.g. for ut gtest_main)
+* all: add gtest coverage reset
+* fix: return code from gen.py is non-zero on an error
 * fix logger to use class instance, not class methods
-
 
 * in check()?: check existence of all dirs/files named; use WARN
     * include dirs

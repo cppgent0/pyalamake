@@ -169,7 +169,3 @@ class AlaMake:
     # --------------------
     def _writeln(self, line):
         self._fp.write(line + '\n')
-
-
-# create singleton
-alamake = AlaMake()
