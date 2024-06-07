@@ -4,6 +4,9 @@
 
 * convert to a Pypi module; publish
 
+* fix logger to use class instance, not class methods
+
+
 * in check()?: check existence of all dirs/files named; use WARN
     * include dirs
     * source files

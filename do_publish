@@ -21,8 +21,6 @@ function do_setup() {
 # ---- Main
 tag="do_publish"
 
-cmn_unimplemented
-
 cmn_main_setup
 cmn_run_setup
 cmn_clean_publish

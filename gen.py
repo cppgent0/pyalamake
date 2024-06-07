@@ -2,9 +2,9 @@
 from pyalamake.lib.pyalamake import alamake
 
 sh1 = alamake.create_arduino_shared()
-# sh1.set_boardid('nano-atmega328old')
+sh1.set_boardid('nano-atmega328old')
 # sh1.set_boardid('uno')
-sh1.set_boardid('megaadk')
+# sh1.set_boardid('megaadk')
 if sh1.boardid in ['uno', 'megaadk']:
     sh1.set_avrdude_port('/dev/ttyACM0')
 else:
@@ -14,8 +14,7 @@ else:
 # === arduino core
 core = alamake.create('core', 'arduino-core', shared=sh1)
 # no additional directories, libs, etc. needed
-
-sh1.check()
+core.check()
 
 # === arduino blink
 blink = alamake.create('blink', 'arduino', shared=sh1)

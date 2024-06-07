@@ -1,9 +1,8 @@
 import unittest
-import pytest
 
+import pytest
 from medver_pytest import pth
 
-from pyalamake.lib.svc import svc as pamsvc
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
@@ -51,8 +50,6 @@ class TestTp008Pyalamake(unittest.TestCase):
         with pytest.raises(SystemExit) as excp:
             svc.mut.create('bad', 'unknown')
         pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-181'])  # sys.exit abort
-
-
 
         # tgt = svc.mut.create('cpp_name', 'cpp')
         # pth.ver.verify_equal('cpp_name', tgt.target)

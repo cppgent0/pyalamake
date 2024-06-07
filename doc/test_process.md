@@ -1,4 +1,4 @@
-# How to test alamake
+# How to test pyalamake
 
 See [Version Info](doc/version_info.md) for OS and Python information
 
