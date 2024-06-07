@@ -4,21 +4,21 @@ website: <https://arrizza.com/python-alamake>
 
 This Python module generates a multi-target Makefile for cross-platform projects all of which is compatible with JetBrain's Clion IDE.
 
-For example, see gen.py for an example Python script that generates:
+For example, see gen.py for a Python script (gen.py) that generates:
 
 * two Arduino projects and an Arduino core for them
-* a GTest project to run UTs against the Arduino Projects
+* a GTest project to run UTs against an Arduino Project
 * a C/++ project
 
-into one Makefile.
+all into one Makefile, and all recognized by CLion.
 
 See also gen_3cores.py that shows how to build 3 Arduino on 3 different boards in the same project and same Makefile.
 
 ## Why not CMake?
 
-I use JetBrain's CLion it can handle only a CMake or Makefile based project.
+I use JetBrain's CLion. Ut can handle only a CMake or Makefile based project.
 
-And I like to use GTest to UT my Arduino projects (if possible). But CMake can't handle a project that uses
+Also, I like to use GTest to UT my Arduino projects (if possible). But CMake can't handle a project that uses
 two compilers i.e. avr-gcc for Arduino and gcc for GTest. It tried some different CMake techniques
 to allow that but they either didn't work or CLion still didn't recognize the components being used.
 
@@ -26,8 +26,8 @@ The only option then was to use Python to generate a Makefile that CLion was com
 
 ## Why not ninja instead of make?
 
-Because CLion can't do use that. CMake in CLion can be configured to use
-Ninja, but the IDE uses CMake to configure itself for the project. Therefore Makefile.
+Because CLion can't use that to self-configure. CMake in CLion can be configured to use
+Ninja, but the IDE uses CMake to configure itself for the project. Therefore, Makefile.
 
 ## Why?
 
@@ -37,11 +37,10 @@ microcontrollers e.g. STM32, ESP32, etc. that communicate with Arduino's or them
 
 CLion can't handle that.
 
-But (finger crossed) I should be able to extend pyalamake to build STM32 and ESP32 targets relatively easily.
+But (finger crossed) I should be able to extend pyalamake to build STM32 and ESP32 targets relatively easily, still allow
+GTests for those microcontrollers, etc.
 
 ## How to use
-
-* run
 
 ```bash
 ./gen.py    # to generate/update the Makefile
