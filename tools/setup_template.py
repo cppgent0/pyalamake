@@ -8,17 +8,11 @@ print('     setup: module :  $$mod_dir_name$$')
 
 # @formatter:off
 setup(
-    description='Base Class for $$module-name$$',
-    # TODO update as needed
-    keywords=['gui', 'test', 'verification'],
+    description='generate Makefile using python description',
+    keywords=['makefile', 'generation', 'python'],
     install_requires=[
-        'medver-pytest',
-        'pytest',
-        # TODO update as needed
-        # 'socket-oneline',
     ],
     classifiers=[
-        # TODO update as needed
         # Choose either "3 - Alpha", "4 - Beta" or "5 - Production/Stable"
         'Development Status :: 2 - Pre-Alpha',
         'Environment :: Console',
