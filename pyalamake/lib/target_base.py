@@ -15,7 +15,9 @@ class TargetBase:
         self._inc_dirs = ''
 
         # === link libaries
-        self._libs = []
+        self._link_libs = []  # holds shortened library names
+        self._link_files = []  # holds full path and library name
+        self._libs = ''
 
         # === clean rules for this target
         self._clean = {}
@@ -83,11 +85,11 @@ class TargetBase:
             # convert to a list
             inc_list = [inc_list]
         else:
-            svc.abort('add_include(): accepts only str or list of str')
+            svc.abort('add_include_directories(): accepts only str or list of str')
 
         for inc_dir in inc_list:
             if not isinstance(inc_dir, str):
-                svc.abort(f'add_include(): accepts only str or list of str, {inc_dir} is {type(inc_dir)}')
+                svc.abort(f'add_include_directories(): accepts only str or list of str, {inc_dir} is {type(inc_dir)}')
             self._includes.append(inc_dir)
 
         self._update_inc_dirs()
@@ -96,7 +98,57 @@ class TargetBase:
     def _update_inc_dirs(self):
         self._inc_dirs = ''
         for incdir in self._includes:
-            self._inc_dirs += f' "-I{incdir}" '
+            self._inc_dirs += f'"-I{incdir}" '
+
+    # === link libraries
+
+    # --------------------
+    @property
+    def link_libraries(self):
+        return self._link_libs
+
+    # --------------------
+    def add_link_libraries(self, lib_list):
+        if isinstance(lib_list, list):
+            pass
+        elif isinstance(lib_list, str):
+            # convert to a list
+            lib_list = [lib_list]
+        else:
+            svc.abort('add_link_libraries(): accepts only str or list of str')
+
+        for lib in lib_list:
+            if not isinstance(lib, str):
+                svc.abort(f'add_link_libraries(): accepts only str or list of str, {lib} is {type(lib)}')
+            self._link_libs.append(lib)
+
+        self._update_link_libs()
+
+    # --------------------
+    def add_link_files(self, file_list):
+        if isinstance(file_list, list):
+            pass
+        elif isinstance(file_list, str):
+            # convert to a list
+            file_list = [file_list]
+        else:
+            svc.abort('add_link_files(): accepts only str or list of str')
+
+        for path in file_list:
+            if not isinstance(path, str):
+                svc.abort(f'add_link_files(): accepts only str or list of str, {path} is {type(path)}')
+            self._link_files.append(path)
+
+        self._update_link_libs()
+
+    # --------------------
+    def _update_link_libs(self):
+        self._libs = ''
+        for lib in self._link_libs:
+            self._libs += f'-l{lib} '
+
+        for file in self._link_files:
+            self._libs += f'"{file}" '
 
     # === gen functions
 

@@ -1,0 +1,12 @@
+#! /bin/bash
+pyexe="unset"
+source tools/xplat_utils/set_common.sh
+
+tag="do_3core"
+cmn_activate_env
+
+$pyexe gen_3cores.py
+cmn_check_rc_nolog "${tag}"
+
+cmn_log_overall "$tag"
+exit "${OVERALLRC}"

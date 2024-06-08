@@ -1,4 +1,4 @@
-website: <https://arrizza.com/python-alamake>
+website: <https://arrizza.com/pyalamake>
 
 ## Summary
 

@@ -109,9 +109,9 @@ blink-init:
 	mkdir -p debug
 
 debug/blink-dir/src/blink.cpp.o: src/blink.cpp
-	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src/blink.cpp -o debug/blink-dir/src/blink.cpp.o
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11 "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src/blink.cpp -o debug/blink-dir/src/blink.cpp.o
 debug/blink-dir/src/common.cpp.o: src/common.cpp
-	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src/common.cpp -o debug/blink-dir/src/common.cpp.o
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11 "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src/common.cpp -o debug/blink-dir/src/common.cpp.o
 
 ## blink: build sketch
 blink-build: src/blink.cpp src/common.cpp 
@@ -147,7 +147,7 @@ blink2-init:
 	mkdir -p debug
 
 debug/blink2-dir/src2/blink.cpp.o: src2/blink.cpp
-	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-Isrc2"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src2/blink.cpp -o debug/blink2-dir/src2/blink.cpp.o
+	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11 "-Isrc2"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src2/blink.cpp -o debug/blink2-dir/src2/blink.cpp.o
 
 ## blink2: build sketch
 blink2-build: src2/blink.cpp 
@@ -183,7 +183,7 @@ hello-init:
 	mkdir -p debug
 
 debug/hello-dir/src/hello.cpp.o: src/hello.cpp
-	c++ -c -std=c++20  "-Isrc"  src/hello.cpp -o debug/hello-dir/src/hello.cpp.o
+	c++ -c -std=c++20 "-Isrc"  src/hello.cpp -o debug/hello-dir/src/hello.cpp.o
 
 ## hello: build source files
 hello-build: debug/hello-dir/src/hello.cpp.o 
@@ -211,22 +211,22 @@ ut-init:
 	mkdir -p debug
 
 debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o: ut/mock_arduino/mock_arduino.cpp
-	g++ -c -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20  "-Isrc2"  "-Iut/mock_arduino"  ut/mock_arduino/mock_arduino.cpp -o debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o
+	g++ -c -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 "-Isrc2" "-Iut/mock_arduino"  ut/mock_arduino/mock_arduino.cpp -o debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o
 debug/ut-dir/ut/ut_test1.cpp.o: ut/ut_test1.cpp
-	g++ -c -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20  "-Isrc2"  "-Iut/mock_arduino"  ut/ut_test1.cpp -o debug/ut-dir/ut/ut_test1.cpp.o
+	g++ -c -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 "-Isrc2" "-Iut/mock_arduino"  ut/ut_test1.cpp -o debug/ut-dir/ut/ut_test1.cpp.o
 
 ## ut: build source files
 ut-build: debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
 
 debug/ut: debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
-	g++ debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o  /usr/lib/x86_64-linux-gnu/libgtest.a -lpthread -lgcov -o debug/ut
+	g++ debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o   -lgtest -lpthread -lgcov -lgtest_main  -o debug/ut
 
 ## ut: link
 ut-link: debug/ut ut-build
 
 ## ut: show coverage
 ut-cov: 
-	gcovr --html-details -r debug/ut-dir --sort=uncovered-percent --print-summary -o debug/ut.html --filter src2 
+	gcovr --html-details -r debug/ut-dir --no-color --sort=uncovered-percent --print-summary -o debug/ut.html --filter src2 
 
 ## ut: run executable, use s="args_here" to pass in args
 ut-run: ut-link

@@ -8,26 +8,38 @@ source tools/xplat_utils/set_common.sh
 function run_ut() {
   cmn_log_start 'run unit tests'
 
-  ptargs="${COV_OPTS} ut-py/"
-  if [ $# -eq 0 ]; then
-    # shellcheck disable=SC2086
-    pytest $ptargs | cmn_tee
-    cmn_check_rc "${tag}"
-  else
-    # shellcheck disable=SC2086
-    echo "$@" | xargs -t -I arg pytest $ptargs arg | cmn_tee
-    # need the rc from the pytest (2nd) pipe
-    cmn_check_rc "${tag}" 1
+  # TODO delete
+  #ptargs="${COV_OPTS} ut-py/"
+  #if [ $# -eq 0 ]; then
+  #  # shellcheck disable=SC2086
+  #  pytest $ptargs | cmn_tee
+  #  cmn_check_rc "${tag}"
+  #else
+  #  # shellcheck disable=SC2086
+  #  echo "$@" | xargs -t -I arg pytest $ptargs arg | cmn_tee
+  #  # need the rc from the pytest (2nd) pipe
+  #  cmn_check_rc "${tag}" 1
+  #fi
+  #
+  #cmn_coverage_run
+  make ut
+  cmn_check_rc 'ut build'
+  if [ "$OVERALLRC" != 0 ]; then
+    return
   fi
 
-  cmn_coverage_run
+  make ut-run
+  cmn_check_rc 'ut run'
+  if [ "$OVERALLRC" != 0 ]; then
+    return
+  fi
+
+  make ut-cov
 }
 
 # --------------------
 # ---- Main
 tag="do_ut"
-
-cmn_unimplemented
 
 # run tests
 cmn_main_setup "$tag"

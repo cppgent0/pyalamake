@@ -50,6 +50,11 @@ ut.add_sources([
     'ut/ut_test1.cpp',
 ])
 
+# note: library automatically has gtest, pthread and gcovr
+# uncomment to test add_link_files()
+# ut.add_link_files('/usr/lib/x86_64-linux-gnu/libgtest_main.a')
+ut.add_link_libraries('gtest_main')
+
 ut.add_coverage(['src2'])
 
 # === generate makefile for all targets

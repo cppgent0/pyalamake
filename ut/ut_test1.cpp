@@ -33,9 +33,10 @@ TEST(setup, bounce1)
     EXPECT_EQ(i, mock_values.digital_posn);
 }
 
-// ---------------------
-int main(int argc, char** argv)
-{
-    testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}
+// uncomment if not using library gtest_main
+// // ---------------------
+// int main(int argc, char** argv)
+// {
+//     testing::InitGoogleTest(&argc, argv);
+//     return RUN_ALL_TESTS();
+// }

@@ -1,5 +1,5 @@
 #! /usr/bin/python3
-from pyalamake.lib.pyalamake import alamake
+from pyalamake import alamake
 
 # === arduino core1 - Nano
 sh1 = alamake.create_arduino_shared()

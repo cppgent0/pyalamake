@@ -15,6 +15,8 @@ EXCLUDE_PATTERNS += test_ut_*.py
 EXCLUDE_PATTERNS += ut_test_*.c
 EXCLUDE_PATTERNS += ut_test_*.h
 EXCLUDE += ./ver
+# exclude readme explictly so ./tools can be not excluded when needed
+EXCLUDE += tools/xplat_utils/README.md
 EXCLUDE += ./tools
 EXCLUDE += ./sample
 # add additional here via xplat.cfg

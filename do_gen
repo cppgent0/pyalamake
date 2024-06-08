@@ -2,7 +2,8 @@
 pyexe="unset"
 source tools/xplat_utils/set_common.sh
 
-tag="gen"
+tag="do_gen"
+cmn_main_setup "$tag"
 cmn_activate_env
 
 $pyexe gen.py

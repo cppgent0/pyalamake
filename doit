@@ -1,0 +1,57 @@
+#! /bin/bash
+
+pyexe="unset"
+source tools/xplat_utils/set_common.sh
+
+# --------------------
+# run it
+function run_it() {
+  # TODO delete
+  # $1 can be 'release', 'debug' or 'nobuild'
+  # if $1 is debug or nobuild, use the cmake-build-debug exe
+  #  build_dir=cmake-build-debug
+  #  if [ "$1" = 'release' ]; then
+  #    build_dir=cmake-build-release
+  #  fi
+  #
+  #  if [ "$1" != 'nobuild' ]; then
+  #    ./do_build "$@"
+  #    cmn_check_rc_nolog
+  #  fi
+  #
+  #  if [ "$OVERALLRC" != 0 ]; then
+  #    return
+  #  fi
+  #  cmn_log_start "uploading ${build_dir}/${cmn_mod_name}.hex"
+  #  cmn_do_upload "$@"
+  #  cmn_check_rc 'run_it'
+
+  make blink
+  cmn_check_rc 'build'
+  if [ "$OVERALLRC" != 0 ]; then
+    return
+  fi
+
+  make blink-upload
+  cmn_check_rc 'upload'
+  if [ "$OVERALLRC" != 0 ]; then
+    return
+  fi
+}
+
+# --------------------
+# ---- Main
+tag="doit"
+
+cmn_main_setup "$tag"
+cmn_run_setup
+cmn_clean_out ver
+# generate files but no stdout
+cmn_gen_files False
+
+run_it "$@"
+
+cmn_version_info
+
+cmn_log_overall "$tag"
+exit "${OVERALLRC}"

@@ -25,9 +25,10 @@ class TargetGtest(TargetBase):
         self._includes = []
         self._update_inc_dirs()
 
-        self._ld_flags = '/usr/lib/x86_64-linux-gnu/libgtest.a -lpthread -lgcov'
-        # libgtest.a
-        # libgtest_main.a
+        self._link_libs = ['gtest', 'pthread', 'gcov']
+        self._update_link_libs()
+
+        self._ld_flags = ''
 
         self._cov_dirs = []
 
@@ -121,7 +122,7 @@ class TargetGtest(TargetBase):
 
         exe = f'{svc.gbl.build_dir}/{self.target}'
         self._writeln(f'{exe}: {self._objs}')
-        self._writeln(f'\t{self._cxx} {self._objs} {self._ld_flags} -o {exe}')
+        self._writeln(f'\t{self._cxx} {self._objs} {self._ld_flags} {self._libs} -o {exe}')
         self._writeln('')
         self.add_clean(self.target)
 
@@ -138,6 +139,7 @@ class TargetGtest(TargetBase):
         report_page = f'{svc.gbl.build_dir}/{self.target}.html'
         cmd = ('gcovr --html-details '  # show individual source files
                f'-r {utdir} '  # default to debug for unit test coverage
+               '--no-color '  # no color for text output
                '--sort=uncovered-percent '  # sort source files based on percentage uncovered lines
                '--print-summary '  # print summary to stdout
                f'-o {report_page} ')  # location of report main page

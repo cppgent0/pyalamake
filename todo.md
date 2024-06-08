@@ -6,6 +6,7 @@
 * all: add gtest coverage reset
 * fix: return code from gen.py is non-zero on an error
 * fix logger to use class instance, not class methods
+* ver target_base: add_link_files(), add_link_libraries()
 
 * in check()?: check existence of all dirs/files named; use WARN
     * include dirs
@@ -15,25 +16,45 @@
 
 #### ver
 
+* Note cmake: target_sources()
 * set_sources: overrides current source list (including global ones)
 * [DONE] add_sources: append additional source files for this target
 * [DONE] sources: returns source file list
 
+* Note cmake: target_include_directories()
 * set_include_directories: overrides current include libraries (including global ones)
 * [DONE] add_include_directories: append additional include libraries for this target
 * [DONE] include_directories: returns current compile options
 
+* Note cmake: target_compile_options()
 * set_compile_options: overrides current compile options (including global ones)
 * add_compile_options: append additional compile options for this target
 * compile_options: returns current compile options
 
+* Note cmake: target_link_libraries(); these need "-l" prefix
+* set_link_libraries: overrides current link libraries (including any previously set)
+* [DONE] add_link_libraries: append additional link libraries for this target
+* link_libraries: returns current link libraries
+
+* note: these don't nead "-l" prefix
+* set_link_files: overrides current link libraries (including any previously set)
+* [DONE] add_link_files: append additional link libraries for this target; must have full name of libary or full path
+* link_files: returns current link libraries
+
+* Note cmake: target_link_directories()
+* set_link_directories: overrides current link directories (including any previously set)
+* add_link_directories: append additional link directories for this target
+* link_directories: returns current link directories
+
+* Note cmake: target_link_options()
 * set_link_options: overrides current link options (including global ones)
 * add_link_options: append additional link options for this target
 * link_options: returns current link options
 
-* set_link_libraries: overrides current link options (including any previously set)
-* add_link_libraries: append additional link libraries for this target
-* link_libraries: returns current link libraries
+* other cmake: these needed?
+    * target_precompile_headers()
+    * add_compile_definitions()
+    * target_compile_features()
 
 * do_ver: add test? "make --just-print all"
 * do_ver: run makefile and check files created and cleaned in debug/*

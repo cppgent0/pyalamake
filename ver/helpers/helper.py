@@ -1,7 +1,8 @@
 import os
 import shutil
 
-from pyalamake.lib.pyalamake import alamake
+# from pyalamake.lib.pyalamake import alamake
+from pyalamake import alamake
 from tools.xplat_utils.os_specific import OsSpecific
 from tools.xplat_utils.utils_logger import UtilsLogger as logger
 from ver.helpers import svc
