@@ -235,17 +235,17 @@ ut-run: ut-link
 
 ## ut: reset coverage info
 ut-cov-reset:
-	rm -f debug/ut-dir/ut/mock_arduino/*.gcno
 	rm -f debug/ut-dir/ut/mock_arduino/*.gcda
-	rm -f debug/ut-dir/ut/*.gcno
 	rm -f debug/ut-dir/ut/*.gcda
 
 ## ut: clean files in this target
 ut-clean: ut-cov-reset
 	rm -f debug/ut-dir/ut/mock_arduino/*.o
 	rm -f debug/ut-dir/ut/mock_arduino/*.d
+	rm -f debug/ut-dir/ut/mock_arduino/*.gcno
 	rm -f debug/ut-dir/ut/*.o
 	rm -f debug/ut-dir/ut/*.d
+	rm -f debug/ut-dir/ut/*.gcno
 	rm -f debug/ut
 	rm -f debug/ut.html
 	rm -f debug/ut.css

@@ -107,7 +107,7 @@ class TargetGtest(TargetBase):
             self.add_clean(f'{clean_path}/*.o')
             self.add_clean(f'{clean_path}/*.d')
             # coverage related cleans
-            self._add_clean_cov(f'{clean_path}/*.gcno')
+            self.add_clean(f'{clean_path}/*.gcno')
             self._add_clean_cov(f'{clean_path}/*.gcda')
 
             self._writeln(f'{obj}: {file}')

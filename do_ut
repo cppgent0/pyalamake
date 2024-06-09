@@ -22,7 +22,7 @@ function run_ut() {
     return
   fi
 
-  cmn_makefile_coverage_run 'ut'
+  cmn_makefile_coverage_run ut
 }
 
 # --------------------
