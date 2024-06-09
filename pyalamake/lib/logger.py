@@ -62,7 +62,7 @@ class Logger:
     # @return None
     @staticmethod
     def highlight(msg):
-        Logger._write_line('  ->', msg)
+        Logger._write_line('--->', msg)
 
     # -------------------
     ## write a "ok" line with the given message

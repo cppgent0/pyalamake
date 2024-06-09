@@ -21,6 +21,7 @@ class TargetBase:
 
         # === clean rules for this target
         self._clean = {}
+        self._clean_cov = {}
 
         self._rules = []
         self._lines = []
@@ -153,9 +154,24 @@ class TargetBase:
     # === gen functions
 
     # --------------------
+    def _gen_reset_coverage(self, reset_rule):
+        self._writeln(f'## {self.target}: reset coverage info')
+        self._writeln(f'{reset_rule}:')
+
+        for pattern in self._clean_cov:
+            self._writeln(f'\trm -f {svc.gbl.build_dir}/{pattern}')
+        self._writeln('')
+
+    # --------------------
     def gen_clean(self):
+        clean_cov_rule = ''
+        if self._clean_cov != {}:
+            reset_rule = f'{self.target}-cov-reset'
+            self._gen_reset_coverage(reset_rule)
+            clean_cov_rule = f' {reset_rule}'
+
         self._writeln(f'## {self.target}: clean files in this target')
-        self._writeln(f'{self.target}-clean:')
+        self._writeln(f'{self.target}-clean:{clean_cov_rule}')
 
         patterns = {}
         for pattern in self.clean:

@@ -2,10 +2,7 @@
 
 #### hi:
 
-* all: add_libary (e.g. for ut gtest_main)
-* all: add gtest coverage reset
-* fix: return code from gen.py is non-zero on an error
-* fix logger to use class instance, not class methods
+* all: add_link_libraries and add_link_files (e.g. see ut gtest_main)
 * ver target_base: add_link_files(), add_link_libraries()
 
 * in check()?: check existence of all dirs/files named; use WARN
@@ -61,6 +58,7 @@
 
 #### med
 
+* fix logger to use class instance, not class methods
 * cfg.gbl: ability to override compiler (c++ vs g++)
 * cfg.gbl: add release mode
 * add: ability to add_dependency([targets])

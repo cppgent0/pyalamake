@@ -93,7 +93,7 @@ class TestTp003Logger(unittest.TestCase):
         pth.ver.verify_equal(9, len(pyalog.ut_lines), reqids=['srs-120'])
         pth.ver.verify_equal('==== start', pyalog.ut_lines[0])
         pth.ver.verify_equal('     line', pyalog.ut_lines[1])
-        pth.ver.verify_equal('  -> highlight', pyalog.ut_lines[2])
+        pth.ver.verify_equal('---> highlight', pyalog.ut_lines[2])
         pth.ver.verify_equal('OK   ok', pyalog.ut_lines[3])
         pth.ver.verify_equal('ERR  err', pyalog.ut_lines[4])
         pth.ver.verify_equal('BUG  bug', pyalog.ut_lines[5])

@@ -85,6 +85,11 @@ class TargetGtest(TargetBase):
         self._writeln('')
 
     # --------------------
+    def _add_clean_cov(self, pattern):
+        if pattern not in self._clean_cov:
+            self._clean_cov[pattern] = 1
+
+    # --------------------
     def _gen_app(self):
         rule = f'{self.target}-build'
         self.add_rule(rule)
@@ -101,9 +106,9 @@ class TargetGtest(TargetBase):
             clean_path = dst_dir.replace(f'{svc.gbl.build_dir}/', '')
             self.add_clean(f'{clean_path}/*.o')
             self.add_clean(f'{clean_path}/*.d')
-            # for coverage
-            self.add_clean(f'{clean_path}/*.gcno')
-            self.add_clean(f'{clean_path}/*.gcda')
+            # coverage related cleans
+            self._add_clean_cov(f'{clean_path}/*.gcno')
+            self._add_clean_cov(f'{clean_path}/*.gcda')
 
             self._writeln(f'{obj}: {file}')
             self._writeln(f'\t{self._cxx} -c {self._cpp_flags} {self._inc_dirs} {file} -o {obj}')
@@ -154,6 +159,7 @@ class TargetGtest(TargetBase):
         self._writeln(f'## {self.target}: show coverage')
         self._writeln(f'{rule}: ')
         self._writeln(f'\t{cmd}')
+        self._writeln(f'\t@echo "see {report_page}" for HTML report')
         self._writeln('')
 
     # --------------------

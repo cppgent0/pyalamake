@@ -68,6 +68,7 @@ make core           # build the Arduino Core
 make ut-run         # run the GTEST unit tests
 make ut-cov         # show the source code coverage of the GTEST UTs
                     # open debug/ut.html in a browser for a gcov HTML report
+make ut-cov-reset   # reset the coverage data
 
 make hello-run            # run C++ hello world app
 make hello-run s="john"   # to pass a CLI args to hello world 

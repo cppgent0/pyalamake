@@ -1,42 +1,19 @@
 #! /bin/bash
 
-pyexe="unset"
 source tools/xplat_utils/set_common.sh
 
 # --------------------
 # run it
 function run_it() {
-  # TODO delete
   # $1 can be 'release', 'debug' or 'nobuild'
-  # if $1 is debug or nobuild, use the cmake-build-debug exe
-  #  build_dir=cmake-build-debug
-  #  if [ "$1" = 'release' ]; then
-  #    build_dir=cmake-build-release
-  #  fi
-  #
-  #  if [ "$1" != 'nobuild' ]; then
-  #    ./do_build "$@"
-  #    cmn_check_rc_nolog
-  #  fi
-  #
-  #  if [ "$OVERALLRC" != 0 ]; then
-  #    return
-  #  fi
-  #  cmn_log_start "uploading ${build_dir}/${cmn_mod_name}.hex"
-  #  cmn_do_upload "$@"
-  #  cmn_check_rc 'run_it'
+  # TODO set up release mode
 
-  make blink
-  cmn_check_rc 'build'
+  cmn_makefile blink
   if [ "$OVERALLRC" != 0 ]; then
     return
   fi
 
-  make blink-upload
-  cmn_check_rc 'upload'
-  if [ "$OVERALLRC" != 0 ]; then
-    return
-  fi
+  cmn_makefile blink-upload
 }
 
 # --------------------
