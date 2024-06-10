@@ -10,6 +10,7 @@
     <excludeRoots>
       <file path="$PROJECT_DIR$/debug" />
       <file path="$PROJECT_DIR$/out" />
+      <file path="$PROJECT_DIR$/pyalamake.egg-info" />
       <file path="$PROJECT_DIR$/venv" />
     </excludeRoots>
   </component>

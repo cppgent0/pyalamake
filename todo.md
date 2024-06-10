@@ -2,12 +2,16 @@
 
 #### hi:
 
-* arduino: add ability to have an arduino library target
-    * use find_package?
-    * how to test?
+* cfg.gbl: add release mode
+* refactor common cpp_target, arduino_target, etc. to target_base
+
 * do_ver: check() for missing files
 * do_ver: add test? "make --just-print all"
 * do_ver: run makefile and check files created and cleaned in debug/*
+
+* arduino: add ability to pull in an arduino library see arduino IDE
+    * use find_package()?
+    * how to test?
 
 * change cpip to gen cmake or makefile
 
@@ -57,9 +61,7 @@
 
 * fix logger to use class instance, not class methods
 * cfg.gbl: ability to override compiler (c++ vs g++)
-* cfg.gbl: add release mode
 * add: ability to add_dependency([targets])
-* add: add_link_libraries
 
 * set_executable: change the final executable's filename. Current: the target name.
 * set_compiler: sets compiler (e.g. 'g++') for the current target
@@ -67,7 +69,6 @@
 
 * get .h in core and app dirs; make them dependencies; if possible use .d files? see arduinco-core
     * touch .h; should cause recompile
-* refactor common cpp_target, arduino_target, etc. to target_base
 * gen: warns if any of calls are missing; unique per target type
 
 #### lo:

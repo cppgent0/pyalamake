@@ -58,7 +58,6 @@ class TargetGtest(TargetBase):
         svc.log.highlight(f'{self.target}: check target...')
         self._common_check()
 
-        self._cov_dirs = []
         for covdir in self._cov_dirs:
             if not os.path.isdir(covdir):
                 svc.log.warn(f'{self.target}: coverage directory {covdir} not found')
@@ -162,6 +161,9 @@ class TargetGtest(TargetBase):
                '--sort=uncovered-percent '  # sort source files based on percentage uncovered lines
                '--print-summary '  # print summary to stdout
                f'-o {report_page} ')  # location of report main page
+
+        if not self._cov_dirs:
+            svc.log.warn(f'gen_covrage: cov_dirs is empty, use add_coverage()')
 
         for cov_dir in self._cov_dirs:
             cmd += f'--filter {cov_dir} '

@@ -237,7 +237,7 @@ ut-link: debug/ut ut-build
 
 ## ut: show coverage
 ut-cov: 
-	gcovr --html-details -r debug/ut-dir --no-color --sort=uncovered-percent --print-summary -o debug/ut.html 
+	gcovr --html-details -r debug/ut-dir --no-color --sort=uncovered-percent --print-summary -o debug/ut.html --filter src2 
 	@echo "see debug/ut.html" for HTML report
 
 ## ut: run executable, use s="args_here" to pass in args
