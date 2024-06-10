@@ -1,20 +1,20 @@
 .PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link hello hello-init hello-build hello-link ut ut-init ut-build ut-link
-## build all
+#-- build all
 all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link hello hello-init hello-build hello-link ut ut-init ut-build ut-link
-## build core
+#-- build core
 core: core-init core-build core-link
-## build blink
+#-- build blink
 blink: blink-init blink-build blink-link
-## build blink2
+#-- build blink2
 blink2: blink2-init blink2-build blink2-link
-## build hello
+#-- build hello
 hello: hello-init hello-build hello-link
-## build ut
+#-- build ut
 ut: ut-init ut-build ut-link
 
 # ==== core
 
-## core: initialize for debug build
+#-- core: initialize for debug build
 core-init:
 	mkdir -p debug
 	mkdir -p debug/core-dir
@@ -69,10 +69,10 @@ debug/core-dir/wiring_digital.c.o: /usr/share/arduino/hardware/arduino/avr/cores
 debug/core-dir/WInterrupts.c.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/WInterrupts.c
 	avr-gcc -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/WInterrupts.c -o debug/core-dir/WInterrupts.c.o
 
-## core: compile arduino core source files
+#-- core: compile arduino core source files
 core-build:  /usr/share/arduino/hardware/arduino/avr/cores/arduino/Stream.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/WMath.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial3.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/main.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/Print.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/IPAddress.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/PluggableUSB.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial2.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/new.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/USBCore.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial1.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/WString.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/CDC.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial0.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/HardwareSerial.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/Tone.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/abi.cpp /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring_shift.c /usr/share/arduino/hardware/arduino/avr/cores/arduino/hooks.c /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring_analog.c /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring_pulse.c /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring.c /usr/share/arduino/hardware/arduino/avr/cores/arduino/wiring_digital.c /usr/share/arduino/hardware/arduino/avr/cores/arduino/WInterrupts.c
 
-## core: create arduino core library
+#-- core: create arduino core library
 core-link: debug/core.a
 
 debug/core.a: debug/core-dir/Stream.cpp.o debug/core-dir/WMath.cpp.o debug/core-dir/HardwareSerial3.cpp.o debug/core-dir/main.cpp.o debug/core-dir/Print.cpp.o debug/core-dir/IPAddress.cpp.o debug/core-dir/PluggableUSB.cpp.o debug/core-dir/HardwareSerial2.cpp.o debug/core-dir/new.cpp.o debug/core-dir/USBCore.cpp.o debug/core-dir/HardwareSerial1.cpp.o debug/core-dir/WString.cpp.o debug/core-dir/CDC.cpp.o debug/core-dir/HardwareSerial0.cpp.o debug/core-dir/HardwareSerial.cpp.o debug/core-dir/Tone.cpp.o debug/core-dir/abi.cpp.o debug/core-dir/wiring_shift.c.o debug/core-dir/hooks.c.o debug/core-dir/wiring_analog.c.o debug/core-dir/wiring_pulse.c.o debug/core-dir/wiring.c.o debug/core-dir/wiring_digital.c.o debug/core-dir/WInterrupts.c.o
@@ -102,7 +102,7 @@ debug/core.a: debug/core-dir/Stream.cpp.o debug/core-dir/WMath.cpp.o debug/core-
 	avr-ar rcs debug/core.a debug/core-dir/wiring_digital.c.o
 	avr-ar rcs debug/core.a debug/core-dir/WInterrupts.c.o
 
-## core: clean files in this target
+#-- core: clean files in this target
 core-clean:
 	rm -f debug/core.a
 	rm -f debug/core-dir/*.o
@@ -110,7 +110,7 @@ core-clean:
 
 # ==== blink
 
-## blink: initialize for debug build
+#-- blink: initialize for debug build
 blink-init:
 	mkdir -p debug
 	mkdir -p debug/blink-dir/src
@@ -120,10 +120,10 @@ debug/blink-dir/src/blink.cpp.o: src/blink.cpp
 debug/blink-dir/src/common.cpp.o: src/common.cpp
 	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11 "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src/common.cpp -o debug/blink-dir/src/common.cpp.o
 
-## blink: build sketch
+#-- blink: build sketch
 blink-build: src/blink.cpp src/common.cpp 
 
-## blink: link sketch and core
+#-- blink: link sketch and core
 blink-link: core debug/blink.hex
 
 debug/blink.elf: debug/blink-dir/src/blink.cpp.o debug/blink-dir/src/common.cpp.o  debug/core.a
@@ -135,11 +135,11 @@ debug/blink.eep: debug/blink.elf
 debug/blink.hex: debug/blink.elf debug/blink.eep
 	avr-objcopy -O ihex -R .eeprom debug/blink.elf debug/blink.hex
 
-## blink: upload to arduino
+#-- blink: upload to arduino
 blink-upload: blink-link
 	avrdude -v -C/usr/share/arduino/hardware/tools/avrdude.conf -patmega328p -carduino -P/dev/ttyUSB0 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
 
-## blink: clean files in this target
+#-- blink: clean files in this target
 blink-clean:
 	rm -f debug/blink.elf
 	rm -f debug/blink.eep
@@ -149,7 +149,7 @@ blink-clean:
 
 # ==== blink2
 
-## blink2: initialize for debug build
+#-- blink2: initialize for debug build
 blink2-init:
 	mkdir -p debug
 	mkdir -p debug/blink2-dir/src2
@@ -157,10 +157,10 @@ blink2-init:
 debug/blink2-dir/src2/blink.cpp.o: src2/blink.cpp
 	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11 "-Isrc2"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src2/blink.cpp -o debug/blink2-dir/src2/blink.cpp.o
 
-## blink2: build sketch
+#-- blink2: build sketch
 blink2-build: src2/blink.cpp 
 
-## blink2: link sketch and core
+#-- blink2: link sketch and core
 blink2-link: core debug/blink2.hex
 
 debug/blink2.elf: debug/blink2-dir/src2/blink.cpp.o  debug/core.a
@@ -172,11 +172,11 @@ debug/blink2.eep: debug/blink2.elf
 debug/blink2.hex: debug/blink2.elf debug/blink2.eep
 	avr-objcopy -O ihex -R .eeprom debug/blink2.elf debug/blink2.hex
 
-## blink2: upload to arduino
+#-- blink2: upload to arduino
 blink2-upload: blink2-link
 	avrdude -v -C/usr/share/arduino/hardware/tools/avrdude.conf -patmega328p -carduino -P/dev/ttyUSB0 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
 
-## blink2: clean files in this target
+#-- blink2: clean files in this target
 blink2-clean:
 	rm -f debug/blink2.elf
 	rm -f debug/blink2.eep
@@ -186,7 +186,7 @@ blink2-clean:
 
 # ==== hello
 
-## hello: initialize for debug build
+#-- hello: initialize for debug build
 hello-init:
 	mkdir -p debug
 	mkdir -p debug/hello-dir/src
@@ -194,20 +194,20 @@ hello-init:
 debug/hello-dir/src/hello.cpp.o: src/hello.cpp
 	c++ -c -std=c++20 "-Isrc"  src/hello.cpp -o debug/hello-dir/src/hello.cpp.o
 
-## hello: build source files
+#-- hello: build source files
 hello-build: debug/hello-dir/src/hello.cpp.o 
 
 debug/hello: debug/hello-dir/src/hello.cpp.o 
 	c++ debug/hello-dir/src/hello.cpp.o   -o debug/hello
 
-## hello: link
-hello-link: debug/hello hello-build
+#-- hello: link
+hello-link: debug/hello
 
-## hello: run executable, use s="args_here" to pass in args
+#-- hello: run executable, use s="args_here" to pass in args
 hello-run: hello-link
 	debug/hello $(if $s, $s, )
 
-## hello: clean files in this target
+#-- hello: clean files in this target
 hello-clean:
 	rm -f debug/hello-dir/src/*.o
 	rm -f debug/hello-dir/src/*.d
@@ -215,7 +215,7 @@ hello-clean:
 
 # ==== ut
 
-## ut: initialize for debug build
+#-- ut: initialize for debug build
 ut-init:
 	mkdir -p debug
 	mkdir -p debug/ut-dir/ut/mock_arduino
@@ -226,30 +226,30 @@ debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o: ut/mock_arduino/mock_arduino.cp
 debug/ut-dir/ut/ut_test1.cpp.o: ut/ut_test1.cpp
 	g++ -c -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 "-Isrc2" "-Iut/mock_arduino"  ut/ut_test1.cpp -o debug/ut-dir/ut/ut_test1.cpp.o
 
-## ut: build source files
+#-- ut: build source files
 ut-build: debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
 
 debug/ut: debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
 	g++ debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o   -lgtest -lpthread -lgcov -lgtest_main  -o debug/ut
 
-## ut: link
+#-- ut: link
 ut-link: debug/ut ut-build
 
-## ut: show coverage
-ut-cov: 
+#-- ut: show coverage
+ut-cov:
 	gcovr --html-details -r debug/ut-dir --no-color --sort=uncovered-percent --print-summary -o debug/ut.html --filter src2 
 	@echo "see debug/ut.html" for HTML report
 
-## ut: run executable, use s="args_here" to pass in args
+#-- ut: run executable, use s="args_here" to pass in args
 ut-run: ut-link
 	debug/ut $(if $s, $s, )
 
-## ut: reset coverage info
+#-- ut: reset coverage info
 ut-cov-reset:
 	rm -f debug/ut-dir/ut/mock_arduino/*.gcda
 	rm -f debug/ut-dir/ut/*.gcda
 
-## ut: clean files in this target
+#-- ut: clean files in this target
 ut-clean: ut-cov-reset
 	rm -f debug/ut-dir/ut/mock_arduino/*.o
 	rm -f debug/ut-dir/ut/mock_arduino/*.d
@@ -262,21 +262,43 @@ ut-clean: ut-cov-reset
 	rm -f debug/ut.css
 	rm -f debug/ut.**.html
 
-## clean files
+#-- clean files
 clean: core-clean blink-clean blink2-clean hello-clean ut-clean 
 
-## this help info
 help:
 	@printf "Available targets:\n"
-	@awk '/^[a-zA-Z\-\0-9%:\\]+/ { \
-          helpMessage = match(lastLine, /^## (.*)/); \
-          if (helpMessage) { \
-            helpCommand = $$1; \
-            helpMessage = substr(lastLine, RSTART + 3, RLENGTH); \
-            gsub("\\\\", "", helpCommand); \
-            gsub(":+$$", "", helpCommand); \
-            printf "  \x1b[32;01m%-35s\x1b[0m %s\n", helpCommand, helpMessage; \
-          } \
-       } \
-       { lastLine = $$0 }' $(MAKEFILE_LIST) | sort -u
+	@printf "  [32;01mall                                [0m build all\n"
+	@printf "  [32;01mblink                              [0m build blink\n"
+	@printf "    [32;01mblink-build                        [0m blink: build sketch\n"
+	@printf "    [32;01mblink-clean                        [0m blink: clean files in this target\n"
+	@printf "    [32;01mblink-init                         [0m blink: initialize for debug build\n"
+	@printf "    [32;01mblink-link                         [0m blink: link sketch and core\n"
+	@printf "    [32;01mblink-upload                       [0m blink: upload to arduino\n"
+	@printf "  [32;01mblink2                             [0m build blink2\n"
+	@printf "    [32;01mblink2-build                       [0m blink2: build sketch\n"
+	@printf "    [32;01mblink2-clean                       [0m blink2: clean files in this target\n"
+	@printf "    [32;01mblink2-init                        [0m blink2: initialize for debug build\n"
+	@printf "    [32;01mblink2-link                        [0m blink2: link sketch and core\n"
+	@printf "    [32;01mblink2-upload                      [0m blink2: upload to arduino\n"
+	@printf "  [32;01mclean                              [0m clean files\n"
+	@printf "  [32;01mcore                               [0m build core\n"
+	@printf "    [32;01mcore-build                         [0m core: compile arduino core source files\n"
+	@printf "    [32;01mcore-clean                         [0m core: clean files in this target\n"
+	@printf "    [32;01mcore-init                          [0m core: initialize for debug build\n"
+	@printf "    [32;01mcore-link                          [0m core: create arduino core library\n"
+	@printf "  [32;01mhello                              [0m build hello\n"
+	@printf "    [32;01mhello-build                        [0m hello: build source files\n"
+	@printf "    [32;01mhello-clean                        [0m hello: clean files in this target\n"
+	@printf "    [32;01mhello-init                         [0m hello: initialize for debug build\n"
+	@printf "    [32;01mhello-link                         [0m hello: link\n"
+	@printf "    [32;01mhello-run                          [0m hello: run executable, use s=\"args_here\" to pass in args\n"
+	@printf "  [32;01mhelp                               [0m this help info\n"
+	@printf "  [32;01mut                                 [0m build ut\n"
+	@printf "    [32;01mut-build                           [0m ut: build source files\n"
+	@printf "    [32;01mut-clean                           [0m ut: clean files in this target\n"
+	@printf "    [32;01mut-cov                             [0m ut: show coverage\n"
+	@printf "    [32;01mut-cov-reset                       [0m ut: reset coverage info\n"
+	@printf "    [32;01mut-init                            [0m ut: initialize for debug build\n"
+	@printf "    [32;01mut-link                            [0m ut: link\n"
+	@printf "    [32;01mut-run                             [0m ut: run executable, use s=\"args_here\" to pass in args\n"
 	@printf "\n"

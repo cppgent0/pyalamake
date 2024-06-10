@@ -3,9 +3,11 @@
 #### hi:
 
 * cfg.gbl: add release mode
-* refactor common cpp_target, arduino_target, etc. to target_base
+    * add ability to pass a CLI param to ./do_gen
+    * set gbl.set_build_dir() based on the param
+    * once Makefile is set, the do_build, do_ut, etc. should work the same i.e. no CLI parm
+    * gtest should use Debug always
 
-* do_ver: check() for missing files
 * do_ver: add test? "make --just-print all"
 * do_ver: run makefile and check files created and cleaned in debug/*
 
@@ -14,6 +16,7 @@
     * how to test?
 
 * change cpip to gen cmake or makefile
+* refactor common cpp_target, arduino_target, etc. to target_base
 
 #### ver
 

@@ -25,6 +25,9 @@ class TargetBase:
         self._clean = {}
         self._clean_cov = {}
 
+        # === help for this target
+        self._help = {}
+
         self._rules = []
         self._lines = []
 
@@ -55,6 +58,22 @@ class TargetBase:
     @property
     def clean(self):
         return self._clean
+
+    # === help text
+
+    # --------------------
+    def _add_help(self, rule, desc):
+        if rule in self._help:
+            svc.log.warn(f'add_help: target "{rule}" already has description')
+            svc.log.warn(f'   prev: {self._help[rule]}')
+            svc.log.warn(f'   curr: {desc}')
+            svc.log.warn(f'   replacing...')
+        self._help[rule] = desc
+
+    # --------------------
+    @property
+    def help(self):
+        return self._help
 
     # === source files
 
@@ -161,9 +180,17 @@ class TargetBase:
     # === gen functions
 
     # --------------------
+    def _gen_rule(self, rule, deps, desc):
+        self._writeln(f'#-- {desc}')
+        self._add_help(rule, desc)
+        if deps:
+            self._writeln(f'{rule}: {deps}')
+        else:
+            self._writeln(f'{rule}:')
+
+    # --------------------
     def _gen_reset_coverage(self, reset_rule):
-        self._writeln(f'## {self.target}: reset coverage info')
-        self._writeln(f'{reset_rule}:')
+        self._gen_rule(reset_rule, '', f'{self.target}: reset coverage info')
 
         for pattern in self._clean_cov:
             self._writeln(f'\trm -f {svc.gbl.build_dir}/{pattern}')
@@ -175,10 +202,10 @@ class TargetBase:
         if self._clean_cov != {}:
             reset_rule = f'{self.target}-cov-reset'
             self._gen_reset_coverage(reset_rule)
-            clean_cov_rule = f' {reset_rule}'
+            clean_cov_rule = reset_rule
 
-        self._writeln(f'## {self.target}: clean files in this target')
-        self._writeln(f'{self.target}-clean:{clean_cov_rule}')
+        rule = f'{self.target}-clean'
+        self._gen_rule(rule, clean_cov_rule, f'{self.target}: clean files in this target')
 
         patterns = {}
         for pattern in self.clean:

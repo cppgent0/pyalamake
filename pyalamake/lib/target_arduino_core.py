@@ -76,8 +76,7 @@ class TargetArduinoCore(TargetBase):
         rule = f'{self.target}-init'
         self.add_rule(rule)
 
-        self._writeln(f'## {self.target}: initialize for {svc.gbl.build_dir} build')
-        self._writeln(f'{rule}:')
+        self._gen_rule(rule, '', f'{self.target}: initialize for {svc.gbl.build_dir} build')
         for blddir in self._build_dirs:
             self._writeln(f'\tmkdir -p {blddir}')
         self._writeln('')
@@ -98,8 +97,7 @@ class TargetArduinoCore(TargetBase):
         for (src, _) in cpp_files + c_files:
             src_deps += f' {src}'
 
-        self._writeln(f'## {self.target}: compile arduino core source files')
-        self._writeln(f'{rule}: {src_deps}')
+        self._gen_rule(rule, src_deps, f'{self.target}: compile arduino core source files')
         self._writeln('')
 
     # --------------------
@@ -141,8 +139,7 @@ class TargetArduinoCore(TargetBase):
         rule = f'{self.target}-link'
         self.add_rule(rule)
 
-        self._writeln(f'## {self.target}: create arduino core library')
-        self._writeln(f'{rule}: {self._shared.corelib}')
+        self._gen_rule(rule, self._shared.corelib, f'{self.target}: create arduino core library')
         self._writeln('')
 
         obj_deps = ' '.join(self._objs)

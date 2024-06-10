@@ -96,8 +96,8 @@ class TargetArduino(TargetBase):
         rule = f'{self.target}-init'
         self.add_rule(rule)
 
-        self._writeln(f'## {self.target}: initialize for {svc.gbl.build_dir} build')
-        self._writeln(f'{rule}:')
+        self._gen_rule(rule, '', f'{self.target}: initialize for {svc.gbl.build_dir} build')
+
         for blddir in self._build_dirs:
             self._writeln(f'\tmkdir -p {blddir}')
         self._writeln('')
@@ -129,8 +129,8 @@ class TargetArduino(TargetBase):
             build_deps += f'{file} '
 
         self._writeln('')
-        self._writeln(f'## {self.target}: build sketch')
-        self._writeln(f'{rule}: {build_deps}')
+
+        self._gen_rule(rule, build_deps, f'{self.target}: build sketch')
         self._writeln('')
 
     # --------------------
@@ -138,8 +138,7 @@ class TargetArduino(TargetBase):
         rule = f'{self.target}-link'
         self.add_rule(rule)
 
-        self._writeln(f'## {self.target}: link sketch and core')
-        self._writeln(f'{rule}: {self._shared.core_tgt} {self._hexfile}')
+        self._gen_rule(rule, f'{self._shared.core_tgt} {self._hexfile}', f'{self.target}: link sketch and core')
         self._writeln('')
 
         # creates the ELF
@@ -169,7 +168,6 @@ class TargetArduino(TargetBase):
         avrdude_args = f'-C{avrdude_conf} -p{self._shared.mcu} -c{avrdude_protocol} ' \
                        f'-P{self._shared.avrdude_port} -b{self._shared.avrdude_baudrate}'
 
-        self._writeln(f'## {self.target}: upload to arduino')
-        self._writeln(f'{rule}: {self.target}-link')
+        self._gen_rule(rule, f'{self.target}-link', f'{self.target}: upload to arduino')
         self._writeln(f'\t{self._shared.avrdude} -v {avrdude_args} -D -Uflash:w:{self._hexfile}:i -Ueeprom:w:{self._eepfile}:i')
         self._writeln('')

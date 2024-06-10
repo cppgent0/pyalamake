@@ -61,8 +61,7 @@ class TargetCpp(TargetBase):
         rule = f'{self.target}-init'
         self.add_rule(rule)
 
-        self._writeln(f'## {self.target}: initialize for {svc.gbl.build_dir} build')
-        self._writeln(f'{rule}:')
+        self._gen_rule(rule, '', f'{self.target}: initialize for {svc.gbl.build_dir} build')
         for blddir in self._build_dirs:
             self._writeln(f'\tmkdir -p {blddir}')
         self._writeln('')
@@ -93,8 +92,8 @@ class TargetCpp(TargetBase):
             build_deps += f'{file} '
 
         self._writeln('')
-        self._writeln(f'## {self.target}: build source files')
-        self._writeln(f'{rule}: {self._objs}')
+
+        self._gen_rule(rule, self._objs, f'{self.target}: build source files')
         self._writeln('')
 
     # --------------------
@@ -108,8 +107,7 @@ class TargetCpp(TargetBase):
         self._writeln('')
         self.add_clean(self.target)
 
-        self._writeln(f'## {self.target}: link')
-        self._writeln(f'{rule}: {exe} {self.target}-build')
+        self._gen_rule(rule, exe, f'{self.target}: link')
         self._writeln('')
 
     # --------------------
@@ -119,7 +117,6 @@ class TargetCpp(TargetBase):
 
         exe = f'{svc.gbl.build_dir}/{self.target}'
 
-        self._writeln(f'## {self.target}: run executable, use s="args_here" to pass in args')
-        self._writeln(f'{rule}: {self.target}-link')
+        self._gen_rule(rule, f'{self.target}-link', f'{self.target}: run executable, use s="args_here" to pass in args')
         self._writeln(f'\t{exe} $(if $s, $s, )')
         self._writeln('')

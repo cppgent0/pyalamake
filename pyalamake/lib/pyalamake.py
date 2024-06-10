@@ -19,6 +19,7 @@ class AlaMake:
         self._fp = None
         self._tgt = None
         self._rules = {}
+        self._help = {}
         svc.log.highlight('creating targets...')
 
     # --------------------
@@ -107,6 +108,7 @@ class AlaMake:
     # --------------------
     def _gen_rules(self):
         # gen rule for all
+        rule = 'all'
         rules_str = ''
         for tgt, rules in self._rules.items():
             rules_str += f' {tgt} '
@@ -114,14 +116,12 @@ class AlaMake:
         self._writeln(f'.PHONY : all clean help {rules_str}')
 
         # has to be first target found otherwise clion can't parse it
-        self._writeln('## build all')
-        self._writeln(f'all: {rules_str}')
+        self._gen_rule(rule, rules_str, f'build {rule}')
 
         # generate a single rule to build each target in total
-        for tgt, rules in self._rules.items():
-            self._writeln(f'## build {tgt}')
-            rules_str = ' '.join(rules)
-            self._writeln(f'{tgt}: {rules_str}')
+        for rule, rules_deps in self._rules.items():
+            rules_str = ' '.join(rules_deps)
+            self._gen_rule(rule, rules_str, f'build {rule}')
 
         self._writeln('')
 
@@ -134,38 +134,57 @@ class AlaMake:
 
     # --------------------
     def _gen_help(self):
-        # TODO gather this during gen
         bslash = '\\'
-        fslash = '/'
-        openb = '{'
-        closeb = '}'
-        self._writeln('## this help info')
+        self._add_help('help', 'this help info')
+
+        # gather all the help
+        all_help = {}
+        all_help.update(self._help)
+        for tgt in self._targets:
+            all_help.update(tgt.help)
+
         self._writeln('help:')
         self._writeln(f'\t@printf "Available targets:{bslash}n"')
-        self._writeln(f'\t@awk \'{fslash}^[a-zA-Z{bslash}-{bslash}0-9%:{bslash}{bslash}]+/ {openb} {bslash}')
-        self._writeln(f'          helpMessage = match(lastLine, {fslash}^## (.*){fslash}); {bslash}')
-        self._writeln(f'          if (helpMessage) {openb} {bslash}')
-        self._writeln(f'            helpCommand = $$1; {bslash}')
-        self._writeln(f'            helpMessage = substr(lastLine, RSTART + 3, RLENGTH); {bslash}')
-        self._writeln(f'            gsub("{bslash}{bslash}{bslash}{bslash}", "", helpCommand); {bslash}')
-        self._writeln(f'            gsub(":+$$", "", helpCommand); {bslash}')
-        self._writeln(f'            printf "  {bslash}x1b[32;01m%-35s{bslash}x1b[0m %s{bslash}n", helpCommand, helpMessage; {bslash}')
-        self._writeln(f'          {closeb} {bslash}')
-        self._writeln(f'       {closeb} {bslash}')
-        self._writeln(f'       {openb} lastLine = $$0 {closeb}\' $(MAKEFILE_LIST) | sort -u')
+        lastrule = 'help'
+        for rule, desc in sorted(all_help.items()):
+            if rule.startswith(f'{lastrule}-'):
+                rulepfx = '  '
+            else:
+                lastrule = rule
+                rulepfx = ''
+            desc2 = desc.replace('"', f'{bslash}"')
+            self._writeln(f'\t@printf "  {rulepfx}\x1b[32;01m{rule: <35}\x1b[0m {desc2}{bslash}n"')
         self._writeln(f'\t@printf "{bslash}n"')
 
     # --------------------
     def _gen_clean(self):
         # TODO add quiet to add "@" on commands
-        self._writeln('## clean files')
+        rule = 'clean'
         clean_tgts = ''
         for tgt in self._targets:
             clean_tgts += f'{tgt.target}-clean '
-        self._writeln(f'clean: {clean_tgts}')
 
+        self._gen_rule(rule, clean_tgts, f'clean files')
         self._writeln('')
 
     # --------------------
     def _writeln(self, line):
         self._fp.write(line + '\n')
+
+    # --------------------
+    def _add_help(self, target, desc):
+        if target in self._help:
+            svc.log.warn(f'add_help: target "{target}" already has description')
+            svc.log.warn(f'   prev: {self._help[target]}')
+            svc.log.warn(f'   curr: {desc}')
+            svc.log.warn(f'   replacing...')
+        self._help[target] = desc
+
+    # --------------------
+    def _gen_rule(self, rule, deps, desc):
+        self._writeln(f'#-- {desc}')
+        self._add_help(rule, desc)
+        if deps:
+            self._writeln(f'{rule}: {deps}')
+        else:
+            self._writeln(f'{rule}:')

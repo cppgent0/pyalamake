@@ -89,8 +89,7 @@ class TargetGtest(TargetBase):
         rule = f'{self.target}-init'
         self.add_rule(rule)
 
-        self._writeln(f'## {self.target}: initialize for {svc.gbl.build_dir} build')
-        self._writeln(f'{rule}:')
+        self._gen_rule(rule, '', f'{self.target}: initialize for {svc.gbl.build_dir} build')
         for blddir in self._build_dirs:
             self._writeln(f'\tmkdir -p {blddir}')
         self._writeln('')
@@ -127,10 +126,9 @@ class TargetGtest(TargetBase):
             self._writeln(f'\t{self._cxx} -c {self._cpp_flags} {self._inc_dirs} {file} -o {obj}')
             self._objs += f'{obj} '
             build_deps += f'{file} '
-
         self._writeln('')
-        self._writeln(f'## {self.target}: build source files')
-        self._writeln(f'{rule}: {self._objs}')
+
+        self._gen_rule(rule, self._objs, f'{self.target}: build source files')
         self._writeln('')
 
     # --------------------
@@ -144,8 +142,7 @@ class TargetGtest(TargetBase):
         self._writeln('')
         self.add_clean(self.target)
 
-        self._writeln(f'## {self.target}: link')
-        self._writeln(f'{rule}: {exe} {self.target}-build')
+        self._gen_rule(rule, f'{exe} {self.target}-build', f'{self.target}: link')
         self._writeln('')
 
     # --------------------
@@ -172,8 +169,7 @@ class TargetGtest(TargetBase):
         self.add_clean(f'{self.target}.css')
         self.add_clean(f'{self.target}.**.html')
 
-        self._writeln(f'## {self.target}: show coverage')
-        self._writeln(f'{rule}: ')
+        self._gen_rule(rule, '', f'{self.target}: show coverage')
         self._writeln(f'\t{cmd}')
         self._writeln(f'\t@echo "see {report_page}" for HTML report')
         self._writeln('')
@@ -185,7 +181,6 @@ class TargetGtest(TargetBase):
 
         exe = f'{svc.gbl.build_dir}/{self.target}'
 
-        self._writeln(f'## {self.target}: run executable, use s="args_here" to pass in args')
-        self._writeln(f'{rule}: {self.target}-link')
+        self._gen_rule(rule, f'{self.target}-link', f'{self.target}: run executable, use s="args_here" to pass in args')
         self._writeln(f'\t{exe} $(if $s, $s, )')
         self._writeln('')
