@@ -70,6 +70,14 @@ class TestTp007ArduinoTarget(unittest.TestCase):
         pth.ver.verify_equal(['inc1', 'inc2', 'inc3'], tgt.include_directories, reqids=['srs-003'])  # has added include dirs
         # TODO set_include_directories()
 
+        # --- link libraries and files
+        tgt.add_link_libraries('lib1')  # add a string
+        pth.ver.verify_equal(['lib1'], tgt.link_libraries, reqids=['srs-005'])  # has added library
+        tgt.add_link_libraries(['lib2', 'lib3'])  # add a list
+        pth.ver.verify_equal(['lib1', 'lib2', 'lib3'], tgt.link_libraries, reqids=['srs-005'])  # has added link libraries
+        tgt.add_link_files('mylib')  # add a string
+        pth.ver.verify_equal(['mylib'], tgt.link_files, reqids=['srs-006'])  # has added link libraries
+
         # --- values set during gen_target()
         svc.mut.makefile(svc.helper.makefile_path)
 
@@ -85,5 +93,5 @@ class TestTp007ArduinoTarget(unittest.TestCase):
 
         pth.proto.step('create arduino target without a shared component')
         with pytest.raises(SystemExit) as excp:
-            tgt = svc.mut.create('ino2', 'arduino')
+            svc.mut.create('ino2', 'arduino')
         pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-171'])  # sys.exit abort

@@ -62,6 +62,15 @@ class TestTp004GtestTarget(unittest.TestCase):
         pth.ver.verify_equal(['inc1', 'inc2', 'inc3'], tgt.include_directories, reqids=['srs-003'])  # has added include dirs
         # TODO set_include_directories()
 
+        # --- link libraries and files
+        tgt.add_link_libraries('lib1')  # add a string
+        pth.ver.verify_equal(['gtest', 'pthread', 'gcov', 'lib1'], tgt.link_libraries, reqids=['srs-005'])  # has added library
+        tgt.add_link_libraries(['lib2', 'lib3'])  # add a list
+        pth.ver.verify_equal(['gtest', 'pthread', 'gcov', 'lib1', 'lib2', 'lib3'], tgt.link_libraries,
+                             reqids=['srs-005'])  # has added link libraries
+        tgt.add_link_files('mylib')  # add a string
+        pth.ver.verify_equal(['mylib'], tgt.link_files, reqids=['srs-006'])  # has added link libraries
+
         # --- coverage dirs
         tgt.add_coverage('src1')  # add a single directory
         pth.ver.verify_equal(['src1'], tgt._cov_dirs)
@@ -73,16 +82,15 @@ class TestTp004GtestTarget(unittest.TestCase):
 
         pth.ver.verify_equal(['gtest_name-init', 'gtest_name-build', 'gtest_name-link'], tgt.rules)
         # targets to clean
-        pth.ver.verify_equal({'gtest_name-dir/*.o': 1,  # obj files
-                              'gtest_name-dir/*.d': 1,  # dependency files
-                              'gtest_name-dir/*.gcno': 1,  # coverage
-                              'gtest_name-dir/*.gcda': 1,  # coverage
-                              'gtest_name': 1,  # main executable
-                              'gtest_name.html': 1,  # coverage report
-                              'gtest_name.css': 1,  # coverage report
-                              'gtest_name.**.html': 1,  # coverage report
-                              },
-                             tgt.clean)
+        pth.ver.verify_equal({
+            'gtest_name-dir/*.o': 1,  # obj files
+            'gtest_name-dir/*.d': 1,  # dependency files
+            'gtest_name-dir/*.gcno': 1,  # coverage
+            'gtest_name': 1,  # main executable
+            'gtest_name.html': 1,  # coverage report
+            'gtest_name.css': 1,  # coverage report
+            'gtest_name.**.html': 1,  # coverage report
+        }, tgt.clean)
 
         # --- invalide coverage dirs
         with pytest.raises(SystemExit) as excp:

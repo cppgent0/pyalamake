@@ -32,12 +32,12 @@ class TargetCpp(TargetBase):
 
     # --------------------
     def check(self):
-        # TODO add checks
-        pass
+        svc.log.highlight(f'{self.target}: check target...')
+        self._common_check()
 
     # --------------------
     def gen_target(self):
-        svc.log.highlight(f'gen target {self.target}, type:{self.target_type}')
+        svc.log.highlight(f'{self.target}: gen target, type:{self.target_type}')
 
         self._gen_args()
         self._gen_init()
@@ -63,7 +63,6 @@ class TargetCpp(TargetBase):
 
         self._writeln(f'## {self.target}: initialize for {svc.gbl.build_dir} build')
         self._writeln(f'{rule}:')
-        # self._writeln('\tmkdir -p debug')
         for blddir in self._build_dirs:
             self._writeln(f'\tmkdir -p {blddir}')
         self._writeln('')
@@ -75,11 +74,6 @@ class TargetCpp(TargetBase):
         return obj, dst_dir
 
     # --------------------
-    def _add_clean_cov(self, pattern):
-        if pattern not in self._clean_cov:
-            self._clean_cov[pattern] = 1
-
-    # --------------------
     def _gen_app(self):
         rule = f'{self.target}-build'
         self.add_rule(rule)
@@ -87,11 +81,6 @@ class TargetCpp(TargetBase):
         build_deps = ''
         for file in self.sources:
             obj, dst_dir = self._get_obj_path(file)
-            # obj = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.o'
-            # dst_dir = os.path.dirname(obj)
-            # if not os.path.isdir(dst_dir):
-            #     os.makedirs(dst_dir, exist_ok=True)
-            # # TODO can this be moved to makefile in init: target?
 
             # gen clean paths
             clean_path = dst_dir.replace(f'{svc.gbl.build_dir}/', '')

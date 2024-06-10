@@ -44,16 +44,19 @@ class TargetArduino(TargetBase):
 
     # --------------------
     def check(self):
+        svc.log.highlight(f'{self.target}: check target...')
+        self._common_check()
+
         errs = 0
         self._shared.check()
         if errs > 0:
-            svc.abort('target_arduino: resolve errors')
+            svc.abort(f'{self.target} target_arduino: resolve errors')
 
     # --------------------
     def gen_target(self):
         self.tgt_build_dir = f'{svc.gbl.build_dir}/{self.target}-dir'
 
-        svc.log.highlight(f'gen target {self.target}, type:{self.target_type}')
+        svc.log.highlight(f'{self.target}: gen target, type:{self.target_type}')
         svc.log.line(f'   boardid  : {self._shared.boardid}')
         svc.log.line(f'   port     : {self._shared.avrdude_port}')
         svc.log.line(f'   baud_rate: {self._shared.avrdude_baudrate}')

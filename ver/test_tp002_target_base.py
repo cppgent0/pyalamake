@@ -79,7 +79,7 @@ class TestTp002TargetBase(unittest.TestCase):
 
         # --- duplicate target
         with pytest.raises(SystemExit) as excp:
-            tgt = svc.mut.create('cpp2', 'cpp')
+            svc.mut.create('cpp2', 'cpp')
         pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-105'])  # sys.exit abort
 
         # --- include dirs
@@ -88,12 +88,49 @@ class TestTp002TargetBase(unittest.TestCase):
         pth.ver.verify_equal(['inc1'], tgt.include_directories, reqids=['srs-003'])  # has added include dirs
         tgt.add_include_directories(['inc2', 'inc3'])  # add a list
         pth.ver.verify_equal(['inc1', 'inc2', 'inc3'], tgt.include_directories, reqids=['srs-003'])  # has added include dirs
+        pth.ver.verify_equal('"-Iinc1" "-Iinc2" "-Iinc3" ', tgt._inc_dirs, reqids=['srs-003'])  # check internal has prefixes
         with pytest.raises(SystemExit) as excp:
             tgt.add_include_directories(1)  # should abort
         pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-104'])  # sys.exit abort
-
         tgt = svc.mut.create('cpp2b', 'cpp')  # use a unique target name
         with pytest.raises(SystemExit) as excp:
             tgt.add_include_directories(['inc4', 1])  # add a list with a bad value
         pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-104'])  # sys.exit abort
         # TODO set_include_directories()
+
+        # --- link libraries
+        tgt = svc.mut.create('cpp2c', 'cpp')  # use a unique target name
+        tgt.add_link_libraries('lib1')  # add a string
+        pth.ver.verify_equal(['lib1'], tgt.link_libraries, reqids=['srs-005'])  # has added include dirs
+        tgt.add_link_libraries(['lib2', 'lib3'])  # add a list
+        pth.ver.verify_equal(['lib1', 'lib2', 'lib3'], tgt.link_libraries, reqids=['srs-005'])  # has added include dirs
+        pth.ver.verify_equal('-llib1 -llib2 -llib3 ', tgt._libs, reqids=['srs-005'])  # check internal has prefixes
+        with pytest.raises(SystemExit) as excp:
+            tgt.add_link_libraries(1)  # should abort
+        pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-106'])  # sys.exit abort
+        tgt = svc.mut.create('cpp2d', 'cpp')  # use a unique target name
+        with pytest.raises(SystemExit) as excp:
+            tgt.add_link_libraries([1, 'lib4'])  # add a list with a bad value
+        pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-106'])  # sys.exit abort
+
+        # --- link files
+        tgt = svc.mut.create('cpp2e', 'cpp')  # use a unique target name
+        tgt.add_link_files('file1')  # add a string
+        pth.ver.verify_equal(['file1'], tgt.link_files, reqids=['srs-006'])  # has added include dirs
+        tgt.add_link_files(['file2', 'file3'])  # add a list
+        pth.ver.verify_equal(['file1', 'file2', 'file3'], tgt.link_files, reqids=['srs-006'])  # has added include dirs
+        pth.ver.verify_equal('"file1" "file2" "file3" ', tgt._libs, reqids=['srs-006'])  # check internal has prefixes
+
+        # ensure mix of libraries and files are ok
+        tgt.add_link_libraries('lib1')  # add a string
+        pth.ver.verify_equal(['lib1'], tgt.link_libraries, reqids=['srs-005'])  # has added include dirs
+        pth.ver.verify_equal(['file1', 'file2', 'file3'], tgt.link_files, reqids=['srs-006'])  # has added include dirs
+        pth.ver.verify_equal('-llib1 "file1" "file2" "file3" ', tgt._libs, reqids=['srs-005', 'srs-006'])  # check internal has prefixes
+
+        with pytest.raises(SystemExit) as excp:
+            tgt.add_link_files(1)  # should abort
+        pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-107'])  # sys.exit abort
+        tgt = svc.mut.create('cpp2f', 'cpp')  # use a unique target name
+        with pytest.raises(SystemExit) as excp:
+            tgt.add_link_files([1, 'lib4'])  # add a list with a bad value
+        pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-107'])  # sys.exit abort

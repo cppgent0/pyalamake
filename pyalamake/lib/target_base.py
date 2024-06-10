@@ -1,3 +1,5 @@
+import os
+
 from .svc import svc
 
 
@@ -6,9 +8,6 @@ class TargetBase:
     # --------------------
     def __init__(self, target_name):
         self._target = target_name
-
-        # === build dirs
-        # TODO
 
         # === source files
         self._src_files = []
@@ -129,6 +128,11 @@ class TargetBase:
         self._update_link_libs()
 
     # --------------------
+    @property
+    def link_files(self):
+        return self._link_files
+
+    # --------------------
     def add_link_files(self, file_list):
         if isinstance(file_list, list):
             pass
@@ -182,6 +186,19 @@ class TargetBase:
         for pattern in patterns:
             self._writeln(f'\trm -f {svc.gbl.build_dir}/{pattern}')
         self._writeln('')
+
+    # --------------------
+    def _common_check(self):
+        for file in self._src_files:
+            if not os.path.isfile(file):
+                svc.log.warn(f'{self.target}: source file {file} not found')
+
+        for incdir in self._includes:
+            if not os.path.isdir(incdir):
+                svc.log.warn(f'{self.target}: include directory {incdir} not found')
+
+        # _link_libs # can't do, these may be generated
+        # _link_files # can't do, these may be generated
 
     # === for writing to Makefile
 

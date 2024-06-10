@@ -55,12 +55,17 @@ class TargetGtest(TargetBase):
 
     # --------------------
     def check(self):
-        # TODO add checks
-        pass
+        svc.log.highlight(f'{self.target}: check target...')
+        self._common_check()
+
+        self._cov_dirs = []
+        for covdir in self._cov_dirs:
+            if not os.path.isdir(covdir):
+                svc.log.warn(f'{self.target}: coverage directory {covdir} not found')
 
     # --------------------
     def gen_target(self):
-        svc.log.highlight(f'gen target {self.target}, type:{self.target_type}')
+        svc.log.highlight(f'{self.target}: gen target, type:{self.target_type}')
 
         self._gen_args()
         self._gen_init()

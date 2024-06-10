@@ -1,6 +1,6 @@
 {
     //
-    // === 001 - 049: common compile targets
+    // === 001 - 049: common compile targets e.g. target_base
     "SRS-001": {
         "tester": "auto",
         "group": "common",
@@ -20,6 +20,16 @@
         "tester": "auto",
         "group": "common",
         "desc": "The module shall provide a method to get the pyalamake version"
+    },
+    "SRS-005": {
+        "tester": "auto",
+        "group": "common",
+        "desc": "The module shall provide an add_link_libraries() to add one or more link libraries"
+    },
+    "SRS-006": {
+        "tester": "auto",
+        "group": "common",
+        "desc": "The module shall provide an add_link_files() to add one or more link paths to a library"
     },
     //
     // === 50 - 99: cpp module
@@ -59,6 +69,16 @@
         "tester": "auto",
         "group": "target-base",
         "desc": "The module shall check for duplicate target names and abort"
+    },
+    "SRS-106": {
+        "tester": "auto",
+        "group": "target-base",
+        "desc": "The module shall check a single or an array of link libraries given and abort otherwise"
+    },
+    "SRS-107": {
+        "tester": "auto",
+        "group": "target-base",
+        "desc": "The module shall check a single or an array of link files given and abort otherwise"
     },
     //
     // === 120 - 129: Logger

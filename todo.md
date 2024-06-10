@@ -2,20 +2,14 @@
 
 #### hi:
 
-* ver: verify target_base: add_link_files(), add_link_libraries()
-* in check()?: check existence of all dirs/files named; use WARN
-    * include dirs
-    * source files
-    * source dirs
+* arduino: add ability to have an arduino library target
+    * use find_package?
+    * how to test?
+* do_ver: check() for missing files
+* do_ver: add test? "make --just-print all"
+* do_ver: run makefile and check files created and cleaned in debug/*
 
-* arduino: add ability to name & compile an arduino library
-
-#### hi2
-
-How to test?
-
-* gtest: add link_libraries() and link_files()
-* all: add_link_libraries and add_link_files (e.g. see ut gtest_main)
+* change cpip to gen cmake or makefile
 
 #### ver
 
@@ -37,12 +31,12 @@ How to test?
 * Note cmake: target_link_libraries(); these need "-l" prefix
 * set_link_libraries: overrides current link libraries (including any previously set)
 * [DONE] add_link_libraries: append additional link libraries for this target
-* link_libraries: returns current link libraries
+* [DONE] link_libraries: returns current link libraries
 
-* note: these don't nead "-l" prefix
-* set_link_files: overrides current link libraries (including any previously set)
-* [DONE] add_link_files: append additional link libraries for this target; must have full name of libary or full path
-* link_files: returns current link libraries
+* note: these don't need "-l" prefix
+* set_link_files: overrides current link files (including any previously set)
+* [DONE] add_link_files: append additional link files for this target; must have full name of libary or full path
+* [DONE] link_files: returns current link files
 
 * Note cmake: target_link_directories()
 * set_link_directories: overrides current link directories (including any previously set)
@@ -58,9 +52,6 @@ How to test?
     * target_precompile_headers()
     * add_compile_definitions()
     * target_compile_features()
-
-* do_ver: add test? "make --just-print all"
-* do_ver: run makefile and check files created and cleaned in debug/*
 
 #### med
 

@@ -27,6 +27,7 @@ blink.add_include_directories(['src'])
 blink2 = alamake.create('blink2', 'arduino', shared=sh1)
 blink2.add_sources([
     'src2/blink.cpp',
+    # 'junk1', # uncomment; should give a warning
 ])
 blink2.add_include_directories(['src2'])
 
@@ -35,6 +36,7 @@ hello = alamake.create('hello', 'cpp')
 hello.add_include_directories(['src'])
 hello.add_sources([
     'src/hello.cpp',
+    # 'junk2', # uncomment; should give a warning
 ])
 
 # === gtest

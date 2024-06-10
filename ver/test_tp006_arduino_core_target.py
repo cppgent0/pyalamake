@@ -60,7 +60,7 @@ class TestTp006ArduinoCoreTarget(unittest.TestCase):
         # --- values set during gen_target()
         svc.mut.makefile(svc.helper.makefile_path)
 
-        pth.ver.verify_equal(['core-build', 'core-link'], core.rules)
+        pth.ver.verify_equal(['core-init', 'core-build', 'core-link'], core.rules)
         # targets to clean
         pth.ver.verify_equal({
             'core.a': 1,  # core lib

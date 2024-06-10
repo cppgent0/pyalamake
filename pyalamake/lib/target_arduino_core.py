@@ -36,10 +36,13 @@ class TargetArduinoCore(TargetBase):
 
     # --------------------
     def check(self):
+        svc.log.highlight(f'{self.target}: check target...')
+        self._common_check()
+
         errs = 0
         self._shared.check()
         if errs > 0:
-            svc.abort('target_arduino_core: resolve errors')
+            svc.abort(f'{self.target} target_arduino_core: resolve errors')
 
     # --------------------
     def gen_target(self):
