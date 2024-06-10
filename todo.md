@@ -2,14 +2,20 @@
 
 #### hi:
 
-* all: add_link_libraries and add_link_files (e.g. see ut gtest_main)
-* ver target_base: add_link_files(), add_link_libraries()
-
+* ver: verify target_base: add_link_files(), add_link_libraries()
 * in check()?: check existence of all dirs/files named; use WARN
     * include dirs
     * source files
     * source dirs
+
 * arduino: add ability to name & compile an arduino library
+
+#### hi2
+
+How to test?
+
+* gtest: add link_libraries() and link_files()
+* all: add_link_libraries and add_link_files (e.g. see ut gtest_main)
 
 #### ver
 

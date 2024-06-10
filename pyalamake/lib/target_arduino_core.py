@@ -1,5 +1,4 @@
 import glob
-import os
 
 from pyalamake.lib.svc import svc
 from pyalamake.lib.target_base import TargetBase
@@ -24,6 +23,8 @@ class TargetArduinoCore(TargetBase):
         self._shared.corelib_name = f'{self._shared.core_tgt}.a'
         self._shared.corelib = f'{svc.gbl.build_dir}/{self._shared.corelib_name}'
 
+        self._build_dirs = {}
+
         self._libdir = None
         self._objs = []
         self._inc_dirs = []
@@ -44,23 +45,38 @@ class TargetArduinoCore(TargetBase):
     def gen_target(self):
         svc.log.highlight(f'gen target {self.target}, type:{self.target_type}')
 
-        self._libdir = f'{self._shared.arduino_dir}/hardware/arduino/avr/cores/arduino'
+        self._gen_args()
+        self._gen_init()
 
         self.add_clean(self._shared.corelib_name)
+
+        self._libdir = f'{self._shared.arduino_dir}/hardware/arduino/avr/cores/arduino'
+
         self._inc_dirs = ''
         for incdir in self._shared.core_includes:
             self._inc_dirs += f' "-I{incdir}" '
 
-        self._gen_core()
-
-    # --------------------
-    def _gen_core(self):
-        # create dst core dir
-        if not os.path.isdir(self._shared.coredir):
-            os.makedirs(self._shared.coredir, exist_ok=True)
-
         self._gen_core_compile()
         self._gen_core_link()
+        self._writeln('')
+
+    # --------------------
+    def _gen_args(self):
+        # create output build directory
+        self._build_dirs[svc.gbl.build_dir] = 1
+        self._build_dirs[self._shared.coredir] = 1
+
+        self._writeln('')
+
+    # --------------------
+    def _gen_init(self):
+        rule = f'{self.target}-init'
+        self.add_rule(rule)
+
+        self._writeln(f'## {self.target}: initialize for {svc.gbl.build_dir} build')
+        self._writeln(f'{rule}:')
+        for blddir in self._build_dirs:
+            self._writeln(f'\tmkdir -p {blddir}')
         self._writeln('')
 
     # --------------------

@@ -1,7 +1,7 @@
 import os
 
-from pyalamake.lib.svc import svc
-from pyalamake.lib.target_base import TargetBase
+from .svc import svc
+from .target_base import TargetBase
 
 
 # --------------------
@@ -20,6 +20,8 @@ class TargetCpp(TargetBase):
         self._objs = ''
         self._cxx = 'c++'
         self._cpp_flags = '-std=c++20'
+
+        self._build_dirs = {}
 
         self._ld_flags = ''
 
@@ -46,7 +48,12 @@ class TargetCpp(TargetBase):
     # --------------------
     def _gen_args(self):
         # create output build directory
-        os.makedirs(svc.gbl.build_dir, exist_ok=True)
+        self._build_dirs[svc.gbl.build_dir] = 1
+
+        for file in self.sources:
+            obj, dst_dir = self._get_obj_path(file)
+            self._build_dirs[dst_dir] = 1
+
         self._writeln('')
 
     # --------------------
@@ -54,10 +61,23 @@ class TargetCpp(TargetBase):
         rule = f'{self.target}-init'
         self.add_rule(rule)
 
-        self._writeln(f'## {self.target}: initialize for debug build')
+        self._writeln(f'## {self.target}: initialize for {svc.gbl.build_dir} build')
         self._writeln(f'{rule}:')
-        self._writeln('\tmkdir -p debug')
+        # self._writeln('\tmkdir -p debug')
+        for blddir in self._build_dirs:
+            self._writeln(f'\tmkdir -p {blddir}')
         self._writeln('')
+
+    # --------------------
+    def _get_obj_path(self, file):
+        obj = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.o'
+        dst_dir = os.path.dirname(obj)
+        return obj, dst_dir
+
+    # --------------------
+    def _add_clean_cov(self, pattern):
+        if pattern not in self._clean_cov:
+            self._clean_cov[pattern] = 1
 
     # --------------------
     def _gen_app(self):
@@ -66,11 +86,12 @@ class TargetCpp(TargetBase):
 
         build_deps = ''
         for file in self.sources:
-            obj = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.o'
-            dst_dir = os.path.dirname(obj)
-            if not os.path.isdir(dst_dir):
-                os.makedirs(dst_dir, exist_ok=True)
-            # TODO can this be moved to makefile in init: target?
+            obj, dst_dir = self._get_obj_path(file)
+            # obj = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.o'
+            # dst_dir = os.path.dirname(obj)
+            # if not os.path.isdir(dst_dir):
+            #     os.makedirs(dst_dir, exist_ok=True)
+            # # TODO can this be moved to makefile in init: target?
 
             # gen clean paths
             clean_path = dst_dir.replace(f'{svc.gbl.build_dir}/', '')

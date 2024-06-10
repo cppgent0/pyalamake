@@ -1,4 +1,4 @@
-#ifndef _VERSION_H_
-#define _VERSION_H_
-char version[] = "0.0.1";
-#endif // _VERSION_H_
+#ifndef VERSION_H
+#define VERSION_H
+static const char version[] = "0.0.1";
+#endif //VERSION_H

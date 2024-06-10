@@ -7,6 +7,9 @@ class TargetBase:
     def __init__(self, target_name):
         self._target = target_name
 
+        # === build dirs
+        # TODO
+
         # === source files
         self._src_files = []
 

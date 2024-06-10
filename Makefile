@@ -1,8 +1,8 @@
-.PHONY : all clean help  core core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link hello hello-init hello-build hello-link ut ut-init ut-build ut-link
+.PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link hello hello-init hello-build hello-link ut ut-init ut-build ut-link
 ## build all
-all:  core core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link hello hello-init hello-build hello-link ut ut-init ut-build ut-link
+all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link hello hello-init hello-build hello-link ut ut-init ut-build ut-link
 ## build core
-core: core-build core-link
+core: core-init core-build core-link
 ## build blink
 blink: blink-init blink-build blink-link
 ## build blink2
@@ -13,6 +13,12 @@ hello: hello-init hello-build hello-link
 ut: ut-init ut-build ut-link
 
 # ==== core
+
+## core: initialize for debug build
+core-init:
+	mkdir -p debug
+	mkdir -p debug/core-dir
+
 debug/core-dir/Stream.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/Stream.cpp
 	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /usr/share/arduino/hardware/arduino/avr/cores/arduino/Stream.cpp -o debug/core-dir/Stream.cpp.o
 debug/core-dir/WMath.cpp.o: /usr/share/arduino/hardware/arduino/avr/cores/arduino/WMath.cpp
@@ -107,6 +113,7 @@ core-clean:
 ## blink: initialize for debug build
 blink-init:
 	mkdir -p debug
+	mkdir -p debug/blink-dir/src
 
 debug/blink-dir/src/blink.cpp.o: src/blink.cpp
 	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11 "-Isrc"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src/blink.cpp -o debug/blink-dir/src/blink.cpp.o
@@ -145,6 +152,7 @@ blink-clean:
 ## blink2: initialize for debug build
 blink2-init:
 	mkdir -p debug
+	mkdir -p debug/blink2-dir/src2
 
 debug/blink2-dir/src2/blink.cpp.o: src2/blink.cpp
 	avr-g++ -c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11 "-Isrc2"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src2/blink.cpp -o debug/blink2-dir/src2/blink.cpp.o
@@ -181,6 +189,7 @@ blink2-clean:
 ## hello: initialize for debug build
 hello-init:
 	mkdir -p debug
+	mkdir -p debug/hello-dir/src
 
 debug/hello-dir/src/hello.cpp.o: src/hello.cpp
 	c++ -c -std=c++20 "-Isrc"  src/hello.cpp -o debug/hello-dir/src/hello.cpp.o
@@ -209,6 +218,8 @@ hello-clean:
 ## ut: initialize for debug build
 ut-init:
 	mkdir -p debug
+	mkdir -p debug/ut-dir/ut/mock_arduino
+	mkdir -p debug/ut-dir/ut
 
 debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o: ut/mock_arduino/mock_arduino.cpp
 	g++ -c -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 "-Isrc2" "-Iut/mock_arduino"  ut/mock_arduino/mock_arduino.cpp -o debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o
