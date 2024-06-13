@@ -95,12 +95,6 @@ class TargetGtest(TargetBase):
         self._writeln('')
 
     # --------------------
-    def _get_obj_path(self, file):
-        obj = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.o'
-        dst_dir = os.path.dirname(obj)
-        return obj, dst_dir
-
-    # --------------------
     def _add_clean_cov(self, pattern):
         if pattern not in self._clean_cov:
             self._clean_cov[pattern] = 1

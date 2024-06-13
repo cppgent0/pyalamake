@@ -2,20 +2,19 @@
 
 #### hi:
 
+* targets set_source: ignore .h? or better add to dependency list?
+* arduino: add ability to pull in an arduino library see arduino IDE
+
 * cfg.gbl: add release mode
     * add ability to pass a CLI param to ./do_gen
     * set gbl.set_build_dir() based on the param
     * once Makefile is set, the do_build, do_ut, etc. should work the same i.e. no CLI parm
     * gtest should use Debug always
+    * if set_release() is done and release exists, then a make clean is done?
 
 * do_ver: add test? "make --just-print all"
 * do_ver: run makefile and check files created and cleaned in debug/*
 
-* arduino: add ability to pull in an arduino library see arduino IDE
-    * use find_package()?
-    * how to test?
-
-* change cpip to gen cmake or makefile
 * refactor common cpp_target, arduino_target, etc. to target_base
 
 #### ver
@@ -24,6 +23,10 @@
 * set_sources: overrides current source list (including global ones)
 * [DONE] add_sources: append additional source files for this target
 * [DONE] sources: returns source file list
+
+* set_source_dirs: overrides current source directories list
+* add_source_dirs: append additional source directories for this target
+* source_dirs: returns source dirs list
 
 * Note cmake: target_include_directories()
 * set_include_directories: overrides current include libraries (including global ones)

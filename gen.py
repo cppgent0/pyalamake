@@ -39,14 +39,28 @@ hello.add_sources([
     # 'junk2', # uncomment; should give a warning
 ])
 
+# === cpip
+pkg = alamake.find_package('cpip.logger')
+# uncomment to debug
+# alamake.ut_svc.log.dbg(f'pkg.include_dir: {pkg.include_dir}')
+# alamake.ut_svc.log.dbg(f'pkg.src        : {pkg.src}')
+
+cpiptest = alamake.create('cpiptest', 'cpp')
+cpiptest.add_include_directories(['src3'])
+cpiptest.add_sources([
+    'src3/main.cpp',
+    # 'junk2', # uncomment; should give a warning
+])
+
+cpiptest.add_sources(pkg.src)
+cpiptest.add_include_directories(pkg.include_dir)
+
 # === gtest
 ut = alamake.create('ut', 'gtest')
-
 ut.add_include_directories([
     'src2',
     'ut/mock_arduino',
 ])
-
 ut.add_sources([
     'ut/mock_arduino/mock_arduino.cpp',
     'ut/ut_test1.cpp',
@@ -56,7 +70,6 @@ ut.add_sources([
 # uncomment to test add_link_files()
 # ut.add_link_files('/usr/lib/x86_64-linux-gnu/libgtest_main.a')
 ut.add_link_libraries('gtest_main')
-
 ut.add_coverage(['src2'])
 
 # === generate makefile for all targets

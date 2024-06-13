@@ -1,6 +1,6 @@
-.PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link hello hello-init hello-build hello-link ut ut-init ut-build ut-link
+.PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link ut ut-init ut-build ut-link
 #-- build all
-all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link hello hello-init hello-build hello-link ut ut-init ut-build ut-link
+all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link ut ut-init ut-build ut-link
 #-- build core
 core: core-init core-build core-link
 #-- build blink
@@ -9,6 +9,8 @@ blink: blink-init blink-build blink-link
 blink2: blink2-init blink2-build blink2-link
 #-- build hello
 hello: hello-init hello-build hello-link
+#-- build cpiptest
+cpiptest: cpiptest-init cpiptest-build cpiptest-link
 #-- build ut
 ut: ut-init ut-build ut-link
 
@@ -213,6 +215,40 @@ hello-clean:
 	rm -f debug/hello-dir/src/*.d
 	rm -f debug/hello
 
+# ==== cpiptest
+
+#-- cpiptest: initialize for debug build
+cpiptest-init:
+	mkdir -p debug
+	mkdir -p debug/cpiptest-dir/src3
+	mkdir -p debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger
+
+debug/cpiptest-dir/src3/main.cpp.o: src3/main.cpp
+	c++ -c -std=c++20 "-Isrc3" "-I/home/arrizza/projects/cpip"  src3/main.cpp -o debug/cpiptest-dir/src3/main.cpp.o
+debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o: /home/arrizza/projects/cpip/cpip/logger/logger.cpp
+	c++ -c -std=c++20 "-Isrc3" "-I/home/arrizza/projects/cpip"  /home/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o
+
+#-- cpiptest: build source files
+cpiptest-build: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
+
+debug/cpiptest: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
+	c++ debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o   -o debug/cpiptest
+
+#-- cpiptest: link
+cpiptest-link: debug/cpiptest
+
+#-- cpiptest: run executable, use s="args_here" to pass in args
+cpiptest-run: cpiptest-link
+	debug/cpiptest $(if $s, $s, )
+
+#-- cpiptest: clean files in this target
+cpiptest-clean:
+	rm -f debug/cpiptest-dir/src3/*.o
+	rm -f debug/cpiptest-dir/src3/*.d
+	rm -f debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/*.o
+	rm -f debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/*.d
+	rm -f debug/cpiptest
+
 # ==== ut
 
 #-- ut: initialize for debug build
@@ -263,7 +299,7 @@ ut-clean: ut-cov-reset
 	rm -f debug/ut.**.html
 
 #-- clean files
-clean: core-clean blink-clean blink2-clean hello-clean ut-clean 
+clean: core-clean blink-clean blink2-clean hello-clean cpiptest-clean ut-clean 
 
 help:
 	@printf "Available targets:\n"
@@ -286,6 +322,12 @@ help:
 	@printf "    [32;01mcore-clean                         [0m core: clean files in this target\n"
 	@printf "    [32;01mcore-init                          [0m core: initialize for debug build\n"
 	@printf "    [32;01mcore-link                          [0m core: create arduino core library\n"
+	@printf "  [32;01mcpiptest                           [0m build cpiptest\n"
+	@printf "    [32;01mcpiptest-build                     [0m cpiptest: build source files\n"
+	@printf "    [32;01mcpiptest-clean                     [0m cpiptest: clean files in this target\n"
+	@printf "    [32;01mcpiptest-init                      [0m cpiptest: initialize for debug build\n"
+	@printf "    [32;01mcpiptest-link                      [0m cpiptest: link\n"
+	@printf "    [32;01mcpiptest-run                       [0m cpiptest: run executable, use s=\"args_here\" to pass in args\n"
 	@printf "  [32;01mhello                              [0m build hello\n"
 	@printf "    [32;01mhello-build                        [0m hello: build source files\n"
 	@printf "    [32;01mhello-clean                        [0m hello: clean files in this target\n"

@@ -67,12 +67,6 @@ class TargetCpp(TargetBase):
         self._writeln('')
 
     # --------------------
-    def _get_obj_path(self, file):
-        obj = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.o'
-        dst_dir = os.path.dirname(obj)
-        return obj, dst_dir
-
-    # --------------------
     def _gen_app(self):
         rule = f'{self.target}-build'
         self.add_rule(rule)

@@ -4,6 +4,7 @@ import os
 from .arduino_shared import ArduinoShared
 from .gbl import Gbl
 from .logger import Logger
+from .package_cpip import PackageCpip
 from .svc import svc
 
 
@@ -80,6 +81,19 @@ class AlaMake:
             return None  # pragma: no cover
 
         return impl
+
+    # --------------------
+    def find_package(self, pkgname):
+        if pkgname.startswith('cpip.'):
+            pkg = PackageCpip()
+        else:
+            svc.log.err(f'unknown package: {pkgname}')
+            svc.abort()
+            return 'unknown'  # not needed, but stops IDE and pylint warnings
+
+        return pkg.find(pkgname)
+
+    # === makefile related
 
     # --------------------
     def makefile(self, path='Makefile'):

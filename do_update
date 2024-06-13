@@ -3,15 +3,19 @@
 pyexe="unset"
 cmn_mod_name="unset"
 source tools/xplat_utils/set_common.sh
-
 export tag="do_update"
-cmn_activate_env
 
-# update the local modules
-$pyexe -m pip install --upgrade ${cmn_mod_name}
-$pyexe -m pip install --upgrade medver-pytest
-# TODO add here as necessary
+# update python venv
+if [ "$1" = "full" ]; then
+  cmn_activate_env
 
-pip install --upgrade pip
+  # update the local modules
+  $pyexe -m pip install --upgrade medver-pytest
+  # TODO add here as necessary
 
-cmn_pip_outofdate
+  pip install --upgrade pip
+  cmn_pip_outofdate
+fi
+
+# updating cpip local directory
+cmn_cpip_pull "$@"

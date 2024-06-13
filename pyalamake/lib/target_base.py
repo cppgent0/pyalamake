@@ -86,9 +86,13 @@ class TargetBase:
     def add_sources(self, srcs):
         if isinstance(srcs, list):
             for src in srcs:
-                self._src_files.append(src)
+                # TODO add .h to dependency (if possible)
+                if not src.endswith('.h'):
+                    self._src_files.append(src)
         elif isinstance(srcs, str):
-            self._src_files.append(srcs)
+            # TODO add .h to dependency (if possible)
+            if not srcs.endswith('.h'):
+                self._src_files.append(srcs)
         else:
             svc.abort(f'add_sources: can only add strings: {srcs}')
 
@@ -178,6 +182,15 @@ class TargetBase:
             self._libs += f'"{file}" '
 
     # === gen functions
+
+    # --------------------
+    def _get_obj_path(self, file):
+        obj = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.o'
+        # TODO works in windows?
+        obj = obj.replace('//', '/')
+
+        dst_dir = os.path.dirname(obj)
+        return obj, dst_dir
 
     # --------------------
     def _gen_rule(self, rule, deps, desc):
