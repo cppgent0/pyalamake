@@ -5,6 +5,7 @@ from .arduino_shared import ArduinoShared
 from .gbl import Gbl
 from .logger import Logger
 from .package_cpip import PackageCpip
+from .package_opengl import PackageOpengl
 from .svc import svc
 
 
@@ -86,6 +87,8 @@ class AlaMake:
     def find_package(self, pkgname):
         if pkgname.startswith('cpip.'):
             pkg = PackageCpip()
+        elif pkgname == 'opengl':
+            pkg = PackageOpengl()
         else:
             svc.log.err(f'unknown package: {pkgname}')
             svc.abort()

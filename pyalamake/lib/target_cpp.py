@@ -23,8 +23,6 @@ class TargetCpp(TargetBase):
 
         self._build_dirs = {}
 
-        self._ld_flags = ''
-
     # --------------------
     @property
     def target_type(self):
@@ -97,7 +95,7 @@ class TargetCpp(TargetBase):
 
         exe = f'{svc.gbl.build_dir}/{self.target}'
         self._writeln(f'{exe}: {self._objs}')
-        self._writeln(f'\t{self._cxx} {self._objs} {self._ld_flags} -o {exe}')
+        self._writeln(f'\t{self._cxx} {self._objs} {self._libs} -o {exe}')
         self._writeln('')
         self.add_clean(self.target)
 
