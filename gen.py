@@ -1,6 +1,8 @@
 from pyalamake import alamake
 
 sh1 = alamake.create_arduino_shared()
+# where the Arduino IDE saves it's libraries
+sh1.set_library_root('~/Arduino/libraries')
 sh1.set_boardid('nano-atmega328old')
 # sh1.set_boardid('uno')
 # sh1.set_boardid('megaadk')
@@ -22,6 +24,7 @@ blink.add_sources([
     'src/common.cpp',
 ])
 blink.add_include_directories(['src'])
+blink.add_library('Servo')
 
 # === arduino blink2
 blink2 = alamake.create('blink2', 'arduino', shared=sh1)

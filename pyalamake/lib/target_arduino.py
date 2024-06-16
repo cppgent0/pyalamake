@@ -1,5 +1,3 @@
-import os
-
 from .svc import svc
 from .target_base import TargetBase
 
@@ -22,6 +20,8 @@ class TargetArduino(TargetBase):
 
         self._shared = shared
 
+        self._compile_opts = self._shared.debug_compile_opts
+
         self._build_dirs = {}
 
         # these need to be set below
@@ -41,6 +41,16 @@ class TargetArduino(TargetBase):
         super()._update_inc_dirs()
         for incdir in self._shared.core_includes:
             self._inc_dirs += f' "-I{incdir}" '
+
+    # --------------------
+    def add_library(self, lib):
+        if lib == 'Servo':
+            svc.log.line(f'adding arduino library: {lib}')
+            self.add_sources(f'{self._shared.library_root}/Servo/src/avr/Servo.cpp')
+            self.add_include_directories(f'{self._shared.library_root}/Servo/src')
+            self.add_compile_options('-DARDUINO_ARCH_AVR')
+        else:
+            svc.abort(f'{self.target} target_arduino: unknown arduino library: {lib}')
 
     # --------------------
     def check(self):
@@ -118,7 +128,7 @@ class TargetArduino(TargetBase):
             self.add_clean(f'{clean_path}/*.d')
 
             self._writeln(f'{obj}: {file}')
-            self._writeln(f'\t{self._shared.cpp} {self._shared.cpp_flags} {self._inc_dirs} {file} -o {obj}')
+            self._writeln(f'\t{self._shared.cpp} {self._shared.cpp_opts} {self._compile_opts} {self._inc_dirs} {file} -o {obj}')
             self._app_deps += f'{obj} '
             build_deps += f'{file} '
 

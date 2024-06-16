@@ -17,9 +17,11 @@ class ArduinoShared:
     avrdude_baudrate = None
     avrdude_protocol = None
     # these are derived from the above
-    common_flags = None
-    cpp_flags = None
-    cc_flags = None
+    common_opts = None
+    cpp_opts = None
+    cc_opts = None
+
+    debug_compile_opts = '-g -Os -Wall'
 
     arduino_dir = '/usr/share/arduino'
     cpp = 'avr-g++'
@@ -37,6 +39,13 @@ class ArduinoShared:
         f'{arduino_dir}/hardware/arduino/avr/cores/arduino',
         f'{arduino_dir}/hardware/arduino/avr/variants/standard',
     ]
+
+    # arduino library related
+    library_root = ''
+
+    # --------------------
+    def set_library_root(self, rootdir):
+        self.library_root = rootdir
 
     # --------------------
     def set_avrdude_port(self, val):
@@ -59,9 +68,9 @@ class ArduinoShared:
         errs = self._check_arg(errs, 'avrdude')
         errs = self._check_arg(errs, 'avrdude_baudrate')
         errs = self._check_arg(errs, 'avrdude_protocol')
-        errs = self._check_arg(errs, 'common_flags')
-        errs = self._check_arg(errs, 'cpp_flags')
-        errs = self._check_arg(errs, 'cc_flags')
+        errs = self._check_arg(errs, 'common_opts')
+        errs = self._check_arg(errs, 'cpp_opts')
+        errs = self._check_arg(errs, 'cc_opts')
 
         errs = self._check_arg(errs, 'core_tgt')
         errs = self._check_arg(errs, 'coredir')
@@ -91,11 +100,11 @@ class ArduinoShared:
         self.avrdude_baudrate = info['upload.speed']
         self.avrdude_protocol = info['upload.protocol']
 
-        self.common_flags = f'-c -g -Os -Wall -ffunction-sections -fdata-sections ' \
-                            f'-mmcu={self.mcu} -DF_CPU={self.f_cpu}L ' \
-                            '-MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106'
-        self.cpp_flags = f'{self.common_flags} -fno-exceptions -std=c++11'
-        self.cc_flags = self.common_flags
+        self.common_opts = f'-c -ffunction-sections -fdata-sections ' \
+                           f'-mmcu={self.mcu} -DF_CPU={self.f_cpu}L ' \
+                           '-MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106'
+        self.cpp_opts = f'{self.common_opts} -fno-exceptions -fno-threadsafe-statics -std=c++11'
+        self.cc_opts = self.common_opts
 
     # --------------------
     def _get_board_info(self, boardid):

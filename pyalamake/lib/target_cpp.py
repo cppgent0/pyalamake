@@ -19,7 +19,7 @@ class TargetCpp(TargetBase):
 
         self._objs = ''
         self._cxx = 'c++'
-        self._cpp_flags = '-std=c++20'
+        self._compile_opts = '-std=c++20'
 
         self._build_dirs = {}
 
@@ -79,7 +79,7 @@ class TargetCpp(TargetBase):
             self.add_clean(f'{clean_path}/*.d')
 
             self._writeln(f'{obj}: {file}')
-            self._writeln(f'\t{self._cxx} -c {self._cpp_flags} {self._inc_dirs} {file} -o {obj}')
+            self._writeln(f'\t{self._cxx} -c {self._inc_dirs} {self._compile_opts} {file} -o {obj}')
             self._objs += f'{obj} '
             build_deps += f'{file} '
 

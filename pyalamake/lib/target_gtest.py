@@ -19,7 +19,8 @@ class TargetGtest(TargetBase):
 
         self._objs = ''
         self._cxx = 'g++'
-        self._cpp_flags = '-g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20'
+
+        self._compile_opts = '-g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20'
 
         self._build_dirs = {}
 
@@ -29,7 +30,7 @@ class TargetGtest(TargetBase):
         self._link_libs = ['gtest', 'pthread', 'gcov']
         self._update_link_libs()
 
-        self._ld_flags = ''
+        self._ld_opts = ''
 
         self._cov_dirs = []
 
@@ -117,7 +118,7 @@ class TargetGtest(TargetBase):
             self._add_clean_cov(f'{clean_path}/*.gcda')
 
             self._writeln(f'{obj}: {file}')
-            self._writeln(f'\t{self._cxx} -c {self._cpp_flags} {self._inc_dirs} {file} -o {obj}')
+            self._writeln(f'\t{self._cxx} -c {self._inc_dirs} {self._compile_opts} {file} -o {obj}')
             self._objs += f'{obj} '
             build_deps += f'{file} '
         self._writeln('')
@@ -132,7 +133,7 @@ class TargetGtest(TargetBase):
 
         exe = f'{svc.gbl.build_dir}/{self.target}'
         self._writeln(f'{exe}: {self._objs}')
-        self._writeln(f'\t{self._cxx} {self._objs} {self._ld_flags} {self._libs} -o {exe}')
+        self._writeln(f'\t{self._cxx} {self._objs} {self._ld_opts} {self._libs} -o {exe}')
         self._writeln('')
         self.add_clean(self.target)
 

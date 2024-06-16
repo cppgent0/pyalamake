@@ -2,8 +2,10 @@
 
 #### hi:
 
+* fix: 
+  * fix pycro-arduino to use set_compile_options
+
 * targets set_source: ignore .h? or better add to dependency list?
-* arduino: add ability to pull in an arduino library see arduino IDE
 
 * cfg.gbl: add release mode
     * add ability to pass a CLI param to ./do_gen
@@ -35,8 +37,8 @@
 
 * Note cmake: target_compile_options()
 * set_compile_options: overrides current compile options (including global ones)
-* add_compile_options: append additional compile options for this target
-* compile_options: returns current compile options
+* [DONE] add_compile_options: append additional compile options for this target
+* [DONE] compile_options: returns current compile options
 
 * Note cmake: target_link_libraries(); these need "-l" prefix
 * set_link_libraries: overrides current link libraries (including any previously set)
@@ -45,7 +47,7 @@
 
 * note: these don't need "-l" prefix
 * set_link_files: overrides current link files (including any previously set)
-* [DONE] add_link_files: append additional link files for this target; must have full name of libary or full path
+* [DONE] add_link_files: append additional link files for this target; must have full name of library or full path
 * [DONE] link_files: returns current link files
 
 * Note cmake: target_link_directories()

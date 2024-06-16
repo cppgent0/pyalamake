@@ -1,5 +1,6 @@
 #include <Arduino.h>
 
+#include "Servo.h"
 #include "common.h"
 
 unsigned long delaycount;
@@ -8,6 +9,11 @@ unsigned long flashcount;
 // --------------------
 void setup()
 {
+    // not used, just for testing for naming/using an Arduino library
+    static Servo* servo = new Servo();
+    servo->attach(A0);
+    servo->detach();
+
     // initialize the digital pin as an output.
     // Pin 13 has an LED connected on most Arduino boards:
     pinMode(13, OUTPUT);

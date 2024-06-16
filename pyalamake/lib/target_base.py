@@ -12,6 +12,9 @@ class TargetBase:
         # === source files
         self._src_files = []
 
+        # === compilation options
+        self._compile_opts = ''
+
         # === include directories
         self._includes = []
         self._inc_dirs = ''
@@ -85,16 +88,29 @@ class TargetBase:
     # --------------------
     def add_sources(self, srcs):
         if isinstance(srcs, list):
-            for src in srcs:
-                # TODO add .h to dependency (if possible)
-                if not src.endswith('.h'):
-                    self._src_files.append(src)
+            pass
         elif isinstance(srcs, str):
-            # TODO add .h to dependency (if possible)
-            if not srcs.endswith('.h'):
-                self._src_files.append(srcs)
+            # convert to a list
+            srcs = [srcs]
         else:
             svc.abort(f'add_sources: can only add strings: {srcs}')
+
+        for src in srcs:
+            if not isinstance(src, str):
+                svc.abort(f'add_sources(): accepts only str or list of str, {src} is {type(src)}')
+
+            # TODO add .h to dependency (if possible)
+            if not src.endswith('.h'):
+                self._src_files.append(os.path.expanduser(src))
+
+    # === compilation flags
+    @property
+    def compile_options(self):
+        return self._compile_opts
+
+    # --------------------
+    def add_compile_options(self, opts):
+        self._compile_opts += ' ' + opts
 
     # === include directories
 
@@ -116,7 +132,7 @@ class TargetBase:
         for inc_dir in inc_list:
             if not isinstance(inc_dir, str):
                 svc.abort(f'add_include_directories(): accepts only str or list of str, {inc_dir} is {type(inc_dir)}')
-            self._includes.append(inc_dir)
+            self._includes.append(os.path.expanduser(inc_dir))
 
         self._update_inc_dirs()
 
@@ -168,7 +184,7 @@ class TargetBase:
         for path in file_list:
             if not isinstance(path, str):
                 svc.abort(f'add_link_files(): accepts only str or list of str, {path} is {type(path)}')
-            self._link_files.append(path)
+            self._link_files.append(os.path.expanduser(path))
 
         self._update_link_libs()
 

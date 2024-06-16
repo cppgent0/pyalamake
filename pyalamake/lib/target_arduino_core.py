@@ -23,6 +23,8 @@ class TargetArduinoCore(TargetBase):
         self._shared.corelib_name = f'{self._shared.core_tgt}.a'
         self._shared.corelib = f'{svc.gbl.build_dir}/{self._shared.corelib_name}'
 
+        self._compile_opts = self._shared.debug_compile_opts
+
         self._build_dirs = {}
 
         self._libdir = None
@@ -110,7 +112,7 @@ class TargetArduinoCore(TargetBase):
         for src, obj in src_files:
             # TODO how to do these without conflict across targets?
             self._writeln(f'{obj}: {src}')
-            self._writeln(f'\t{self._shared.cpp} {self._shared.cpp_flags} {self._inc_dirs} {src} -o {obj}')
+            self._writeln(f'\t{self._shared.cpp} {self._shared.cpp_opts} {self._inc_dirs} {self._compile_opts} {src} -o {obj}')
             self._objs.append(obj)
 
         self._writeln('')
@@ -127,7 +129,7 @@ class TargetArduinoCore(TargetBase):
         for src, obj in src_files:
             # TODO how to do these without conflict across targets
             self._writeln(f'{obj}: {src}')
-            self._writeln(f'\t{self._shared.cc} {self._shared.cc_flags} {self._inc_dirs} {src} -o {obj}')
+            self._writeln(f'\t{self._shared.cc} {self._shared.cc_opts} {self._inc_dirs} {self._compile_opts} {src} -o {obj}')
             self._objs.append(obj)
 
         self._writeln('')

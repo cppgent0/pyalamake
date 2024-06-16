@@ -114,9 +114,9 @@ class TestTp005ArduinoShared(unittest.TestCase):
         pth.ver.verify_none(sh1.avrdude_protocol)
 
         # these are derived from the above
-        pth.ver.verify_none(sh1.common_flags)
-        pth.ver.verify_none(sh1.cpp_flags)
-        pth.ver.verify_none(sh1.cc_flags)
+        pth.ver.verify_none(sh1.common_opts)
+        pth.ver.verify_none(sh1.cpp_opts)
+        pth.ver.verify_none(sh1.cc_opts)
 
         # === tools
 
@@ -155,10 +155,10 @@ class TestTp005ArduinoShared(unittest.TestCase):
         # these are derived from the above
         pth.ver.verify_equal('-c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega2560 '
                              '-DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106',
-                             sh1.common_flags)
+                             sh1.common_opts)
         pth.ver.verify_equal('-c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega2560 '
                              '-DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -std=c++11',
-                             sh1.cpp_flags)
+                             sh1.cpp_opts)
         pth.ver.verify_equal('-c -g -Os -Wall -ffunction-sections -fdata-sections -mmcu=atmega2560 '
                              '-DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106',
-                             sh1.cc_flags)
+                             sh1.cc_opts)
