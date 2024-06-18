@@ -1,4 +1,5 @@
-website: <https://arrizza.com/pyalamake>
+* website: <https://arrizza.com/pyalamake>
+* installation: see <https://arrizza.com/setup-common>
 
 ## Summary
 

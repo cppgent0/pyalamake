@@ -8,7 +8,7 @@ print('     setup: module :  $$mod_dir_name$$')
 
 # @formatter:off
 setup(
-    description='generate Makefile using python description',
+    description='python module to generate Makefiles for arduino, GTest, /CC++, etc.',
     keywords=['makefile', 'generation', 'python'],
     install_requires=[
     ],

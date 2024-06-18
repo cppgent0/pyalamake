@@ -1,36 +1,44 @@
 # How to test pyalamake
 
-See [Version Info](doc/version_info.md) for OS and Python information
+See [Version Info](version_info.md) for OS and Python information
 
 ## Test process
 
 Run the following in order:
 
 <ol>
+<li><b>ensure xplat_utils is installed</b></li>
+
+The first time after cloning this project, run:
+
+```bash
+# note: any changes done in xplat_utils will be deleted
+# only do once!
+./do_subm_update full
+```
+
+If there is an update to xplat_utils, use:
+
+```bash
+./do_subm_update
+```
+
 <li><b>remove out directory</b></li>
 
 This step ensures the output directory has no stale data in it.
-It deletes the build_info.py file to ensure its content will be accurate.
 
 ```bash
 ./do_clean full   # to clean out venv and pycaches
 ./do_clean
 ```
 
-<br/><li><b>run the do_install</b></li>
+<br/><li><b>run do_install</b></li>
 
-see doc/installation.md for first-time information
-This step ensures additional utilities are installed correctly
+This step ensures additional utilities and python modules are installed correctly
 
 ```bash
 ./do_install full      # do this once and then periodically
 ./do_install
-```
-
-<br/><li><b>Check install</b></li>
-
-```bash
-./do_check
 ```
 
 * **Expected**: no warnings or errors
@@ -45,40 +53,30 @@ This step generates the low-level documentation
 ```
 
 * **Expected**: out/doxygen.txt is empty, has no warnings or errors
-* **Expected**: out/app-name.pdf contains full low-level documentation
+* **Expected**: the out/(project-name).pdf contains full low-level documentation
 
 <br/><li><b>run static analysis</b></li>
 
-This steps runs various python tests including PEP8 static analysis
+This step runs various static analysis tests
 
 ```bash
 ./do_lint
 ```
 
-* **Expected**: no warnings or errors to stdout/stderr
-
-<br/><li><b>do_update</b></li>
-
-This step updates any external modules
-
-```bash
-./do_update
-```
-
-* **Expected**: no warnings or errors to stdout/stderr
+* **Expected**: no warnings or errors
 
 <br/><li><b>run app</b></li>
 
 This step ensures that the app runs correctly
 
 ```bash
+./do_gen
+
+./do_build
 ./doit
 ```
 
-* **Expected**: lib/build_info file is generated
-* **Expected**: build_info.py content shows correct versions, branch, commit SHA, etc.
 * **Expected**: no failures or other warnings, PASSED only
-* **Expected**: out/ver directory is created
 
 <br/><li><b>run verification</b></li>
 
@@ -89,7 +87,7 @@ This step ensures that the app runs correctly
 
 * **Expected**: out/ver/summary.pdf shows all requirements tested and passed
 * **Expected**: out/ver directory is created
-* **Expected**: out/coverage/index.html shows 94% or higher coverage
+* **Expected**: out/coverage/index.html shows high coverage, typically 95% or better
 
 <br/><li><b>repeat these steps on the other OS platforms</b></li>
 

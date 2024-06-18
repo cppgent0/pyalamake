@@ -2,9 +2,6 @@
 
 #### hi:
 
-* fix: 
-  * fix pycro-arduino to use set_compile_options
-
 * targets set_source: ignore .h? or better add to dependency list?
 
 * cfg.gbl: add release mode
