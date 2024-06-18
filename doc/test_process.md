@@ -60,7 +60,7 @@ This step generates the low-level documentation
 This step runs various static analysis tests
 
 ```bash
-./do_lint
+./do_lint    # python linter
 ```
 
 * **Expected**: no warnings or errors
@@ -70,10 +70,9 @@ This step runs various static analysis tests
 This step ensures that the app runs correctly
 
 ```bash
-./do_gen
-
-./do_build
-./doit
+./do_gen     # gen makefile
+./do_build   # build debug
+./doit       # builds and runs debug for gcc 
 ```
 
 * **Expected**: no failures or other warnings, PASSED only
