@@ -159,7 +159,7 @@ ut.add_include_directories([
     'ut/mock_arduino',
 ])
 
-# uses a Mock Arduino libary to check blink2 behavior
+# uses a Mock Arduino library to check blink2 behavior
 ut.add_sources([
     'ut/mock_arduino/mock_arduino.cpp',
     'ut/ut_test1.cpp',

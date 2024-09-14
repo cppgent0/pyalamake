@@ -4,8 +4,13 @@ from .svc import svc
 
 
 # --------------------
+## info for the OpenGL package
 class PackageOpengl:
     # --------------------
+    ## return info about the pkgname
+    #
+    # @param pkgname  the name of the package; default: opengl
+    # @return ref to OpenGl info
     def find(self, pkgname):
         svc.log.line(f'finding package: {pkgname}')
 

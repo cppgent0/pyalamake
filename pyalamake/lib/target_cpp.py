@@ -1,12 +1,15 @@
-import os
-
 from .svc import svc
 from .target_base import TargetBase
 
 
 # --------------------
+## generate a C++ target
 class TargetCpp(TargetBase):
     # --------------------
+    ## create a C++ target instance
+    #
+    # @param targets      current list of targets
+    # @param target_name  name of new target to add
     @classmethod
     def create(cls, targets, target_name):
         impl = TargetCpp(target_name)
@@ -14,26 +17,42 @@ class TargetCpp(TargetBase):
         return impl
 
     # --------------------
+    ## constructor
+    #
+    # @param target_name  the name of this target
     def __init__(self, target_name):
         super().__init__(target_name)
 
+        ## list of object files
         self._objs = ''
+        ## compiler to use
         self._cxx = 'c++'
+        ## list of compile options
         self._compile_opts = '-std=c++20'
 
+        ## list of build directories
         self._build_dirs = {}
 
     # --------------------
+    ## return target type
+    #
+    # @return cpp target
     @property
     def target_type(self):
         return 'cpp'
 
     # --------------------
+    ## check target for any issues
+    #
+    # @return None
     def check(self):
         svc.log.highlight(f'{self.target}: check target...')
         self._common_check()
 
     # --------------------
+    ## gen C++ target
+    #
+    # @return None
     def gen_target(self):
         svc.log.highlight(f'{self.target}: gen target, type:{self.target_type}')
 
@@ -44,17 +63,23 @@ class TargetCpp(TargetBase):
         self._gen_run()
 
     # --------------------
+    ## create output directory
+    #
+    # @return None
     def _gen_args(self):
         # create output build directory
         self._build_dirs[svc.gbl.build_dir] = 1
 
         for file in self.sources:
-            obj, dst_dir = self._get_obj_path(file)
+            _, dst_dir = self._get_obj_path(file)
             self._build_dirs[dst_dir] = 1
 
         self._writeln('')
 
     # --------------------
+    ## gen initial content for C++ target
+    #
+    # @return None
     def _gen_init(self):
         rule = f'{self.target}-init'
         self.add_rule(rule)
@@ -65,6 +90,9 @@ class TargetCpp(TargetBase):
         self._writeln('')
 
     # --------------------
+    ## gen app build target
+    #
+    # @return None
     def _gen_app(self):
         rule = f'{self.target}-build'
         self.add_rule(rule)
@@ -89,6 +117,9 @@ class TargetCpp(TargetBase):
         self._writeln('')
 
     # --------------------
+    ## gen link target
+    #
+    # @return None
     def _gen_link(self):
         rule = f'{self.target}-link'
         self.add_rule(rule)
@@ -97,12 +128,16 @@ class TargetCpp(TargetBase):
         self._writeln(f'{exe}: {self._objs}')
         self._writeln(f'\t{self._cxx} {self._objs} {self._libs} -o {exe}')
         self._writeln('')
+        ## see baseclass for definition of self.target
         self.add_clean(self.target)
 
         self._gen_rule(rule, exe, f'{self.target}: link')
         self._writeln('')
 
     # --------------------
+    ## gen target to run c++ target
+    #
+    # @return None
     def _gen_run(self):
         rule = f'{self.target}-run'
         # don't add rule

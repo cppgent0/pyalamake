@@ -5,8 +5,14 @@ from pyalamake.lib.target_base import TargetBase
 
 
 # --------------------
+## target for an Arduino Core
 class TargetArduinoCore(TargetBase):
     # --------------------
+    ## create an Arduino Core target
+    #
+    # @param targets      current list of targets
+    # @param target_name  name of the new target
+    # @param shared       the shared core info
     @classmethod
     def create(cls, targets, target_name, shared=None):
         impl = TargetArduinoCore(target_name, shared)
@@ -14,29 +20,48 @@ class TargetArduinoCore(TargetBase):
         return impl
 
     # --------------------
+    ## constructor
+    #
+    # @param target_name  name of the new target
+    # @param shared       the shared core info
     def __init__(self, target_name, shared):
         super().__init__(target_name)
 
+        ## shared info
         self._shared = shared
+        ## shared core target
         self._shared.core_tgt = target_name
+        ## shared core directory
         self._shared.coredir = f'{svc.gbl.build_dir}/{self._shared.core_tgt}-dir'
+        ## shared core library name
         self._shared.corelib_name = f'{self._shared.core_tgt}.a'
+        ## shared core library path
         self._shared.corelib = f'{svc.gbl.build_dir}/{self._shared.corelib_name}'
 
+        ## compile options to use
         self._compile_opts = self._shared.debug_compile_opts
 
+        ## build directories to use
         self._build_dirs = {}
 
+        ## library directory to use
         self._libdir = None
+        ## list of object files to use
         self._objs = []
+        ## list of include directories
         self._inc_dirs = []
 
     # --------------------
+    ## the arduino core type
+    # @return target type
     @property
     def target_type(self):
         return 'arduino_core'
 
     # --------------------
+    ## check for various conditions in this target
+    #
+    # @return None
     def check(self):
         svc.log.highlight(f'{self.target}: check target...')
         self._common_check()
@@ -47,6 +72,9 @@ class TargetArduinoCore(TargetBase):
             svc.abort(f'{self.target} target_arduino_core: resolve errors')
 
     # --------------------
+    ## generate this target
+    #
+    # @return None
     def gen_target(self):
         svc.log.highlight(f'gen target {self.target}, type:{self.target_type}')
 
@@ -66,6 +94,9 @@ class TargetArduinoCore(TargetBase):
         self._writeln('')
 
     # --------------------
+    ## generate argues for the build directory
+    #
+    # @return None
     def _gen_args(self):
         # create output build directory
         self._build_dirs[svc.gbl.build_dir] = 1
@@ -74,6 +105,9 @@ class TargetArduinoCore(TargetBase):
         self._writeln('')
 
     # --------------------
+    ## generate init rule
+    #
+    # @return None
     def _gen_init(self):
         rule = f'{self.target}-init'
         self.add_rule(rule)
@@ -84,6 +118,9 @@ class TargetArduinoCore(TargetBase):
         self._writeln('')
 
     # --------------------
+    ## generate core compilation rule
+    #
+    # @return None
     def _gen_core_compile(self):
         rule = f'{self.target}-build'
         self.add_rule(rule)
@@ -103,6 +140,9 @@ class TargetArduinoCore(TargetBase):
         self._writeln('')
 
     # --------------------
+    ## generate list of source files for C++ compilation
+    #
+    # @return list of source files
     def _gen_core_cpp_compile(self):
         src_files = []
         for src in glob.glob(f'{self._libdir}/*.cpp', recursive=True):
@@ -112,7 +152,8 @@ class TargetArduinoCore(TargetBase):
         for src, obj in src_files:
             # TODO how to do these without conflict across targets?
             self._writeln(f'{obj}: {src}')
-            self._writeln(f'\t{self._shared.cpp} {self._shared.cpp_opts} {self._inc_dirs} {self._compile_opts} {src} -o {obj}')
+            self._writeln(
+                f'\t{self._shared.cpp} {self._shared.cpp_opts} {self._inc_dirs} {self._compile_opts} {src} -o {obj}')
             self._objs.append(obj)
 
         self._writeln('')
@@ -120,6 +161,9 @@ class TargetArduinoCore(TargetBase):
         return src_files
 
     # --------------------
+    ## generate list of source files for C compilation
+    #
+    # @return list of source files
     def _gen_core_c_compile(self):
         src_files = []
         for src in glob.glob(f'{self._libdir}/*.c', recursive=True):
@@ -129,7 +173,8 @@ class TargetArduinoCore(TargetBase):
         for src, obj in src_files:
             # TODO how to do these without conflict across targets
             self._writeln(f'{obj}: {src}')
-            self._writeln(f'\t{self._shared.cc} {self._shared.cc_opts} {self._inc_dirs} {self._compile_opts} {src} -o {obj}')
+            self._writeln(
+                f'\t{self._shared.cc} {self._shared.cc_opts} {self._inc_dirs} {self._compile_opts} {src} -o {obj}')
             self._objs.append(obj)
 
         self._writeln('')
@@ -137,6 +182,9 @@ class TargetArduinoCore(TargetBase):
         return src_files
 
     # --------------------
+    ## generate link rule
+    #
+    # @return None
     def _gen_core_link(self):
         rule = f'{self.target}-link'
         self.add_rule(rule)

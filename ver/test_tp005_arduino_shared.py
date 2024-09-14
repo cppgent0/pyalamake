@@ -7,6 +7,8 @@ from ver.helpers import svc
 from ver.helpers.helper import Helper
 
 
+# pylint: disable=protected-access, too-many-statements
+
 # -------------------
 class TestTp005ArduinoShared(unittest.TestCase):
     # --------------------
@@ -58,7 +60,7 @@ class TestTp005ArduinoShared(unittest.TestCase):
         failed = False
         try:
             sh1.check()
-        except SystemExit as excp:
+        except SystemExit:
             failed = True
         pth.ver.verify_false(failed, reqids=['srs-154'])  # check() should not abort
         pth.ver.verify_equal(0, len(svc.mut.ut_svc.log.ut_lines))

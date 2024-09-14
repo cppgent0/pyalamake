@@ -7,6 +7,8 @@ from ver.helpers import svc
 from ver.helpers.helper import Helper
 
 
+# pylint: disable=protected-access, too-many-statements
+
 # -------------------
 class TestTp004GtestTarget(unittest.TestCase):
     # --------------------
@@ -59,12 +61,14 @@ class TestTp004GtestTarget(unittest.TestCase):
         tgt.add_include_directories('inc1')  # add a string
         pth.ver.verify_equal(['inc1'], tgt.include_directories, reqids=['srs-003'])  # has added include dirs
         tgt.add_include_directories(['inc2', 'inc3'])  # add a list
-        pth.ver.verify_equal(['inc1', 'inc2', 'inc3'], tgt.include_directories, reqids=['srs-003'])  # has added include dirs
+        pth.ver.verify_equal(['inc1', 'inc2', 'inc3'], tgt.include_directories,
+                             reqids=['srs-003'])  # has added include dirs
         # TODO set_include_directories()
 
         # --- link libraries and files
         tgt.add_link_libraries('lib1')  # add a string
-        pth.ver.verify_equal(['gtest', 'pthread', 'gcov', 'lib1'], tgt.link_libraries, reqids=['srs-005'])  # has added library
+        pth.ver.verify_equal(['gtest', 'pthread', 'gcov', 'lib1'], tgt.link_libraries,
+                             reqids=['srs-005'])  # has added library
         tgt.add_link_libraries(['lib2', 'lib3'])  # add a list
         pth.ver.verify_equal(['gtest', 'pthread', 'gcov', 'lib1', 'lib2', 'lib3'], tgt.link_libraries,
                              reqids=['srs-005'])  # has added link libraries

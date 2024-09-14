@@ -53,7 +53,7 @@ class TestTp006ArduinoCoreTarget(unittest.TestCase):
         failed = False
         try:
             core.check()
-        except SystemExit as excp:
+        except SystemExit:
             failed = True
         pth.ver.verify_false(failed, reqids=['srs-161'])  # check() should not abort
 

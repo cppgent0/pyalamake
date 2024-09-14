@@ -5,53 +5,87 @@ from .svc import svc
 
 
 # --------------------
+## Shared info for Arduino Core targets and arduino targets
 class ArduinoShared:
-    # set by user
+    ## board id of the arduino; set by user
     boardid = None
+    ## avrdude port to use
     avrdude_port = None
 
     # these are from /usr/share/arduino/hardware/arduino/avr/boards.txt
+    ## the CPU id
     f_cpu = None
+    ## the MCU id
     mcu = None
+    ## the avrdude to use
     avrdude = None
+    ## the avrdude baud rate to use for this board
     avrdude_baudrate = None
+    ## the avrdude protocol to use for this board
     avrdude_protocol = None
     # these are derived from the above
+    ## common compile options
     common_opts = None
+    ## C++ compile options
     cpp_opts = None
+    ## C compile options
     cc_opts = None
 
+    ## debug compile options
     debug_compile_opts = '-g -Os -Wall'
 
+    ## arduino directory that holds common files and arduino library
     arduino_dir = '/usr/share/arduino'
+    ## arduino AVR C++ compiler
     cpp = 'avr-g++'
+    ## arduino AVR C compiler
     cc = 'avr-gcc'
+    ## arduino AVR linker
     ar = 'avr-ar'
+    ## arduino copies an object file
     obj_copy = 'avr-objcopy'
+    ## path to avrdude
     avrdude_dir = '/usr/share/arduino/hardware/tools'
 
     # core related
-    core_tgt = None  # name of core target
-    corelib = None  # path to core lib
-    corelib_name = None  # name of the lib
-    coredir = None  # the build dir
+    ## name of core target
+    core_tgt = None
+    ## path to core lib
+    corelib = None
+    ## name of the core lib
+    corelib_name = None
+    ## the path to the core lib
+    coredir = None
+    ## additional include directories for the arduino library
     core_includes = [
         f'{arduino_dir}/hardware/arduino/avr/cores/arduino',
         f'{arduino_dir}/hardware/arduino/avr/variants/standard',
     ]
 
-    # arduino library related
+    ## holds library root directory
     library_root = ''
 
     # --------------------
+    ## set location of the root directory
+    #
+    # @param rootdir  the path to the root dir
+    # @return None
     def set_library_root(self, rootdir):
+        ## see ArduinoShared.Library_root
         self.library_root = rootdir
 
     # --------------------
+    ## set the avrdude port
+    #
+    # @param val   the port to use
+    # @return None
     def set_avrdude_port(self, val):
         self.avrdude_port = val
 
     # --------------------
+    ## print the list of known Arduino boards
+    #
+    # @return None
     def print_board_list(self):
         boards = self._get_board_json()
         svc.log.line('Available boards:')
@@ -59,6 +93,9 @@ class ArduinoShared:
             svc.log.line(f'   {name: <20}: {info["fullname"]}')
 
     # --------------------
+    ## check common arduino values
+    #
+    # @return None
     def check(self):
         errs = 0
         errs = self._check_arg(errs, 'boardid')
@@ -81,6 +118,11 @@ class ArduinoShared:
             svc.abort('arduino: resolve errors')
 
     # --------------------
+    ## check argument for arduino board
+    #
+    # @param errs   current number of errs
+    # @param arg    the argument to check
+    # @return the updated errs value
     def _check_arg(self, errs, arg):
         selfarg = getattr(self, arg, None)
         if selfarg is None:
@@ -89,6 +131,10 @@ class ArduinoShared:
         return errs
 
     # --------------------
+    ## set board id for this shared component
+    #
+    # @param boardid the board id
+    # @return None
     def set_boardid(self, boardid):
         info = self._get_board_info(boardid)
         self.boardid = boardid
@@ -107,15 +153,22 @@ class ArduinoShared:
         self.cc_opts = self.common_opts
 
     # --------------------
+    ## get board info based on the boardid
+    #
+    # @param boardid  the board id to search for
+    # @return info found
     def _get_board_info(self, boardid):
         boards = self._get_board_json()
         if boardid not in boards:
-            svc.abort(f'ardunio: invalid boardid: {boardid}')
+            svc.abort(f'arduino: invalid boardid: {boardid}')
 
         info = boards[boardid]
         return info
 
     # --------------------
+    ## load board info from the boards.json file
+    #
+    # @return the board info
     def _get_board_json(self):
         path = os.path.join(os.path.abspath(os.path.dirname(__file__)), 'boards.json')
         with open(path, 'r', encoding='utf-8') as fp:

@@ -7,6 +7,8 @@ from ver.helpers import svc
 from ver.helpers.helper import Helper
 
 
+# pylint: disable=protected-access, too-many-statements
+
 # -------------------
 class TestTp002TargetBase(unittest.TestCase):
     # --------------------
@@ -87,8 +89,10 @@ class TestTp002TargetBase(unittest.TestCase):
         tgt.add_include_directories('inc1')  # add a string
         pth.ver.verify_equal(['inc1'], tgt.include_directories, reqids=['srs-003'])  # has added include dirs
         tgt.add_include_directories(['inc2', 'inc3'])  # add a list
-        pth.ver.verify_equal(['inc1', 'inc2', 'inc3'], tgt.include_directories, reqids=['srs-003'])  # has added include dirs
-        pth.ver.verify_equal('"-Iinc1" "-Iinc2" "-Iinc3" ', tgt._inc_dirs, reqids=['srs-003'])  # check internal has prefixes
+        pth.ver.verify_equal(['inc1', 'inc2', 'inc3'], tgt.include_directories,
+                             reqids=['srs-003'])  # has added include dirs
+        pth.ver.verify_equal('"-Iinc1" "-Iinc2" "-Iinc3" ', tgt._inc_dirs,
+                             reqids=['srs-003'])  # check internal has prefixes
         with pytest.raises(SystemExit) as excp:
             tgt.add_include_directories(1)  # should abort
         pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-104'])  # sys.exit abort
@@ -125,7 +129,8 @@ class TestTp002TargetBase(unittest.TestCase):
         tgt.add_link_libraries('lib1')  # add a string
         pth.ver.verify_equal(['lib1'], tgt.link_libraries, reqids=['srs-005'])  # has added include dirs
         pth.ver.verify_equal(['file1', 'file2', 'file3'], tgt.link_files, reqids=['srs-006'])  # has added include dirs
-        pth.ver.verify_equal('-llib1 "file1" "file2" "file3" ', tgt._libs, reqids=['srs-005', 'srs-006'])  # check internal has prefixes
+        pth.ver.verify_equal('-llib1 "file1" "file2" "file3" ', tgt._libs,
+                             reqids=['srs-005', 'srs-006'])  # check internal has prefixes
 
         with pytest.raises(SystemExit) as excp:
             tgt.add_link_files(1)  # should abort

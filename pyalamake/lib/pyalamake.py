@@ -1,7 +1,5 @@
-import json
-import os
-
 from .arduino_shared import ArduinoShared
+from .constants_version import ConstantsVersion
 from .gbl import Gbl
 from .logger import Logger
 from .package_cpip import PackageCpip
@@ -10,43 +8,65 @@ from .svc import svc
 
 
 # --------------------
+## class to generate a makefile using a set of rules defined in python
 class AlaMake:
     # --------------------
+    ## constructor
     def __init__(self):
         svc.log = Logger  # not an instance, it is the class
         svc.gbl = Gbl()
 
+        ## list of targets
         self._targets = []
 
+        ## the file pointer to the makefile
         self._fp = None
+        ## the current target
         self._tgt = None
+        ## the list of rules
         self._rules = {}
+        ## the list of help info
         self._help = {}
         svc.log.highlight('creating targets...')
 
     # --------------------
+    ## return the version string for pyalamake
     @property
     def version(self):
-        path = os.path.join(os.path.abspath(os.path.dirname(__file__)), 'version.json')
-        with open(path, 'r', encoding='utf-8') as fp:
-            vers = json.load(fp)
-        return vers['version']
+        return ConstantsVersion.version
 
     # --------------------
+    ## return ref to svc global
+    # @return svc.gbl
     @property
     def gbl(self):
         return svc.gbl
 
     # --------------------
+    ## for UT only
+    # @return ref to svc
     @property
     def ut_svc(self):
         return svc
 
     # --------------------
+    ## crate an arduino shared target
+    #
+    # @return reference to arduino shared object
     def create_arduino_shared(self):
         return ArduinoShared()
 
     # --------------------
+    ## create a target with the given name and type.
+    # The current recognized target types:
+    #  * arduino - an arduino app
+    #  * arduino-core - an arduino core
+    #  * cpp - a C++ app or library
+    #  * gtest - a unit test app for test C++
+    #
+    # @param target_name   the name of the new target
+    # @param target_type   the type of the target
+    # @param shared        whether this is a shared target (e.g. Arduino Core)
     def create(self, target_name, target_type, shared=None):
         valid_types = [
             # do not put arduino_core here
@@ -84,6 +104,13 @@ class AlaMake:
         return impl
 
     # --------------------
+    ## find a package to add to this target.
+    # Current packages recognized:
+    #  cpip.* - see CPIP for available packages
+    #  opengl - OpenGL package for graphics
+    #
+    # @param pkgname  the package name to search for
+    # @return package info
     def find_package(self, pkgname):
         if pkgname.startswith('cpip.'):
             pkg = PackageCpip()
@@ -99,6 +126,10 @@ class AlaMake:
     # === makefile related
 
     # --------------------
+    ## generate makefile
+    #
+    # @param path  the path to the makefile to generate; default: Makefile
+    # @return None
     def makefile(self, path='Makefile'):
         with open(path, 'w', encoding='utf-8') as self._fp:
             svc.log.highlight('generating targets...')
@@ -111,6 +142,9 @@ class AlaMake:
         svc.log.line('done')
 
     # --------------------
+    ## gather all targets
+    #
+    # @return None
     def _gather_targets(self):
         self._rules = {}
         for tgt in self._targets:
@@ -123,6 +157,9 @@ class AlaMake:
             self._rules[tgt.target] = tgt.rules
 
     # --------------------
+    ## generate all rules
+    #
+    # @return None
     def _gen_rules(self):
         # gen rule for all
         rule = 'all'
@@ -143,6 +180,9 @@ class AlaMake:
         self._writeln('')
 
     # --------------------
+    ## generate all targets
+    #
+    # @return None
     def _gen_targets(self):
         for tgt in self._targets:
             self._writeln(f'# ==== {tgt.target}')
@@ -150,6 +190,9 @@ class AlaMake:
                 self._writeln(line)
 
     # --------------------
+    ## generate help info
+    #
+    # @return None
     def _gen_help(self):
         bslash = '\\'
         self._add_help('help', 'this help info')
@@ -174,6 +217,9 @@ class AlaMake:
         self._writeln(f'\t@printf "{bslash}n"')
 
     # --------------------
+    ## generate lines to clean all generated files
+    #
+    # @return None
     def _gen_clean(self):
         # TODO add quiet to add "@" on commands
         rule = 'clean'
@@ -181,23 +227,38 @@ class AlaMake:
         for tgt in self._targets:
             clean_tgts += f'{tgt.target}-clean '
 
-        self._gen_rule(rule, clean_tgts, f'clean files')
+        self._gen_rule(rule, clean_tgts, 'clean files')
         self._writeln('')
 
     # --------------------
+    ## write a line to the makefile
+    #
+    # @param line  the line to write
+    # @return None
     def _writeln(self, line):
         self._fp.write(line + '\n')
 
     # --------------------
+    ## add a line for target help
+    #
+    # @param target   the target
+    # @param desc     the help line
+    # @return None
     def _add_help(self, target, desc):
         if target in self._help:
             svc.log.warn(f'add_help: target "{target}" already has description')
             svc.log.warn(f'   prev: {self._help[target]}')
             svc.log.warn(f'   curr: {desc}')
-            svc.log.warn(f'   replacing...')
+            svc.log.warn('   replacing...')
         self._help[target] = desc
 
     # --------------------
+    ## generate a rule
+    #
+    # @param rule   the rule to generate
+    # @param deps   the dependencies for this rule
+    # @param desc   the help line
+    # @return None
     def _gen_rule(self, rule, deps, desc):
         self._writeln(f'#-- {desc}')
         self._add_help(rule, desc)

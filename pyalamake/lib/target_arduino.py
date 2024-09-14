@@ -3,8 +3,14 @@ from .target_base import TargetBase
 
 
 # --------------------
+## target for an Arduino app
 class TargetArduino(TargetBase):
     # --------------------
+    ## create an Arduino target
+    #
+    # @param targets      current list of targets
+    # @param target_name  name of the new target
+    # @param shared       info for shared core
     @classmethod
     def create(cls, targets, target_name, shared=None):
         impl = TargetArduino(target_name, shared)
@@ -12,37 +18,60 @@ class TargetArduino(TargetBase):
         return impl
 
     # --------------------
+    ## constructor
+    #
+    # @param target_name  name of the new target
+    # @param shared       info for shared core
     def __init__(self, target_name, shared):
         super().__init__(target_name)
 
         if shared is None:
-            svc.abort('Arduino Targets must have a shared Arduino component passed in')
+            svc.abort('Arduino Targets must have a shared Arduino Core component passed in')
 
+        ## shared Arduino Core info
         self._shared = shared
 
+        ## compile options
         self._compile_opts = self._shared.debug_compile_opts
 
+        ## build directories
         self._build_dirs = {}
 
         # these need to be set below
+        ## target build directory
         self.tgt_build_dir = None
+        ## ELF file generated for this app
         self._elffile = None
+        ## EEP file generated for this app
         self._eepfile = None
+        ## HEX file generated for this app
         self._hexfile = None
+        ## list of target dependencies for this app
         self._app_deps = None
 
     # --------------------
+    ## type of this target
+    # @return arduino target
     @property
     def target_type(self):
         return 'arduino'
 
     # --------------------
+    ## update include directories params string
+    #
+    # @return None
     def _update_inc_dirs(self):
         super()._update_inc_dirs()
         for incdir in self._shared.core_includes:
             self._inc_dirs += f' "-I{incdir}" '
 
     # --------------------
+    ## add an arduino library to list of libraries.
+    # these libraries are recognized:
+    #  * Servo
+    #
+    # @param lib  the library to add
+    # @return None
     def add_library(self, lib):
         if lib == 'Servo':
             svc.log.line(f'adding arduino library: {lib}')
@@ -53,6 +82,9 @@ class TargetArduino(TargetBase):
             svc.abort(f'{self.target} target_arduino: unknown arduino library: {lib}')
 
     # --------------------
+    ## check various aspects of parameters
+    #
+    # @return None
     def check(self):
         svc.log.highlight(f'{self.target}: check target...')
         self._common_check()
@@ -63,6 +95,9 @@ class TargetArduino(TargetBase):
             svc.abort(f'{self.target} target_arduino: resolve errors')
 
     # --------------------
+    ## generate Arduino target
+    #
+    # @return None
     def gen_target(self):
         self.tgt_build_dir = f'{svc.gbl.build_dir}/{self.target}-dir'
 
@@ -91,17 +126,21 @@ class TargetArduino(TargetBase):
         self._gen_upload()
 
     # --------------------
+    ## generate arguments for build
     def _gen_args(self):
         # create output build directory
         self._build_dirs[svc.gbl.build_dir] = 1
 
         for file in self.sources:
-            obj, dst_dir = self._get_obj_path(file)
+            _, dst_dir = self._get_obj_path(file)
             self._build_dirs[dst_dir] = 1
 
         self._writeln('')
 
     # --------------------
+    ## generate initialization rule
+    #
+    # @return None
     def _gen_init(self):
         rule = f'{self.target}-init'
         self.add_rule(rule)
@@ -113,6 +152,9 @@ class TargetArduino(TargetBase):
         self._writeln('')
 
     # --------------------
+    ## generate build rule
+    #
+    # @return None
     def _gen_app(self):
         rule = f'{self.target}-build'
         self.add_rule(rule)
@@ -128,7 +170,8 @@ class TargetArduino(TargetBase):
             self.add_clean(f'{clean_path}/*.d')
 
             self._writeln(f'{obj}: {file}')
-            self._writeln(f'\t{self._shared.cpp} {self._shared.cpp_opts} {self._compile_opts} {self._inc_dirs} {file} -o {obj}')
+            self._writeln(
+                f'\t{self._shared.cpp} {self._shared.cpp_opts} {self._compile_opts} {self._inc_dirs} {file} -o {obj}')
             self._app_deps += f'{obj} '
             build_deps += f'{file} '
 
@@ -138,6 +181,9 @@ class TargetArduino(TargetBase):
         self._writeln('')
 
     # --------------------
+    ## generate link rule
+    #
+    # @return None
     def _gen_link(self):
         rule = f'{self.target}-link'
         self.add_rule(rule)
@@ -163,6 +209,9 @@ class TargetArduino(TargetBase):
         self._writeln('')
 
     # --------------------
+    ## generate upload rule
+    #
+    # @return None
     def _gen_upload(self):
         rule = f'{self.target}-upload'
         # don't add rule
@@ -173,5 +222,6 @@ class TargetArduino(TargetBase):
                        f'-P{self._shared.avrdude_port} -b{self._shared.avrdude_baudrate}'
 
         self._gen_rule(rule, f'{self.target}-link', f'{self.target}: upload to arduino')
-        self._writeln(f'\t{self._shared.avrdude} -v {avrdude_args} -D -Uflash:w:{self._hexfile}:i -Ueeprom:w:{self._eepfile}:i')
+        self._writeln(
+            f'\t{self._shared.avrdude} -v {avrdude_args} -D -Uflash:w:{self._hexfile}:i -Ueeprom:w:{self._eepfile}:i')
         self._writeln('')

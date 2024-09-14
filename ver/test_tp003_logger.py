@@ -7,6 +7,8 @@ from ver.helpers import svc
 from ver.helpers.helper import Helper
 
 
+# pylint: disable=too-many-statements
+
 # -------------------
 class TestTp003Logger(unittest.TestCase):
     # --------------------
