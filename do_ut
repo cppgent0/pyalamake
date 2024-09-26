@@ -1,4 +1,4 @@
-#! /bin/bash
+#! /usr/bin/env bash
 
 source tools/xplat_utils/set_common.sh
 
@@ -34,7 +34,7 @@ cmn_main_setup "$tag"
 
 # don't run cmn_run_setup, it clears out coverage
 cmn_set_pythonpath
-cmn_gen_constants
+cmn_gen_files 'gen_constants' ''
 
 run_ut "$@"
 

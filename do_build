@@ -1,5 +1,6 @@
-#! /bin/bash
+#! /usr/bin/env bash
 
+cmn_mod_name="unset"
 source tools/xplat_utils/set_common.sh
 
 # --------------------
@@ -9,10 +10,10 @@ tag="do_build"
 cmn_main_setup "$tag"
 cmn_run_setup
 cmn_clean_out ver
-# generate files but no stdout
-cmn_gen_files False
+cmn_gen_files 'gen_constants' ''
 
 # TODO set up release mode
+# this repo: okay to explicitly name target
 cmn_makefile blink
 
 cmn_version_info

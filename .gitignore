@@ -32,6 +32,7 @@ cmake-build-debug
 cmake-build-release
 debug
 release
+.ruff_cache
 
 # UTs and other
 .coverage
@@ -42,13 +43,15 @@ release
 dist
 /dist/*
 *.log
+build
+/build/*
 
 # local environment
 /venv/
 /tools/set_cfg.sh
 # generated file
 Findcpip.cmake
+zsubm_branch
 
 # personal files
 pf*
-

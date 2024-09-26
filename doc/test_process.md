@@ -60,7 +60,8 @@ This step generates the low-level documentation
 This step runs various static analysis tests
 
 ```bash
-./do_lint    # python linter
+./do_lint       # python linter
+./do_lint ruff  # python linter
 ```
 
 * **Expected**: no warnings or errors
