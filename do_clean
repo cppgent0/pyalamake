@@ -7,3 +7,6 @@ source tools/xplat_utils/set_common.sh
 #                  'lite' => deletes all generated files e.g.
 #                  'full' :
 cmn_do_clean '' "$1"
+
+# this repo: clean cpp/arduino objects
+cmn_makefile clean

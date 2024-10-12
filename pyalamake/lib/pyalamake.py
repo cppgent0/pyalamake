@@ -10,11 +10,14 @@ from .svc import svc
 # --------------------
 ## class to generate a makefile using a set of rules defined in python
 class AlaMake:
+
     # --------------------
     ## constructor
     def __init__(self):
         svc.log = Logger  # not an instance, it is the class
         svc.gbl = Gbl()
+
+        svc.log.line(f'OS name: {svc.gbl.os_name}')
 
         ## list of targets
         self._targets = []
@@ -28,6 +31,30 @@ class AlaMake:
         ## the list of help info
         self._help = {}
         svc.log.highlight('creating targets...')
+
+    # --------------------
+    ## return True if OS is RPI
+    @property
+    def is_rpi(self):
+        return svc.gbl.os_name == 'rpi'
+
+    # --------------------
+    ## return True if OS is Windows/Msys2
+    @property
+    def is_win(self):
+        return svc.gbl.os_name == 'win'
+
+    # --------------------
+    ## return True if OS is macoOS
+    @property
+    def is_macos(self):
+        return svc.gbl.os_name == 'macos'
+
+    # --------------------
+    ## return True if OS is Ubuntu
+    @property
+    def is_ubuntu(self):
+        return svc.gbl.os_name == 'ubuntu'
 
     # --------------------
     ## return the version string for pyalamake

@@ -27,7 +27,16 @@ cmn_run_setup
 cmn_clean_out ver
 cmn_gen_files 'gen_constants' ''
 
-run_it "$@"
+# this repo: default action is build and upload blink to Arduino
+if [ "$1" = "" ]; then
+  run_it "$@"
+else
+  # otherwise do what the user asks
+  #   doit hello      <- compiles hello c++ app
+  #   doit hello-run  <- runs hello app
+  #   doit help       <- shows all targets
+  cmn_makefile "$@"
+fi
 
 cmn_version_info
 

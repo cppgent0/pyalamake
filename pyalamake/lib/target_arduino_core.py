@@ -83,7 +83,10 @@ class TargetArduinoCore(TargetBase):
 
         self.add_clean(self._shared.corelib_name)
 
-        self._libdir = f'{self._shared.arduino_dir}/hardware/arduino/avr/cores/arduino'
+        if svc.gbl.os_name == 'macos':
+            self._libdir = f'{self._shared.arduino_dir}/packages/arduino/hardware/avr/1.8.6/cores/arduino'
+        else:
+            self._libdir = f'{self._shared.arduino_dir}/hardware/arduino/avr/cores/arduino'
 
         self._inc_dirs = ''
         for incdir in self._shared.core_includes:
@@ -133,7 +136,7 @@ class TargetArduinoCore(TargetBase):
         self.add_clean(f'{self._shared.core_tgt}-dir/*.d')
 
         src_deps = ''
-        for (src, _) in cpp_files + c_files:
+        for (src, _, _) in sorted(cpp_files + c_files):
             src_deps += f' {src}'
 
         self._gen_rule(rule, src_deps, f'{self.target}: compile arduino core source files')
@@ -147,13 +150,15 @@ class TargetArduinoCore(TargetBase):
         src_files = []
         for src in glob.glob(f'{self._libdir}/*.cpp', recursive=True):
             obj = src.replace(self._libdir, self._shared.coredir) + '.o'
-            src_files.append((src, obj))
+            mmd_inc = src.replace(self._libdir, self._shared.coredir) + '.d'
+            src_files.append((src, mmd_inc, obj))
 
-        for src, obj in src_files:
+        for src, mmd_inc, obj in sorted(src_files):
             # TODO how to do these without conflict across targets?
+            self._writeln(f'-include {mmd_inc}')
             self._writeln(f'{obj}: {src}')
-            self._writeln(
-                f'\t{self._shared.cpp} {self._shared.cpp_opts} {self._inc_dirs} {self._compile_opts} {src} -o {obj}')
+            self._writeln(f'\t{self._shared.cpp} {self._shared.cpp_opts} '
+                          f'{self._inc_dirs} {self._compile_opts} {src} -o {obj}')
             self._objs.append(obj)
 
         self._writeln('')
@@ -168,13 +173,15 @@ class TargetArduinoCore(TargetBase):
         src_files = []
         for src in glob.glob(f'{self._libdir}/*.c', recursive=True):
             obj = src.replace(self._libdir, self._shared.coredir) + '.o'
-            src_files.append((src, obj))
+            mmd_inc = src.replace(self._libdir, self._shared.coredir) + '.d'
+            src_files.append((src, mmd_inc, obj))
 
-        for src, obj in src_files:
+        for src, mmd_inc, obj in sorted(src_files):
             # TODO how to do these without conflict across targets
+            self._writeln(f'-include {mmd_inc}')
             self._writeln(f'{obj}: {src}')
-            self._writeln(
-                f'\t{self._shared.cc} {self._shared.cc_opts} {self._inc_dirs} {self._compile_opts} {src} -o {obj}')
+            self._writeln(f'\t{self._shared.cc} {self._shared.cc_opts} '
+                          f'{self._inc_dirs} {self._compile_opts} {src} -o {obj}')
             self._objs.append(obj)
 
         self._writeln('')
@@ -195,5 +202,5 @@ class TargetArduinoCore(TargetBase):
         obj_deps = ' '.join(self._objs)
         self._writeln(f'{self._shared.corelib}: {obj_deps}')
         self._writeln(f'\trm -f {self._shared.corelib}')
-        for obj in self._objs:
+        for obj in sorted(self._objs):
             self._writeln(f'\t{self._shared.ar} rcs {self._shared.corelib} {obj}')

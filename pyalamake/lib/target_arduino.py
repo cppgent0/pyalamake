@@ -132,7 +132,7 @@ class TargetArduino(TargetBase):
         self._build_dirs[svc.gbl.build_dir] = 1
 
         for file in self.sources:
-            _, dst_dir = self._get_obj_path(file)
+            _, _, dst_dir = self._get_obj_path(file)
             self._build_dirs[dst_dir] = 1
 
         self._writeln('')
@@ -162,13 +162,14 @@ class TargetArduino(TargetBase):
         self._app_deps = ''
         build_deps = ''
         for file in self.sources:
-            obj, dst_dir = self._get_obj_path(file)
+            obj, mmd_inc, dst_dir = self._get_obj_path(file)
 
             # gen clean paths
             clean_path = dst_dir.replace(f'{svc.gbl.build_dir}/', '')
             self.add_clean(f'{clean_path}/*.o')
             self.add_clean(f'{clean_path}/*.d')
 
+            self._writeln(f'-include {mmd_inc}')
             self._writeln(f'{obj}: {file}')
             self._writeln(
                 f'\t{self._shared.cpp} {self._shared.cpp_opts} {self._compile_opts} {self._inc_dirs} {file} -o {obj}')

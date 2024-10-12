@@ -32,20 +32,20 @@ class ArduinoShared:
     cc_opts = None
 
     ## debug compile options
-    debug_compile_opts = '-g -Os -Wall'
+    debug_compile_opts = None
 
     ## arduino directory that holds common files and arduino library
-    arduino_dir = '/usr/share/arduino'
+    arduino_dir = None
     ## arduino AVR C++ compiler
-    cpp = 'avr-g++'
+    cpp = None
     ## arduino AVR C compiler
-    cc = 'avr-gcc'
+    cc = None
     ## arduino AVR linker
-    ar = 'avr-ar'
+    ar = None
     ## arduino copies an object file
-    obj_copy = 'avr-objcopy'
+    obj_copy = None
     ## path to avrdude
-    avrdude_dir = '/usr/share/arduino/hardware/tools'
+    avrdude_dir = None
 
     # core related
     ## name of core target
@@ -57,13 +57,50 @@ class ArduinoShared:
     ## the path to the core lib
     coredir = None
     ## additional include directories for the arduino library
-    core_includes = [
-        f'{arduino_dir}/hardware/arduino/avr/cores/arduino',
-        f'{arduino_dir}/hardware/arduino/avr/variants/standard',
-    ]
+    core_includes = []
 
     ## holds library root directory
     library_root = ''
+
+    # --------------------
+    ## constructor
+    def __init__(self):
+        ## debug compile options
+        self.debug_compile_opts = '-g -Os -Wall'
+
+        ## arduino directory that holds common files and arduino library
+        if svc.gbl.os_name == 'macos':
+            self.arduino_dir = '~/Library/Arduino15'
+            self.arduino_dir = os.path.expanduser(self.arduino_dir)
+        else:
+            self.arduino_dir = '/usr/share/arduino'
+        ## arduino AVR C++ compiler
+        self.cpp = 'avr-g++'
+        ## arduino AVR C compiler
+        self.cc = 'avr-gcc'
+        ## arduino AVR linker
+        self.ar = 'avr-ar'
+        ## arduino copies an object file
+        self.obj_copy = 'avr-objcopy'
+        ## path to avrdude.conf
+        if svc.gbl.os_name == 'macos':
+            self.avrdude_dir = '/opt/homebrew/etc'
+        else:
+            self.avrdude_dir = '/usr/share/arduino/hardware/tools'
+
+        ## additional include directories for the arduino library
+        if svc.gbl.os_name == 'macos':
+            ## see above
+            self.core_includes = [
+                f'{self.arduino_dir}/packages/arduino/hardware/avr/1.8.6/cores/arduino',
+                f'{self.arduino_dir}/packages/arduino/hardware/avr/1.8.6/variants/standard',
+            ]
+        else:
+            ## see above
+            self.core_includes = [
+                f'{self.arduino_dir}/hardware/arduino/avr/cores/arduino',
+                f'{self.arduino_dir}/hardware/arduino/avr/variants/standard',
+            ]
 
     # --------------------
     ## set location of the root directory
@@ -146,9 +183,9 @@ class ArduinoShared:
         self.avrdude_baudrate = info['upload.speed']
         self.avrdude_protocol = info['upload.protocol']
 
-        self.common_opts = f'-c -ffunction-sections -fdata-sections ' \
+        self.common_opts = f'-MMD -c -ffunction-sections -fdata-sections ' \
                            f'-mmcu={self.mcu} -DF_CPU={self.f_cpu}L ' \
-                           '-MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106'
+                           '-DUSB_VID=null -DUSB_PID=null -DARDUINO=106'
         self.cpp_opts = f'{self.common_opts} -fno-exceptions -fno-threadsafe-statics -std=c++11'
         self.cc_opts = self.common_opts
 

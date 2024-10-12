@@ -8,8 +8,10 @@ if [ "$1" = "full" ]; then
   tools/xplat_utils/install/do_install_python310_macos
   tools/xplat_utils/install/do_install_doxygen_macos
   tools/xplat_utils/install/do_install_tk_macos
-  sudo tools/xplat_utils/install/do_install_build_common_macos
-  sudo tools/xplat_utils/install/do_install_build_arduino_macos
+
+  # this repo: needs cpp/arduino build install as well
+  tools/xplat_utils/install/do_install_build_common_macos
+  tools/xplat_utils/install/do_install_build_arduino_macos
 else
   echo "---> ${tag}: Fast mode ..."
 fi

@@ -2,14 +2,22 @@ from pyalamake import alamake
 
 sh1 = alamake.create_arduino_shared()
 # where the Arduino IDE saves it's libraries
-sh1.set_library_root('~/Arduino/libraries')
+if not alamake.is_macos:
+    sh1.set_library_root('~/Library/Arduino15/libraries')
+else:  # ubuntu
+    sh1.set_library_root('~/Arduino/libraries')
+
 sh1.set_boardid('nano-atmega328old')
 # sh1.set_boardid('uno')
 # sh1.set_boardid('megaadk')
-if sh1.boardid in ['uno', 'megaadk']:
-    sh1.set_avrdude_port('/dev/ttyACM0')
-else:
-    sh1.set_avrdude_port('/dev/ttyUSB0')
+if alamake.is_macos:
+    # for now only handle atmega328old
+    sh1.set_avrdude_port('/dev/tty.usbserial-113240')
+else:  # unbuntu
+    if sh1.boardid in ['uno', 'megaadk']:
+        sh1.set_avrdude_port('/dev/ttyACM0')
+    else:
+        sh1.set_avrdude_port('/dev/ttyUSB0')
 # at this point sh1 is only missing core related settings
 
 # === arduino core
@@ -60,6 +68,10 @@ cpiptest.add_include_directories(pkg.include_dir)
 
 # === gtest
 ut = alamake.create('ut', 'gtest')
+
+# add homebrew dirs if running on macOS
+ut.add_homebrew()
+
 ut.add_include_directories([
     'src2',
     'ut/mock_arduino',

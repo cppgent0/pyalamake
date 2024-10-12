@@ -54,6 +54,11 @@ class Helper:
         pass
 
     # --------------------
+    @property
+    def os_name(self):
+        return OsSpecific.os_name
+
+    # --------------------
     ## run make with the given args
     #
     # @return None

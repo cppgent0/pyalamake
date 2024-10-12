@@ -67,10 +67,19 @@ class TestTp004GtestTarget(unittest.TestCase):
 
         # --- link libraries and files
         tgt.add_link_libraries('lib1')  # add a string
-        pth.ver.verify_equal(['gtest', 'pthread', 'gcov', 'lib1'], tgt.link_libraries,
+        if svc.mut.is_macos:
+            link_libs = ['gtest', 'pthread', 'lib1']
+        else:
+            link_libs = ['gtest', 'pthread', 'gcov', 'lib1']
+        pth.ver.verify_equal(link_libs, tgt.link_libraries,
                              reqids=['srs-005'])  # has added library
         tgt.add_link_libraries(['lib2', 'lib3'])  # add a list
-        pth.ver.verify_equal(['gtest', 'pthread', 'gcov', 'lib1', 'lib2', 'lib3'], tgt.link_libraries,
+
+        if svc.mut.is_macos:
+            link_libs = ['gtest', 'pthread', 'lib1', 'lib2', 'lib3']
+        else:
+            link_libs = ['gtest', 'pthread', 'gcov', 'lib1', 'lib2', 'lib3']
+        pth.ver.verify_equal(link_libs, tgt.link_libraries,
                              reqids=['srs-005'])  # has added link libraries
         tgt.add_link_files('mylib')  # add a string
         pth.ver.verify_equal(['mylib'], tgt.link_files, reqids=['srs-006'])  # has added link libraries

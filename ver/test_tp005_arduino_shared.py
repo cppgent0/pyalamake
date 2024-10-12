@@ -1,3 +1,4 @@
+import os.path
 import unittest
 
 import pytest
@@ -123,8 +124,13 @@ class TestTp005ArduinoShared(unittest.TestCase):
         # === tools
 
         # these are only for ubuntu based arduino
-        pth.ver.verify_equal('/usr/share/arduino', sh1.arduino_dir, reqids=['srs-152'])
-        pth.ver.verify_equal('/usr/share/arduino/hardware/tools', sh1.avrdude_dir)
+        home = os.path.expanduser('~')
+        if svc.mut.is_macos:
+            pth.ver.verify_equal(f'{home}/Library/Arduino15', sh1.arduino_dir, reqids=['srs-152'])
+            pth.ver.verify_equal('/opt/homebrew/etc', sh1.avrdude_dir)
+        else:
+            pth.ver.verify_equal('/usr/share/arduino', sh1.arduino_dir, reqids=['srs-152'])
+            pth.ver.verify_equal('/usr/share/arduino/hardware/tools', sh1.avrdude_dir)
 
         pth.ver.verify_equal('avr-g++', sh1.cpp)
         pth.ver.verify_equal('avr-gcc', sh1.cc)
@@ -138,9 +144,15 @@ class TestTp005ArduinoShared(unittest.TestCase):
         pth.ver.verify_none(sh1.coredir)  # the build dir
 
         # these are only for ubuntu based arduino
-        path = f'{sh1.arduino_dir}/hardware/arduino/avr/cores/arduino'
+        if svc.mut.is_macos:
+            path = f'{sh1.arduino_dir}/packages/arduino/hardware/avr/1.8.6/cores/arduino'
+        else:
+            path = f'{sh1.arduino_dir}/hardware/arduino/avr/cores/arduino'
         pth.ver.verify_equal(path, sh1.core_includes[0], reqids=['srs-152'])
-        path = f'{sh1.arduino_dir}/hardware/arduino/avr/variants/standard'
+        if svc.mut.is_macos:
+            path = f'{sh1.arduino_dir}/packages/arduino/hardware/avr/1.8.6/variants/standard'
+        else:
+            path = f'{sh1.arduino_dir}/hardware/arduino/avr/variants/standard'
         pth.ver.verify_equal(path, sh1.core_includes[1])
 
     # --------------------
@@ -155,13 +167,13 @@ class TestTp005ArduinoShared(unittest.TestCase):
         pth.ver.verify_equal('wiring', sh1.avrdude_protocol)
 
         # these are derived from the above
-        pth.ver.verify_equal('-c -ffunction-sections -fdata-sections -mmcu=atmega2560 '
-                             '-DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106',
+        pth.ver.verify_equal('-MMD -c -ffunction-sections -fdata-sections -mmcu=atmega2560 '
+                             '-DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106',
                              sh1.common_opts)
-        pth.ver.verify_equal('-c -ffunction-sections -fdata-sections -mmcu=atmega2560 '
-                             '-DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 '
+        pth.ver.verify_equal('-MMD -c -ffunction-sections -fdata-sections -mmcu=atmega2560 '
+                             '-DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 '
                              '-fno-exceptions -fno-threadsafe-statics -std=c++11',
                              sh1.cpp_opts)
-        pth.ver.verify_equal('-c -ffunction-sections -fdata-sections -mmcu=atmega2560 '
-                             '-DF_CPU=16000000L -MMD -DUSB_VID=null -DUSB_PID=null -DARDUINO=106',
+        pth.ver.verify_equal('-MMD -c -ffunction-sections -fdata-sections -mmcu=atmega2560 '
+                             '-DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106',
                              sh1.cc_opts)

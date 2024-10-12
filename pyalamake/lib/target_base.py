@@ -25,10 +25,14 @@ class TargetBase:
         ## param string for include directories
         self._inc_dirs = ''
 
-        ## list link libraries for this target
-        self._link_libs = []  # holds shortened library names
-        ## list of link paths for this target
-        self._link_files = []  # holds full path and library name
+        ## list link directories this target;  holds paths to search for libraries
+        self._link_dirs = []
+        ## param string for link directories
+        self._link_paths = ''
+        ## list link libraries for this target; holds shortened library names
+        self._link_libs = []
+        ## list of link paths for this target; holds full path and library name
+        self._link_files = []
         ## param string for link libraries
         self._libs = ''
 
@@ -269,6 +273,56 @@ class TargetBase:
         for file in self._link_files:
             self._libs += f'"{file}" '
 
+    # --------------------
+    ## return list of link directories
+    #
+    # @return list of link directories
+    @property
+    def link_dirs(self):
+        return self._link_dirs
+
+    # --------------------
+    ## add list of link directories to link_dirs
+    #
+    # @param link_list  list of link directories
+    # @return None
+    def add_link_directories(self, link_list):
+        if isinstance(link_list, list):
+            pass
+        elif isinstance(link_list, str):
+            # convert to a list
+            link_list = [link_list]
+        else:
+            svc.abort('add_link_directories(): accepts only str or list of str')
+
+        for link_dir in link_list:
+            if not isinstance(link_dir, str):
+                svc.abort(f'add_link_directories(): accepts only str or list of str, {link_dir} is {type(link_dir)}')
+            self._link_dirs.append(os.path.expanduser(link_dir))
+
+        self._update_link_dirs()
+
+    # --------------------
+    ## update the link directories command line info
+    #
+    # @return None
+    def _update_link_dirs(self):
+        self._link_paths = ''
+        for ldir in self._link_dirs:
+            self._link_paths += f'-L{ldir} '
+
+    # === macos specific
+
+    # --------------------
+    ## update homebrew library and include directories for macOS.
+    # ignored if not macOS.
+    #
+    # @return None
+    def add_homebrew(self):
+        if svc.gbl.os_name == 'macos':
+            self.add_link_directories('/opt/homebrew/lib')
+            self.add_include_directories('/opt/homebrew/include')
+
     # === gen functions
 
     # --------------------
@@ -281,8 +335,11 @@ class TargetBase:
         # TODO works in windows?
         obj = obj.replace('//', '/')
 
+        mmd_inc = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.d'
+        mmd_inc = mmd_inc.replace('//', '/')
+
         dst_dir = os.path.dirname(obj)
-        return obj, dst_dir
+        return obj, mmd_inc, dst_dir
 
     # --------------------
     ## generate a rule

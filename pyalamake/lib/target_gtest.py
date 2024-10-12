@@ -41,11 +41,15 @@ class TargetGtest(TargetBase):
         self._update_inc_dirs()
 
         ## list of link libraries to add
-        self._link_libs = ['gtest', 'pthread', 'gcov']
+        self._link_libs = ['gtest', 'pthread']
+        if svc.gbl.os_name != 'macos':
+            self._link_libs.append('gcov')
         self._update_link_libs()
 
         ## list of link options
         self._ld_opts = ''
+        if svc.gbl.os_name == 'macos':
+            self._ld_opts += '--coverage '
 
         ## list of coverage directories
         self._cov_dirs = []
@@ -112,7 +116,7 @@ class TargetGtest(TargetBase):
         self._build_dirs[svc.gbl.build_dir] = 1
 
         for file in self.sources:
-            _, dst_dir = self._get_obj_path(file)
+            _, _, dst_dir = self._get_obj_path(file)
             self._build_dirs[dst_dir] = 1
 
         self._writeln('')
@@ -149,7 +153,7 @@ class TargetGtest(TargetBase):
 
         build_deps = ''
         for file in self.sources:
-            obj, dst_dir = self._get_obj_path(file)
+            obj, mmd_inc, dst_dir = self._get_obj_path(file)
 
             # gen clean paths
             clean_path = dst_dir.replace(f'{svc.gbl.build_dir}/', '')
@@ -159,8 +163,9 @@ class TargetGtest(TargetBase):
             self.add_clean(f'{clean_path}/*.gcno')
             self._add_clean_cov(f'{clean_path}/*.gcda')
 
+            self._writeln(f'-include {mmd_inc}')
             self._writeln(f'{obj}: {file}')
-            self._writeln(f'\t{self._cxx} -c {self._inc_dirs} {self._compile_opts} {file} -o {obj}')
+            self._writeln(f'\t{self._cxx} -MMD -c {self._inc_dirs} {self._compile_opts} {file} -o {obj}')
             self._objs += f'{obj} '
             build_deps += f'{file} '
         self._writeln('')
@@ -178,7 +183,7 @@ class TargetGtest(TargetBase):
 
         exe = f'{svc.gbl.build_dir}/{self.target}'
         self._writeln(f'{exe}: {self._objs}')
-        self._writeln(f'\t{self._cxx} {self._objs} {self._ld_opts} {self._libs} -o {exe}')
+        self._writeln(f'\t{self._cxx} {self._objs} {self._ld_opts} {self._link_paths} {self._libs} -o {exe}')
         self._writeln('')
         ## see baseclass for definition of self.target
         self.add_clean(self.target)
@@ -194,10 +199,13 @@ class TargetGtest(TargetBase):
         rule = f'{self.target}-cov'
         # don't add to rules
 
-        utdir = f'{svc.gbl.build_dir}/{self.target}-dir'
+        # TODO delete if not needed
+        # utdir = f'{svc.gbl.build_dir}/{self.target}-dir'
         report_page = f'{svc.gbl.build_dir}/{self.target}.html'
+
         cmd = ('gcovr --html-details '  # show individual source files
-               f'-r {utdir} '  # default to debug for unit test coverage
+               # TODO check if -r is needed for os=ubuntu
+               # f'-r {utdir} '  # default to debug for unit test coverage
                '--no-color '  # no color for text output
                '--sort=uncovered-percent '  # sort source files based on percentage uncovered lines
                '--print-summary '  # print summary to stdout
@@ -217,6 +225,14 @@ class TargetGtest(TargetBase):
         self._writeln(f'\t{cmd}')
         self._writeln(f'\t@echo "see {report_page}" for HTML report')
         self._writeln('')
+
+        # TODO check if lcov is worth setting up?
+        # WORKS lcov --capture --rc branch_coverage=1 --rc derive_function_end_line=0 --ignore-errors inconsistent
+        #       --directory debug/ut-dir/ut
+        #       -o coverage.info
+        #       --include "/Users/arrizza/projects/web/pyalamake/src2/*"
+        #       --gcov-tool /usr/bin/gcov
+        # WORKS genhtml coverage.info --rc branch_coverage=1 --rc derive_function_end_line=0 -o debug/coverage
 
     # --------------------
     ## gen target to run gtest target

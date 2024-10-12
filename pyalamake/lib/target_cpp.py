@@ -71,7 +71,7 @@ class TargetCpp(TargetBase):
         self._build_dirs[svc.gbl.build_dir] = 1
 
         for file in self.sources:
-            _, dst_dir = self._get_obj_path(file)
+            _, _, dst_dir = self._get_obj_path(file)
             self._build_dirs[dst_dir] = 1
 
         self._writeln('')
@@ -99,15 +99,16 @@ class TargetCpp(TargetBase):
 
         build_deps = ''
         for file in self.sources:
-            obj, dst_dir = self._get_obj_path(file)
+            obj, mmd_inc, dst_dir = self._get_obj_path(file)
 
             # gen clean paths
             clean_path = dst_dir.replace(f'{svc.gbl.build_dir}/', '')
             self.add_clean(f'{clean_path}/*.o')
             self.add_clean(f'{clean_path}/*.d')
 
+            self._writeln(f'-include {mmd_inc}')
             self._writeln(f'{obj}: {file}')
-            self._writeln(f'\t{self._cxx} -c {self._inc_dirs} {self._compile_opts} {file} -o {obj}')
+            self._writeln(f'\t{self._cxx} -MMD -c {self._inc_dirs} {self._compile_opts} {file} -o {obj}')
             self._objs += f'{obj} '
             build_deps += f'{file} '
 
@@ -126,7 +127,7 @@ class TargetCpp(TargetBase):
 
         exe = f'{svc.gbl.build_dir}/{self.target}'
         self._writeln(f'{exe}: {self._objs}')
-        self._writeln(f'\t{self._cxx} {self._objs} {self._libs} -o {exe}')
+        self._writeln(f'\t{self._cxx} {self._objs} {self._link_paths} {self._libs} -o {exe}')
         self._writeln('')
         ## see baseclass for definition of self.target
         self.add_clean(self.target)
