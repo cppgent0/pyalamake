@@ -2,7 +2,7 @@ from pyalamake import alamake
 
 sh1 = alamake.create_arduino_shared()
 # where the Arduino IDE saves it's libraries
-if not alamake.is_macos:
+if alamake.is_macos:
     sh1.set_library_root('~/Library/Arduino15/libraries')
 else:  # ubuntu
     sh1.set_library_root('~/Arduino/libraries')
