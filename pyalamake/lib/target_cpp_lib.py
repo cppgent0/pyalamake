@@ -54,6 +54,7 @@ class TargetCppLib(TargetBase):
 
     # --------------------
     ## set compiler to use
+    # @param val  the compiler setting
     # @return None
     @compiler.setter
     def compiler(self, val):
@@ -62,6 +63,9 @@ class TargetCppLib(TargetBase):
             self._compile_opts = self._compile_opts.replace('-std=c++20', '')
 
     # --------------------
+    ## set the library type to generate
+    #
+    # @param val  the type to set: static or shared
     def set_type(self, val):
         valid_types = ['static', 'shared']
         if val not in valid_types:

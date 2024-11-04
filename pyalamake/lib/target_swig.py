@@ -54,6 +54,7 @@ class TargetSwig(TargetBase):
     # --------------------
     ## generate the given code for the swig target engine
     #
+    # @param arg  the engine type
     # @return None
     def engine(self, arg):
         if arg == 'ruby':
@@ -70,11 +71,12 @@ class TargetSwig(TargetBase):
             self._engine = '-javascript -napi'
 
     # --------------------
-    ## additional optionals for swig command
+    ## additional options for swig command
     #
+    # @param opts  additional options
     # @return None
-    def opts(self, args):
-        self._swig_opts = args
+    def opts(self, opts):
+        self._swig_opts = opts
 
     # --------------------
     ## check target for any issues

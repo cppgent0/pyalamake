@@ -50,6 +50,7 @@ class TargetCpp(TargetBase):
 
     # --------------------
     ## set compiler to use
+    # @param val  the compiler setting
     # @return None
     @compiler.setter
     def compiler(self, val):
