@@ -42,6 +42,22 @@ class TargetCpp(TargetBase):
         return 'cpp'
 
     # --------------------
+    ## return compiler to use
+    # @return compiler to use
+    @property
+    def compiler(self):
+        return self._cxx
+
+    # --------------------
+    ## set compiler to use
+    # @return None
+    @compiler.setter
+    def compiler(self, val):
+        self._cxx = val
+        if self._cxx == 'gcc':
+            self._compile_opts = self._compile_opts.replace('-std=c++20', '')
+
+    # --------------------
     ## check target for any issues
     #
     # @return None
@@ -86,7 +102,7 @@ class TargetCpp(TargetBase):
 
         self._gen_rule(rule, '', f'{self.target}: initialize for {svc.gbl.build_dir} build')
         for blddir in self._build_dirs:
-            self._writeln(f'\tmkdir -p {blddir}')
+            self._writeln(f'\t@mkdir -p {blddir}')
         self._writeln('')
 
     # --------------------
@@ -127,6 +143,7 @@ class TargetCpp(TargetBase):
 
         exe = f'{svc.gbl.build_dir}/{self.target}'
         self._writeln(f'{exe}: {self._objs}')
+        # FYI "-Xlinker -Map=debug/x.map" to see the contents
         self._writeln(f'\t{self._cxx} {self._objs} {self._link_paths} {self._libs} -o {exe}')
         self._writeln('')
         ## see baseclass for definition of self.target
@@ -146,5 +163,5 @@ class TargetCpp(TargetBase):
         exe = f'{svc.gbl.build_dir}/{self.target}'
 
         self._gen_rule(rule, f'{self.target}-link', f'{self.target}: run executable, use s="args_here" to pass in args')
-        self._writeln(f'\t{exe} $(if $s, $s, )')
+        self._writeln(f'\t@{exe} $(if $s, $s, )')
         self._writeln('')

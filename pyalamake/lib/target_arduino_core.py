@@ -117,7 +117,7 @@ class TargetArduinoCore(TargetBase):
 
         self._gen_rule(rule, '', f'{self.target}: initialize for {svc.gbl.build_dir} build')
         for blddir in self._build_dirs:
-            self._writeln(f'\tmkdir -p {blddir}')
+            self._writeln(f'\t@mkdir -p {blddir}')
         self._writeln('')
 
     # --------------------

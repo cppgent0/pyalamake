@@ -203,7 +203,7 @@ class TargetBase:
 
     # --------------------
     ## return list of link libraries for this target
-    # @return list of link library nanes
+    # @return list of link library names
     @property
     def link_libraries(self):
         return self._link_libs
@@ -259,7 +259,7 @@ class TargetBase:
         self._update_link_libs()
 
     # --------------------
-    ## update the link libaries command line info
+    ## update the link libraries command line info
     #
     # @return None
     def _update_link_libs(self):

@@ -18,7 +18,8 @@ class svc:  # pylint: disable=invalid-name
     # @return does not return
     @classmethod
     def abort(cls, msg='abort occurred, exiting'):
+        import sys
         print('')
         print(f'ABRT {msg}')
-        import sys
+        sys.stdout.flush()
         sys.exit(1)

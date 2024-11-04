@@ -1,0 +1,74 @@
+#! /usr/bin/env bash
+
+pyexe="unset"
+source tools/xplat_utils/set_common.sh
+
+# --------------------
+function log_highlight() {
+  $pyexe -c "s='$1'; len_dash=60 - max(len(s), 15); sfx='-' * len_dash; print(f'---- {s:<15} {sfx}')"
+}
+
+# --------------------
+function log_rc() {
+  echo "---- rc=$?"
+}
+
+
+# --------------------
+# ---- Main
+if [ "$1" = "clean" ]; then
+   rm -rf debug
+   ./do_gen
+fi
+
+# $pyexe auto_test.py
+# TODO test arduino
+
+# simple app
+log_highlight 'hello'
+make hello
+make hello-run
+log_rc
+
+# static lib
+log_highlight 'log_test_static'
+make log_static
+make log_test_static
+# uncomment to show that liblog_shared.so is statically linked
+# echo ldd:
+# ldd debug/log_test_static
+# echo :ldd
+make log_test_static-run
+log_rc
+
+# shared lib
+# note: needs LD_LIBRARY_PATH to put ./debug into the path for dynamically linked libraries
+make log_shared
+make log_test_shared
+# uncomment to show that liblog_shared.so is dynamically linked
+# echo ldd:
+# LD_LIBRARY_PATH=./debug ldd debug/log_test_shared
+# echo :ldd
+LD_LIBRARY_PATH=./debug make log_test_shared-run
+log_rc
+
+# SWIG - ruby
+make rb_example
+make swig_rb_test
+mkdir -p debug/rb
+cp debug/libswig_rb_test.so debug/rb/example.so
+ruby auto_test.rb
+
+# SWIG - python
+make py_example
+make swig_py_test
+mkdir -p debug/py
+cp debug/libswig_py_test.so             debug/py/_example.so
+cp debug/py_example-dir/src5/example.py debug/py/example.py
+$pyexe auto_test.py
+
+# SWIG - node
+make js_example
+# TODO Currently does not work.
+# swig does generate the file but the link fails.
+# make swig_js_test  # currently fails

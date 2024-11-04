@@ -111,6 +111,10 @@ class AlaMake:
             from .target_cpp import TargetCpp
             svc.log.line(f'create: {target_name}')
             impl = TargetCpp.create(self._targets, target_name)
+        elif target_type == 'cpp-lib':
+            from .target_cpp_lib import TargetCppLib
+            svc.log.line(f'create: {target_name}')
+            impl = TargetCppLib.create(self._targets, target_name)
         elif target_type == 'gtest':
             from .target_gtest import TargetGtest
             svc.log.line(f'create: {target_name}')
@@ -123,6 +127,10 @@ class AlaMake:
             svc.log.line(f'create: {target_name}')
             from .target_arduino_core import TargetArduinoCore
             impl = TargetArduinoCore.create(self._targets, target_name, shared=shared)
+        elif target_type == 'swig':
+            from .target_swig import TargetSwig
+            svc.log.line(f'create: {target_name}')
+            impl = TargetSwig.create(self._targets, target_name)
         else:
             svc.log.err(f'unknown target type: {target_type}')
             svc.abort(f'valid target types: {" ".join(valid_types)} ')
