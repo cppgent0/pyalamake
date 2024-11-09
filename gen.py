@@ -2,26 +2,58 @@ from pyalamake import alamake
 
 
 # -------------------
+def get_port(vid_pid):
+    import sys
+    try:
+        import serial
+    except ModuleNotFoundError:
+        alamake.log.warn('module pyserial is not installed')
+        sys.exit(1)
+
+    import serial.tools.list_ports
+    ports = serial.tools.list_ports.comports()
+    for port, desc, hwid in sorted(ports):
+        if vid_pid in hwid:
+            return port
+        alamake.log.line(f'port {port}: {desc} [{hwid}]')
+    alamake.log.err(f'vid-pid not found: "{vid_pid}"')
+    alamake.log.err('check USB is connected and powered on')
+    sys.exit(1)
+
+
+# -------------------
 # create an shared arduino spec to be shared with multiple arduino projects
 def setup_arduino_shared():
+    alamake.log.line(f'OS: {alamake.gbl.os_name}')
     sh1 = alamake.create_arduino_shared()
     # where the Arduino IDE saves it's libraries
     if alamake.is_macos:
         sh1.set_library_root('~/Library/Arduino15/libraries')
+    elif alamake.is_win:
+        sh1.set_library_root('~/Arduino/libraries')
     else:  # ubuntu
         sh1.set_library_root('~/Arduino/libraries')
 
     sh1.set_boardid('nano-atmega328old')
     # sh1.set_boardid('uno')
     # sh1.set_boardid('megaadk')
-    if alamake.is_macos:
-        # for now only handle atmega328old
-        sh1.set_avrdude_port('/dev/tty.usbserial-113240')
-    else:  # ubuntu
-        if sh1.boardid in ['uno', 'megaadk']:
-            sh1.set_avrdude_port('/dev/ttyACM0')
-        else:
-            sh1.set_avrdude_port('/dev/ttyUSB0')
+
+    # set port automatically;
+    # requires the same USB port across all OS and all caps
+    port = get_port('1A86:75x23')
+
+    # otherwise, set port manually
+    # if alamake.is_macos:
+    #     # for now only handle atmega328old
+    #     port = '/dev/tty.usbserial-113240'
+    # elif alamake.is_win:
+    #     port = 'COM3'
+    # else:  # ubuntu
+    #     if sh1.boardid in ['uno', 'megaadk']:
+    #         port = '/dev/ttyACM0'
+    #     else:
+    #         port = '/dev/ttyUSB0'
+    sh1.set_avrdude_port(port)
 
     # at this point sh1 is only missing core related settings
     return sh1
@@ -225,25 +257,25 @@ pkg = alamake.find_package('cpip.logger')
 shared1 = setup_arduino_shared()
 gen_arduino_core(shared1)
 gen_arduino_blink(shared1)
-gen_arduino_blink2(shared1)
-
-# test the Arduino blink2 source code via GTest
-gen_gtest()
-
-# === C/C++ app related
-gen_hello()
-gen_cpiptest(pkg)
-
-# === C/C++ static library related
-gen_log_static_lib(pkg)
-gen_log_test_static(pkg)
-
-# === C/C++ shared library related
-gen_log_shared_lib(pkg)
-gen_log_test_shared(pkg)
-
-# === swig related
-gen_swig()
+# gen_arduino_blink2(shared1)
+#
+# # test the Arduino blink2 source code via GTest
+# gen_gtest()
+#
+# # === C/C++ app related
+# gen_hello()
+# gen_cpiptest(pkg)
+#
+# # === C/C++ static library related
+# gen_log_static_lib(pkg)
+# gen_log_test_static(pkg)
+#
+# # === C/C++ shared library related
+# gen_log_shared_lib(pkg)
+# gen_log_test_shared(pkg)
+#
+# # === swig related
+# gen_swig()
 
 # === generate makefile for all targets
 alamake.makefile()

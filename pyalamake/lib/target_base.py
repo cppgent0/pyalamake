@@ -197,7 +197,7 @@ class TargetBase:
     def _update_inc_dirs(self):
         self._inc_dirs = ''
         for incdir in self._includes:
-            self._inc_dirs += f'"-I{incdir}" '
+            self._inc_dirs += f'"-I{svc.osal.fix_path(incdir)}" '
 
     # === link libraries
 
@@ -332,7 +332,6 @@ class TargetBase:
     # @return obj: path to object file, dst_dir: path to the directory the object file is in
     def _get_obj_path(self, file):
         obj = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.o'
-        # TODO works in windows?
         obj = obj.replace('//', '/')
 
         mmd_inc = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.d'

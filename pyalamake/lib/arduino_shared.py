@@ -69,11 +69,7 @@ class ArduinoShared:
         self.debug_compile_opts = '-g -Os -Wall'
 
         ## arduino directory that holds common files and arduino library
-        if svc.gbl.os_name == 'macos':
-            self.arduino_dir = '~/Library/Arduino15'
-            self.arduino_dir = os.path.expanduser(self.arduino_dir)
-        else:
-            self.arduino_dir = '/usr/share/arduino'
+        self.arduino_dir = svc.osal.arduino_root_dir()
         ## arduino AVR C++ compiler
         self.cpp = 'avr-g++'
         ## arduino AVR C compiler
@@ -83,24 +79,10 @@ class ArduinoShared:
         ## arduino copies an object file
         self.obj_copy = 'avr-objcopy'
         ## path to avrdude.conf
-        if svc.gbl.os_name == 'macos':
-            self.avrdude_dir = '/opt/homebrew/etc'
-        else:
-            self.avrdude_dir = '/usr/share/arduino/hardware/tools'
+        self.avrdude_dir = svc.osal.avrdude_dir(self.arduino_dir)
 
         ## additional include directories for the arduino library
-        if svc.gbl.os_name == 'macos':
-            ## see above
-            self.core_includes = [
-                f'{self.arduino_dir}/packages/arduino/hardware/avr/1.8.6/cores/arduino',
-                f'{self.arduino_dir}/packages/arduino/hardware/avr/1.8.6/variants/standard',
-            ]
-        else:
-            ## see above
-            self.core_includes = [
-                f'{self.arduino_dir}/hardware/arduino/avr/cores/arduino',
-                f'{self.arduino_dir}/hardware/arduino/avr/variants/standard',
-            ]
+        self.core_includes = svc.osal.arduino_core_includes(self.arduino_dir)
 
     # --------------------
     ## set location of the root directory
@@ -118,6 +100,7 @@ class ArduinoShared:
     # @return None
     def set_avrdude_port(self, val):
         self.avrdude_port = val
+        self._check_port_exists(val)
 
     # --------------------
     ## print the list of known Arduino boards
@@ -211,3 +194,22 @@ class ArduinoShared:
         with open(path, 'r', encoding='utf-8') as fp:
             boards = json.load(fp)
             return boards
+
+    # --------------------
+    def _check_port_exists(self, port):
+        try:
+            import serial
+        except ModuleNotFoundError:
+            svc.log.warn('module pyserial is not installed')
+            return
+
+        import serial.tools.list_ports
+        ports = serial.tools.list_ports.comports()
+        foundit = False
+        for found_port, desc, hwid in sorted(ports):
+            if port == found_port:
+                foundit = True
+                svc.log.line(f'found port {port}: {desc} [{hwid}]')
+                break
+        if not foundit:
+            svc.log.warn(f'port {port} not found')

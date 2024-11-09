@@ -1,5 +1,6 @@
 #! /usr/bin/env bash
 
+# repo ok
 source tools/xplat_utils/set_common.sh
 
 # --------------------
@@ -8,13 +9,13 @@ function run_it() {
   # $1 can be 'release', 'debug' or 'nobuild'
   # TODO set up release mode
 
-  # this repo: okay to explicitly name target
+  # repo ok: okay to explicitly name target
   cmn_makefile blink
   if [ "$OVERALLRC" != 0 ]; then
     return
   fi
 
-  # this repo: okay to explicitly name target
+  # repo ok: okay to explicitly name target
   cmn_makefile blink-upload
 }
 
@@ -27,7 +28,7 @@ cmn_run_setup
 cmn_clean_out ver
 cmn_gen_files 'gen_constants' ''
 
-# this repo: default action is build and upload blink to Arduino
+# repo ok: default action is build and upload blink to Arduino
 if [ "$1" = "" ]; then
   run_it "$@"
 else

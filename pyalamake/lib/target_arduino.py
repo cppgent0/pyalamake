@@ -63,7 +63,7 @@ class TargetArduino(TargetBase):
     def _update_inc_dirs(self):
         super()._update_inc_dirs()
         for incdir in self._shared.core_includes:
-            self._inc_dirs += f' "-I{incdir}" '
+            self._inc_dirs += f' "-I{svc.osal.fix_path(incdir)}" '
 
     # --------------------
     ## add an arduino library to list of libraries.
@@ -148,7 +148,7 @@ class TargetArduino(TargetBase):
         self._gen_rule(rule, '', f'{self.target}: initialize for {svc.gbl.build_dir} build')
 
         for blddir in self._build_dirs:
-            self._writeln(f'\t@mkdir -p {blddir}')
+            self._writeln(f'\t@mkdir -p {svc.osal.fix_path(blddir)}')
         self._writeln('')
 
     # --------------------
@@ -159,6 +159,7 @@ class TargetArduino(TargetBase):
         rule = f'{self.target}-build'
         self.add_rule(rule)
 
+        # assumes _app_deps is only used in writeln()
         self._app_deps = ''
         build_deps = ''
         for file in self.sources:
@@ -166,15 +167,16 @@ class TargetArduino(TargetBase):
 
             # gen clean paths
             clean_path = dst_dir.replace(f'{svc.gbl.build_dir}/', '')
-            self.add_clean(f'{clean_path}/*.o')
-            self.add_clean(f'{clean_path}/*.d')
+            self.add_clean(f'{svc.osal.fix_path(clean_path)}/*.o')
+            self.add_clean(f'{svc.osal.fix_path(clean_path)}/*.d')
 
-            self._writeln(f'-include {mmd_inc}')
-            self._writeln(f'{obj}: {file}')
-            self._writeln(
-                f'\t{self._shared.cpp} {self._shared.cpp_opts} {self._compile_opts} {self._inc_dirs} {file} -o {obj}')
-            self._app_deps += f'{obj} '
-            build_deps += f'{file} '
+            self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
+            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path(file)}')
+            self._writeln(f'\t{self._shared.cpp} {self._shared.cpp_opts} '
+                          f'{self._compile_opts} {self._inc_dirs} '
+                          f'{svc.osal.fix_path(file)} -o {svc.osal.fix_path(obj)}')
+            self._app_deps += f'{svc.osal.fix_path(obj)} '
+            build_deps += f'{svc.osal.fix_path(file)} '
 
         self._writeln('')
 
@@ -189,24 +191,30 @@ class TargetArduino(TargetBase):
         rule = f'{self.target}-link'
         self.add_rule(rule)
 
-        self._gen_rule(rule, f'{self._shared.core_tgt} {self._hexfile}', f'{self.target}: link sketch and core')
+        self._gen_rule(rule, f'{self._shared.core_tgt} {self._hexfile}',
+                       f'{self.target}: link sketch and core')
         self._writeln('')
 
         # creates the ELF
-        self._writeln(f'{self._elffile}: {self._app_deps} {self._shared.corelib}')
+        self._writeln(f'{svc.osal.fix_path(self._elffile)}: {self._app_deps} {svc.osal.fix_path(self._shared.corelib)}')
         self._writeln(f'\t{self._shared.cc} -Os -Wl,--gc-sections -mmcu={self._shared.mcu} '
-                      f'-o {self._elffile} {self._app_deps} {self._shared.corelib} -lm')
+                      f'-o {svc.osal.fix_path(self._elffile)} '
+                      f'{self._app_deps} '
+                      f'{svc.osal.fix_path(self._shared.corelib)} -lm')
         self._writeln('')
 
         # creates the EEP
-        self._writeln(f'{self._eepfile}: {self._elffile}')
+        self._writeln(f'{svc.osal.fix_path(self._eepfile)}: {svc.osal.fix_path(self._elffile)}')
         self._writeln(f'\t{self._shared.obj_copy} -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load '
-                      f'--no-change-warnings --change-section-lma .eeprom=0 {self._elffile} {self._eepfile}')
+                      f'--no-change-warnings --change-section-lma .eeprom=0 '
+                      f'{svc.osal.fix_path(self._elffile)} {svc.osal.fix_path(self._eepfile)}')
         self._writeln('')
 
         # creates the HEX
-        self._writeln(f'{self._hexfile}: {self._elffile} {self._eepfile}')
-        self._writeln(f'\t{self._shared.obj_copy} -O ihex -R .eeprom {self._elffile} {self._hexfile}')
+        self._writeln(f'{svc.osal.fix_path(self._hexfile)}: '
+                      f'{svc.osal.fix_path(self._elffile)} {svc.osal.fix_path(self._eepfile)}')
+        self._writeln(f'\t{self._shared.obj_copy} -O ihex -R .eeprom '
+                      f'{svc.osal.fix_path(self._elffile)} {svc.osal.fix_path(self._hexfile)}')
         self._writeln('')
 
     # --------------------
@@ -219,10 +227,11 @@ class TargetArduino(TargetBase):
 
         avrdude_conf = f'{self._shared.avrdude_dir}/avrdude.conf'
         avrdude_protocol = self._shared.avrdude_protocol
-        avrdude_args = f'-C{avrdude_conf} -p{self._shared.mcu} -c{avrdude_protocol} ' \
+        avrdude_args = f'-C{svc.osal.fix_path(avrdude_conf)} -p{self._shared.mcu} -c{avrdude_protocol} ' \
                        f'-P{self._shared.avrdude_port} -b{self._shared.avrdude_baudrate}'
 
         self._gen_rule(rule, f'{self.target}-link', f'{self.target}: upload to arduino')
-        self._writeln(
-            f'\t{self._shared.avrdude} -v {avrdude_args} -D -Uflash:w:{self._hexfile}:i -Ueeprom:w:{self._eepfile}:i')
+        self._writeln(f'\t{self._shared.avrdude} -v {avrdude_args} -D '
+                      f'-Uflash:w:{svc.osal.fix_path(self._hexfile)}:i '
+                      f'-Ueeprom:w:{svc.osal.fix_path(self._eepfile)}:i')
         self._writeln('')

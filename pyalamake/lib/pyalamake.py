@@ -2,6 +2,7 @@ from .arduino_shared import ArduinoShared
 from .constants_version import ConstantsVersion
 from .gbl import Gbl
 from .logger import Logger
+from .osal import Osal
 from .package_cpip import PackageCpip
 from .package_opengl import PackageOpengl
 from .svc import svc
@@ -16,6 +17,7 @@ class AlaMake:
     def __init__(self):
         svc.log = Logger  # not an instance, it is the class
         svc.gbl = Gbl()
+        svc.osal = Osal  # not an instance, it is the class
 
         svc.log.line(f'OS name: {svc.gbl.os_name}')
 
@@ -68,6 +70,13 @@ class AlaMake:
     @property
     def gbl(self):
         return svc.gbl
+
+    # --------------------
+    ## return ref to svc log
+    # @return svc.log
+    @property
+    def log(self):
+        return svc.log
 
     # --------------------
     ## for UT only

@@ -10,6 +10,9 @@ class svc:  # pylint: disable=invalid-name
     ## holds global information
     gbl = None
 
+    ## holds OS Abstraction Layer
+    osal = None
+
     # --------------------
     ## abort the current script.
     # Note: do not use logging here since it may fail to write correctly

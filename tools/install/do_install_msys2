@@ -8,12 +8,11 @@ if [ "$1" = "full" ]; then
   pacman -Syu --needed --noconfirm
 
   tools/xplat_utils/install/do_install_libreoffice_msys2
-  # tools/xplat_utils/install/do_install_python310_msys2
+  tools/xplat_utils/install/do_install_python310_msys2
   tools/xplat_utils/install/do_install_doxygen_msys2
-  # tools/xplat_utils/install/do_install_tk_msys2
-  # mingw-w64-x86_64-tk
+  tools/xplat_utils/install/do_install_tk_msys2
 
-  # this repo: needs cpp/arduino build install as well
+  # repo ok: needs cpp/arduino build install as well
   tools/xplat_utils/install/do_install_build_common_msys2
   tools/xplat_utils/install/do_install_build_arduino_msys2
 

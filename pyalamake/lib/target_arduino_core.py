@@ -83,14 +83,11 @@ class TargetArduinoCore(TargetBase):
 
         self.add_clean(self._shared.corelib_name)
 
-        if svc.gbl.os_name == 'macos':
-            self._libdir = f'{self._shared.arduino_dir}/packages/arduino/hardware/avr/1.8.6/cores/arduino'
-        else:
-            self._libdir = f'{self._shared.arduino_dir}/hardware/arduino/avr/cores/arduino'
+        self._libdir = svc.osal.arduino_core_libdir(self._shared.arduino_dir)
 
         self._inc_dirs = ''
         for incdir in self._shared.core_includes:
-            self._inc_dirs += f' "-I{incdir}" '
+            self._inc_dirs += f' "-I{svc.osal.fix_path(incdir)}" '
 
         self._gen_core_compile()
         self._gen_core_link()
@@ -117,7 +114,7 @@ class TargetArduinoCore(TargetBase):
 
         self._gen_rule(rule, '', f'{self.target}: initialize for {svc.gbl.build_dir} build')
         for blddir in self._build_dirs:
-            self._writeln(f'\t@mkdir -p {blddir}')
+            self._writeln(f'\t@mkdir -p {svc.osal.fix_path(blddir)}')
         self._writeln('')
 
     # --------------------
@@ -137,7 +134,7 @@ class TargetArduinoCore(TargetBase):
 
         src_deps = ''
         for (src, _, _) in sorted(cpp_files + c_files):
-            src_deps += f' {src}'
+            src_deps += f' {svc.osal.fix_path(src)}'
 
         self._gen_rule(rule, src_deps, f'{self.target}: compile arduino core source files')
         self._writeln('')
@@ -155,10 +152,11 @@ class TargetArduinoCore(TargetBase):
 
         for src, mmd_inc, obj in sorted(src_files):
             # TODO how to do these without conflict across targets?
-            self._writeln(f'-include {mmd_inc}')
-            self._writeln(f'{obj}: {src}')
+            self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
+            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path(src)}')
             self._writeln(f'\t{self._shared.cpp} {self._shared.cpp_opts} '
-                          f'{self._inc_dirs} {self._compile_opts} {src} -o {obj}')
+                          f'{self._inc_dirs} {self._compile_opts} '
+                          f'{svc.osal.fix_path(src)} -o {svc.osal.fix_path(obj)}')
             self._objs.append(obj)
 
         self._writeln('')
@@ -178,10 +176,11 @@ class TargetArduinoCore(TargetBase):
 
         for src, mmd_inc, obj in sorted(src_files):
             # TODO how to do these without conflict across targets
-            self._writeln(f'-include {mmd_inc}')
-            self._writeln(f'{obj}: {src}')
+            self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
+            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path(src)}')
             self._writeln(f'\t{self._shared.cc} {self._shared.cc_opts} '
-                          f'{self._inc_dirs} {self._compile_opts} {src} -o {obj}')
+                          f'{self._inc_dirs} {self._compile_opts} '
+                          f'{svc.osal.fix_path(src)} -o {svc.osal.fix_path(obj)}')
             self._objs.append(obj)
 
         self._writeln('')
@@ -199,8 +198,10 @@ class TargetArduinoCore(TargetBase):
         self._gen_rule(rule, self._shared.corelib, f'{self.target}: create arduino core library')
         self._writeln('')
 
-        obj_deps = ' '.join(self._objs)
+        obj_deps = ''
+        for obj in self._objs:
+            obj_deps += f' {svc.osal.fix_path(obj)}'
         self._writeln(f'{self._shared.corelib}: {obj_deps}')
         self._writeln(f'\trm -f {self._shared.corelib}')
         for obj in sorted(self._objs):
-            self._writeln(f'\t{self._shared.ar} rcs {self._shared.corelib} {obj}')
+            self._writeln(f'\t{self._shared.ar} rcs {self._shared.corelib} {svc.osal.fix_path(obj)}')

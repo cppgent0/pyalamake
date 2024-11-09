@@ -1,5 +1,5 @@
 #! /usr/bin/env bash
 
 source tools/xplat_utils/set_common.sh
-# this repo: okay to explicitly name target
+# repo ok: explicitly name target
 cmn_makefile blink-upload

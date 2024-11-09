@@ -13,7 +13,7 @@ cmn_clean_out ver
 cmn_gen_files 'gen_constants' ''
 
 # TODO set up release mode
-# this repo: okay to explicitly name target
+# repo ok: explicitly name target
 cmn_makefile blink
 
 cmn_version_info
