@@ -206,7 +206,7 @@ class TargetGtest(TargetBase):
         cmd = ('gcovr --html-details '  # show individual source files
                # TODO check if -r is needed for os=ubuntu
                # f'-r {utdir} '  # default to debug for unit test coverage
-               '--no-color '  # no color for text output
+               # '--no-color '  # no color for text output; not used in Ubuntu 24.04 version
                '--sort=uncovered-percent '  # sort source files based on percentage uncovered lines
                '--print-summary '  # print summary to stdout
                f'-o {report_page} ')  # location of report main page

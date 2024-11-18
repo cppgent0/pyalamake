@@ -40,7 +40,7 @@ def setup_arduino_shared():
 
     # set port automatically;
     # requires the same USB port across all OS and all caps
-    port = get_port('1A86:75x23')
+    port = get_port('1A86:7523')
 
     # otherwise, set port manually
     # if alamake.is_macos:
@@ -257,25 +257,25 @@ pkg = alamake.find_package('cpip.logger')
 shared1 = setup_arduino_shared()
 gen_arduino_core(shared1)
 gen_arduino_blink(shared1)
-# gen_arduino_blink2(shared1)
-#
-# # test the Arduino blink2 source code via GTest
-# gen_gtest()
-#
-# # === C/C++ app related
-# gen_hello()
-# gen_cpiptest(pkg)
-#
-# # === C/C++ static library related
-# gen_log_static_lib(pkg)
-# gen_log_test_static(pkg)
-#
-# # === C/C++ shared library related
-# gen_log_shared_lib(pkg)
-# gen_log_test_shared(pkg)
-#
-# # === swig related
-# gen_swig()
+gen_arduino_blink2(shared1)
+
+# test the Arduino blink2 source code via GTest
+gen_gtest()
+
+# === C/C++ app related
+gen_hello()
+gen_cpiptest(pkg)
+
+# === C/C++ static library related
+gen_log_static_lib(pkg)
+gen_log_test_static(pkg)
+
+# === C/C++ shared library related
+gen_log_shared_lib(pkg)
+gen_log_test_shared(pkg)
+
+# === swig related
+gen_swig()
 
 # === generate makefile for all targets
 alamake.makefile()
