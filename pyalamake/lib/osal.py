@@ -4,8 +4,13 @@ from .svc import svc
 
 
 # --------------------
+## Operating System Abstraction Layer; provides functions to make cross-platform behavior similar
 class Osal:
     # --------------------
+    ## fix paths for cross-platforms
+    #
+    # @param path   the path to fix
+    # @return the fixed path
     @classmethod
     def fix_path(cls, path):
         path = os.path.expanduser(path)
@@ -151,7 +156,7 @@ class Osal:
     #
     # @return the list of link libraries
     @classmethod
-    def ruby_link_libraries(cls):
+    def ruby_link_libs(cls):
         libs = []
         if svc.gbl.os_name == 'win':
             libs.append('x64-ucrt-ruby330.dll')

@@ -48,6 +48,7 @@ class TargetGtest(TargetBase):
             self._link_libs.append('gcov')
         self._update_link_libs()
 
+        ## list of link directories to add
         self._link_dirs = svc.osal.gtest_link_dirs()
         self._update_link_dirs()
 

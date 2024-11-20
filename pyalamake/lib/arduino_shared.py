@@ -196,6 +196,10 @@ class ArduinoShared:
             return boards
 
     # --------------------
+    ## check if a serial port exists
+    #
+    # @param port   the port to check
+    # @return None
     def _check_port_exists(self, port):
         try:
             import serial
