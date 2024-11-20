@@ -2,6 +2,7 @@ from pyalamake import alamake
 
 
 # -------------------
+# get the cross-platform port (e.g. COM3) based on the vid-pid of the USB port
 def get_port(vid_pid):
     import sys
     try:
@@ -34,6 +35,7 @@ def setup_arduino_shared():
     else:  # ubuntu
         sh1.set_library_root('~/Arduino/libraries')
 
+    # set the Arduino Board Id
     sh1.set_boardid('nano-atmega328old')
     # sh1.set_boardid('uno')
     # sh1.set_boardid('megaadk')
@@ -41,7 +43,6 @@ def setup_arduino_shared():
     # set port automatically;
     # requires the same USB port across all OS and all caps
     port = get_port('1A86:7523')
-
     # otherwise, set port manually
     # if alamake.is_macos:
     #     # for now only handle atmega328old
@@ -204,10 +205,9 @@ def gen_swig():
     tgt.add_sources([
         'debug/rb_example-dir/src5/example.i.c'  # defaults to .c
     ])
-    tgt.add_include_directories([
-        '/usr/include/ruby-3.0.0',
-        '/usr/include/x86_64-linux-gnu/ruby-3.0.0',
-    ])
+    tgt.add_include_directories(alamake.osal.ruby_includes())
+    tgt.add_link_directories(alamake.osal.ruby_link_dirs())
+    tgt.add_link_libraries(alamake.osal.ruby_link_libs())
 
     # --- python
     tgt = alamake.create('py_example', 'swig')
@@ -275,7 +275,9 @@ gen_log_shared_lib(pkg)
 gen_log_test_shared(pkg)
 
 # === swig related
-gen_swig()
+if not alamake.is_win:
+    # TODO currently fails under msys2/windows
+    gen_swig()
 
 # === generate makefile for all targets
 alamake.makefile()

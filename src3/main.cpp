@@ -18,7 +18,7 @@ int main(int argc, char** argv)
 
     for (int count = 0; count < 10; ++count) {
         if (argc < 2) {
-            log.line("Hello World");
+            log.line("Hello World %d", count);
         } else {
             log.line("Hello %s", argv[1]);
         }

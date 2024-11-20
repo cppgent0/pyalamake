@@ -79,6 +79,13 @@ class AlaMake:
         return svc.log
 
     # --------------------
+    ## return ref to svc OSAL
+    # @return svc.osal
+    @property
+    def osal(self):
+        return svc.osal
+
+    # --------------------
     ## for UT only
     # @return ref to svc
     @property

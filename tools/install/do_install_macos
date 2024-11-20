@@ -12,6 +12,10 @@ if [ "$1" = "full" ]; then
   # repo ok: needs cpp/arduino build install as well
   tools/xplat_utils/install/do_install_build_common_macos
   tools/xplat_utils/install/do_install_build_arduino_macos
+
+  # repo ok:
+  brew install ruby # currently 3.3.5
+  brew install swig # currently 4.2.1
 else
   echo "---> ${tag}: Fast mode ..."
 fi
@@ -33,4 +37,5 @@ cmn_setup_outdir
 echo "---> ${tag}: checking for out of date pip modules ..."
 cmn_pip_outofdate
 
+cmn_cpip_pull
 deactivate

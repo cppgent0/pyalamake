@@ -29,7 +29,7 @@ class TargetCppLib(TargetBase):
         ## compiler to use
         self._cxx = 'c++'
         ## list of compile options
-        self._compile_opts = '-std=c++20'
+        self._compile_opts = '-std=c++20 -D_GNU_SOURCE'
 
         ## list of build directories
         self._build_dirs = {}
@@ -119,7 +119,7 @@ class TargetCppLib(TargetBase):
 
         self._gen_rule(rule, '', f'{self.target}: initialize for {svc.gbl.build_dir} build')
         for blddir in self._build_dirs:
-            self._writeln(f'\t@mkdir -p {blddir}')
+            self._writeln(f'\t@mkdir -p {svc.osal.fix_path(blddir)}')
         self._writeln('')
 
     # --------------------
@@ -136,17 +136,18 @@ class TargetCppLib(TargetBase):
 
             # gen clean paths
             clean_path = dst_dir.replace(f'{svc.gbl.build_dir}/', '')
-            self.add_clean(f'{clean_path}/*.o')
-            self.add_clean(f'{clean_path}/*.d')
+            self.add_clean(f'{svc.osal.fix_path(clean_path)}/*.o')
+            self.add_clean(f'{svc.osal.fix_path(clean_path)}/*.d')
 
-            self._writeln(f'-include {mmd_inc}')
-            self._writeln(f'{obj}: {file}')
+            self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
+            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path(file)}')
             fpic = ''
             if self._lib_type == 'shared':
                 fpic = '-fPIC '
-            self._writeln(f'\t{self._cxx} -MMD {fpic} -c {self._inc_dirs} {self._compile_opts} {file} -o {obj}')
-            self._objs += f'{obj} '
-            build_deps += f'{file} '
+            self._writeln(f'\t{self._cxx} -MMD {fpic} -c {self._inc_dirs} {self._compile_opts} '
+                          f'{svc.osal.fix_path(file)} -o {svc.osal.fix_path(obj)}')
+            self._objs += f'{svc.osal.fix_path(obj)} '
+            build_deps += f'{svc.osal.fix_path(file)} '
 
         self._writeln('')
 
@@ -161,10 +162,15 @@ class TargetCppLib(TargetBase):
         rule = f'{self.target}-shared'
         self.add_rule(rule)
 
-        lib_name = f'lib{self.target}.so'
+        if svc.gbl.os_name == 'win':
+            extension = 'dll'
+        else:
+            extension = 'so'
+        lib_name = f'lib{self.target}.{extension}'
         lib = f'{svc.gbl.build_dir}/{lib_name}'
-        self._writeln(f'{lib}: {self._objs}')
-        self._writeln(f'\t{self._cxx} -MMD --shared -fPIC {self._objs} {self._link_paths} {self._libs} -o {lib}')
+        self._writeln(f'{svc.osal.fix_path(lib)}: {self._objs}')
+        self._writeln(f'\t{self._cxx} -MMD --shared -fPIC {self._objs} {self._link_paths} {self._libs} '
+                      f'-o {svc.osal.fix_path(lib)}')
         self._writeln('')
         ## see baseclass for definition of self.target
         self.add_clean(lib_name)
@@ -182,8 +188,8 @@ class TargetCppLib(TargetBase):
 
         lib_name = f'lib{self.target}.a'
         lib = f'{svc.gbl.build_dir}/{lib_name}'
-        self._writeln(f'{lib}: {self._objs}')
-        self._writeln(f'\tar rcs {lib} {self._objs} {self._link_paths} {self._libs}')
+        self._writeln(f'{svc.osal.fix_path(lib)}: {self._objs}')
+        self._writeln(f'\tar rcs {svc.osal.fix_path(lib)} {self._objs} {self._link_paths} {self._libs}')
         self._writeln('')
         ## see baseclass for definition of self.target
         self.add_clean(lib_name)

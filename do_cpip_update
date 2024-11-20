@@ -1,0 +1,6 @@
+#! /usr/bin/env bash
+
+pyexe="unset"
+source tools/xplat_utils/set_common.sh
+# update local cpip directory
+cmn_cpip_pull

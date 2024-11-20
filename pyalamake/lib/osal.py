@@ -13,6 +13,9 @@ class Osal:
             # clean up ~
             path = path.replace('\\', '/')
             path = path.replace('C:', '/c')
+            path = path.replace('c:', '/c')
+            path = path.replace('Y:', '/y')
+            path = path.replace('y:', '/y')
         path = path.replace('//', '/')
         return path
 
@@ -88,3 +91,69 @@ class Osal:
             path = f'{arduino_root_dir}/hardware/tools'
         # do not fix_path()
         return path
+
+    # --------------------
+    ## return default gtest include directories
+    #
+    # @return the list of include directories
+    @classmethod
+    def gtest_includes(cls):
+        incs = []
+        if svc.gbl.os_name == 'win':
+            incs.append('c:/msys64/mingw64/include')
+        # do not fix_path()
+        return incs
+
+    # --------------------
+    ## return default gtest link directories
+    #
+    # @return the list of link directories
+    @classmethod
+    def gtest_link_dirs(cls):
+        dirs = []
+        if svc.gbl.os_name == 'win':
+            dirs.append('c:/msys64/mingw64/lib')
+        # do not fix_path()
+        return dirs
+
+    # --------------------
+    ## return default ruby include directories
+    #
+    # @return the list of include directories
+    @classmethod
+    def ruby_includes(cls):
+        incs = []
+        if svc.gbl.os_name == 'win':
+            incs.append('C:/Ruby33-x64/include/ruby-3.3.0')
+            incs.append('C:/Ruby33-x64/include/ruby-3.3.0/x64-mingw-ucrt')
+        else:
+            # TODO check with macos
+            # ubunutu
+            incs.append('/usr/include/ruby-3.0.0')
+            incs.append('/usr/include/x86_64-linux-gnu/ruby-3.0.0')
+        # do not fix_path()
+        return incs
+
+    # --------------------
+    ## return default ruby link directories
+    #
+    # @return the list of link directories
+    @classmethod
+    def ruby_link_dirs(cls):
+        dirs = []
+        if svc.gbl.os_name == 'win':
+            dirs.append('C:/Ruby33-x64/lib')
+        # do not fix_path()
+        return dirs
+
+    # --------------------
+    ## return default link libraries needed for ruby
+    #
+    # @return the list of link libraries
+    @classmethod
+    def ruby_link_libraries(cls):
+        libs = []
+        if svc.gbl.os_name == 'win':
+            libs.append('x64-ucrt-ruby330.dll')
+        # do not fix_path()
+        return libs

@@ -31,13 +31,15 @@ class TargetGtest(TargetBase):
         self._cxx = 'g++'
 
         ## list of compile options
-        self._compile_opts = '-g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20'
+        self._compile_opts = '-g -fdiagnostics-color=always -fprofile-arcs '\
+                             '-ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 '\
+                             '-D_UCRT -D_GNU_SOURCE'
 
         ## list of build directories
         self._build_dirs = {}
 
         ## list of include directories
-        self._includes = []
+        self._includes = svc.osal.gtest_includes()
         self._update_inc_dirs()
 
         ## list of link libraries to add
@@ -45,6 +47,9 @@ class TargetGtest(TargetBase):
         if svc.gbl.os_name != 'macos':
             self._link_libs.append('gcov')
         self._update_link_libs()
+
+        self._link_dirs = svc.osal.gtest_link_dirs()
+        self._update_link_dirs()
 
         ## list of link options
         self._ld_opts = ''

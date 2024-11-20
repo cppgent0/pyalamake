@@ -28,7 +28,7 @@ class TargetCpp(TargetBase):
         ## compiler to use
         self._cxx = 'c++'
         ## list of compile options
-        self._compile_opts = '-std=c++20'
+        self._compile_opts = '-std=c++20 -D_GNU_SOURCE'
 
         ## list of build directories
         self._build_dirs = {}
@@ -103,7 +103,7 @@ class TargetCpp(TargetBase):
 
         self._gen_rule(rule, '', f'{self.target}: initialize for {svc.gbl.build_dir} build')
         for blddir in self._build_dirs:
-            self._writeln(f'\t@mkdir -p {blddir}')
+            self._writeln(f'\t@mkdir -p {svc.osal.fix_path(blddir)}')
         self._writeln('')
 
     # --------------------
@@ -119,15 +119,16 @@ class TargetCpp(TargetBase):
             obj, mmd_inc, dst_dir = self._get_obj_path(file)
 
             # gen clean paths
-            clean_path = dst_dir.replace(f'{svc.gbl.build_dir}/', '')
+            clean_path = svc.osal.fix_path(dst_dir.replace(f'{svc.gbl.build_dir}/', ''))
             self.add_clean(f'{clean_path}/*.o')
             self.add_clean(f'{clean_path}/*.d')
 
-            self._writeln(f'-include {mmd_inc}')
-            self._writeln(f'{obj}: {file}')
-            self._writeln(f'\t{self._cxx} -MMD -c {self._inc_dirs} {self._compile_opts} {file} -o {obj}')
-            self._objs += f'{obj} '
-            build_deps += f'{file} '
+            self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
+            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path(file)}')
+            self._writeln(f'\t{self._cxx} -MMD -c {self._inc_dirs} {self._compile_opts} '
+                          f'{svc.osal.fix_path(file)} -o {svc.osal.fix_path(obj)}')
+            self._objs += f'{svc.osal.fix_path(obj)} '
+            build_deps += f'{svc.osal.fix_path(file)} '
 
         self._writeln('')
 
@@ -143,9 +144,10 @@ class TargetCpp(TargetBase):
         self.add_rule(rule)
 
         exe = f'{svc.gbl.build_dir}/{self.target}'
-        self._writeln(f'{exe}: {self._objs}')
+        self._writeln(f'{svc.osal.fix_path(exe)}: {self._objs}')
         # FYI "-Xlinker -Map=debug/x.map" to see the contents
-        self._writeln(f'\t{self._cxx} {self._objs} {self._link_paths} {self._libs} -o {exe}')
+        self._writeln(f'\t{self._cxx} {self._objs} {self._link_paths} {self._libs} '
+                      f'-o {svc.osal.fix_path(exe)}')
         self._writeln('')
         ## see baseclass for definition of self.target
         self.add_clean(self.target)
@@ -164,5 +166,5 @@ class TargetCpp(TargetBase):
         exe = f'{svc.gbl.build_dir}/{self.target}'
 
         self._gen_rule(rule, f'{self.target}-link', f'{self.target}: run executable, use s="args_here" to pass in args')
-        self._writeln(f'\t@{exe} $(if $s, $s, )')
+        self._writeln(f'\t@{svc.osal.fix_path(exe)} $(if $s, $s, )')
         self._writeln('')

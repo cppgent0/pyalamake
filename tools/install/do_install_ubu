@@ -12,6 +12,11 @@ if [ "$1" = "full" ]; then
   # repo ok: needs cpp/arduino build install as well
   sudo tools/xplat_utils/install/do_install_build_common_ubu
   sudo tools/xplat_utils/install/do_install_build_arduino_ubu
+
+  # repo ok:
+  sudo apt install -y ruby3.0-dev
+  sudo apt install -y swig
+
   sudo apt upgrade -y
 else
   echo "---> ${tag}: Fast mode ..."
@@ -34,4 +39,5 @@ cmn_setup_outdir
 echo "---> ${tag}: checking for out of date pip modules ..."
 cmn_pip_outofdate
 
+cmn_cpip_pull
 deactivate
