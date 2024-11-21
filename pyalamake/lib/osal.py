@@ -196,7 +196,8 @@ class Osal:
     def python_includes(cls):
         incs = []
         if svc.gbl.os_name == 'macos':
-            incs.append('/opt/homebrew/Cellar/python@3.10/3.10.15/Frameworks/Python.framework/Versions/3.10/include/python3.10')
+            incs.append(
+                '/opt/homebrew/Cellar/python@3.10/3.10.15/Frameworks/Python.framework/Versions/3.10/include/python3.10')
         elif svc.gbl.os_name == 'ubuntu':
             # upgraded from 3.10 to 3.12 in ubuntu 24.04
             # incs.append('/usr/include/python3.10')
@@ -212,6 +213,7 @@ class Osal:
     def python_link_libs(cls):
         libs = []
         if svc.gbl.os_name == 'macos':
-            libs.append('/opt/homebrew/Cellar/python@3.10/3.10.15/Frameworks/Python.framework/Versions/3.10/lib/python3.10/config-3.10-darwin')
+            libs.append(
+                '/opt/homebrew/Cellar/python@3.10/3.10.15/Frameworks/Python.framework/Versions/3.10/lib/python3.10/config-3.10-darwin')
         # do not fix_path()
         return libs

@@ -31,8 +31,8 @@ class TargetGtest(TargetBase):
         self._cxx = 'g++'
 
         ## list of compile options
-        self._compile_opts = '-g -fdiagnostics-color=always -fprofile-arcs '\
-                             '-ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 '\
+        self._compile_opts = '-g -fdiagnostics-color=always -fprofile-arcs ' \
+                             '-ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 ' \
                              '-D_UCRT -D_GNU_SOURCE'
 
         ## list of build directories

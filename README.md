@@ -3,7 +3,8 @@
 
 ## Summary
 
-This Python module generates a multi-target Makefile for cross-platform projects all of which is compatible with JetBrain's Clion IDE.
+This Python module generates a multi-target Makefile for cross-platform projects all of which is compatible with
+JetBrain's Clion IDE.
 
 For example, see gen.py for a Python script (gen.py) that generates:
 
@@ -38,7 +39,8 @@ microcontrollers e.g. STM32, ESP32, etc. that communicate with Arduino's or them
 
 CLion can't handle that.
 
-But (finger crossed) I should be able to extend pyalamake to build STM32 and ESP32 targets relatively easily, still allow
+But (finger crossed) I should be able to extend pyalamake to build STM32 and ESP32 targets relatively easily, still
+allow
 GTests for those microcontrollers, etc.
 
 ## Limitations
@@ -46,7 +48,8 @@ GTests for those microcontrollers, etc.
 * works only on Ubuntu. There will likely be additional work needed for macOS and Windows.
 * Arduino libraries can not be added to a target.
 * See todo.md for more work to be done.
-* tested with an Arduino Nano (boardid: nano-atmega328old), Arduino MegaADK (boardid: megaadk) and Arduino Uno (boardid: uno).
+* tested with an Arduino Nano (boardid: nano-atmega328old), Arduino MegaADK (boardid: megaadk) and Arduino Uno (boardid:
+  uno).
   Other boards should work correctly, but there is always a possibility it fails.
 * I have not tested using an Arduino programmer
 * I have not tested an app that requires Arduino EEPROM uploads.

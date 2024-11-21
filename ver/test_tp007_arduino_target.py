@@ -67,14 +67,16 @@ class TestTp007ArduinoTarget(unittest.TestCase):
         tgt.add_include_directories('inc1')  # add a string
         pth.ver.verify_equal(['inc1'], tgt.include_directories, reqids=['srs-003'])  # has added include dirs
         tgt.add_include_directories(['inc2', 'inc3'])  # add a list
-        pth.ver.verify_equal(['inc1', 'inc2', 'inc3'], tgt.include_directories, reqids=['srs-003'])  # has added include dirs
+        pth.ver.verify_equal(['inc1', 'inc2', 'inc3'], tgt.include_directories,
+                             reqids=['srs-003'])  # has added include dirs
         # TODO set_include_directories()
 
         # --- link libraries and files
         tgt.add_link_libraries('lib1')  # add a string
         pth.ver.verify_equal(['lib1'], tgt.link_libraries, reqids=['srs-005'])  # has added library
         tgt.add_link_libraries(['lib2', 'lib3'])  # add a list
-        pth.ver.verify_equal(['lib1', 'lib2', 'lib3'], tgt.link_libraries, reqids=['srs-005'])  # has added link libraries
+        pth.ver.verify_equal(['lib1', 'lib2', 'lib3'], tgt.link_libraries,
+                             reqids=['srs-005'])  # has added link libraries
         tgt.add_link_files('mylib')  # add a string
         pth.ver.verify_equal(['mylib'], tgt.link_files, reqids=['srs-006'])  # has added link libraries
 
