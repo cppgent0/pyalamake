@@ -222,9 +222,7 @@ def gen_swig():
     tgt.add_sources([
         'debug/py_example-dir/src5/example.i.cpp'
     ])
-    tgt.add_include_directories([
-        '/usr/include/python3.10',
-    ])
+    tgt.add_include_directories(alamake.osal.python_includes())
 
     # --- javascript/napi
     tgt = alamake.create('js_example', 'swig')

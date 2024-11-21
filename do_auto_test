@@ -21,8 +21,6 @@ if [ "$1" = "clean" ]; then
    ./do_gen
 fi
 
-# $pyexe auto_test.py
-# TODO test arduino
 
 # simple app
 log_highlight 'hello'
@@ -52,28 +50,33 @@ make log_test_shared
 LD_LIBRARY_PATH=./debug make log_test_shared-run
 log_rc
 
-# SWIG - ruby
-#make rb_example
-#make swig_rb_test
-#mkdir -p debug/rb
-#if [ -f debug/libswig_rb_test.dll ]; then
-#  cp debug/libswig_rb_test.dll debug/rb/example.dll
-#else
-#  cp debug/libswig_rb_test.so debug/rb/example.so
-#fi
-#ls -al debug/rb
-#ruby auto_test.rb
+# TODO test arduino
 
-## SWIG - python
-#make py_example
-#make swig_py_test
-#mkdir -p debug/py
-#cp debug/libswig_py_test.so             debug/py/_example.so
-#cp debug/py_example-dir/src5/example.py debug/py/example.py
-#$pyexe auto_test.py
-#
-## SWIG - node
-#make js_example
-## TODO Currently does not work.
-## swig does generate the file but the link fails.
-## make swig_js_test  # currently fails
+# exclude swig tests in windows
+if [ "$OSTYPE" != 'msys' ]; then
+  # SWIG - ruby
+  make rb_example
+  make swig_rb_test
+  mkdir -p debug/rb
+  if [ -f debug/libswig_rb_test.dll ]; then
+    cp debug/libswig_rb_test.dll debug/rb/example.dll
+  else
+    cp debug/libswig_rb_test.so debug/rb/example.so
+  fi
+  ls -al debug/rb
+  ruby auto_test.rb
+
+  # SWIG - python
+  make py_example
+  make swig_py_test
+  mkdir -p debug/py
+  cp debug/libswig_py_test.so             debug/py/_example.so
+  cp debug/py_example-dir/src5/example.py debug/py/example.py
+  $pyexe auto_test.py
+
+  # SWIG - node
+  make js_example
+  # TODO Currently does not work.
+  # swig does generate the file but the link fails.
+  # make swig_js_test  # currently fails
+fi

@@ -133,9 +133,13 @@ class Osal:
             incs.append('C:/Ruby33-x64/include/ruby-3.3.0/x64-mingw-ucrt')
         else:
             # TODO check with macos
-            # ubunutu
-            incs.append('/usr/include/ruby-3.0.0')
-            incs.append('/usr/include/x86_64-linux-gnu/ruby-3.0.0')
+            # ubuntu
+            # upgraded to ruby 3.2 in ubuntu 24.04
+            incs.append('/usr/include/ruby-3.2.0')
+            incs.append('/usr/include/x86_64-linux-gnu/ruby-3.2.0')
+            # incs.append('/usr/include/ruby-3.0.0')
+            # incs.append('/usr/include/x86_64-linux-gnu/ruby-3.0.0')
+
         # do not fix_path()
         return incs
 
@@ -162,3 +166,17 @@ class Osal:
             libs.append('x64-ucrt-ruby330.dll')
         # do not fix_path()
         return libs
+
+    # --------------------
+    ## return default python include directories
+    #
+    # @return the list of include directories
+    @classmethod
+    def python_includes(cls):
+        incs = []
+        if svc.gbl.os_name == 'ubuntu':
+            # upgraded from 3.10 to 3.12 in ubuntu 24.04
+            # incs.append('/usr/include/python3.10')
+            incs.append('/usr/include/python3.12')
+        # do not fix_path()
+        return incs
