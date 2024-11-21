@@ -35,7 +35,7 @@ def setup_arduino_shared():
     else:  # ubuntu
         sh1.set_library_root('~/Arduino/libraries')
 
-    # set the Arduino Board Id
+    # set the Arduino Board ID
     sh1.set_boardid('nano-atmega328old')
     # sh1.set_boardid('uno')
     # sh1.set_boardid('megaadk')
