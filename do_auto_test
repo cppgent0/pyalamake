@@ -52,8 +52,8 @@ log_rc
 
 # TODO test arduino
 
-# exclude swig tests in windows
-if [ "$OSTYPE" != 'msys' ]; then
+# exclude swig tests in windows/msys2 and macOS
+if [  "$OSTYPE" = 'linux-gnu' ]; then
   # SWIG - ruby
   make rb_example
   make swig_rb_test

@@ -25,6 +25,22 @@ class Osal:
         return path
 
     # --------------------
+    ## get the homebrew link libraries root directory
+    #
+    # @return the homebrew link lib root dir
+    @classmethod
+    def homebrew_link_dirs(cls):
+        return '/opt/homebrew/lib'
+
+    # --------------------
+    ## get the homebrew includes root directory
+    #
+    # @return the homebrew includes dir
+    @classmethod
+    def homebrew_inc_dirs(cls):
+        return '/opt/homebrew/include'
+
+    # --------------------
     ## get the root of the arduino cores, tools, etc.
     #
     # @return the root arduino directory
@@ -131,6 +147,9 @@ class Osal:
         if svc.gbl.os_name == 'win':
             incs.append('C:/Ruby33-x64/include/ruby-3.3.0')
             incs.append('C:/Ruby33-x64/include/ruby-3.3.0/x64-mingw-ucrt')
+        elif svc.gbl.os_name == 'macos':
+            incs.append('/opt/homebrew/Cellar/ruby/3.3.5/include/ruby-3.3.0/')
+            incs.append('/opt/homebrew/Cellar/ruby/3.3.5/include/ruby-3.3.0/arm64-darwin23')
         else:
             # TODO check with macos
             # ubuntu
@@ -152,6 +171,8 @@ class Osal:
         dirs = []
         if svc.gbl.os_name == 'win':
             dirs.append('C:/Ruby33-x64/lib')
+        elif svc.gbl.os_name == 'macos':
+            dirs.append('/opt/homebrew/Cellar/ruby/3.3.5/lib')
         # do not fix_path()
         return dirs
 
@@ -174,9 +195,23 @@ class Osal:
     @classmethod
     def python_includes(cls):
         incs = []
-        if svc.gbl.os_name == 'ubuntu':
+        if svc.gbl.os_name == 'macos':
+            incs.append('/opt/homebrew/Cellar/python@3.10/3.10.15/Frameworks/Python.framework/Versions/3.10/include/python3.10')
+        elif svc.gbl.os_name == 'ubuntu':
             # upgraded from 3.10 to 3.12 in ubuntu 24.04
             # incs.append('/usr/include/python3.10')
             incs.append('/usr/include/python3.12')
         # do not fix_path()
         return incs
+
+    # --------------------
+    ## return default link libraries needed for ruby
+    #
+    # @return the list of link libraries
+    @classmethod
+    def python_link_libs(cls):
+        libs = []
+        if svc.gbl.os_name == 'macos':
+            libs.append('/opt/homebrew/Cellar/python@3.10/3.10.15/Frameworks/Python.framework/Versions/3.10/lib/python3.10/config-3.10-darwin')
+        # do not fix_path()
+        return libs

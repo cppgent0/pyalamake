@@ -139,6 +139,10 @@ class TargetBase:
             if not isinstance(src, str):
                 svc.abort(f'add_sources(): accepts only str or list of str, {src} is {type(src)}')
 
+            # user can add an empty entry
+            if src == '':
+                continue
+
             # TODO add .h to dependency (if possible)
             if not src.endswith('.h'):
                 self._src_files.append(os.path.expanduser(src))
@@ -186,6 +190,11 @@ class TargetBase:
         for inc_dir in inc_list:
             if not isinstance(inc_dir, str):
                 svc.abort(f'add_include_directories(): accepts only str or list of str, {inc_dir} is {type(inc_dir)}')
+
+            # user can add an empty entry
+            if inc_dir == '':
+                continue
+
             self._includes.append(os.path.expanduser(inc_dir))
 
         self._update_inc_dirs()
@@ -197,6 +206,9 @@ class TargetBase:
     def _update_inc_dirs(self):
         self._inc_dirs = ''
         for incdir in self._includes:
+            # user can add an empty entry
+            if incdir == '':
+                continue
             self._inc_dirs += f'"-I{svc.osal.fix_path(incdir)}" '
 
     # === link libraries
@@ -225,6 +237,11 @@ class TargetBase:
         for lib in lib_list:
             if not isinstance(lib, str):
                 svc.abort(f'add_link_libraries(): accepts only str or list of str, {lib} is {type(lib)}')
+
+            # user can add an empty entry
+            if lib == '':
+                continue
+
             self._link_libs.append(lib)
 
         self._update_link_libs()
@@ -254,6 +271,11 @@ class TargetBase:
         for path in file_list:
             if not isinstance(path, str):
                 svc.abort(f'add_link_files(): accepts only str or list of str, {path} is {type(path)}')
+
+            # user can add an empty entry
+            if path == '':
+                continue
+
             self._link_files.append(os.path.expanduser(path))
 
         self._update_link_libs()
@@ -265,6 +287,7 @@ class TargetBase:
     def _update_link_libs(self):
         ## see base class for self._libs
         self._libs = ''
+
         ## see base class for self._link_libs
         for lib in self._link_libs:
             self._libs += f'-l{lib} '
@@ -298,6 +321,11 @@ class TargetBase:
         for link_dir in link_list:
             if not isinstance(link_dir, str):
                 svc.abort(f'add_link_directories(): accepts only str or list of str, {link_dir} is {type(link_dir)}')
+
+            # user can add an empty entry
+            if link_dir == '':
+                continue
+
             self._link_dirs.append(os.path.expanduser(link_dir))
 
         self._update_link_dirs()
@@ -320,8 +348,8 @@ class TargetBase:
     # @return None
     def add_homebrew(self):
         if svc.gbl.os_name == 'macos':
-            self.add_link_directories('/opt/homebrew/lib')
-            self.add_include_directories('/opt/homebrew/include')
+            self.add_link_directories(svc.osal.homebrew_link_dirs())
+            self.add_include_directories(svc.osal.homebrew_inc_dirs())
 
     # === gen functions
 

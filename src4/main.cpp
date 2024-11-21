@@ -12,10 +12,15 @@ int main(int argc, char** argv)
     log.warn("test warn");
     log.dbg("test dbg");
     int lineno = 0;
-    log.output(++lineno, "test output%d", lineno);
-    log.output(++lineno, "test output%d", lineno);
-    log.output(++lineno, "test output%d", lineno);
-    log.output(++lineno, "test output%d", lineno);
+    ++lineno;
+    log.output(lineno, "test output%d", lineno);
+    ++lineno;
+    log.output(lineno, "test output%d", lineno);
+    ++lineno;
+    log.output(lineno, "test output%d", lineno);
+    ++lineno;
+    log.output(lineno, "test output%d", lineno);
+    ++lineno;
     log.raw("test raw");
 
     return 0;

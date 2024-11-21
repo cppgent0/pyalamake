@@ -207,7 +207,9 @@ def gen_swig():
     ])
     tgt.add_include_directories(alamake.osal.ruby_includes())
     tgt.add_link_directories(alamake.osal.ruby_link_dirs())
-    tgt.add_link_libraries(alamake.osal.ruby_link_libs())
+    # TODO needed in macos
+    # tgt.add_link_libraries(alamake.osal.ruby_link_libs())
+    # tgt.add_link_libraries('ruby.3.3')
 
     # --- python
     tgt = alamake.create('py_example', 'swig')
@@ -223,6 +225,9 @@ def gen_swig():
         'debug/py_example-dir/src5/example.i.cpp'
     ])
     tgt.add_include_directories(alamake.osal.python_includes())
+    # TODO needed in macos
+    # tgt.add_link_directories(alamake.osal.python_link_libs())
+    # tgt.add_link_libraries('python3.10')
 
     # --- javascript/napi
     tgt = alamake.create('js_example', 'swig')
@@ -273,8 +278,9 @@ gen_log_shared_lib(pkg)
 gen_log_test_shared(pkg)
 
 # === swig related
-if not alamake.is_win:
+if alamake.is_ubuntu:
     # TODO currently fails under msys2/windows
+    # TODO Ruby currently fails under macos
     gen_swig()
 
 # === generate makefile for all targets
