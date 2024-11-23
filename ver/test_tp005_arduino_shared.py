@@ -130,7 +130,9 @@ class TestTp005ArduinoShared(unittest.TestCase):
             pth.ver.verify_equal('/opt/homebrew/etc', sh1.avrdude_dir)
         elif svc.mut.is_win:
             pth.ver.verify_equal('C:\\Users\\micro/AppData/Local/Arduino15', sh1.arduino_dir, reqids=['srs-152'])
-            pth.ver.verify_equal('C:\\Users\\micro/AppData/Local/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc', sh1.avrdude_dir)
+            pth.ver.verify_equal(
+                'C:\\Users\\micro/AppData/Local/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc',
+                sh1.avrdude_dir)
         else:
             pth.ver.verify_equal('/usr/share/arduino', sh1.arduino_dir, reqids=['srs-152'])
             pth.ver.verify_equal('/usr/share/arduino/hardware/tools', sh1.avrdude_dir)

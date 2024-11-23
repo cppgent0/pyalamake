@@ -16,8 +16,8 @@ class Osal:
     def fix_path(cls, path):
         path = os.path.expanduser(path)
         if svc.gbl.os_name == 'win':
-            # clean up ~
-            m = re.search(r'^(.):(.*)$', path)
+            # assumes there is only one ":" and it is for a drive letter
+            m = re.search(r'(.):(.*)', path)
             if m:
                 drive = m.group(1).lower()
                 path = f'/{drive}/{m.group(2)}'

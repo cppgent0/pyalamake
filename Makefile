@@ -148,7 +148,7 @@ core-clean:
 blink-init:
 	@mkdir -p debug
 	@mkdir -p debug/blink-dir/src
-	@mkdir -p debug/blink-dir/c/Users/micro/Arduino/libraries/Servo/src/avr
+	@mkdir -p /c/Users/micro/Arduino/libraries/Servo/src/avr
 
 -include debug/blink-dir/src/blink.cpp.d
 debug/blink-dir/src/blink.cpp.o: src/blink.cpp
@@ -156,9 +156,9 @@ debug/blink-dir/src/blink.cpp.o: src/blink.cpp
 -include debug/blink-dir/src/common.cpp.d
 debug/blink-dir/src/common.cpp.o: src/common.cpp
 	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR "-Isrc" "-I/c/Users/micro/Arduino/libraries/Servo/src"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  src/common.cpp -o debug/blink-dir/src/common.cpp.o
--include debug/blink-dir/c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp.d
-debug/blink-dir/c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp.o: /c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR "-Isrc" "-I/c/Users/micro/Arduino/libraries/Servo/src"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  /c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp -o debug/blink-dir/c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp.o
+-include /c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp.d
+/c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp.o: /c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR "-Isrc" "-I/c/Users/micro/Arduino/libraries/Servo/src"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  /c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp -o /c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp.o
 
 #-- blink: build sketch
 blink-build: src/blink.cpp src/common.cpp /c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp 
@@ -166,8 +166,8 @@ blink-build: src/blink.cpp src/common.cpp /c/Users/micro/Arduino/libraries/Servo
 #-- blink: link sketch and core
 blink-link: core debug/blink.hex
 
-debug/blink.elf: debug/blink-dir/src/blink.cpp.o debug/blink-dir/src/common.cpp.o debug/blink-dir/c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a
-	avr-gcc -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink.elf debug/blink-dir/src/blink.cpp.o debug/blink-dir/src/common.cpp.o debug/blink-dir/c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a -lm
+debug/blink.elf: debug/blink-dir/src/blink.cpp.o debug/blink-dir/src/common.cpp.o /c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a
+	avr-gcc -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink.elf debug/blink-dir/src/blink.cpp.o debug/blink-dir/src/common.cpp.o /c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a -lm
 
 debug/blink.eep: debug/blink.elf
 	avr-objcopy -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 debug/blink.elf debug/blink.eep
@@ -186,8 +186,8 @@ blink-clean:
 	rm -f debug/blink.hex
 	rm -f debug/blink-dir/src/*.o
 	rm -f debug/blink-dir/src/*.d
-	rm -f debug/blink-dir/c/Users/micro/Arduino/libraries/Servo/src/avr/*.o
-	rm -f debug/blink-dir/c/Users/micro/Arduino/libraries/Servo/src/avr/*.d
+	rm -f debug//c/Users/micro/Arduino/libraries/Servo/src/avr/*.o
+	rm -f debug//c/Users/micro/Arduino/libraries/Servo/src/avr/*.d
 
 # ==== blink2
 
@@ -314,20 +314,20 @@ hello-clean:
 cpiptest-init:
 	@mkdir -p debug
 	@mkdir -p debug/cpiptest-dir/src3
-	@mkdir -p debug/cpiptest-dir/y/cpip/cpip/logger
+	@mkdir -p /y/cpip/cpip/logger
 
 -include debug/cpiptest-dir/src3/main.cpp.d
 debug/cpiptest-dir/src3/main.cpp.o: src3/main.cpp
 	c++ -MMD -c "-Isrc3" "-I/y/cpip"  -std=c++20 -D_GNU_SOURCE src3/main.cpp -o debug/cpiptest-dir/src3/main.cpp.o
--include debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.d
-debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o: /y/cpip/cpip/logger/logger.cpp
-	c++ -MMD -c "-Isrc3" "-I/y/cpip"  -std=c++20 -D_GNU_SOURCE /y/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o
+-include /y/cpip/cpip/logger/logger.cpp.d
+/y/cpip/cpip/logger/logger.cpp.o: /y/cpip/cpip/logger/logger.cpp
+	c++ -MMD -c "-Isrc3" "-I/y/cpip"  -std=c++20 -D_GNU_SOURCE /y/cpip/cpip/logger/logger.cpp -o /y/cpip/cpip/logger/logger.cpp.o
 
 #-- cpiptest: build source files
-cpiptest-build: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o 
+cpiptest-build: debug/cpiptest-dir/src3/main.cpp.o /y/cpip/cpip/logger/logger.cpp.o 
 
-debug/cpiptest: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o 
-	c++ debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o    -o debug/cpiptest
+debug/cpiptest: debug/cpiptest-dir/src3/main.cpp.o /y/cpip/cpip/logger/logger.cpp.o 
+	c++ debug/cpiptest-dir/src3/main.cpp.o /y/cpip/cpip/logger/logger.cpp.o    -o debug/cpiptest
 
 #-- cpiptest: link
 cpiptest-link: debug/cpiptest
@@ -340,8 +340,8 @@ cpiptest-run: cpiptest-link
 cpiptest-clean:
 	rm -f debug/cpiptest-dir/src3/*.o
 	rm -f debug/cpiptest-dir/src3/*.d
-	rm -f debug/cpiptest-dir/y/cpip/cpip/logger/*.o
-	rm -f debug/cpiptest-dir/y/cpip/cpip/logger/*.d
+	rm -f debug//y/cpip/cpip/logger/*.o
+	rm -f debug//y/cpip/cpip/logger/*.d
 	rm -f debug/cpiptest
 
 # ==== log_static
@@ -349,25 +349,25 @@ cpiptest-clean:
 #-- log_static: initialize for debug build
 log_static-init:
 	@mkdir -p debug
-	@mkdir -p debug/log_static-dir/y/cpip/cpip/logger
+	@mkdir -p /y/cpip/cpip/logger
 
--include debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.d
-debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o: /y/cpip/cpip/logger/logger.cpp
-	c++ -MMD  -c "-I/y/cpip"  -std=c++20 -D_GNU_SOURCE /y/cpip/cpip/logger/logger.cpp -o debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o
+-include /y/cpip/cpip/logger/logger.cpp.d
+/y/cpip/cpip/logger/logger.cpp.o: /y/cpip/cpip/logger/logger.cpp
+	c++ -MMD  -c "-I/y/cpip"  -std=c++20 -D_GNU_SOURCE /y/cpip/cpip/logger/logger.cpp -o /y/cpip/cpip/logger/logger.cpp.o
 
 #-- log_static: build source files
-log_static-build: debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o 
+log_static-build: /y/cpip/cpip/logger/logger.cpp.o 
 
-debug/liblog_static.a: debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o 
-	ar rcs debug/liblog_static.a debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o   
+debug/liblog_static.a: /y/cpip/cpip/logger/logger.cpp.o 
+	ar rcs debug/liblog_static.a /y/cpip/cpip/logger/logger.cpp.o   
 
 #-- log_static: link
 log_static-shared: debug/liblog_static.a
 
 #-- log_static: clean files in this target
 log_static-clean:
-	rm -f debug/log_static-dir/y/cpip/cpip/logger/*.o
-	rm -f debug/log_static-dir/y/cpip/cpip/logger/*.d
+	rm -f debug//y/cpip/cpip/logger/*.o
+	rm -f debug//y/cpip/cpip/logger/*.d
 	rm -f debug/liblog_static.a
 
 # ==== log_test_static
@@ -405,25 +405,25 @@ log_test_static-clean:
 #-- log_shared: initialize for debug build
 log_shared-init:
 	@mkdir -p debug
-	@mkdir -p debug/log_shared-dir/y/cpip/cpip/logger
+	@mkdir -p /y/cpip/cpip/logger
 
--include debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.d
-debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o: /y/cpip/cpip/logger/logger.cpp
-	c++ -MMD -fPIC  -c "-I/y/cpip"  -std=c++20 -D_GNU_SOURCE /y/cpip/cpip/logger/logger.cpp -o debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o
+-include /y/cpip/cpip/logger/logger.cpp.d
+/y/cpip/cpip/logger/logger.cpp.o: /y/cpip/cpip/logger/logger.cpp
+	c++ -MMD -fPIC  -c "-I/y/cpip"  -std=c++20 -D_GNU_SOURCE /y/cpip/cpip/logger/logger.cpp -o /y/cpip/cpip/logger/logger.cpp.o
 
 #-- log_shared: build source files
-log_shared-build: debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o 
+log_shared-build: /y/cpip/cpip/logger/logger.cpp.o 
 
-debug/liblog_shared.dll: debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o 
-	c++ -MMD --shared -fPIC debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o    -o debug/liblog_shared.dll
+debug/liblog_shared.dll: /y/cpip/cpip/logger/logger.cpp.o 
+	c++ -MMD --shared -fPIC /y/cpip/cpip/logger/logger.cpp.o    -o debug/liblog_shared.dll
 
 #-- log_shared: link
 log_shared-shared: debug/liblog_shared.dll
 
 #-- log_shared: clean files in this target
 log_shared-clean:
-	rm -f debug/log_shared-dir/y/cpip/cpip/logger/*.o
-	rm -f debug/log_shared-dir/y/cpip/cpip/logger/*.d
+	rm -f debug//y/cpip/cpip/logger/*.o
+	rm -f debug//y/cpip/cpip/logger/*.d
 	rm -f debug/liblog_shared.dll
 
 # ==== log_test_shared
