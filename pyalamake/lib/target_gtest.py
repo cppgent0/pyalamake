@@ -85,6 +85,11 @@ class TargetGtest(TargetBase):
         for cov_dir in cov_list:
             if not isinstance(cov_dir, str):
                 svc.abort(f'add_coverage(): accepts only str or list of str, {cov_dir} is {type(cov_dir)}')
+
+            # user can add an empty entry
+            if cov_dir == '':
+                continue
+
             self._cov_dirs.append(cov_dir)
 
     # --------------------
@@ -137,7 +142,7 @@ class TargetGtest(TargetBase):
 
         self._gen_rule(rule, '', f'{self.target}: initialize for {svc.gbl.build_dir} build')
         for blddir in self._build_dirs:
-            self._writeln(f'\t@mkdir -p {blddir}')
+            self._writeln(f'\t@mkdir -p {svc.osal.fix_path(blddir)}')
         self._writeln('')
 
     # --------------------
@@ -162,18 +167,19 @@ class TargetGtest(TargetBase):
             obj, mmd_inc, dst_dir = self._get_obj_path(file)
 
             # gen clean paths
-            clean_path = dst_dir.replace(f'{svc.gbl.build_dir}/', '')
+            clean_path = svc.osal.fix_path(dst_dir.replace(f'{svc.gbl.build_dir}/', ''))
             self.add_clean(f'{clean_path}/*.o')
             self.add_clean(f'{clean_path}/*.d')
             # coverage related cleans
             self.add_clean(f'{clean_path}/*.gcno')
             self._add_clean_cov(f'{clean_path}/*.gcda')
 
-            self._writeln(f'-include {mmd_inc}')
-            self._writeln(f'{obj}: {file}')
-            self._writeln(f'\t{self._cxx} -MMD -c {self._inc_dirs} {self._compile_opts} {file} -o {obj}')
-            self._objs += f'{obj} '
-            build_deps += f'{file} '
+            self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
+            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path(file)}')
+            self._writeln(f'\t{self._cxx} -MMD -c {self._inc_dirs} {self._compile_opts} '
+                          f'{svc.osal.fix_path(file)} -o {svc.osal.fix_path(obj)}')
+            self._objs += f'{svc.osal.fix_path(obj)} '
+            build_deps += f'{svc.osal.fix_path(file)} '
         self._writeln('')
 
         self._gen_rule(rule, self._objs, f'{self.target}: build source files')
@@ -231,14 +237,6 @@ class TargetGtest(TargetBase):
         self._writeln(f'\t{cmd}')
         self._writeln(f'\t@echo "see {report_page}" for HTML report')
         self._writeln('')
-
-        # TODO check if lcov is worth setting up?
-        # WORKS lcov --capture --rc branch_coverage=1 --rc derive_function_end_line=0 --ignore-errors inconsistent
-        #       --directory debug/ut-dir/ut
-        #       -o coverage.info
-        #       --include "/Users/arrizza/projects/web/pyalamake/src2/*"
-        #       --gcov-tool /usr/bin/gcov
-        # WORKS genhtml coverage.info --rc branch_coverage=1 --rc derive_function_end_line=0 -o debug/coverage
 
     # --------------------
     ## gen target to run gtest target

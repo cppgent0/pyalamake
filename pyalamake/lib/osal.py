@@ -1,4 +1,5 @@
 import os
+import re
 
 from .svc import svc
 
@@ -16,11 +17,11 @@ class Osal:
         path = os.path.expanduser(path)
         if svc.gbl.os_name == 'win':
             # clean up ~
-            path = path.replace('\\', '/')
-            path = path.replace('C:', '/c')
-            path = path.replace('c:', '/c')
-            path = path.replace('Y:', '/y')
-            path = path.replace('y:', '/y')
+            m = re.search(r'^(.):(.*)$', path)
+            if m:
+                drive = m.group(1).lower()
+                path = f'/{drive}/{m.group(2)}'
+        path = path.replace('\\', '/')
         path = path.replace('//', '/')
         return path
 
