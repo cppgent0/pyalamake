@@ -17,10 +17,10 @@ class Osal:
         path = os.path.expanduser(path)
         if svc.gbl.os_name == 'win':
             # assumes there is only one ":" and it is for a drive letter
-            m = re.search(r'(.):(.*)', path)
+            m = re.search(r'(.*)(.):(.*)', path)
             if m:
-                drive = m.group(1).lower()
-                path = f'/{drive}/{m.group(2)}'
+                drive = m.group(2).lower()
+                path = f'{m.group(1)}/{drive}/{m.group(3)}'
         path = path.replace('\\', '/')
         path = path.replace('//', '/')
         return path

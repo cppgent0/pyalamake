@@ -123,12 +123,14 @@ class TargetCpp(TargetBase):
             self.add_clean(f'{clean_path}/*.o')
             self.add_clean(f'{clean_path}/*.d')
 
+            fixed_obj = svc.osal.fix_path(obj)
+            fixed_file = svc.osal.fix_path(file)
             self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
-            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path(file)}')
+            self._writeln(f'{fixed_obj}: {fixed_file}')
             self._writeln(f'\t{self._cxx} -MMD -c {self._inc_dirs} {self._compile_opts} '
-                          f'{svc.osal.fix_path(file)} -o {svc.osal.fix_path(obj)}')
-            self._objs += f'{svc.osal.fix_path(obj)} '
-            build_deps += f'{svc.osal.fix_path(file)} '
+                          f'{fixed_file} -o {fixed_obj}')
+            self._objs += f'{fixed_obj} '
+            build_deps += f'{fixed_file} '
 
         self._writeln('')
 
@@ -144,10 +146,11 @@ class TargetCpp(TargetBase):
         self.add_rule(rule)
 
         exe = f'{svc.gbl.build_dir}/{self.target}'
-        self._writeln(f'{svc.osal.fix_path(exe)}: {self._objs}')
+        fixed_exe = svc.osal.fix_path(exe)
+        self._writeln(f'{fixed_exe}: {self._objs}')
         # FYI "-Xlinker -Map=debug/x.map" to see the contents
         self._writeln(f'\t{self._cxx} {self._objs} {self._link_paths} {self._libs} '
-                      f'-o {svc.osal.fix_path(exe)}')
+                      f'-o {fixed_exe}')
         self._writeln('')
         ## see baseclass for definition of self.target
         self.add_clean(self.target)

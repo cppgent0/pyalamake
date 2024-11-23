@@ -56,3 +56,9 @@ class TestTp009Osal(unittest.TestCase):
         pth.ver.verify_equal('/d/User/bob/file2', svc.mut.osal.fix_path('D:\\User\\bob\\file2'))
         pth.ver.verify_equal('/y/User/bob/file3', svc.mut.osal.fix_path('Y:\\User\\bob/file3'))
         pth.ver.verify_equal('/c/User/bob/file4', svc.mut.osal.fix_path('/c/User/bob/file4'))
+
+        # with prefixes
+        pth.ver.verify_equal('pre/fix/c/User/bob/file1', svc.mut.osal.fix_path('pre/fix/C:\\User\\bob\\file1'))
+        pth.ver.verify_equal('pre/fix/d/User/bob/file2', svc.mut.osal.fix_path('pre/fix/D:\\User\\bob\\file2'))
+        pth.ver.verify_equal('pre/fix/y/User/bob/file3', svc.mut.osal.fix_path('pre/fix/Y:\\User\\bob/file3'))
+        pth.ver.verify_equal('pre/fix/c/User/bob/file4', svc.mut.osal.fix_path('pre/fix//c/User/bob/file4'))
