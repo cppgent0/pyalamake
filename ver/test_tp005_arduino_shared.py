@@ -128,6 +128,9 @@ class TestTp005ArduinoShared(unittest.TestCase):
         if svc.mut.is_macos:
             pth.ver.verify_equal(f'{home}/Library/Arduino15', sh1.arduino_dir, reqids=['srs-152'])
             pth.ver.verify_equal('/opt/homebrew/etc', sh1.avrdude_dir)
+        elif svc.mut.is_win:
+            pth.ver.verify_equal('C:\\Users\\micro/AppData/Local/Arduino15', sh1.arduino_dir, reqids=['srs-152'])
+            pth.ver.verify_equal('C:\\Users\\micro/AppData/Local/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc', sh1.avrdude_dir)
         else:
             pth.ver.verify_equal('/usr/share/arduino', sh1.arduino_dir, reqids=['srs-152'])
             pth.ver.verify_equal('/usr/share/arduino/hardware/tools', sh1.avrdude_dir)
@@ -146,10 +149,14 @@ class TestTp005ArduinoShared(unittest.TestCase):
         # these are only for ubuntu based arduino
         if svc.mut.is_macos:
             path = f'{sh1.arduino_dir}/packages/arduino/hardware/avr/1.8.6/cores/arduino'
+        elif svc.mut.is_win:
+            path = f'{sh1.arduino_dir}/packages/arduino/hardware/avr/1.8.6/cores/arduino'
         else:
             path = f'{sh1.arduino_dir}/hardware/arduino/avr/cores/arduino'
         pth.ver.verify_equal(path, sh1.core_includes[0], reqids=['srs-152'])
         if svc.mut.is_macos:
+            path = f'{sh1.arduino_dir}/packages/arduino/hardware/avr/1.8.6/variants/standard'
+        elif svc.mut.is_win:
             path = f'{sh1.arduino_dir}/packages/arduino/hardware/avr/1.8.6/variants/standard'
         else:
             path = f'{sh1.arduino_dir}/hardware/arduino/avr/variants/standard'
