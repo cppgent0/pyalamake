@@ -14,7 +14,7 @@ if [ "$1" = "full" ]; then
   sudo tools/xplat_utils/install/do_install_build_arduino_ubu
 
   # repo ok:
-  sudo apt install -y ruby3.0-dev
+  sudo apt install -y ruby-dev
   sudo apt install -y swig
 
   sudo apt upgrade -y

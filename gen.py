@@ -1,25 +1,6 @@
+import sys
+
 from pyalamake import alamake
-
-
-# -------------------
-# get the cross-platform port (e.g. COM3) based on the vid-pid of the USB port
-def get_port(vid_pid):
-    import sys
-    try:
-        import serial
-    except ModuleNotFoundError:
-        alamake.log.warn('module pyserial is not installed')
-        sys.exit(1)
-
-    import serial.tools.list_ports
-    ports = serial.tools.list_ports.comports()
-    for port, desc, hwid in sorted(ports):
-        if vid_pid in hwid:
-            return port
-        alamake.log.line(f'port {port}: {desc} [{hwid}]')
-    alamake.log.err(f'vid-pid not found: "{vid_pid}"')
-    alamake.log.err('check USB is connected and powered on')
-    sys.exit(1)
 
 
 # -------------------
@@ -41,8 +22,10 @@ def setup_arduino_shared():
     # sh1.set_boardid('megaadk')
 
     # set port automatically;
-    # requires the same USB port across all OS and all caps
-    port = get_port('1A86:7523')
+    # requires the same USB port across all OS and all in caps
+    port = alamake.get_port('1A86:7523')
+    if not port:
+        sys.exit(1)
     # otherwise, set port manually
     # if alamake.is_macos:
     #     # for now only handle atmega328old

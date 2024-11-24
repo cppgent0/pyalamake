@@ -174,6 +174,28 @@ class AlaMake:
 
         return pkg.find(pkgname)
 
+    # -------------------
+    ## get the cross-platform port (e.g. COM3) based on the vid-pid of the USB port.
+    #
+    # @param vid_pid   the USB VID/PID value
+    # @return the port with the VID/PID value in it, or None if not found
+    def get_port(self, vid_pid):
+        try:
+            import serial
+        except ModuleNotFoundError:
+            svc.log.warn('module pyserial is not installed')
+            return None
+
+        import serial.tools.list_ports
+        ports = serial.tools.list_ports.comports()
+        for port, desc, hwid in sorted(ports):
+            if vid_pid in hwid:
+                return port
+            svc.log.line(f'port {port}: {desc} [{hwid}]')
+        svc.log.err(f'vid-pid not found: "{vid_pid}"')
+        svc.log.err('check USB is connected and powered on')
+        return None
+
     # === makefile related
 
     # --------------------
