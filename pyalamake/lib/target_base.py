@@ -17,9 +17,6 @@ class TargetBase:
         ## list of source files
         self._src_files = []
 
-        ## param string for compilation options
-        self._compile_opts = ''
-
         ## list of include directories
         self._includes = []
         ## param string for include directories
@@ -35,6 +32,11 @@ class TargetBase:
         self._link_files = []
         ## param string for link libraries
         self._libs = ''
+
+        ## param string for compilation options
+        self._compile_opts = ''
+
+        ## add link_opts
 
         ## info for the clean rule for this target
         self._clean = {}
@@ -114,6 +116,8 @@ class TargetBase:
 
     # === source files
 
+    # TODO extract common behavior for sources, compile_options, link_libraries, etc.
+
     # --------------------
     ## return current list of source files for this target
     # @return current lis tof source files
@@ -143,7 +147,6 @@ class TargetBase:
             if src == '':
                 continue
 
-            # TODO add .h to dependency (if possible)
             if not src.endswith('.h'):
                 self._src_files.append(os.path.expanduser(src))
 
@@ -163,6 +166,8 @@ class TargetBase:
     # @return None
     def add_compile_options(self, opts):
         self._compile_opts += ' ' + opts
+
+    # TODO add_ld_opts
 
     # === include directories
 

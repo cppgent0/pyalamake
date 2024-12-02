@@ -2,6 +2,12 @@
 
 #### hi:
 
+* bug: in gtest:
+    * works: ut.add_link_libraries(['gtest_main', 'fftw3']) works
+    * does not work:
+        * ut.add_link_libraries('gtest_main')
+        * ut.add_link_libraries('fftw3')
+
 * targets set_source: ignore .h? or better add to dependency list?
 
 * cfg.gbl: add release mode

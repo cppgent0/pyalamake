@@ -190,8 +190,9 @@ class AlaMake:
         ports = serial.tools.list_ports.comports()
         for port, desc, hwid in sorted(ports):
             if vid_pid in hwid:
+                svc.log.ok(f'found port {port}: {desc} [{hwid}]')
                 return port
-            svc.log.line(f'port {port}: {desc} [{hwid}]')
+            # svc.log.dbg(f'port {port}: {desc} [{hwid}]')
         svc.log.err(f'vid-pid not found: "{vid_pid}"')
         svc.log.err('check USB is connected and powered on')
         return None

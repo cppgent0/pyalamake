@@ -31,6 +31,7 @@ class TargetGtest(TargetBase):
         self._cxx = 'g++'
 
         ## list of compile options
+        # TODO use add_compile_options()
         self._compile_opts = '-g -fdiagnostics-color=always -fprofile-arcs ' \
                              '-ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 ' \
                              '-D_UCRT -D_GNU_SOURCE'
@@ -39,20 +40,20 @@ class TargetGtest(TargetBase):
         self._build_dirs = {}
 
         ## list of include directories
+        # TODO use add_include_directories()
         self._includes = svc.osal.gtest_includes()
         self._update_inc_dirs()
 
         ## list of link libraries to add
-        self._link_libs = ['gtest', 'pthread']
+        self.add_link_libraries(['gtest', 'pthread'])
         if svc.gbl.os_name != 'macos':
-            self._link_libs.append('gcov')
-        self._update_link_libs()
+            self.add_link_libraries('gcov')
 
         ## list of link directories to add
-        self._link_dirs = svc.osal.gtest_link_dirs()
-        self._update_link_dirs()
+        self.add_link_directories(svc.osal.gtest_link_dirs())
 
         ## list of link options
+        # TODO use add_link_options()
         self._ld_opts = ''
         if svc.gbl.os_name == 'macos':
             self._ld_opts += '--coverage '
