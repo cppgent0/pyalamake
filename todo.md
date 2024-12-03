@@ -2,6 +2,13 @@
 
 #### hi:
 
+* ver: add target_cpp_lib
+* ver: add target_swig
+* ver: finish up pyalamake
+* refactor common cpp_target, arduino_target, etc. to target_base
+
+* alamake: add --quiet mode? i.e. prepend all with '@'
+
 * cfg.gbl: add release mode
     * add ability to pass a CLI param to ./do_gen
     * set gbl.set_build_dir() based on the param
@@ -9,10 +16,8 @@
     * gtest should use Debug always
     * if set_release() is done and release exists, then a make clean is done?
 
-* do_ver: add test? "make --just-print all"
-* do_ver: run makefile and check files created and cleaned in debug/*
-
-* refactor common cpp_target, arduino_target, etc. to target_base
+* do_ver?: add test "make --just-print all"
+* do_ver?: run makefile and check files created and cleaned in debug/*
 
 #### ver
 

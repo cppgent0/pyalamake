@@ -58,7 +58,7 @@ class ListParam:
     # --------------------
     ## remove the given value, if present in the list of values
     #
-    # @param val  the value to remove
+    # @param vals  the values to remove
     # @return None
     def remove(self, vals):
         if isinstance(vals, list):
