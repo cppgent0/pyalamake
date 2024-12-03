@@ -31,32 +31,28 @@ class TargetGtest(TargetBase):
         self._cxx = 'g++'
 
         ## list of compile options
-        # TODO use add_compile_options()
-        self._compile_opts = '-g -fdiagnostics-color=always -fprofile-arcs ' \
-                             '-ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 ' \
-                             '-D_UCRT -D_GNU_SOURCE'
+        self.add_compile_options([  # pylint: disable=E1101
+            '-g', '-fdiagnostics-color=always', '-fprofile-arcs',
+            '-ftest-coverage', '-DGTEST_HAS_PTHREAD=1', '-std=gnu++20',
+            '-D_UCRT', '-D_GNU_SOURCE',
+        ])
 
         ## list of build directories
         self._build_dirs = {}
 
         ## list of include directories
-        # TODO use add_include_directories()
-        self._includes = svc.osal.gtest_includes()
-        self._update_inc_dirs()
+        self.add_include_directories(svc.osal.gtest_includes())  # pylint: disable=E1101
 
         ## list of link libraries to add
-        self.add_link_libraries(['gtest', 'pthread'])
+        self.add_link_libraries(['gtest', 'pthread'])  # pylint: disable=E1101
         if svc.gbl.os_name != 'macos':
-            self.add_link_libraries('gcov')
+            self.add_link_libraries('gcov')  # pylint: disable=E1101
 
         ## list of link directories to add
-        self.add_link_directories(svc.osal.gtest_link_dirs())
+        self.add_link_directories(svc.osal.gtest_link_dirs())  # pylint: disable=E1101
 
-        ## list of link options
-        # TODO use add_link_options()
-        self._ld_opts = ''
         if svc.gbl.os_name == 'macos':
-            self._ld_opts += '--coverage '
+            self.add_link_options('--coverage')
 
         ## list of coverage directories
         self._cov_dirs = []
@@ -127,7 +123,7 @@ class TargetGtest(TargetBase):
         # create output build directory
         self._build_dirs[svc.gbl.build_dir] = 1
 
-        for file in self.sources:
+        for file in self.sources:  # pylint: disable=E1101
             _, _, dst_dir = self._get_obj_path(file)
             self._build_dirs[dst_dir] = 1
 
@@ -164,7 +160,7 @@ class TargetGtest(TargetBase):
         self.add_rule(rule)
 
         build_deps = ''
-        for file in self.sources:
+        for file in self.sources:  # pylint: disable=E1101
             obj, mmd_inc, dst_dir = self._get_obj_path(file)
 
             # gen clean paths
@@ -196,7 +192,7 @@ class TargetGtest(TargetBase):
 
         exe = f'{svc.gbl.build_dir}/{self.target}'
         self._writeln(f'{exe}: {self._objs}')
-        self._writeln(f'\t{self._cxx} {self._objs} {self._ld_opts} {self._link_paths} {self._libs} -o {exe}')
+        self._writeln(f'\t{self._cxx} {self._objs} {self._link_opts} {self._link_paths} {self._libs} -o {exe}')
         self._writeln('')
         ## see baseclass for definition of self.target
         self.add_clean(self.target)
@@ -212,13 +208,9 @@ class TargetGtest(TargetBase):
         rule = f'{self.target}-cov'
         # don't add to rules
 
-        # TODO delete if not needed
-        # utdir = f'{svc.gbl.build_dir}/{self.target}-dir'
         report_page = f'{svc.gbl.build_dir}/{self.target}.html'
 
         cmd = ('gcovr --html-details '  # show individual source files
-               # TODO check if -r is needed for os=ubuntu
-               # f'-r {utdir} '  # default to debug for unit test coverage
                # '--no-color '  # no color for text output; not used in Ubuntu 24.04 version
                '--sort=uncovered-percent '  # sort source files based on percentage uncovered lines
                '--print-summary '  # print summary to stdout

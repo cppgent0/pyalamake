@@ -66,7 +66,7 @@ class ArduinoShared:
     ## constructor
     def __init__(self):
         ## debug compile options
-        self.debug_compile_opts = '-g -Os -Wall'
+        self.debug_compile_opts = ['-g', '-Os', '-Wall']
 
         ## arduino directory that holds common files and arduino library
         self.arduino_dir = svc.osal.arduino_root_dir()
@@ -204,7 +204,7 @@ class ArduinoShared:
         try:
             import serial
         except ModuleNotFoundError:
-            svc.log.warn('module pyserial is not installed')
+            svc.log.warn(f'{"arduino_shared": <15}: module pyserial is not installed')
             return
 
         import serial.tools.list_ports
@@ -213,7 +213,7 @@ class ArduinoShared:
         for found_port, desc, hwid in sorted(ports):
             if port == found_port:
                 foundit = True
-                svc.log.line(f'found port {port}: {desc} [{hwid}]')
+                svc.log.line(f'{"arduino_shared": <15}: found port {port}: {desc} [{hwid}]')
                 break
         if not foundit:
-            svc.log.warn(f'port {port} not found')
+            svc.log.warn(f'{"arduino_shared": <15}: port {port} not found')

@@ -39,7 +39,7 @@ class TargetArduinoCore(TargetBase):
         self._shared.corelib = f'{svc.gbl.build_dir}/{self._shared.corelib_name}'
 
         ## compile options to use
-        self._compile_opts = self._shared.debug_compile_opts
+        self.add_compile_options(self._shared.debug_compile_opts)  # pylint: disable=E1101
 
         ## build directories to use
         self._build_dirs = {}
@@ -151,7 +151,6 @@ class TargetArduinoCore(TargetBase):
             src_files.append((src, mmd_inc, obj))
 
         for src, mmd_inc, obj in sorted(src_files):
-            # TODO how to do these without conflict across targets?
             self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
             self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path(src)}')
             self._writeln(f'\t{self._shared.cpp} {self._shared.cpp_opts} '
@@ -175,7 +174,6 @@ class TargetArduinoCore(TargetBase):
             src_files.append((src, mmd_inc, obj))
 
         for src, mmd_inc, obj in sorted(src_files):
-            # TODO how to do these without conflict across targets
             self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
             self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path(src)}')
             self._writeln(f'\t{self._shared.cc} {self._shared.cc_opts} '

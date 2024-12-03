@@ -183,18 +183,18 @@ class AlaMake:
         try:
             import serial
         except ModuleNotFoundError:
-            svc.log.warn('module pyserial is not installed')
+            svc.log.warn(f'{"get_port": <15}: module pyserial is not installed')
             return None
 
         import serial.tools.list_ports
         ports = serial.tools.list_ports.comports()
         for port, desc, hwid in sorted(ports):
             if vid_pid in hwid:
-                svc.log.ok(f'found port {port}: {desc} [{hwid}]')
+                svc.log.ok(f'{"get_port": <15}: found port {port}: {desc} [{hwid}]')
                 return port
             # svc.log.dbg(f'port {port}: {desc} [{hwid}]')
-        svc.log.err(f'vid-pid not found: "{vid_pid}"')
-        svc.log.err('check USB is connected and powered on')
+        svc.log.err(f'{"get_port": <15}: vid-pid not found: "{vid_pid}"')
+        svc.log.err(f'{"get_port": <15}: check USB is connected and powered on')
         return None
 
     # === makefile related
@@ -319,6 +319,7 @@ class AlaMake:
     # @param desc     the help line
     # @return None
     def _add_help(self, target, desc):
+        # TODO duplicate of function in target_base
         if target in self._help:
             svc.log.warn(f'add_help: target "{target}" already has description')
             svc.log.warn(f'   prev: {self._help[target]}')

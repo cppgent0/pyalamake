@@ -77,7 +77,6 @@ class TestTp002TargetBase(unittest.TestCase):
         with pytest.raises(SystemExit) as excp:
             tgt.add_sources(1)  # should abort
         pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-103'])  # sys.exit abort
-        # TODO set_sources()
 
         # --- duplicate target
         with pytest.raises(SystemExit) as excp:
@@ -100,7 +99,6 @@ class TestTp002TargetBase(unittest.TestCase):
         with pytest.raises(SystemExit) as excp:
             tgt.add_include_directories(['inc4', 1])  # add a list with a bad value
         pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-104'])  # sys.exit abort
-        # TODO set_include_directories()
 
         # --- link libraries
         tgt = svc.mut.create('cpp2c', 'cpp')  # use a unique target name

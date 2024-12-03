@@ -59,7 +59,6 @@ class TestTp004GtestTarget(unittest.TestCase):
         pth.ver.verify_equal(['src1'], tgt.sources, reqids=['srs-002'])  # has added source
         tgt.add_sources(['src2', 'src3'])  # add a list
         pth.ver.verify_equal(['src1', 'src2', 'src3'], tgt.sources, reqids=['srs-002'])  # has added source
-        # TODO set_sources()
 
         # --- include dirs
         tgt.add_include_directories('inc1')  # add a string
@@ -75,7 +74,6 @@ class TestTp004GtestTarget(unittest.TestCase):
         else:
             inc_dirs = ['inc1', 'inc2', 'inc3']
         pth.ver.verify_equal(inc_dirs, tgt.include_directories, reqids=['srs-003'])  # has added include dirs
-        # TODO set_include_directories()
 
         # --- link libraries and files
         tgt.add_link_libraries('lib1')  # add a string

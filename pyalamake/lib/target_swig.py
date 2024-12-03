@@ -105,7 +105,7 @@ class TargetSwig(TargetBase):
         # create output build directory
         self._build_dirs[svc.gbl.build_dir] = 1
 
-        for file in self.sources:
+        for file in self.sources:  # pylint: disable=E1101
             _, _, dst_dir = self._get_obj_path(file)
             self._build_dirs[dst_dir] = 1
 
@@ -141,7 +141,7 @@ class TargetSwig(TargetBase):
         # should be list of ".i" files
         self._genned = []
         genned_files = ''
-        for file in self.sources:
+        for file in self.sources:  # pylint: disable=E1101
             gen_file = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.{extension}'
             gen_file = gen_file.replace('//', '/')
             dst_dir = os.path.dirname(gen_file)

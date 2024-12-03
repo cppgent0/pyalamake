@@ -2,14 +2,6 @@
 
 #### hi:
 
-* bug: in gtest:
-    * works: ut.add_link_libraries(['gtest_main', 'fftw3']) works
-    * does not work:
-        * ut.add_link_libraries('gtest_main')
-        * ut.add_link_libraries('fftw3')
-
-* targets set_source: ignore .h? or better add to dependency list?
-
 * cfg.gbl: add release mode
     * add ability to pass a CLI param to ./do_gen
     * set gbl.set_build_dir() based on the param
@@ -23,45 +15,6 @@
 * refactor common cpp_target, arduino_target, etc. to target_base
 
 #### ver
-
-* Note cmake: target_sources()
-* set_sources: overrides current source list (including global ones)
-* [DONE] add_sources: append additional source files for this target
-* [DONE] sources: returns source file list
-
-* set_source_dirs: overrides current source directories list
-* add_source_dirs: append additional source directories for this target
-* source_dirs: returns source dirs list
-
-* Note cmake: target_include_directories()
-* set_include_directories: overrides current include libraries (including global ones)
-* [DONE] add_include_directories: append additional include libraries for this target
-* [DONE] include_directories: returns current compile options
-
-* Note cmake: target_compile_options()
-* set_compile_options: overrides current compile options (including global ones)
-* [DONE] add_compile_options: append additional compile options for this target
-* [DONE] compile_options: returns current compile options
-
-* Note cmake: target_link_libraries(); these need "-l" prefix
-* set_link_libraries: overrides current link libraries (including any previously set)
-* [DONE] add_link_libraries: append additional link libraries for this target
-* [DONE] link_libraries: returns current link libraries
-
-* note: these don't need "-l" prefix
-* set_link_files: overrides current link files (including any previously set)
-* [DONE] add_link_files: append additional link files for this target; must have full name of library or full path
-* [DONE] link_files: returns current link files
-
-* Note cmake: target_link_directories()
-* set_link_directories: overrides current link directories (including any previously set)
-* add_link_directories: append additional link directories for this target
-* link_directories: returns current link directories
-
-* Note cmake: target_link_options()
-* set_link_options: overrides current link options (including global ones)
-* add_link_options: append additional link options for this target
-* link_options: returns current link options
 
 * other cmake: these needed?
     * target_precompile_headers()
@@ -85,7 +38,6 @@
 #### lo:
 
 * cross-platform:
-    * updates for macos
     * updates for win/msys2
     * add equiv. to find_package to find Arduino and gtest
 

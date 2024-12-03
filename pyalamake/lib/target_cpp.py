@@ -28,7 +28,7 @@ class TargetCpp(TargetBase):
         ## compiler to use
         self._cxx = 'c++'
         ## list of compile options
-        self._compile_opts = '-std=c++20 -D_GNU_SOURCE'
+        self.add_compile_options(['-std=c++20', '-D_GNU_SOURCE'])  # pylint: disable=E1101
 
         ## list of build directories
         self._build_dirs = {}
@@ -56,7 +56,7 @@ class TargetCpp(TargetBase):
     def compiler(self, val):
         self._cxx = val
         if self._cxx == 'gcc':
-            self._compile_opts = self._compile_opts.replace('-std=c++20', '')
+            self._compile_opts_param.remove('-std=c++20')
 
     # --------------------
     ## check target for any issues
@@ -87,7 +87,7 @@ class TargetCpp(TargetBase):
         # create output build directory
         self._build_dirs[svc.gbl.build_dir] = 1
 
-        for file in self.sources:
+        for file in self.sources:  # pylint: disable=E1101
             _, _, dst_dir = self._get_obj_path(file)
             self._build_dirs[dst_dir] = 1
 
@@ -115,7 +115,7 @@ class TargetCpp(TargetBase):
         self.add_rule(rule)
 
         build_deps = ''
-        for file in self.sources:
+        for file in self.sources:  # pylint: disable=E1101
             obj, mmd_inc, dst_dir = self._get_obj_path(file)
 
             # gen clean paths
@@ -149,7 +149,7 @@ class TargetCpp(TargetBase):
         fixed_exe = svc.osal.fix_path(exe)
         self._writeln(f'{fixed_exe}: {self._objs}')
         # FYI "-Xlinker -Map=debug/x.map" to see the contents
-        self._writeln(f'\t{self._cxx} {self._objs} {self._link_paths} {self._libs} '
+        self._writeln(f'\t{self._cxx} {self._objs} {self._link_opts} {self._link_paths} {self._libs} '
                       f'-o {fixed_exe}')
         self._writeln('')
         ## see baseclass for definition of self.target

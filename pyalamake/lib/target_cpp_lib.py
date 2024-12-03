@@ -29,7 +29,7 @@ class TargetCppLib(TargetBase):
         ## compiler to use
         self._cxx = 'c++'
         ## list of compile options
-        self._compile_opts = '-std=c++20 -D_GNU_SOURCE'
+        self.add_compile_options(['-std=c++20', '-D_GNU_SOURCE'])  # pylint: disable=E1101
 
         ## list of build directories
         self._build_dirs = {}
@@ -60,7 +60,7 @@ class TargetCppLib(TargetBase):
     def compiler(self, val):
         self._cxx = val
         if self._cxx == 'gcc':
-            self._compile_opts = self._compile_opts.replace('-std=c++20', '')
+            self._compile_opts_parm.remove('-std=c++20')  # pylint: disable=E1101
 
     # --------------------
     ## set the library type to generate
@@ -103,7 +103,7 @@ class TargetCppLib(TargetBase):
         # create output build directory
         self._build_dirs[svc.gbl.build_dir] = 1
 
-        for file in self.sources:
+        for file in self.sources:  # pylint: disable=E1101
             _, _, dst_dir = self._get_obj_path(file)
             self._build_dirs[dst_dir] = 1
 
@@ -131,7 +131,7 @@ class TargetCppLib(TargetBase):
         self.add_rule(rule)
 
         build_deps = ''
-        for file in self.sources:
+        for file in self.sources:  # pylint: disable=E1101
             obj, mmd_inc, dst_dir = self._get_obj_path(file)
 
             # gen clean paths
@@ -169,8 +169,9 @@ class TargetCppLib(TargetBase):
         lib_name = f'lib{self.target}.{extension}'
         lib = f'{svc.gbl.build_dir}/{lib_name}'
         self._writeln(f'{svc.osal.fix_path(lib)}: {self._objs}')
-        self._writeln(f'\t{self._cxx} -MMD --shared -fPIC {self._objs} {self._link_paths} {self._libs} '
-                      f'-o {svc.osal.fix_path(lib)}')
+        self._writeln(
+            f'\t{self._cxx} -MMD --shared -fPIC {self._objs} {self._link_opts} {self._link_paths} {self._libs} '
+            f'-o {svc.osal.fix_path(lib)}')
         self._writeln('')
         ## see baseclass for definition of self.target
         self.add_clean(lib_name)
@@ -189,7 +190,8 @@ class TargetCppLib(TargetBase):
         lib_name = f'lib{self.target}.a'
         lib = f'{svc.gbl.build_dir}/{lib_name}'
         self._writeln(f'{svc.osal.fix_path(lib)}: {self._objs}')
-        self._writeln(f'\tar rcs {svc.osal.fix_path(lib)} {self._objs} {self._link_paths} {self._libs}')
+        self._writeln(
+            f'\tar rcs {svc.osal.fix_path(lib)} {self._objs} {self._link_opts} {self._link_paths} {self._libs}')
         self._writeln('')
         ## see baseclass for definition of self.target
         self.add_clean(lib_name)

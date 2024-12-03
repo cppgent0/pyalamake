@@ -32,7 +32,7 @@ class TargetArduino(TargetBase):
         self._shared = shared
 
         ## compile options
-        self._compile_opts = self._shared.debug_compile_opts
+        self.add_compile_options(self._shared.debug_compile_opts)  # pylint: disable=E1101
 
         ## build directories
         self._build_dirs = {}
@@ -75,9 +75,9 @@ class TargetArduino(TargetBase):
     def add_library(self, lib):
         if lib == 'Servo':
             svc.log.line(f'adding arduino library: {lib}')
-            self.add_sources(f'{self._shared.library_root}/Servo/src/avr/Servo.cpp')
-            self.add_include_directories(f'{self._shared.library_root}/Servo/src')
-            self.add_compile_options('-DARDUINO_ARCH_AVR')
+            self.add_sources(f'{self._shared.library_root}/Servo/src/avr/Servo.cpp')  # pylint: disable=E1101
+            self.add_include_directories(f'{self._shared.library_root}/Servo/src')  # pylint: disable=E1101
+            self.add_compile_options('-DARDUINO_ARCH_AVR')  # pylint: disable=E1101
         else:
             svc.abort(f'{self.target} target_arduino: unknown arduino library: {lib}')
 
@@ -131,7 +131,7 @@ class TargetArduino(TargetBase):
         # create output build directory
         self._build_dirs[svc.gbl.build_dir] = 1
 
-        for file in self.sources:
+        for file in self.sources:  # pylint: disable=E1101
             _, _, dst_dir = self._get_obj_path(file)
             self._build_dirs[dst_dir] = 1
 
@@ -162,7 +162,7 @@ class TargetArduino(TargetBase):
         # assumes _app_deps is only used in writeln()
         self._app_deps = ''
         build_deps = ''
-        for file in self.sources:
+        for file in self.sources:  # pylint: disable=E1101
             obj, mmd_inc, dst_dir = self._get_obj_path(file)
 
             # gen clean paths

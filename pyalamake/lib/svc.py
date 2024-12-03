@@ -1,9 +1,6 @@
 # --------------------
 ## holds singletons and global values
 class svc:  # pylint: disable=invalid-name
-    ## holds config variables
-    # TODO cfg = None
-
     ## holds reference to logger
     log = None
 

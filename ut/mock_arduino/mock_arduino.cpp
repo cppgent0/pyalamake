@@ -59,7 +59,6 @@ void MockSerial::print(const char* s)
 void MockSerial::print(const char c)
 {
     (void)c;
-    // TODO:  strcat(mock_values.serial_out, );
 }
 
 void MockSerial::print(unsigned int v, int format)
