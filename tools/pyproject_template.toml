@@ -48,6 +48,9 @@ exclude = ['.gitignore']
 [tool.setuptools]
 include-package-data = true
 
+[tool.setuptools.package-data]
+'src'=['pyalmake/*.json']
+
 [build-system]
 requires = ['setuptools >=61.0']
 build-backend = 'setuptools.build_meta'
