@@ -1,3 +1,3 @@
-from src.pyalamake.pyalamake import AlaMake
+from .pyalamake import AlaMake
 
 alamake = AlaMake()
