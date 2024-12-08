@@ -1,7 +1,7 @@
 import glob
 
-from src.pyalamake.svc import svc
-from src.pyalamake.target_base import TargetBase
+from .svc import svc
+from .target_base import TargetBase
 
 
 # --------------------

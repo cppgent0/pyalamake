@@ -2,6 +2,8 @@
 
 #### hi:
 
+* get rid of references to xplat_utils functions. 
+
 * ver: add target_cpp_lib
 * ver: add target_swig
 * ver: finish up pyalamake
