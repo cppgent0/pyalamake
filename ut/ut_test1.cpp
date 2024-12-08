@@ -1,7 +1,7 @@
 #include "mock_arduino.h"
 #include "gtest/gtest.h"
 
-#include "../src/version.h"
+#include "../src1/version.h"
 #include "../src2/blink.cpp"
 
 // ---------------------

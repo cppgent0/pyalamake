@@ -2,7 +2,7 @@ import unittest
 
 from medver_pytest import pth
 
-from pyalamake.lib.logger import Logger as pyalog
+from src.pyalamake.logger import Logger as pyalog
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 

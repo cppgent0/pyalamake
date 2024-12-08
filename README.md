@@ -143,8 +143,8 @@ Example generation of an Arduino target:
 # share the same component created above
 blink = alamake.create('blink', 'arduino', shared=sh1)
 blink.add_sources([
-    'src/blink.cpp',
-    'src/common.cpp',
+    'src1/blink.cpp',
+    'src1/common.cpp',
 ])
 blink.add_include_directories(['src'])
 ```
@@ -181,7 +181,7 @@ Example generation of a C++ target
 hello = alamake.create('hello', 'cpp')
 hello.add_include_directories(['src'])
 hello.add_sources([
-    'src/hello.cpp',
+    'src1/hello.cpp',
 ])
 ```
 
@@ -236,7 +236,7 @@ to:
 
 blink = alamake.create('blink', 'arduino', shared=sh1)
 blink.add_sources([
-    'src/main.cpp',
+    'src1/main.cpp',
 ])
 blink.add_include_directories(['src'])
 ```

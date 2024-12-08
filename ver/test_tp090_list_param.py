@@ -3,7 +3,7 @@ import unittest
 import pytest
 from medver_pytest import pth
 
-from pyalamake.lib.list_param import ListParam
+from src.pyalamake.list_param import ListParam
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 

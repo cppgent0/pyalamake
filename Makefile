@@ -157,27 +157,27 @@ core-clean:
 #-- blink: initialize for debug build
 blink-init:
 	@mkdir -p debug
-	@mkdir -p debug/blink-dir/src
+	@mkdir -p debug/blink-dir/src1
 	@mkdir -p debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr
 
--include debug/blink-dir/src/blink.cpp.d
-debug/blink-dir/src/blink.cpp.o: src/blink.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src/blink.cpp -o debug/blink-dir/src/blink.cpp.o
--include debug/blink-dir/src/common.cpp.d
-debug/blink-dir/src/common.cpp.o: src/common.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src/common.cpp -o debug/blink-dir/src/common.cpp.o
+-include debug/blink-dir/src1/blink.cpp.d
+debug/blink-dir/src1/blink.cpp.o: src1/blink.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src1/blink.cpp -o debug/blink-dir/src1/blink.cpp.o
+-include debug/blink-dir/src1/common.cpp.d
+debug/blink-dir/src1/common.cpp.o: src1/common.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  src1/common.cpp -o debug/blink-dir/src1/common.cpp.o
 -include debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.d
 debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.o: /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp -o debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.o
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I/usr/share/arduino/hardware/arduino/avr/cores/arduino"  "-I/usr/share/arduino/hardware/arduino/avr/variants/standard"  /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp -o debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.o
 
 #-- blink: build sketch
-blink-build: src/blink.cpp src/common.cpp /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp 
+blink-build: src1/blink.cpp src1/common.cpp /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp 
 
 #-- blink: link sketch and core
 blink-link: core debug/blink.hex
 
-debug/blink.elf: debug/blink-dir/src/blink.cpp.o debug/blink-dir/src/common.cpp.o debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a
-	avr-gcc -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink.elf debug/blink-dir/src/blink.cpp.o debug/blink-dir/src/common.cpp.o debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a -lm
+debug/blink.elf: debug/blink-dir/src1/blink.cpp.o debug/blink-dir/src1/common.cpp.o debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a
+	avr-gcc -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink.elf debug/blink-dir/src1/blink.cpp.o debug/blink-dir/src1/common.cpp.o debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a -lm
 
 debug/blink.eep: debug/blink.elf
 	avr-objcopy -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 debug/blink.elf debug/blink.eep
@@ -194,8 +194,8 @@ blink-clean:
 	rm -f debug/blink.elf
 	rm -f debug/blink.eep
 	rm -f debug/blink.hex
-	rm -f debug/blink-dir/src/*.o
-	rm -f debug/blink-dir/src/*.d
+	rm -f debug/blink-dir/src1/*.o
+	rm -f debug/blink-dir/src1/*.d
 	rm -f debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/*.o
 	rm -f debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/*.d
 
@@ -293,17 +293,17 @@ ut-clean: ut-cov-reset
 #-- hello: initialize for debug build
 hello-init:
 	@mkdir -p debug
-	@mkdir -p debug/hello-dir/src
+	@mkdir -p debug/hello-dir/src1
 
--include debug/hello-dir/src/hello.cpp.d
-debug/hello-dir/src/hello.cpp.o: src/hello.cpp
-	c++ -MMD -c "-Isrc"  -std=c++20 -D_GNU_SOURCE  src/hello.cpp -o debug/hello-dir/src/hello.cpp.o
+-include debug/hello-dir/src1/hello.cpp.d
+debug/hello-dir/src1/hello.cpp.o: src1/hello.cpp
+	c++ -MMD -c "-Isrc1"  -std=c++20 -D_GNU_SOURCE  src1/hello.cpp -o debug/hello-dir/src1/hello.cpp.o
 
 #-- hello: build source files
-hello-build: debug/hello-dir/src/hello.cpp.o 
+hello-build: debug/hello-dir/src1/hello.cpp.o 
 
-debug/hello: debug/hello-dir/src/hello.cpp.o 
-	c++ debug/hello-dir/src/hello.cpp.o     -o debug/hello
+debug/hello: debug/hello-dir/src1/hello.cpp.o 
+	c++ debug/hello-dir/src1/hello.cpp.o     -o debug/hello
 
 #-- hello: link
 hello-link: debug/hello
@@ -314,8 +314,8 @@ hello-run: hello-link
 
 #-- hello: clean files in this target
 hello-clean:
-	rm -f debug/hello-dir/src/*.o
-	rm -f debug/hello-dir/src/*.d
+	rm -f debug/hello-dir/src1/*.o
+	rm -f debug/hello-dir/src1/*.d
 	rm -f debug/hello
 
 # ==== cpiptest

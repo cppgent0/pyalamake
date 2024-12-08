@@ -1,6 +1,6 @@
 import sys
 
-from pyalamake import alamake
+from src.pyalamake import alamake
 
 
 # -------------------
@@ -58,10 +58,10 @@ def gen_arduino_core(sh1):
 def gen_arduino_blink(sh1):
     tgt = alamake.create('blink', 'arduino', shared=sh1)
     tgt.add_sources([
-        'src/blink.cpp',
-        'src/common.cpp',
+        'src1/blink.cpp',
+        'src1/common.cpp',
     ])
-    tgt.add_include_directories(['src'])
+    tgt.add_include_directories(['src1'])
     tgt.add_library('Servo')
 
 
@@ -107,9 +107,9 @@ def gen_gtest():
 # generate a simple C++ app to print to stdout
 def gen_hello():
     tgt = alamake.create('hello', 'cpp')
-    tgt.add_include_directories(['src'])
+    tgt.add_include_directories(['src1'])
     tgt.add_sources([
-        'src/hello.cpp',
+        'src1/hello.cpp',
         # 'junk2', # uncomment; should give a warning
     ])
 
