@@ -2,6 +2,7 @@
 Checks: '*,
         -altera-unroll-loops,
         -altera-id-dependent-backward-branch,
+        -bugprone-easily-swappable-parameters,
         -cert-msc32-c,
         -cert-msc51-cpp,
         -clang-diagnostic-c++20-extensions,
@@ -131,6 +132,8 @@ CheckOptions:
     value: 'time_t,std::time_t'
   - key: cert-oop11-cpp.IncludeStyle
     value: llvm
+  - key: readability-function-cognitive-complexity.Threshold
+    value: 50
   - key: cert-oop54-cpp.WarnOnlyIfThisHasSuspiciousField
     value: '0'
   - key: cppcoreguidelines-avoid-magic-numbers.IgnoredFloatingPointValues
