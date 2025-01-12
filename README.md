@@ -100,14 +100,19 @@ At this point, the Makefile should contain all targets specified
 
 Creating an Arduino .hex requires 3 steps:
 
-1) gen an Arduino Shared component
-    * holds common, shared information like boardid, serial port, etc.
-2) gen an Arduino Core
-    * use the same shared component created above
-    * holds the Arduino Core library compiled for the same boardid, etc.
-3) gen the Arduino App
-    * use the same shared component created above
-    * holds the Arduino app compiled for the same boardid etc.
+#### 1) gen an Arduino Shared component
+
+* holds common, shared information like boardid, serial port, etc.
+
+#### 2) gen an Arduino Core
+
+* use the same shared component created above
+* holds the Arduino Core library compiled for the same boardid, etc.
+
+#### 3) gen the Arduino App
+
+* use the same shared component created above
+* holds the Arduino app compiled for the same boardid etc.
 
 A shared component and core can be used with multiple Arduino targets.
 
