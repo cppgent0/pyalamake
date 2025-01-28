@@ -281,6 +281,9 @@ class TargetBase:  # pylint: disable=too-many-instance-attributes
             self._writeln(f'{rule}:')
 
     # --------------------
+    ## gen a rule used in passing args cpp/gtest cmd lines
+    #
+    # @return None
     def _gen_empty_rule(self):
         if svc.gbl.genned_empty_rule:
             return

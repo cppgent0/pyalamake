@@ -10,7 +10,7 @@ class Gbl:
     ## holds the current OS name
     os_name = 'unknown'
 
-    # only do this once
+    ## only do this once in cpp/gtest
     genned_empty_rule = False
 
     # --------------------
