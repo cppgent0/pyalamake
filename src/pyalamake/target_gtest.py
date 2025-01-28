@@ -239,8 +239,8 @@ class TargetGtest(TargetBase):
         rule = f'{self.target}-run'
         # don't add rule
 
+        self._gen_empty_rule()
         exe = f'{svc.gbl.build_dir}/{self.target}'
-
-        self._gen_rule(rule, f'{self.target}-link', f'{self.target}: run executable, use s="args_here" to pass in args')
-        self._writeln(f'\t{exe} $(if $s, $s, )')
+        self._gen_rule(rule, f'{self.target}-link', f'{self.target}: run executable')
+        self._writeln(f'\t{exe} $(filter-out $@,$(MAKECMDGOALS))')
         self._writeln('')

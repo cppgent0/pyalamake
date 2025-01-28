@@ -168,6 +168,7 @@ class TargetCpp(TargetBase):
 
         exe = f'{svc.gbl.build_dir}/{self.target}'
 
-        self._gen_rule(rule, f'{self.target}-link', f'{self.target}: run executable, use s="args_here" to pass in args')
-        self._writeln(f'\t@{svc.osal.fix_path(exe)} $(if $s, $s, )')
+        self._gen_empty_rule()
+        self._gen_rule(rule, f'{self.target}-link', f'{self.target}: run executable')
+        self._writeln(f'\t@{svc.osal.fix_path(exe)} $(filter-out $@,$(MAKECMDGOALS))')
         self._writeln('')

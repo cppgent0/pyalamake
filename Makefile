@@ -266,9 +266,12 @@ ut-cov:
 	gcovr --html-details --sort=uncovered-percent --print-summary -o debug/ut.html --filter src2 
 	@echo "see debug/ut.html" for HTML report
 
-#-- ut: run executable, use s="args_here" to pass in args
+# used to pass args in cpp and gtest cmd lines
+%:
+	@:
+#-- ut: run executable
 ut-run: ut-link
-	debug/ut $(if $s, $s, )
+	debug/ut $(filter-out $@,$(MAKECMDGOALS))
 
 #-- ut: reset coverage info
 ut-cov-reset:
@@ -308,9 +311,9 @@ debug/hello: debug/hello-dir/src1/hello.cpp.o
 #-- hello: link
 hello-link: debug/hello
 
-#-- hello: run executable, use s="args_here" to pass in args
+#-- hello: run executable
 hello-run: hello-link
-	@debug/hello $(if $s, $s, )
+	@debug/hello $(filter-out $@,$(MAKECMDGOALS))
 
 #-- hello: clean files in this target
 hello-clean:
@@ -342,9 +345,9 @@ debug/cpiptest: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/home/arriz
 #-- cpiptest: link
 cpiptest-link: debug/cpiptest
 
-#-- cpiptest: run executable, use s="args_here" to pass in args
+#-- cpiptest: run executable
 cpiptest-run: cpiptest-link
-	@debug/cpiptest $(if $s, $s, )
+	@debug/cpiptest $(filter-out $@,$(MAKECMDGOALS))
 
 #-- cpiptest: clean files in this target
 cpiptest-clean:
@@ -400,9 +403,9 @@ debug/log_test_static: debug/log_test_static-dir/src4/main.cpp.o
 #-- log_test_static: link
 log_test_static-link: debug/log_test_static
 
-#-- log_test_static: run executable, use s="args_here" to pass in args
+#-- log_test_static: run executable
 log_test_static-run: log_test_static-link
-	@debug/log_test_static $(if $s, $s, )
+	@debug/log_test_static $(filter-out $@,$(MAKECMDGOALS))
 
 #-- log_test_static: clean files in this target
 log_test_static-clean:
@@ -456,9 +459,9 @@ debug/log_test_shared: debug/log_test_shared-dir/src4/main.cpp.o
 #-- log_test_shared: link
 log_test_shared-link: debug/log_test_shared
 
-#-- log_test_shared: run executable, use s="args_here" to pass in args
+#-- log_test_shared: run executable
 log_test_shared-run: log_test_shared-link
-	@debug/log_test_shared $(if $s, $s, )
+	@debug/log_test_shared $(filter-out $@,$(MAKECMDGOALS))
 
 #-- log_test_shared: clean files in this target
 log_test_shared-clean:
@@ -598,13 +601,13 @@ help:
 	@printf "    [32;01mcpiptest-clean                     [0m cpiptest: clean files in this target\n"
 	@printf "    [32;01mcpiptest-init                      [0m cpiptest: initialize for debug build\n"
 	@printf "    [32;01mcpiptest-link                      [0m cpiptest: link\n"
-	@printf "    [32;01mcpiptest-run                       [0m cpiptest: run executable, use s=\"args_here\" to pass in args\n"
+	@printf "    [32;01mcpiptest-run                       [0m cpiptest: run executable\n"
 	@printf "  [32;01mhello                              [0m build hello\n"
 	@printf "    [32;01mhello-build                        [0m hello: build source files\n"
 	@printf "    [32;01mhello-clean                        [0m hello: clean files in this target\n"
 	@printf "    [32;01mhello-init                         [0m hello: initialize for debug build\n"
 	@printf "    [32;01mhello-link                         [0m hello: link\n"
-	@printf "    [32;01mhello-run                          [0m hello: run executable, use s=\"args_here\" to pass in args\n"
+	@printf "    [32;01mhello-run                          [0m hello: run executable\n"
 	@printf "  [32;01mhelp                               [0m this help info\n"
 	@printf "  [32;01mjs_example                         [0m build js_example\n"
 	@printf "    [32;01mjs_example-clean                   [0m js_example: clean files in this target\n"
@@ -625,13 +628,13 @@ help:
 	@printf "    [32;01mlog_test_shared-clean              [0m log_test_shared: clean files in this target\n"
 	@printf "    [32;01mlog_test_shared-init               [0m log_test_shared: initialize for debug build\n"
 	@printf "    [32;01mlog_test_shared-link               [0m log_test_shared: link\n"
-	@printf "    [32;01mlog_test_shared-run                [0m log_test_shared: run executable, use s=\"args_here\" to pass in args\n"
+	@printf "    [32;01mlog_test_shared-run                [0m log_test_shared: run executable\n"
 	@printf "  [32;01mlog_test_static                    [0m build log_test_static\n"
 	@printf "    [32;01mlog_test_static-build              [0m log_test_static: build source files\n"
 	@printf "    [32;01mlog_test_static-clean              [0m log_test_static: clean files in this target\n"
 	@printf "    [32;01mlog_test_static-init               [0m log_test_static: initialize for debug build\n"
 	@printf "    [32;01mlog_test_static-link               [0m log_test_static: link\n"
-	@printf "    [32;01mlog_test_static-run                [0m log_test_static: run executable, use s=\"args_here\" to pass in args\n"
+	@printf "    [32;01mlog_test_static-run                [0m log_test_static: run executable\n"
 	@printf "  [32;01mpy_example                         [0m build py_example\n"
 	@printf "    [32;01mpy_example-clean                   [0m py_example: clean files in this target\n"
 	@printf "    [32;01mpy_example-gen                     [0m py_example: genned source files\n"
@@ -657,5 +660,5 @@ help:
 	@printf "    [32;01mut-cov-reset                       [0m ut: reset coverage info\n"
 	@printf "    [32;01mut-init                            [0m ut: initialize for debug build\n"
 	@printf "    [32;01mut-link                            [0m ut: link\n"
-	@printf "    [32;01mut-run                             [0m ut: run executable, use s=\"args_here\" to pass in args\n"
+	@printf "    [32;01mut-run                             [0m ut: run executable\n"
 	@printf "\n"

@@ -1,5 +1,5 @@
-* website: <https://arrizza.com/pyalamake>
-* installation: see <https://arrizza.com/setup-common>
+* website: <https://arrizza.com/pyalamake.html>
+* installation: see <https://arrizza.com/setup-common.html>
 
 ## Summary
 
@@ -22,7 +22,7 @@ I use JetBrain's CLion. Ut can handle only a CMake or Makefile based project.
 
 Also, I like to use GTest to UT my Arduino projects (if possible). But CMake can't handle a project that uses
 two compilers i.e. avr-gcc for Arduino and gcc for GTest. It tried some different CMake techniques
-to allow that but they either didn't work or CLion still didn't recognize the components being used.
+to allow that but they either didn't work or CLion still did not recognize the components being used.
 
 The only option then was to use Python to generate a Makefile that CLion was compatible with.
 
@@ -75,7 +75,13 @@ make ut-cov         # show the source code coverage of the GTEST UTs
 make ut-cov-reset   # reset the coverage data
 
 make hello-run            # run C++ hello world app
-make hello-run s="john"   # to pass a CLI args to hello world 
+make hello-run arg1 arg2  # to pass a CLI args to hello world
+
+# Note: to use "--arg" add an initial "--"
+make hello-run -- arg1 -arg2 --arg3
+
+# Note: using "=" in the args will cause a make failure; use direct calls in that case:
+debug/hello arg1=22 arg2=23
 
 make clean         # clean all
 make <tgt>-clean   # clean a specific target

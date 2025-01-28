@@ -110,6 +110,6 @@ class TestTp001CppTarget(unittest.TestCase):
         pth.ver.verify_equal('    \x1b[32;01mcpp_name-link                      \x1b[0m cpp_name: link',
                              svc.log.lines[7])
         line = '    \x1b[32;01mcpp_name-run                       '
-        line += '\x1b[0m cpp_name: run executable, use s="args_here" to pass in args'
+        line += '\x1b[0m cpp_name: run executable'
         pth.ver.verify_equal(line, svc.log.lines[8])
         pth.ver.verify_equal('  \x1b[32;01mhelp                               \x1b[0m this help info', svc.log.lines[9])

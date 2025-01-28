@@ -10,6 +10,9 @@ class Gbl:
     ## holds the current OS name
     os_name = 'unknown'
 
+    # only do this once
+    genned_empty_rule = False
+
     # --------------------
     ## constructor
     def __init__(self):

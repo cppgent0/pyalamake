@@ -281,6 +281,16 @@ class TargetBase:  # pylint: disable=too-many-instance-attributes
             self._writeln(f'{rule}:')
 
     # --------------------
+    def _gen_empty_rule(self):
+        if svc.gbl.genned_empty_rule:
+            return
+
+        svc.gbl.genned_empty_rule = True
+        self._writeln('# used to pass args in cpp and gtest cmd lines')
+        self._writeln('%:')
+        self._writeln('\t@:')
+
+    # --------------------
     ## generate line to reset coverage info
     #
     # @param reset_rule  the name of the reset rule
