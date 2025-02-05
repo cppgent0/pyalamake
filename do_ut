@@ -17,7 +17,7 @@ function run_ut() {
     return
   fi
 
-  cmn_makefile ut-run
+  debug/ut "$@"
   if [ "$OVERALLRC" != 0 ]; then
     return
   fi
