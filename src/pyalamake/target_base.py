@@ -2,20 +2,20 @@ import os
 
 from .list_param import ListParam
 from .svc import svc
+from .target_base_min import TargetBaseMin
 
 
 # --------------------
 ## base class for all targets
-class TargetBase:  # pylint: disable=too-many-instance-attributes
+class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
     # --------------------
     ## constructor
     #
     # @param target_name  the target name
     def __init__(self, target_name):
-        ## target name
-        self._target = target_name
+        super().__init__(target_name)
 
-        # note;  the lambda functions help Pycharm and pylint to resolve to dynamically allocated functions
+        # note:  the lambda functions help Pycharm and pylint to resolve to dynamically allocated functions
 
         # === compile related
 
@@ -93,63 +93,14 @@ class TargetBase:  # pylint: disable=too-many-instance-attributes
                                            ## see function _update_link_libs
                                            self, None, self._update_link_paths)
 
-        ## info for the clean rule for this target
-        self._clean = {}
         ## info for cleaning the coverage generated
         self._clean_cov = {}
-
-        ## help for this target
-        self._help = {}
-        ## list of rules for this target
-        self._rules = []
-        ## list of lines in the makefile for all aspects of this target
-        self._lines = []
-
-    # --------------------
-    ## return the name of this target
-    # @return the name of this target
-    @property
-    def target(self):
-        return self._target
-
-    # === target rules
-
-    # --------------------
-    ## add a new rule for this target
-    #
-    # @param rule  the name of the rule
-    def add_rule(self, rule):
-        self._rules.append(rule)
-
-    # --------------------
-    ## return the list of rules for this target
-    # @return list of rules
-    @property
-    def rules(self):
-        return self._rules
-
-    # === clean rules
-
-    # --------------------
-    ## add clean target to list of patterns to clean
-    #
-    # @param pattern   the pattern to add
-    # @return None
-    def add_clean(self, pattern):
-        if pattern not in self._clean:
-            self._clean[pattern] = 1
-
-    # --------------------
-    ## return list of clean patterns for this target
-    # @return return list of clean patterns
-    @property
-    def clean(self):
-        return self._clean
 
     # === help text
 
     # --------------------
     ## add halp line for the given rule
+    # Note: overrides TargetBaseMin._add_help()
     #
     # @param rule   the rule this help applies to
     # @param desc   the description for this help
@@ -161,13 +112,6 @@ class TargetBase:  # pylint: disable=too-many-instance-attributes
             svc.log.warn(f'   curr: {desc}')
             svc.log.warn('   replacing...')
         self._help[rule] = desc
-
-    # --------------------
-    ## return current help lines
-    # @return list of help lines
-    @property
-    def help(self):
-        return self._help
 
     # === source files
 
@@ -267,20 +211,6 @@ class TargetBase:  # pylint: disable=too-many-instance-attributes
         return obj, mmd_inc, dst_dir
 
     # --------------------
-    ## generate a rule
-    #
-    # @param rule   the rule's name
-    # @param deps   the dependencies on this rule
-    # @param desc   the description for this rule (comment in the makefile)
-    def _gen_rule(self, rule, deps, desc):
-        self._writeln(f'#-- {desc}')
-        self._add_help(rule, desc)
-        if deps:
-            self._writeln(f'{rule}: {deps}')
-        else:
-            self._writeln(f'{rule}:')
-
-    # --------------------
     ## gen a rule used in passing args cpp/gtest cmd lines
     #
     # @return None
@@ -307,6 +237,7 @@ class TargetBase:  # pylint: disable=too-many-instance-attributes
 
     # --------------------
     ## generate lines to clean and generated directories and files given
+    # Note: overrides TargetBaseMin.gen_clean
     #
     # @return None
     def gen_clean(self):
@@ -320,10 +251,15 @@ class TargetBase:  # pylint: disable=too-many-instance-attributes
         self._gen_rule(rule, clean_cov_rule, f'{self.target}: clean files in this target')
 
         patterns = {}
+        ## see clean property
         for pattern in self.clean:
             patterns[pattern] = 1
+
+        quiet_pfx = ''
+        if svc.gbl.quiet_clean:
+            quiet_pfx = '@'
         for pattern in patterns:
-            self._writeln(f'\trm -f {svc.gbl.build_dir}/{pattern}')
+            self._writeln(f'\t{quiet_pfx}rm -f {svc.gbl.build_dir}/{pattern}')
         self._writeln('')
 
     # --------------------
@@ -341,21 +277,3 @@ class TargetBase:  # pylint: disable=too-many-instance-attributes
 
         # _link_libs_param  # can't do, these may be generated
         # _link_files_param # can't do, these may be generated
-
-    # === for writing to Makefile
-
-    # --------------------
-    ## return the list of lines for this target
-    #
-    # @return the list of lines
-    @property
-    def lines(self):
-        return self._lines
-
-    # --------------------
-    ## save the given line to be generated later
-    #
-    # @param line  the line to write
-    # @return None
-    def _writeln(self, line):
-        self._lines.append(line)

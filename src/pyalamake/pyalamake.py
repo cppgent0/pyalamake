@@ -92,6 +92,16 @@ class AlaMake:
     def ut_svc(self):
         return svc
 
+    # === cfg related
+
+    # --------------------
+    ## generate quiet rm for clean command
+    #
+    # @param val (bool) set cfg value to True to run quiet, or False to be verbose
+    # @return None
+    def cfg_quiet_clean(self, val=True):
+        svc.gbl.quiet_clean = val
+
     # --------------------
     ## crate an arduino shared target
     #
@@ -147,6 +157,10 @@ class AlaMake:
             from .target_swig import TargetSwig
             svc.log.line(f'create: {target_name}')
             impl = TargetSwig.create(self._targets, target_name)
+        elif target_type == 'manual':
+            from .target_manual import TargetManual
+            svc.log.line(f'create: {target_name}')
+            impl = TargetManual.create(self._targets, target_name)
         else:
             svc.log.err(f'unknown target type: {target_type}')
             svc.abort(f'valid target types: {" ".join(valid_types)} ')
@@ -295,7 +309,6 @@ class AlaMake:
     #
     # @return None
     def _gen_clean(self):
-        # TODO add quiet to add "@" on commands
         rule = 'clean'
         clean_tgts = ''
         for tgt in self._targets:

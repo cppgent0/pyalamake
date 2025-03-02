@@ -232,6 +232,17 @@ def gen_swig():
 
 
 # -------------------
+# generate Manual example
+def gen_manual():
+    tgt = alamake.create('man1', 'manual')
+    tgt.add_command('@echo "line1 - sample command line"')
+    tgt.add_command('@echo "line2 - sample command line"')
+    tgt.set_help('run sample manual commands')
+    tgt.add_dependency('log_static')
+    # tgt.add_dependency('log_shared') # uncomment for additional testing
+
+
+# -------------------
 # ---- mainline
 
 pkg = alamake.find_package('cpip.logger')
@@ -265,6 +276,13 @@ if alamake.is_ubuntu:
     # TODO currently fails under msys2/windows
     # TODO Ruby currently fails under macos
     gen_swig()
+
+# === manual related
+gen_manual()
+
+# === cfg related
+# uncomment to test
+# alamake.cfg_quiet_clean()
 
 # === generate makefile for all targets
 alamake.makefile()

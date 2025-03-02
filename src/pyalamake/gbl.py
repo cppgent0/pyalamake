@@ -13,6 +13,9 @@ class Gbl:
     ## only do this once in cpp/gtest
     genned_empty_rule = False
 
+    ## set clean commands to be quiet (prefix with '@')
+    quiet_clean = False
+
     # --------------------
     ## constructor
     def __init__(self):

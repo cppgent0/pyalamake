@@ -251,11 +251,3 @@ blink.add_sources([
 ])
 blink.add_include_directories(['src'])
 ```
-
-## Convert gtest
-
-TODO
-
-## Convert C++
-
-TODO

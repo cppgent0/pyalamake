@@ -1,6 +1,6 @@
-.PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-shared log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared js_example js_example-init js_example-gen
+.PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-shared log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared js_example js_example-init js_example-gen man1 
 #-- build all
-all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-shared log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared js_example js_example-init js_example-gen
+all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-shared log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared js_example js_example-init js_example-gen man1 
 #-- build core
 core: core-init core-build core-link
 #-- build blink
@@ -31,6 +31,8 @@ py_example: py_example-init py_example-gen
 swig_py_test: swig_py_test-init swig_py_test-build swig_py_test-shared
 #-- build js_example
 js_example: js_example-init js_example-gen
+#-- build man1
+man1:
 
 # ==== core
 
@@ -572,8 +574,14 @@ js_example-gen: debug/js_example-dir/src5/example.i.cpp
 js_example-clean:
 	rm -f debug/js_example-dir/src5/example.i.cpp/*.cpp
 
+# ==== man1
+#-- run sample manual commands
+man1: log_static
+	@echo "line1 - sample command line"
+	@echo "line2 - sample command line"
+
 #-- clean files
-clean: core-clean blink-clean blink2-clean ut-clean hello-clean cpiptest-clean log_static-clean log_test_static-clean log_shared-clean log_test_shared-clean rb_example-clean swig_rb_test-clean py_example-clean swig_py_test-clean js_example-clean 
+clean: core-clean blink-clean blink2-clean ut-clean hello-clean cpiptest-clean log_static-clean log_test_static-clean log_shared-clean log_test_shared-clean rb_example-clean swig_rb_test-clean py_example-clean swig_py_test-clean js_example-clean man1-clean 
 
 help:
 	@printf "Available targets:\n"
@@ -635,6 +643,7 @@ help:
 	@printf "    [32;01mlog_test_static-init               [0m log_test_static: initialize for debug build\n"
 	@printf "    [32;01mlog_test_static-link               [0m log_test_static: link\n"
 	@printf "    [32;01mlog_test_static-run                [0m log_test_static: run executable\n"
+	@printf "  [32;01mman1                               [0m run sample manual commands\n"
 	@printf "  [32;01mpy_example                         [0m build py_example\n"
 	@printf "    [32;01mpy_example-clean                   [0m py_example: clean files in this target\n"
 	@printf "    [32;01mpy_example-gen                     [0m py_example: genned source files\n"

@@ -2,14 +2,14 @@
 
 #### hi:
 
-* get rid of references to xplat_utils functions. 
+* convert all target_base and target_base_min to private variables where possible
+* add api.md:
+  * doc all public functions
 
 * ver: add target_cpp_lib
 * ver: add target_swig
+* ver: add target_manual
 * ver: finish up pyalamake
-* refactor common cpp_target, arduino_target, etc. to target_base
-
-* alamake: add --quiet mode? i.e. prepend all with '@'
 
 * cfg.gbl: add release mode
     * add ability to pass a CLI param to ./do_gen
@@ -21,29 +21,19 @@
 * do_ver?: add test "make --just-print all"
 * do_ver?: run makefile and check files created and cleaned in debug/*
 
-#### ver
+#### med
 
+* add: ability to add_dependency([targets]) (see target_manual)
+* set_executable: change the final executable's filename. Current: the target name.
+* gen: warns if any of calls are missing; unique per target type
 * other cmake: these needed?
     * target_precompile_headers()
     * add_compile_definitions()
     * target_compile_features()
 
-#### med
-
-* fix logger to use class instance, not class methods
-* cfg.gbl: ability to override compiler (c++ vs g++)
-* add: ability to add_dependency([targets])
-
-* set_executable: change the final executable's filename. Current: the target name.
-* set_compiler: sets compiler (e.g. 'g++') for the current target
-    * handle c++ and c in one target
-
-* get .h in core and app dirs; make them dependencies; if possible use .d files? see arduinco-core
-    * touch .h; should cause recompile
-* gen: warns if any of calls are missing; unique per target type
-
 #### lo:
 
+* fix logger to use class instance, not class methods
 * cross-platform:
     * updates for win/msys2
     * add equiv. to find_package to find Arduino and gtest
