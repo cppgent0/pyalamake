@@ -2,9 +2,9 @@
     "ubuntu": {
         "Ubuntu 22.04 jammy, Python 3.10": 1,
         "Ubuntu 24.04 noble, Python 3.10": {
-            "num_runs": 72,
-            "run_date": "2025-03-01",
-            "cov_pct": "73%"
+            "num_runs": 75,
+            "run_date": "2025-03-07",
+            "cov_pct": "100.0%"
         }
     },
     "win": {
