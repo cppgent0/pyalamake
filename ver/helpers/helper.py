@@ -1,13 +1,16 @@
 import os
 import shutil
 
+from falcon_logger import FalconLogger
+
 # from pyalamake.lib.pyalamake import alamake
 from src.pyalamake import alamake
 from tools.xplat_utils.os_specific import OsSpecific
-from tools.xplat_utils.utils_logger import UtilsLogger as logger
 from ver.helpers import svc
 from ver.helpers.cmd_runner import CmdRunner
-from ver.helpers.logger_mock import Logger
+
+logger = FalconLogger(max_entries=1, loop_delay=0.001, mode='normal')
+logger.set_format('prefix')
 
 
 # --------------------
@@ -25,8 +28,11 @@ class Helper:
     #
     # @return None
     def init(self):
-        svc.log = Logger()
+        svc.log = FalconLogger(mode='ut')
+        svc.log.set_format('none')
         svc.mut = alamake
+        alamake.ut_svc.log = FalconLogger(mode='ut')
+        alamake.ut_svc.log.set_format('prefix')
 
     # --------------------
     ## terminate
