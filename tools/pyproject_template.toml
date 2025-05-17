@@ -13,7 +13,7 @@ classifiers = [
 ]
 # additional packages to install
 dependencies = [
-    # None
+    'falcon-logger'
 ]
 
 # common values
