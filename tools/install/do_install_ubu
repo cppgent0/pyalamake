@@ -5,11 +5,12 @@ if [ "$1" = "full" ]; then
   echo "---> ${tag}: Full mode ..."
   sudo apt update
   sudo tools/xplat_utils/install/do_install_libreoffice_ubu
-  sudo tools/xplat_utils/install/do_install_python310_ubu
-  # (future) sudo tools/xplat_utils/install/do_install_python312_ubu
+  # (deprecate) sudo tools/xplat_utils/install/do_install_python310_ubu
+  sudo tools/xplat_utils/install/do_install_python312_ubu
   sudo tools/xplat_utils/install/do_install_doxygen_ubu
-  sudo tools/xplat_utils/install/do_install_tk_ubu
-
+  # (deprecate) sudo tools/xplat_utils/install/do_install_tk_ubu
+  sudo tools/xplat_utils/install/do_install_tk312_ubu
+  
   # repo ok: needs cpp/arduino build install as well
   sudo tools/xplat_utils/install/do_install_build_common_ubu
   sudo tools/xplat_utils/install/do_install_build_arduino_ubu
