@@ -45,5 +45,6 @@ cmn_setup_outdir
 echo "---> ${tag}: checking for out of date pip modules ..."
 cmn_pip_outofdate
 
+ # repo ok:
 cmn_cpip_pull
 deactivate
