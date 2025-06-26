@@ -1,5 +1,6 @@
 import os
 import re
+import subprocess
 
 from .svc import svc
 
@@ -149,16 +150,16 @@ class Osal:
             incs.append('C:/Ruby33-x64/include/ruby-3.3.0')
             incs.append('C:/Ruby33-x64/include/ruby-3.3.0/x64-mingw-ucrt')
         elif svc.gbl.os_name == 'macos':
-            incs.append('/opt/homebrew/Cellar/ruby/3.3.5/include/ruby-3.3.0/')
-            incs.append('/opt/homebrew/Cellar/ruby/3.3.5/include/ruby-3.3.0/arm64-darwin23')
+            vers1, vers2, kernel = cls._get_ruby_info()
+            incs.append(f'/opt/homebrew/Cellar/ruby/{vers1}/include/ruby-{vers2}')
+            incs.append(f'/opt/homebrew/Cellar/ruby/{vers1}/include/ruby-{vers2}/{kernel}')
+
         else:
-            # TODO check with macos
             # ubuntu
             # upgraded to ruby 3.2 in ubuntu 24.04
+            # TODO get version string in Ubuntu
             incs.append('/usr/include/ruby-3.2.0')
             incs.append('/usr/include/x86_64-linux-gnu/ruby-3.2.0')
-            # incs.append('/usr/include/ruby-3.0.0')
-            # incs.append('/usr/include/x86_64-linux-gnu/ruby-3.0.0')
 
         # do not fix_path()
         return incs
@@ -188,6 +189,59 @@ class Osal:
             libs.append('x64-ucrt-ruby330.dll')
         # do not fix_path()
         return libs
+
+    # --------------------
+    @classmethod
+    def _get_ruby_info(cls):
+        # TODO replace with OsSpecific
+        # ruby -rrbconfig -e 'puts RbConfig::CONFIG["rubyhdrdir"]'
+        # /Users/arrizza/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0
+        # ruby -rrbconfig -e 'puts RbConfig::CONFIG["libdir"]'
+        # ubu:   /usr/lib
+        # macos: /Users/arrizza/.asdf/installs/ruby/3.3.5/lib
+
+        version = None
+        cmd = ['ruby', '--version']
+        result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
+        lines = result.stdout.strip().splitlines()
+        if lines:
+            line = lines[0].strip()
+            m = re.search(r'(\d+\.\d+(\.\d+)?)', line)
+            if m:
+                version = m.group(1)
+
+        if version is None:
+            # best guess
+            vers1 = '3.3.5'
+            vers2 = '3.3.0'
+        else:
+            vers1 = version
+            vers2 = f'{version[:1]}.0'
+
+        arch1 = None
+        cmd = ['uname', '-m']
+        result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
+        lines = result.stdout.strip().splitlines()
+        if lines:
+            arch1 = lines[0].strip()
+
+        arch2 = None
+        cmd = ['uname', '-r']
+        result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
+        lines = result.stdout.strip().splitlines()
+        if lines:
+            arch2 = lines[0].strip()
+            arch2 = arch2[:arch2.find('.')]
+
+        if arch1 is None or arch2 is None:
+            # best guess
+            arch = 'arm64-darwin23'
+        else:
+            arch = f'{arch1}-darwin{arch2}'
+
+        # uncomment to debug
+        # print(f'@@@DBG version: {version} kernel:{kernel}')
+        return vers1, vers2, arch
 
     # --------------------
     ## return default python include directories

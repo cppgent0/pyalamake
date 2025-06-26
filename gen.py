@@ -272,7 +272,9 @@ gen_log_shared_lib(pkg)
 gen_log_test_shared(pkg)
 
 # === swig related
-if alamake.is_ubuntu:
+print(f'@@@@ rb info: {alamake.osal._get_ruby_info()}')
+print(f'@@@@ rb inc : {alamake.osal.ruby_includes()}')
+if not alamake.is_win:
     # TODO currently fails under msys2/windows
     # TODO Ruby currently fails under macos
     gen_swig()

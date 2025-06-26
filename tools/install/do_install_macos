@@ -2,12 +2,8 @@
 export tag="do_install"
 
 if [ "$1" = "full" ]; then
-  echo "---> ${tag}: Full mode ..."
-  brew update
-  tools/xplat_utils/install/do_install_libreoffice_macos
-  tools/xplat_utils/install/do_install_python310_macos
-  tools/xplat_utils/install/do_install_doxygen_macos
-  tools/xplat_utils/install/do_install_tk_macos
+  tools/xplat_utils/install/do_install_full_macos_py
+  # no additional components needed
 
   # repo ok: needs cpp/arduino build install as well
   tools/xplat_utils/install/do_install_build_common_macos
@@ -37,5 +33,6 @@ cmn_setup_outdir
 echo "---> ${tag}: checking for out of date pip modules ..."
 cmn_pip_outofdate
 
+# repo ok:
 cmn_cpip_pull
 deactivate
