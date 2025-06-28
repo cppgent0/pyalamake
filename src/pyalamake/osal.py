@@ -145,27 +145,19 @@ class Osal:
     # @return the list of include directories
     @classmethod
     def ruby_includes(cls):
-        # TODO del;
+        # TODO del; check if these work in msys2
         # incs = []
         # if svc.gbl.os_name == 'win':
         #     incs.append('C:/Ruby33-x64/include/ruby-3.3.0')
         #     incs.append('C:/Ruby33-x64/include/ruby-3.3.0/x64-mingw-ucrt')
-        # else:
-        #     inc1, inc2 = cls._get_ruby_incs()
-        #     incs.append(inc1)
-        #     incs.append(inc2)
-        # else:
-        #     # ubuntu
-        #     incs.append('/usr/include/ruby-3.2.0')
-        #     incs.append('/usr/include/x86_64-linux-gnu/ruby-3.2.0')
 
-        inc1 = cls._get_ruby_inc1()
-        inc2 = cls._get_ruby_inc2(inc1) # TODO temp; check if ubu technique works in macos
+        incs = [
+            cls._get_ruby_inc1(),
+            cls._get_ruby_inc2()
+        ]
         # uncomment to debug
-        print(f'@@@DBG inc1:{inc1}')
-        print(f'@@@DBG inc2:{inc2}')
-
-        incs = [inc1, inc2]
+        print(f'@@@DBG inc1:{incs[0]}')
+        print(f'@@@DBG inc2:{incs[1]}')
 
         # do not fix_path()
         return incs
@@ -191,55 +183,11 @@ class Osal:
         return inc1
 
     # --------------------
-    ## get include directory2  using ruby utility
-    #
-    # @return path
-    @classmethod
-    def _get_ruby_inc2(cls, inc1):
-        if svc.gbl.os_name == 'macos':
-            inc2 = cls._get_ruby_inc2_ubu()
-            print(f'@@@DBG macos inc2:{inc2} using ubu technique')
-            inc2 = cls._get_ruby_inc2_macos(inc1)
-        else:
-            inc2 = cls._get_ruby_inc2_ubu()
-        return inc2
-
-    # --------------------
-    ## get include directory2 using ruby utility for macos
-    #
-    # @return path
-    @classmethod
-    def _get_ruby_inc2_macos(cls, inc1):
-        arch1 = None
-        cmd = ['uname', '-m']
-        result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
-        lines = result.stdout.strip().splitlines()
-        if lines:
-            arch1 = lines[0].strip()
-
-        arch2 = None
-        cmd = ['uname', '-r']
-        result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
-        lines = result.stdout.strip().splitlines()
-        if lines:
-            arch2 = lines[0].strip()
-            arch2 = arch2[:arch2.find('.')]
-
-        if arch1 is None or arch2 is None:
-            # best guess
-            arch = 'arm64-darwin23'
-        else:
-            arch = f'{arch1}-darwin{arch2}'
-
-        inc2 = f'{inc1}/{arch}'
-        return inc2
-
-    # --------------------
     ## get include directory2 using ruby utility for ubuntu
     #
     # @return path
     @classmethod
-    def _get_ruby_inc2_ubu(cls):
+    def _get_ruby_inc2(cls):
         cmd = ['ruby', '-rrbconfig', '-e', 'puts RbConfig::CONFIG["rubyarchhdrdir"]']
         result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
         lines = result.stdout.strip().splitlines()
@@ -261,6 +209,10 @@ class Osal:
     @classmethod
     def ruby_link_dirs(cls):
         dirs = [cls._get_ruby_lib()]
+
+        # uncomment to debug
+        print(f'@@@DBG link:{dirs[0]}')
+
         # do not fix_path()
         return dirs
 
