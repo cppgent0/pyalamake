@@ -156,33 +156,60 @@ class Osal:
         #     incs.append(inc2)
         # else:
         #     # ubuntu
-        #     # upgraded to ruby 3.2 in ubuntu 24.04
-        #     # TODO get version string in Ubuntu
         #     incs.append('/usr/include/ruby-3.2.0')
         #     incs.append('/usr/include/x86_64-linux-gnu/ruby-3.2.0')
 
-        incs = []
-        inc1, inc2 = cls._get_ruby_incs()
-        incs.append(inc1)
-        incs.append(inc2)
+        inc1 = cls._get_ruby_inc1()
+        inc2 = cls._get_ruby_inc2(inc1) # TODO temp; check if ubu technique works in macos
+        # uncomment to debug
+        print(f'@@@DBG inc1:{inc1}')
+        print(f'@@@DBG inc2:{inc2}')
+
+        incs = [inc1, inc2]
 
         # do not fix_path()
         return incs
 
     # --------------------
-    ## get include directories using ruby utility
+    ## get include directory1 using ruby utility
     #
-    # @return two include directories
+    # @return path
     @classmethod
-    def _get_ruby_incs(cls):
+    def _get_ruby_inc1(cls):
         cmd = ['ruby', '-rrbconfig', '-e', 'puts RbConfig::CONFIG["rubyhdrdir"]']
         result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
         lines = result.stdout.strip().splitlines()
         if lines:
             inc1 = lines[0].strip()
         else:
-            inc1 = '/opt/homebrew/Cellar/ruby/3.3.5/include/ruby-3.3.0'
+            if svc.gbl.os_name == 'macos':
+                inc1 = '/opt/homebrew/Cellar/ruby/3.3.5/include/ruby-3.3.0'
+            elif svc.gbl.os_name == 'ubuntu':
+                inc1 = '/usr/include/ruby-3.2.0'
+            else:
+                inc1 = 'unknown_inc1'
+        return inc1
 
+    # --------------------
+    ## get include directory2  using ruby utility
+    #
+    # @return path
+    @classmethod
+    def _get_ruby_inc2(cls, inc1):
+        if svc.gbl.os_name == 'macos':
+            inc2 = cls._get_ruby_inc2_ubu()
+            print(f'@@@DBG macos inc2:{inc2} using ubu technique')
+            inc2 = cls._get_ruby_inc2_macos(inc1)
+        else:
+            inc2 = cls._get_ruby_inc2_ubu()
+        return inc2
+
+    # --------------------
+    ## get include directory2 using ruby utility for macos
+    #
+    # @return path
+    @classmethod
+    def _get_ruby_inc2_macos(cls, inc1):
         arch1 = None
         cmd = ['uname', '-m']
         result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
@@ -205,11 +232,27 @@ class Osal:
             arch = f'{arch1}-darwin{arch2}'
 
         inc2 = f'{inc1}/{arch}'
+        return inc2
 
-        # uncomment to debug
-        # print(f'@@@DBG inc1:{inc1}')
-        # print(f'@@@DBG inc2:{inc2}')
-        return inc1, inc2
+    # --------------------
+    ## get include directory2 using ruby utility for ubuntu
+    #
+    # @return path
+    @classmethod
+    def _get_ruby_inc2_ubu(cls):
+        cmd = ['ruby', '-rrbconfig', '-e', 'puts RbConfig::CONFIG["rubyarchhdrdir"]']
+        result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
+        lines = result.stdout.strip().splitlines()
+        if lines:
+            inc2 = lines[0].strip()
+        else:
+            if svc.gbl.os_name == 'macos':
+                inc2 = '/opt/homebrew/Cellar/ruby/3.3.5/include/ruby-3.3.0'
+            elif svc.gbl.os_name == 'ubuntu':
+                inc2 = '/usr/include/x86_64-linux-gnu/ruby-3.2.0'
+            else:
+                inc2 = 'unknown_inc2'
+        return inc2
 
     # --------------------
     ## return default ruby link directories
