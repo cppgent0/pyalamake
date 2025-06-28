@@ -145,78 +145,43 @@ class Osal:
     # @return the list of include directories
     @classmethod
     def ruby_includes(cls):
-        incs = []
-        if svc.gbl.os_name == 'win':
-            incs.append('C:/Ruby33-x64/include/ruby-3.3.0')
-            incs.append('C:/Ruby33-x64/include/ruby-3.3.0/x64-mingw-ucrt')
-        elif svc.gbl.os_name == 'macos':
-            vers1, vers2, kernel = cls._get_ruby_info()
-            incs.append(f'/opt/homebrew/Cellar/ruby/{vers1}/include/ruby-{vers2}')
-            incs.append(f'/opt/homebrew/Cellar/ruby/{vers1}/include/ruby-{vers2}/{kernel}')
+        # TODO del;
+        # incs = []
+        # if svc.gbl.os_name == 'win':
+        #     incs.append('C:/Ruby33-x64/include/ruby-3.3.0')
+        #     incs.append('C:/Ruby33-x64/include/ruby-3.3.0/x64-mingw-ucrt')
+        # else:
+        #     inc1, inc2 = cls._get_ruby_incs()
+        #     incs.append(inc1)
+        #     incs.append(inc2)
+        # else:
+        #     # ubuntu
+        #     # upgraded to ruby 3.2 in ubuntu 24.04
+        #     # TODO get version string in Ubuntu
+        #     incs.append('/usr/include/ruby-3.2.0')
+        #     incs.append('/usr/include/x86_64-linux-gnu/ruby-3.2.0')
 
-        else:
-            # ubuntu
-            # upgraded to ruby 3.2 in ubuntu 24.04
-            # TODO get version string in Ubuntu
-            incs.append('/usr/include/ruby-3.2.0')
-            incs.append('/usr/include/x86_64-linux-gnu/ruby-3.2.0')
+        incs = []
+        inc1, inc2 = cls._get_ruby_incs()
+        incs.append(inc1)
+        incs.append(inc2)
 
         # do not fix_path()
         return incs
 
     # --------------------
-    ## return default ruby link directories
+    ## get include directories using ruby utility
     #
-    # @return the list of link directories
+    # @return two include directories
     @classmethod
-    def ruby_link_dirs(cls):
-        dirs = []
-        if svc.gbl.os_name == 'win':
-            dirs.append('C:/Ruby33-x64/lib')
-        elif svc.gbl.os_name == 'macos':
-            dirs.append('/opt/homebrew/Cellar/ruby/3.3.5/lib')
-        # do not fix_path()
-        return dirs
-
-    # --------------------
-    ## return default link libraries needed for ruby
-    #
-    # @return the list of link libraries
-    @classmethod
-    def ruby_link_libs(cls):
-        libs = []
-        if svc.gbl.os_name == 'win':
-            libs.append('x64-ucrt-ruby330.dll')
-        # do not fix_path()
-        return libs
-
-    # --------------------
-    @classmethod
-    def _get_ruby_info(cls):
-        # TODO replace with OsSpecific
-        # ruby -rrbconfig -e 'puts RbConfig::CONFIG["rubyhdrdir"]'
-        # /Users/arrizza/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0
-        # ruby -rrbconfig -e 'puts RbConfig::CONFIG["libdir"]'
-        # ubu:   /usr/lib
-        # macos: /Users/arrizza/.asdf/installs/ruby/3.3.5/lib
-
-        version = None
-        cmd = ['ruby', '--version']
+    def _get_ruby_incs(cls):
+        cmd = ['ruby', '-rrbconfig', '-e', 'puts RbConfig::CONFIG["rubyhdrdir"]']
         result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
         lines = result.stdout.strip().splitlines()
         if lines:
-            line = lines[0].strip()
-            m = re.search(r'(\d+\.\d+(\.\d+)?)', line)
-            if m:
-                version = m.group(1)
-
-        if version is None:
-            # best guess
-            vers1 = '3.3.5'
-            vers2 = '3.3.0'
+            inc1 = lines[0].strip()
         else:
-            vers1 = version
-            vers2 = f'{version[:1]}.0'
+            inc1 = '/opt/homebrew/Cellar/ruby/3.3.5/include/ruby-3.3.0'
 
         arch1 = None
         cmd = ['uname', '-m']
@@ -239,9 +204,57 @@ class Osal:
         else:
             arch = f'{arch1}-darwin{arch2}'
 
+        inc2 = f'{inc1}/{arch}'
+
         # uncomment to debug
-        # print(f'@@@DBG version: {version} kernel:{kernel}')
-        return vers1, vers2, arch
+        # print(f'@@@DBG inc1:{inc1}')
+        # print(f'@@@DBG inc2:{inc2}')
+        return inc1, inc2
+
+    # --------------------
+    ## return default ruby link directories
+    #
+    # @return the list of link directories
+    @classmethod
+    def ruby_link_dirs(cls):
+        dirs = [cls._get_ruby_lib()]
+        # do not fix_path()
+        return dirs
+
+    # --------------------
+    ## get link library using ruby utility
+    #
+    # @return link library
+    @classmethod
+    def _get_ruby_lib(cls):
+        cmd = ['ruby', '-rrbconfig', '-e', 'puts RbConfig::CONFIG["libdir"]']
+        result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
+        lines = result.stdout.strip().splitlines()
+        if lines:
+            lib = lines[0].strip()
+        elif svc.gbl.os_name == 'macos':
+            # best guess
+            lib = '/opt/homebrew/Cellar/ruby/3.3.5/lib'
+        elif svc.gbl.os_name == 'win':
+            lib = 'C:/Ruby33-x64/lib'
+        else:  # ubuntu
+            lib = '/usr/lib'
+
+        # uncomment to debug
+        # print(f'@@@DBG lib:{lib}')
+        return lib
+
+    # --------------------
+    ## return default link libraries needed for ruby
+    #
+    # @return the list of link libraries
+    @classmethod
+    def ruby_link_libs(cls):
+        libs = []
+        if svc.gbl.os_name == 'win':
+            libs.append('x64-ucrt-ruby330.dll')
+        # do not fix_path()
+        return libs
 
     # --------------------
     ## return default python include directories
@@ -249,14 +262,9 @@ class Osal:
     # @return the list of include directories
     @classmethod
     def python_includes(cls):
-        incs = []
-        if svc.gbl.os_name == 'macos':
-            incs.append(
-                '/opt/homebrew/Cellar/python@3.10/3.10.15/Frameworks/Python.framework/Versions/3.10/include/python3.10')
-        elif svc.gbl.os_name == 'ubuntu':
-            # upgraded from 3.10 to 3.12 in ubuntu 24.04
-            # incs.append('/usr/include/python3.10')
-            incs.append('/usr/include/python3.12')
+        # python3 -c "import sysconfig; print(sysconfig.get_path('include'))"
+        import sysconfig
+        incs = [sysconfig.get_path('include')]
         # do not fix_path()
         return incs
 
@@ -266,9 +274,13 @@ class Osal:
     # @return the list of link libraries
     @classmethod
     def python_link_libs(cls):
-        libs = []
-        if svc.gbl.os_name == 'macos':
-            libs.append(
-                '/opt/homebrew/Cellar/python@3.10/3.10.15/Frameworks/Python.framework/Versions/3.10/lib/python3.10/config-3.10-darwin')
+        import sysconfig
+        libs = [sysconfig.get_config_var('LIBDIR')]
+
+        # TODO del;
+        # libs = []
+        # if svc.gbl.os_name == 'macos':
+        #     libs.append(
+        #         '/opt/homebrew/Cellar/python@3.10/3.10.15/Frameworks/Python.framework/Versions/3.10/lib/python3.10/config-3.10-darwin')
         # do not fix_path()
         return libs

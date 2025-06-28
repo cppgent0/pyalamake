@@ -191,8 +191,18 @@ def gen_swig():
     tgt.add_include_directories(alamake.osal.ruby_includes())
     tgt.add_link_directories(alamake.osal.ruby_link_dirs())
     # TODO needed in macos
-    # tgt.add_link_libraries(alamake.osal.ruby_link_libs())
-    # tgt.add_link_libraries('ruby.3.3')
+    # if alamake.gbl.os_name == 'macos':
+    #    # import sysconfig
+    #    # ruby_lib_dir = sysconfig.get_config_var('LIBDIR')
+    #    # ruby_link_name = sysconfig.get_config_var('LIBRUBY_SO').replace('lib', '').replace('.dylib', '')
+    #    # # Ensure these point to your asdf-managed Ruby 3.3.5
+    #    ruby_link_name = 'ruby.3.3'
+    #    print(f"Ruby Lib Dir: {alamake.osal.ruby_link_dirs()}")
+    #    print(f"Ruby Link Name: {ruby_link_name}")
+    #    #  -Wl,-rpath,$(RUBY_LIB_DIR)
+    #    tgt.add_link_options(f'-Wl,-rpath,{alamake.osal.ruby_link_dirs()[0]}')
+    #    tgt.add_link_libraries(alamake.osal.ruby_link_libs())
+    #    tgt.add_link_libraries(ruby_link_name)
 
     # --- python
     tgt = alamake.create('py_example', 'swig')
@@ -209,8 +219,9 @@ def gen_swig():
     ])
     tgt.add_include_directories(alamake.osal.python_includes())
     # TODO needed in macos
-    # tgt.add_link_directories(alamake.osal.python_link_libs())
-    # tgt.add_link_libraries('python3.10')
+    # if alamake.gbl.os_name == 'macos':
+    #    tgt.add_link_directories(alamake.osal.python_link_libs())
+    #    tgt.add_link_libraries('python3.12')
 
     # --- javascript/napi
     tgt = alamake.create('js_example', 'swig')
@@ -272,8 +283,6 @@ gen_log_shared_lib(pkg)
 gen_log_test_shared(pkg)
 
 # === swig related
-print(f'@@@@ rb info: {alamake.osal._get_ruby_info()}')
-print(f'@@@@ rb inc : {alamake.osal.ruby_includes()}')
 if not alamake.is_win:
     # TODO currently fails under msys2/windows
     # TODO Ruby currently fails under macos

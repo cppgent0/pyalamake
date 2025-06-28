@@ -18,8 +18,13 @@
     "macos": {
         "macOS 14.5, Python 3.10": 1,
         "macOS 14.5, Python 3.12": {
-            "num_runs": 23,
-            "run_date": "2025-06-24",
+            "num_runs": 33,
+            "run_date": "2025-06-26",
+            "cov_pct": "100.0%"
+        },
+        "macOS 15.5, Python 3.12": {
+            "num_runs": 3,
+            "run_date": "2025-06-26",
             "cov_pct": "100.0%"
         }
     },

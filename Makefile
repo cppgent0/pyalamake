@@ -497,13 +497,13 @@ swig_rb_test-init:
 
 -include debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.d
 debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o: debug/rb_example-dir/src5/example.i.c
-	g++ -MMD -fPIC  -c "-I/opt/homebrew/Cellar/ruby/3.3.5/include/ruby-3.0" "-I/opt/homebrew/Cellar/ruby/3.3.5/include/ruby-3.0/arm64-darwin23"  -std=c++20 -D_GNU_SOURCE  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
+	g++ -MMD -fPIC  -c "-I/Users/arrizza/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0" "-I/Users/arrizza/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0/arm64-darwin24"  -std=c++20 -D_GNU_SOURCE  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
 
 #-- swig_rb_test: build source files
 swig_rb_test-build: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
 
 debug/libswig_rb_test.so: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
-	g++ -MMD --shared -fPIC debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o   -L/opt/homebrew/Cellar/ruby/3.3.5/lib   -o debug/libswig_rb_test.so
+	g++ -MMD --shared -fPIC debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o   -L/Users/arrizza/.asdf/installs/ruby/3.3.5/lib   -o debug/libswig_rb_test.so
 
 #-- swig_rb_test: link
 swig_rb_test-shared: debug/libswig_rb_test.so
@@ -540,7 +540,7 @@ swig_py_test-init:
 
 -include debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.d
 debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o: debug/py_example-dir/src5/example.i.cpp
-	c++ -MMD -fPIC  -c "-I/opt/homebrew/Cellar/python@3.10/3.10.15/Frameworks/Python.framework/Versions/3.10/include/python3.10"  -std=c++20 -D_GNU_SOURCE  debug/py_example-dir/src5/example.i.cpp -o debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o
+	c++ -MMD -fPIC  -c "-I/opt/homebrew/opt/python@3.12/Frameworks/Python.framework/Versions/3.12/include/python3.12"  -std=c++20 -D_GNU_SOURCE  debug/py_example-dir/src5/example.i.cpp -o debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o
 
 #-- swig_py_test: build source files
 swig_py_test-build: debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
