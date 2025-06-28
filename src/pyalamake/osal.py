@@ -156,8 +156,8 @@ class Osal:
             cls._get_ruby_inc2()
         ]
         # uncomment to debug
-        print(f'@@@DBG inc1:{incs[0]}')
-        print(f'@@@DBG inc2:{incs[1]}')
+        # print(f'@@@DBG inc1:{incs[0]}')
+        # print(f'@@@DBG inc2:{incs[1]}')
 
         # do not fix_path()
         return incs
@@ -211,7 +211,7 @@ class Osal:
         dirs = [cls._get_ruby_lib()]
 
         # uncomment to debug
-        print(f'@@@DBG link:{dirs[0]}')
+        # print(f'@@@DBG link:{dirs[0]}')
 
         # do not fix_path()
         return dirs
@@ -222,6 +222,7 @@ class Osal:
     # @return link library
     @classmethod
     def _get_ruby_lib(cls):
+        # TODO check if this works in msys2
         cmd = ['ruby', '-rrbconfig', '-e', 'puts RbConfig::CONFIG["libdir"]']
         result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
         lines = result.stdout.strip().splitlines()
