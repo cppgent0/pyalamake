@@ -7,9 +7,9 @@
             "cov_pct": "72%"
         },
         "Ubuntu 24.04 noble, Python 3.12": {
-            "num_runs": 8,
-            "run_date": "2025-06-28",
-            "cov_pct": "71%"
+            "num_runs": 14,
+            "run_date": "2025-06-29",
+            "cov_pct": "100.0%"
         }
     },
     "win": {
