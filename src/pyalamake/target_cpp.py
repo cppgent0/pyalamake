@@ -26,7 +26,7 @@ class TargetCpp(TargetBase):
         ## list of object files
         self._objs = ''
         ## compiler to use
-        self._cxx = 'c++'
+        self._cxx = svc.osal.cpp_compiler()
         ## list of compile options
         self.add_compile_options(['-std=c++20', '-D_GNU_SOURCE'])  # pylint: disable=E1101
 

@@ -53,8 +53,22 @@ log_rc
 # TODO test arduino
 
 # exclude swig tests in windows/msys2 and macOS
+echo "OSTYPE: $OSTYPE"
+if [ "$OSTYPE" = 'linux-gnu' ] || [  "$OSTYPE" = 'darwin24' ]; then
+  echo "=== SWIG - python"
+  make py_example
+  make swig_py_test
+  mkdir -p debug/py
+  cp debug/libswig_py_test.so             debug/py/_example.so
+  cp debug/py_example-dir/src5/example.py debug/py/example.py
+  $pyexe auto_test.py
+else
+  echo "SWIG - python: skipped"
+fi
+
+# TODO; fails on macos: if [ "$OSTYPE" = 'linux-gnu' ] || [  "$OSTYPE" = 'darwin24' ]; then
 if [  "$OSTYPE" = 'linux-gnu' ]; then
-  # SWIG - ruby
+  echo "=== SWIG - ruby"
   make rb_example
   make swig_rb_test
   mkdir -p debug/rb
@@ -63,20 +77,28 @@ if [  "$OSTYPE" = 'linux-gnu' ]; then
   else
     cp debug/libswig_rb_test.so debug/rb/example.so
   fi
-  ls -al debug/rb
+
+  # TODO: fails on macos
+  #  cp debug/libswig_rb_test.so debug/rb
+  #  install_name_tool -change "debug/libswig_rb_test.so" "/Users/arrizza/projects/web/pyalamake/debug/rb/example.so" /Users/arrizza/projects/web/pyalamake/debug/rb/example.so
+  #  echo "cmd: otool -L ./debug/rb/example.so"
+  #  otool -L ./debug/rb/example.so
+  #  echo "cmd: file ./debug/rb/example.so"
+  #  file ./debug/rb/example.so
+  #  echo "cmd: DYLD_PRINT_LIBRARIES=1 DYLD_PRINT_STATISTICS=1 ruby -e \"require_relative './debug/rb/example.so'\""
+  #  DYLD_PRINT_LIBRARIES=1 DYLD_PRINT_STATISTICS=1 ruby -e "require_relative './debug/rb/example.so'"
+  #  ls -al debug/rb
   ruby auto_test.rb
+else
+  echo "SWIG - ruby: skipped"
+fi
 
-  # SWIG - python
-  make py_example
-  make swig_py_test
-  mkdir -p debug/py
-  cp debug/libswig_py_test.so             debug/py/_example.so
-  cp debug/py_example-dir/src5/example.py debug/py/example.py
-  $pyexe auto_test.py
-
-  # SWIG - node
+if [  "$OSTYPE" = 'linux-gnu' ]; then
+  echo "=== SWIG - node:"
   make js_example
   # TODO Currently does not work.
   # swig does generate the file but the link fails.
   # make swig_js_test  # currently fails
+else
+  echo "SWIG - node: skipped"
 fi

@@ -23,8 +23,8 @@
             "cov_pct": "100.0%"
         },
         "macOS 15.5, Python 3.12": {
-            "num_runs": 3,
-            "run_date": "2025-06-26",
+            "num_runs": 15,
+            "run_date": "2025-07-19",
             "cov_pct": "100.0%"
         }
     },

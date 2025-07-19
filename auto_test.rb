@@ -6,6 +6,9 @@
 # require 'serialport'
 
 require_relative './debug/rb/example.so'
+# TODO: these fail on macos
+# require_relative './debug/libswig_rb_test.so'
+# require_relative './debug/swig_rb_test.so'
 
 # # --------------------
 # def read_response

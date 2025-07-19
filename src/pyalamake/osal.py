@@ -32,7 +32,7 @@ class Osal:
     # @return the homebrew link lib root dir
     @classmethod
     def homebrew_link_dirs(cls):
-        return '/opt/homebrew/lib'
+        return []  # TODO del; '/opt/homebrew/lib'
 
     # --------------------
     ## get the homebrew includes root directory
@@ -40,7 +40,20 @@ class Osal:
     # @return the homebrew includes dir
     @classmethod
     def homebrew_inc_dirs(cls):
-        return '/opt/homebrew/include'
+        return [
+		    # TODO del;
+            # '/opt/homebrew/opt/llvm/include',
+            # '/opt/homebrew/opt/gcc/include/c++/15',
+            # '/opt/homebrew/Cellar/gcc/15.1.0',
+            # '/opt/homebrew/include',
+        ]
+
+    # --------------------
+    @classmethod
+    def cpp_compiler(cls):
+        if svc.gbl.os_name == 'macos':
+            return '/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15'
+        return 'gcc'
 
     # --------------------
     ## get the root of the arduino cores, tools, etc.
@@ -124,6 +137,9 @@ class Osal:
         incs = []
         if svc.gbl.os_name == 'win':
             incs.append('c:/msys64/mingw64/include')
+        elif svc.gbl.os_name == 'macos':
+            incs.append('/opt/homebrew/Cellar/googletest/1.17.0/include')
+
         # do not fix_path()
         return incs
 
@@ -136,6 +152,8 @@ class Osal:
         dirs = []
         if svc.gbl.os_name == 'win':
             dirs.append('c:/msys64/mingw64/lib')
+        elif svc.gbl.os_name == 'macos':
+            dirs.append('/opt/homebrew/Cellar/googletest/1.17.0/lib')
         # do not fix_path()
         return dirs
 

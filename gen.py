@@ -184,25 +184,18 @@ def gen_swig():
     # gen .so
     tgt = alamake.create('swig_rb_test', 'cpp-lib')
     tgt.set_type('shared')
-    tgt.compiler = 'g++'
+    tgt.compiler = alamake.osal.cpp_compiler()
     tgt.add_sources([
         'debug/rb_example-dir/src5/example.i.c'  # defaults to .c
     ])
     tgt.add_include_directories(alamake.osal.ruby_includes())
     tgt.add_link_directories(alamake.osal.ruby_link_dirs())
-    # TODO needed in macos
-    # if alamake.gbl.os_name == 'macos':
-    #    # import sysconfig
-    #    # ruby_lib_dir = sysconfig.get_config_var('LIBDIR')
-    #    # ruby_link_name = sysconfig.get_config_var('LIBRUBY_SO').replace('lib', '').replace('.dylib', '')
-    #    # # Ensure these point to your asdf-managed Ruby 3.3.5
-    #    ruby_link_name = 'ruby.3.3'
-    #    print(f"Ruby Lib Dir: {alamake.osal.ruby_link_dirs()}")
-    #    print(f"Ruby Link Name: {ruby_link_name}")
-    #    #  -Wl,-rpath,$(RUBY_LIB_DIR)
-    #    tgt.add_link_options(f'-Wl,-rpath,{alamake.osal.ruby_link_dirs()[0]}')
-    #    tgt.add_link_libraries(alamake.osal.ruby_link_libs())
-    #    tgt.add_link_libraries(ruby_link_name)
+    if alamake.gbl.os_name == 'macos':
+        # -Wl,-rpath,@loader_path
+        tgt.add_link_options('-Wl,-rpath,@loader_path')
+        # TODO get ruby version automatically
+        ruby_link_name = 'ruby.3.3'
+        tgt.add_link_libraries(ruby_link_name)
 
     # --- python
     tgt = alamake.create('py_example', 'swig')
@@ -218,10 +211,10 @@ def gen_swig():
         'debug/py_example-dir/src5/example.i.cpp'
     ])
     tgt.add_include_directories(alamake.osal.python_includes())
-    # TODO needed in macos
-    # if alamake.gbl.os_name == 'macos':
-    #    tgt.add_link_directories(alamake.osal.python_link_libs())
-    #    tgt.add_link_libraries('python3.12')
+    if alamake.gbl.os_name == 'macos':
+        tgt.add_link_directories(alamake.osal.python_link_libs())
+        # TODO get python version automatically
+        tgt.add_link_libraries('python3.12')
 
     # --- javascript/napi
     tgt = alamake.create('js_example', 'swig')
