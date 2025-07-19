@@ -94,7 +94,7 @@ else
 fi
 
 if [  "$OSTYPE" = 'linux-gnu' ]; then
-  echo "=== SWIG - node:"
+  echo "=== SWIG - node"
   make js_example
   # TODO Currently does not work.
   # swig does generate the file but the link fails.

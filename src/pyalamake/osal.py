@@ -53,7 +53,7 @@ class Osal:
     def cpp_compiler(cls):
         if svc.gbl.os_name == 'macos':
             return '/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15'
-        return 'gcc'
+        return 'g++'
 
     # --------------------
     ## get the root of the arduino cores, tools, etc.

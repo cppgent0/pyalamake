@@ -60,7 +60,7 @@ class TargetCppLib(TargetBase):
     def compiler(self, val):
         self._cxx = val
         if self._cxx == 'gcc':
-            self._compile_opts_parm.remove('-std=c++20')  # pylint: disable=E1101
+            self._compile_opts_param.remove('-std=c++20')  # pylint: disable=E1101
 
     # --------------------
     ## set the library type to generate
