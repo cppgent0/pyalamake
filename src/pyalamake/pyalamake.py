@@ -1,11 +1,7 @@
-import json
-import os
-import re
-import subprocess
-
 from falcon_logger import FalconLogger
 
 from .arduino_shared import ArduinoShared
+from .compile_cmd_json import CompileCmdJson
 from .constants_version import ConstantsVersion
 from .gbl import Gbl
 from .osal import Osal
@@ -119,61 +115,136 @@ class AlaMake:
     # --------------------
     ## create a target with the given name and type.
     # The current recognized target types:
+    #  * cpp - a C++ app or library
+    #  * c   - a C app or library
+    #  * gtest - a unit test app for test C++
     #  * arduino - an arduino app
     #  * arduino-core - an arduino core
-    #  * cpp - a C++ app or library
-    #  * gtest - a unit test app for test C++
+    #  * swig - a swig translation to python/ruby
+    #  * manual - generate manual compilation steps
     #
     # @param target_name   the name of the new target
     # @param target_type   the type of the target
     # @param shared        whether this is a shared target (e.g. Arduino Core)
     def create(self, target_name, target_type, shared=None):
-        valid_types = [
+        type_mapper = {
             # do not put arduino_core here
-            'arduino',
-            'cpp',
-            'gtest',
-        ]
+            'cpp': self._create_cpp,
+            'cpp-lib': self._create_cpp_lib,
+            'c': self._create_c,
+            'c-lib': self._create_c_lib,
+            'gtest': self._create_gtest,
+            'arduino': self._create_arduino,
+            'swig': self._create_swig,
+            'manual': self._create_manual,
+        }
 
         for tgt in self._targets:
             if target_name == tgt.target:
                 svc.abort(f'target name is already in use: {target_name}')
                 return None  # pragma: no cover
 
-        if target_type == 'cpp':
-            from .target_cpp import TargetCpp
-            svc.log.line(f'create: {target_name}')
-            impl = TargetCpp.create(self._targets, target_name)
-        elif target_type == 'cpp-lib':
-            from .target_cpp_lib import TargetCppLib
-            svc.log.line(f'create: {target_name}')
-            impl = TargetCppLib.create(self._targets, target_name)
-        elif target_type == 'gtest':
-            from .target_gtest import TargetGtest
-            svc.log.line(f'create: {target_name}')
-            impl = TargetGtest.create(self._targets, target_name)
-        elif target_type == 'arduino':
-            svc.log.line(f'create: {target_name}')
-            from .target_arduino import TargetArduino
-            impl = TargetArduino.create(self._targets, target_name, shared=shared)
-        elif target_type == 'arduino-core':
-            svc.log.line(f'create: {target_name}')
-            from .target_arduino_core import TargetArduinoCore
-            impl = TargetArduinoCore.create(self._targets, target_name, shared=shared)
-        elif target_type == 'swig':
-            from .target_swig import TargetSwig
-            svc.log.line(f'create: {target_name}')
-            impl = TargetSwig.create(self._targets, target_name)
-        elif target_type == 'manual':
-            from .target_manual import TargetManual
-            svc.log.line(f'create: {target_name}')
-            impl = TargetManual.create(self._targets, target_name)
+        if target_type == 'arduino-core':
+            create_fn = self._create_arduino_core
         else:
+            create_fn = type_mapper.get(target_type, None)
+
+        if create_fn is None:
             svc.log.err(f'unknown target type: {target_type}')
-            svc.abort(f'valid target types: {" ".join(valid_types)} ')
+            svc.abort(f'valid target types: {" ".join(type_mapper.keys())} ')
             return None  # pragma: no cover
 
-        return impl
+        return create_fn(target_name, shared)
+
+    # --------------------
+    ## create a target with cpp type
+    #
+    # @param target_name   the name of the new target
+    # @param shared        (unused) whether this is a shared target
+    def _create_cpp(self, target_name, shared=None):  # pylint: disable=unused-argument
+        from .target_cpp import TargetCpp
+        svc.log.line(f'create: {target_name}')
+        return TargetCpp.create(self._targets, target_name)
+
+    # --------------------
+    ## create a target with cpp lib type
+    #
+    # @param target_name   the name of the new target
+    # @param shared        (unused) whether this is a shared target
+    def _create_cpp_lib(self, target_name, shared=None):  # pylint: disable=unused-argument
+        from .target_cpp_lib import TargetCppLib
+        svc.log.line(f'create: {target_name}')
+        return TargetCppLib.create(self._targets, target_name)
+
+    # --------------------
+    ## create a target with c type
+    #
+    # @param target_name   the name of the new target
+    # @param shared        (unused) whether this is a shared target
+    def _create_c(self, target_name, shared=None):  # pylint: disable=unused-argument
+        from .target_c import TargetC
+        svc.log.line(f'create: {target_name}')
+        return TargetC.create(self._targets, target_name)
+
+    # --------------------
+    ## create a target with c lib type
+    #
+    # @param target_name   the name of the new target
+    # @param shared        (unused) whether this is a shared target
+    def _create_c_lib(self, target_name, shared=None):  # pylint: disable=unused-argument
+        from .target_c_lib import TargetCLib
+        svc.log.line(f'create: {target_name}')
+        return TargetCLib.create(self._targets, target_name)
+
+    # --------------------
+    ## create a target with gtest type
+    #
+    # @param target_name   the name of the new target
+    # @param shared        (unused) whether this is a shared target
+    def _create_gtest(self, target_name, shared=None):  # pylint: disable=unused-argument
+        from .target_gtest import TargetGtest
+        svc.log.line(f'create: {target_name}')
+        return TargetGtest.create(self._targets, target_name)
+
+    # --------------------
+    ## create a target with arduino type
+    #
+    # @param target_name   the name of the new target
+    # @param shared        whether this is a shared target (e.g. Arduino Core)
+    def _create_arduino(self, target_name, shared=None):
+        svc.log.line(f'create: {target_name}')
+        from .target_arduino import TargetArduino
+        return TargetArduino.create(self._targets, target_name, shared=shared)
+
+    # --------------------
+    ## create a target with arduino core type
+    #
+    # @param target_name   the name of the new target
+    # @param shared        whether this is a shared target (e.g. Arduino Core)
+    def _create_arduino_core(self, target_name, shared=None):
+        svc.log.line(f'create: {target_name}')
+        from .target_arduino_core import TargetArduinoCore
+        return TargetArduinoCore.create(self._targets, target_name, shared=shared)
+
+    # --------------------
+    ## create a target with swig type
+    #
+    # @param target_name   the name of the new target
+    # @param shared        (unused) whether this is a shared target
+    def _create_swig(self, target_name, shared=None):  # pylint: disable=unused-argument
+        from .target_swig import TargetSwig
+        svc.log.line(f'create: {target_name}')
+        return TargetSwig.create(self._targets, target_name)
+
+    # --------------------
+    ## create a target with manual type
+    #
+    # @param target_name   the name of the new target
+    # @param shared        (unused) whether this is a shared target
+    def _create_manual(self, target_name, shared=None):  # pylint: disable=unused-argument
+        from .target_manual import TargetManual
+        svc.log.line(f'create: {target_name}')
+        return TargetManual.create(self._targets, target_name)
 
     # --------------------
     ## find a package to add to this target.
@@ -275,95 +346,11 @@ class AlaMake:
         self._writeln('')
 
     # --------------------
-    # TODO move to separate file
-    class CompileCmdJson:
-        # --------------------
-        def __init__(self):
-            self._found_it = False
-            self._count = 0
-            self._compile_cmds = []
-            self._curr_cmd = {}
-
-        # --------------------
-        def init(self):
-            self._found_it = False
-
-        # --------------------
-        def get_info(self, line):
-            if self._found_it:
-                self._handle_line2(line)
-                self._found_it = False
-                self._curr_cmd = {}
-                return
-
-            m = re.search(r'(.*\.o):\s+(.*)', line)
-            if not m:
-                return
-
-            obj_file = m.group(1)
-            src_file = m.group(2)
-            if src_file.startswith('/usr'):
-                # exclude system includes/files
-                return
-
-            self._count += 1
-            self._curr_cmd = {}
-            self._compile_cmds.append(self._curr_cmd)
-            self._handle_line1(obj_file, src_file)
-            self._found_it = True
-
-        # --------------------
-        def _handle_line1(self, obj_file, src_file):
-            # print(f'@@ DBG line1 {self._count: >2}: {obj_file} {src_file}')
-            root_path = os.getcwd()
-            self._curr_cmd['directory'] = root_path
-            if src_file.startswith('/'):
-                self._curr_cmd['file'] = src_file
-            else:
-                self._curr_cmd['file'] = os.path.join(root_path, src_file)
-
-            if obj_file.startswith('/'):
-                self._curr_cmd['output'] = obj_file
-            else:
-                self._curr_cmd['output'] = os.path.join(root_path, obj_file)
-
-        # --------------------
-        def _handle_line2(self, line):
-            tokens = []
-            for token in line.strip().split():
-                token = token.strip('"')
-                if token in ['-MMD']:
-                    continue
-
-                if not tokens:
-                    # first token is the command
-                    token = self._get_full_path(token)
-
-                tokens.append(token)
-            # print(f'@@ DBG line2 {self._count: >2}: {tokens}')
-            self._curr_cmd['arguments'] = tokens
-
-        # --------------------
-        def _get_full_path(self, cmd):
-            result = subprocess.run(f'which {cmd}',
-                                    shell=True,  # Execute via shell
-                                    capture_output=True,  # Capture stdout and stderr
-                                    text=True,  # Decode output as string
-                                    check=True)  # Raise error for non-zero exit codes
-            return result.stdout.strip()
-
-        # --------------------
-        def save(self):
-            print(f'@@ DBG found: {self._count}')
-            with open('compile_commands.json', 'w', encoding='utf-8') as fp:
-                json.dump(self._compile_cmds, fp, indent=2, sort_keys=True)
-
-    # --------------------
     ## generate all targets
     #
     # @return None
     def _gen_targets(self):
-        ccj = AlaMake.CompileCmdJson()
+        ccj = CompileCmdJson()
         for tgt in self._targets:
             ccj.init()
             self._writeln(f'# ==== {tgt.target}')

@@ -1,6 +1,6 @@
-.PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-shared log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared js_example js_example-init js_example-gen man1 
+.PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-shared log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared js_example js_example-init js_example-gen man1 
 #-- build all
-all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-shared log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared js_example js_example-init js_example-gen man1 
+all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-shared log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared js_example js_example-init js_example-gen man1 
 #-- build core
 core: core-init core-build core-link
 #-- build blink
@@ -9,6 +9,8 @@ blink: blink-init blink-build blink-link
 blink2: blink2-init blink2-build blink2-link
 #-- build ut
 ut: ut-init ut-build ut-link
+#-- build hello_c
+hello_c: hello_c-init hello_c-build hello_c-link
 #-- build hello
 hello: hello-init hello-build hello-link
 #-- build cpiptest
@@ -293,6 +295,36 @@ ut-clean: ut-cov-reset
 	rm -f debug/ut.css
 	rm -f debug/ut.**.html
 
+# ==== hello_c
+
+#-- hello_c: initialize for debug build
+hello_c-init:
+	@mkdir -p debug
+	@mkdir -p debug/hello_c-dir/src6
+
+-include debug/hello_c-dir/src6/hello.c.d
+debug/hello_c-dir/src6/hello.c.o: src6/hello.c
+	gcc -MMD -c "-Isrc6" "-Isrc1"  -D_GNU_SOURCE -std=c17  src6/hello.c -o debug/hello_c-dir/src6/hello.c.o
+
+#-- hello_c: build source files
+hello_c-build: debug/hello_c-dir/src6/hello.c.o 
+
+debug/hello_c: debug/hello_c-dir/src6/hello.c.o 
+	gcc debug/hello_c-dir/src6/hello.c.o     -o debug/hello_c
+
+#-- hello_c: link
+hello_c-link: debug/hello_c
+
+#-- hello_c: run executable
+hello_c-run: hello_c-link
+	@debug/hello_c $(filter-out $@,$(MAKECMDGOALS))
+
+#-- hello_c: clean files in this target
+hello_c-clean:
+	rm -f debug/hello_c-dir/src6/*.o
+	rm -f debug/hello_c-dir/src6/*.d
+	rm -f debug/hello_c
+
 # ==== hello
 
 #-- hello: initialize for debug build
@@ -302,7 +334,7 @@ hello-init:
 
 -include debug/hello-dir/src1/hello.cpp.d
 debug/hello-dir/src1/hello.cpp.o: src1/hello.cpp
-	g++ -MMD -c "-Isrc1"  -std=c++20 -D_GNU_SOURCE  src1/hello.cpp -o debug/hello-dir/src1/hello.cpp.o
+	g++ -MMD -c "-Isrc1"  -D_GNU_SOURCE -std=c++20  src1/hello.cpp -o debug/hello-dir/src1/hello.cpp.o
 
 #-- hello: build source files
 hello-build: debug/hello-dir/src1/hello.cpp.o 
@@ -333,10 +365,10 @@ cpiptest-init:
 
 -include debug/cpiptest-dir/src3/main.cpp.d
 debug/cpiptest-dir/src3/main.cpp.o: src3/main.cpp
-	g++ -MMD -c "-Isrc3" "-I/home/arrizza/projects/cpip"  -std=c++20 -D_GNU_SOURCE  src3/main.cpp -o debug/cpiptest-dir/src3/main.cpp.o
+	g++ -MMD -c "-Isrc3" "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src3/main.cpp -o debug/cpiptest-dir/src3/main.cpp.o
 -include debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.d
 debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o: /home/arrizza/projects/cpip/cpip/logger/logger.cpp
-	g++ -MMD -c "-Isrc3" "-I/home/arrizza/projects/cpip"  -std=c++20 -D_GNU_SOURCE  /home/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o
+	g++ -MMD -c "-Isrc3" "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /home/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- cpiptest: build source files
 cpiptest-build: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
@@ -368,7 +400,7 @@ log_static-init:
 
 -include debug/log_static-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.d
 debug/log_static-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o: /home/arrizza/projects/cpip/cpip/logger/logger.cpp
-	g++ -MMD  -c "-I/home/arrizza/projects/cpip"  -std=c++20 -D_GNU_SOURCE  /home/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/log_static-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o
+	g++ -MMD  -c "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /home/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/log_static-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- log_static: build source files
 log_static-build: debug/log_static-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
@@ -394,7 +426,7 @@ log_test_static-init:
 
 -include debug/log_test_static-dir/src4/main.cpp.d
 debug/log_test_static-dir/src4/main.cpp.o: src4/main.cpp
-	g++ -MMD -c "-Isrc4" "-I/home/arrizza/projects/cpip"  -std=c++20 -D_GNU_SOURCE  src4/main.cpp -o debug/log_test_static-dir/src4/main.cpp.o
+	g++ -MMD -c "-Isrc4" "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_static-dir/src4/main.cpp.o
 
 #-- log_test_static: build source files
 log_test_static-build: debug/log_test_static-dir/src4/main.cpp.o 
@@ -424,7 +456,7 @@ log_shared-init:
 
 -include debug/log_shared-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.d
 debug/log_shared-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o: /home/arrizza/projects/cpip/cpip/logger/logger.cpp
-	g++ -MMD -fPIC  -c "-I/home/arrizza/projects/cpip"  -std=c++20 -D_GNU_SOURCE  /home/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/log_shared-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o
+	g++ -MMD -fPIC  -c "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /home/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/log_shared-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- log_shared: build source files
 log_shared-build: debug/log_shared-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
@@ -450,7 +482,7 @@ log_test_shared-init:
 
 -include debug/log_test_shared-dir/src4/main.cpp.d
 debug/log_test_shared-dir/src4/main.cpp.o: src4/main.cpp
-	g++ -MMD -c "-Isrc4" "-I/home/arrizza/projects/cpip"  -std=c++20 -D_GNU_SOURCE  src4/main.cpp -o debug/log_test_shared-dir/src4/main.cpp.o
+	g++ -MMD -c "-Isrc4" "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_shared-dir/src4/main.cpp.o
 
 #-- log_test_shared: build source files
 log_test_shared-build: debug/log_test_shared-dir/src4/main.cpp.o 
@@ -497,7 +529,7 @@ swig_rb_test-init:
 
 -include debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.d
 debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o: debug/rb_example-dir/src5/example.i.c
-	g++ -MMD -fPIC  -c "-I/usr/include/ruby-3.2.0" "-I/usr/include/x86_64-linux-gnu/ruby-3.2.0"  -std=c++20 -D_GNU_SOURCE  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
+	g++ -MMD -fPIC  -c "-I/usr/include/ruby-3.2.0" "-I/usr/include/x86_64-linux-gnu/ruby-3.2.0"  -D_GNU_SOURCE -std=c++20  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
 
 #-- swig_rb_test: build source files
 swig_rb_test-build: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
@@ -540,7 +572,7 @@ swig_py_test-init:
 
 -include debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.d
 debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o: debug/py_example-dir/src5/example.i.cpp
-	g++ -MMD -fPIC  -c "-I/usr/include/python3.12"  -std=c++20 -D_GNU_SOURCE  debug/py_example-dir/src5/example.i.cpp -o debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o
+	g++ -MMD -fPIC  -c "-I/usr/include/python3.12"  -D_GNU_SOURCE -std=c++20  debug/py_example-dir/src5/example.i.cpp -o debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o
 
 #-- swig_py_test: build source files
 swig_py_test-build: debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
@@ -581,7 +613,7 @@ man1: log_static
 	@echo "line2 - sample command line"
 
 #-- clean files
-clean: core-clean blink-clean blink2-clean ut-clean hello-clean cpiptest-clean log_static-clean log_test_static-clean log_shared-clean log_test_shared-clean rb_example-clean swig_rb_test-clean py_example-clean swig_py_test-clean js_example-clean man1-clean 
+clean: core-clean blink-clean blink2-clean ut-clean hello_c-clean hello-clean cpiptest-clean log_static-clean log_test_static-clean log_shared-clean log_test_shared-clean rb_example-clean swig_rb_test-clean py_example-clean swig_py_test-clean js_example-clean man1-clean 
 
 help:
 	@printf "Available targets:\n"
@@ -616,6 +648,12 @@ help:
 	@printf "    [32;01mhello-init                         [0m hello: initialize for debug build\n"
 	@printf "    [32;01mhello-link                         [0m hello: link\n"
 	@printf "    [32;01mhello-run                          [0m hello: run executable\n"
+	@printf "  [32;01mhello_c                            [0m build hello_c\n"
+	@printf "    [32;01mhello_c-build                      [0m hello_c: build source files\n"
+	@printf "    [32;01mhello_c-clean                      [0m hello_c: clean files in this target\n"
+	@printf "    [32;01mhello_c-init                       [0m hello_c: initialize for debug build\n"
+	@printf "    [32;01mhello_c-link                       [0m hello_c: link\n"
+	@printf "    [32;01mhello_c-run                        [0m hello_c: run executable\n"
 	@printf "  [32;01mhelp                               [0m this help info\n"
 	@printf "  [32;01mjs_example                         [0m build js_example\n"
 	@printf "    [32;01mjs_example-clean                   [0m js_example: clean files in this target\n"

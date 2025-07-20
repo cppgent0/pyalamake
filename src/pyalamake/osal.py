@@ -41,7 +41,7 @@ class Osal:
     @classmethod
     def homebrew_inc_dirs(cls):
         return [
-		    # TODO del;
+            # TODO del;
             # '/opt/homebrew/opt/llvm/include',
             # '/opt/homebrew/opt/gcc/include/c++/15',
             # '/opt/homebrew/Cellar/gcc/15.1.0',
@@ -49,11 +49,26 @@ class Osal:
         ]
 
     # --------------------
+    ## get C++ compiler per OS
+    # @return C++ compiler
     @classmethod
     def cpp_compiler(cls):
         if svc.gbl.os_name == 'macos':
-            return '/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15'
-        return 'g++'
+            comp = '/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15'
+        else:
+            comp = 'g++'
+        return comp
+
+    # --------------------
+    ## get C compiler per OS
+    # @return C compiler
+    @classmethod
+    def c_compiler(cls):
+        if svc.gbl.os_name == 'macos':
+            comp = '/opt/homebrew/Cellar/gcc/15.1.0/bin/gcc-15'
+        else:
+            comp = 'gcc'
+        return comp
 
     # --------------------
     ## get the root of the arduino cores, tools, etc.

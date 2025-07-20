@@ -21,8 +21,14 @@ if [ "$1" = "clean" ]; then
    ./do_gen
 fi
 
+# simple C app
+log_highlight 'hello_c'
+make hello_c
+make hello_c-run
+log_rc
 
-# simple app
+
+# simple C++ app
 log_highlight 'hello'
 make hello
 make hello-run

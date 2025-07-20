@@ -47,7 +47,7 @@ class TestTp001CppTarget(unittest.TestCase):
         pth.proto.step('create cpp target')
         tgt = svc.mut.create('cpp_name', 'cpp')
         pth.ver.verify_equal('cpp_name', tgt.target)
-        pth.ver.verify_equal('cpp', tgt.target_type, reqids=['srs-050'])  # cpp exists
+        pth.ver.verify_equal('c++', tgt.target_type, reqids=['srs-050'])  # cpp exists
         pth.ver.verify_equal([], tgt.sources)  # initially empty
         pth.ver.verify_equal([], tgt.include_directories)  # initially empty
         pth.ver.verify_equal([], tgt.link_libraries)  # initially empty

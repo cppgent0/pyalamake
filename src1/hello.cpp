@@ -15,7 +15,7 @@ int main(int argc, char** argv)
     // Note: using "=" in the args will cause a make failure; use direct call in that case:
     //    debug/hello arg1=22 arg2=23
 
-    std::cout << "Hello ";
+    std::cout << "From C++: Hello ";
     if (argc < 2) {
         std::cout << "World";
     } else {

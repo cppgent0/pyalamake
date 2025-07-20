@@ -101,11 +101,25 @@ def gen_gtest():
     tgt.add_coverage(['src2'])
 
 
-# === C/C++ apps from here on
+# === C apps from here on
+
+# -------------------
+# generate a simple C app to print to stdout
+def gen_c_hello():
+    tgt = alamake.create('hello_c', 'c')
+    tgt.add_include_directories(['src6'])
+    tgt.add_sources([
+        'src6/hello.c',
+        # 'junk2', # uncomment; should give a warning
+    ])
+    tgt.add_include_directories(['src1'])
+
+
+# === C++ apps from here on
 
 # -------------------
 # generate a simple C++ app to print to stdout
-def gen_hello():
+def gen_cpp_hello():
     tgt = alamake.create('hello', 'cpp')
     tgt.add_include_directories(['src1'])
     tgt.add_sources([
@@ -249,6 +263,9 @@ def gen_manual():
 # -------------------
 # ---- mainline
 
+# uncomment to check CLI
+# tgt = alamake.create('bad1', 'bad_type')
+
 pkg = alamake.find_package('cpip.logger')
 # uncomment to debug
 # alamake.ut_svc.log.dbg(f'pkg.include_dir: {pkg.include_dir}')
@@ -263,15 +280,26 @@ gen_arduino_blink2(shared1)
 # test the Arduino blink2 source code via GTest
 gen_gtest()
 
-# === C/C++ app related
-gen_hello()
+# === C app related
+gen_c_hello()
+
+# # === C static library related
+# gen_c_static_lib(pkg)
+# gen_c_test_static(pkg)
+#
+# # === C shared library related
+# gen_c_shared_lib(pkg)
+# gen_c_test_shared(pkg)
+
+# === C++ app related
+gen_cpp_hello()
 gen_cpiptest(pkg)
 
-# === C/C++ static library related
+# === C++ static library related
 gen_log_static_lib(pkg)
 gen_log_test_static(pkg)
 
-# === C/C++ shared library related
+# === C++ shared library related
 gen_log_shared_lib(pkg)
 gen_log_test_shared(pkg)
 
