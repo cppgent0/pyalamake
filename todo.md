@@ -4,8 +4,9 @@
 
 * convert all target_base and target_base_min to private variables where possible
 * add api.md:
-  * doc all public functions
+    * doc all public functions
 
+* ver: add target_c_lib
 * ver: add target_cpp_lib
 * ver: add target_swig
 * ver: add target_manual

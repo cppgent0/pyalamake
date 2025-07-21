@@ -106,6 +106,14 @@ class AlaMake:
         svc.gbl.quiet_clean = val
 
     # --------------------
+    ## generate compile_commands.json file
+    #
+    # @param val (bool) set cfg value to True to gen, or False to skip
+    # @return None
+    def cfg_gen_compile_commands(self, val=True):
+        svc.gbl.gen_compile_commands = val
+
+    # --------------------
     ## crate an arduino shared target
     #
     # @return reference to arduino shared object

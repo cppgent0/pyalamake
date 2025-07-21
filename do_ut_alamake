@@ -7,11 +7,13 @@ source tools/xplat_utils/set_common.sh
 # run unit tests
 function run_ut() {
   cmn_log_start 'run unit tests'
-
   ptargs="${COV_OPTS} ut-alamake/"
   if [ $# -eq 0 ]; then
     # shellcheck disable=SC2086
-    pytest $ptargs | cmn_tee
+    # see tools/set_cfg.sh for equivalent pytest coverage options:
+    # COV_OPTS="--cov=./src/pyalamake --cov-report= --cov-branch --cov-config=setup.cfg --cov-append"
+    coverage run --source=./src/pyalamake --branch --rcfile=setup.cfg gen.py
+    # TODO: add missing UTs to ut-alamake/*.py
     cmn_check_rc "${tag}"
   else
     # shellcheck disable=SC2086
@@ -27,15 +29,12 @@ function run_ut() {
 # ---- Main
 tag="do_ut_alamake"
 
-cmn_unimplemented
-
 # run tests
 cmn_main_setup "$tag"
 
 # don't run cmn_run_setup, it clears out coverage
 cmn_set_pythonpath
-cmn_gen_constants
-# cmn_gen_build_info - unused
+cmn_gen_files 'gen_constants' ''
 
 run_ut "$@"
 

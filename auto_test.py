@@ -33,7 +33,8 @@ class App:
     #
     # @return None
     def term(self):
-        print()
+        # print()
+        pass
 
         # close it
         # self._ser.close()

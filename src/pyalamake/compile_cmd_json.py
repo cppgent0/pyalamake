@@ -2,11 +2,71 @@ import json
 import os
 import re
 import subprocess
+from abc import ABC, abstractmethod
+
+from .svc import svc
+
+
+# --------------------
+## base class to ensure both Null and real classes match up for function signatures
+class CompileCmdJsonBase(ABC):
+    # --------------------
+    ## (skipped) initializer
+    @abstractmethod
+    def init(self):
+        pass
+
+    # --------------------
+    ## (skipped) get info
+    # @param line   (not used)
+    @abstractmethod
+    def get_info(self, line):
+        pass
+
+    # --------------------
+    ## (skipped) save file
+    @abstractmethod
+    def save(self):
+        pass
+
+
+# --------------------
+## return the correct class based on the configuration selected by the user
+# use CamelCase to make it look like a class instantiation
+# noinspection PyPep8Naming
+def CompileCmdJson():  # pylint: disable=invalid-name
+    if svc.gbl.gen_compile_commands:
+        # generate the json file
+        return _CompileCmdJson()
+
+    # do not generate json file
+    return _CompileCmdJsonNone()
+
+
+# --------------------
+## Null version of CompileCmdJson; used to skip generation of file
+class _CompileCmdJsonNone(CompileCmdJsonBase):
+    # --------------------
+    ## (skipped) initializer
+    def init(self):
+        # TODO should this delete any existing compile_commands.json?
+        pass
+
+    # --------------------
+    ## (skipped) get info
+    # @param line   (not used)
+    def get_info(self, line):
+        pass
+
+    # --------------------
+    ## (skipped) save file
+    def save(self):
+        pass
 
 
 # --------------------
 ## generate compile_commands.json file for clang-tidy linter
-class CompileCmdJson:
+class _CompileCmdJson(CompileCmdJsonBase):
     # --------------------
     ## constructor
     def __init__(self):
@@ -51,6 +111,15 @@ class CompileCmdJson:
         self._compile_cmds.append(self._curr_cmd)
         self._handle_line1(obj_file, src_file)
         self._found_it = True
+
+    # --------------------
+    ## save the information to the compile_commands.json file
+    #
+    # @return None
+    def save(self):
+        # print(f'@@ DBG found: {self._count}')
+        with open('compile_commands.json', 'w', encoding='utf-8') as fp:
+            json.dump(self._compile_cmds, fp, indent=2, sort_keys=True)
 
     # --------------------
     ## get info from the first line of output
@@ -104,12 +173,3 @@ class CompileCmdJson:
                                 text=True,  # Decode output as string
                                 check=True)  # Raise error for non-zero exit codes
         return result.stdout.strip()
-
-    # --------------------
-    ## save the information to the compile_commands.json file
-    #
-    # @return None
-    def save(self):
-        # print(f'@@ DBG found: {self._count}')
-        with open('compile_commands.json', 'w', encoding='utf-8') as fp:
-            json.dump(self._compile_cmds, fp, indent=2, sort_keys=True)

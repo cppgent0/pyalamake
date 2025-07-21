@@ -14,7 +14,7 @@ int main(int argc, char** argv)
     std::random_device os_seed;
     const uint32_t seed = os_seed();
     engine generator(seed);
-    std::uniform_int_distribution<uint32_t> distribute(1, 1000);
+    std::uniform_int_distribution<uint32_t> distribute(1, 250);
 
     for (int count = 0; count < 10; ++count) {
         if (argc < 2) {

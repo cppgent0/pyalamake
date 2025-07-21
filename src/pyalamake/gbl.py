@@ -15,6 +15,8 @@ class Gbl:
 
     ## set clean commands to be quiet (prefix with '@')
     quiet_clean = False
+    ## generate the compile_commands.json file
+    gen_compile_commands = True
 
     # --------------------
     ## constructor

@@ -1,5 +1,13 @@
 #! /usr/bin/env bash
 
+# --------------------
+# To run:
+#  ./do_auto_test clean  # cleans, re-gens and makes all components, and then runs all tests
+#  ./do_auto_test        # run all tests
+# TODO: run this from python and check the output matches expected lines
+# TODO: add testing of arduino; using script
+OVERALLRC=O
+
 pyexe="unset"
 source tools/xplat_utils/set_common.sh
 
@@ -10,71 +18,131 @@ function log_highlight() {
 
 # --------------------
 function log_rc() {
-  echo "---- rc=$?"
+  cmn_check_rc_nolog
+  echo "---- rc=$RC -----"
+  echo ""
 }
-
 
 # --------------------
 # ---- Main
 if [ "$1" = "clean" ]; then
+   # clean existing files and re-gen Makefile
    rm -rf debug
    ./do_gen
+   log_rc
+   make all
+   log_rc
 fi
 
-# simple C app
-log_highlight 'hello_c'
+
+# --------------------
+# Arduino: (TODO)
+#   src1 blink
+#   src2 blink and UT for Arduino
+
+# --------------------
+# (src6) simple C app
+log_highlight 'hello_c (C)'
 make hello_c
 make hello_c-run
 log_rc
 
+# --------------------
+# (src6) static C lib
+log_highlight 'c_static_lib'
+make c_static
+echo "show statically linked ldd debug/libc_static.a>>"
+ldd debug/libc_static.a
+echo "<<ldd"
 
-# simple C++ app
-log_highlight 'hello'
+make test_c_static
+make test_c_static-run
+log_rc
+
+# --------------------
+# (src6) shared/dynamically linked C lib
+log_highlight 'c_shared_lib'
+make c_shared
+echo "show shared/dynamically linked ldd debug/libc_shared.so>>"
+ldd debug/libc_shared.so
+echo "<<ldd"
+
+make test_c_shared
+LD_LIBRARY_PATH=./debug make test_c_shared-run
+log_rc
+
+
+# --------------------
+# (src1) simple C++ app
+log_highlight 'hello (C++)'
 make hello
 make hello-run
 log_rc
 
-# static lib
+# --------------------
+# (src3) cpiptest C++ app using CPIP logger
+log_highlight 'cpiptest'
+make cpiptest
+make cpiptest-run
+log_rc
+
+# --------------------
+# (src4) static C++ lib using cpip logger
 log_highlight 'log_test_static'
 make log_static
+echo "show statically linked ldd debug/liblog_static.a>>"
+ldd debug/liblog_static.a
+echo "<<ldd"
+
 make log_test_static
-# uncomment to show that liblog_shared.so is statically linked
-# echo ldd:
-# ldd debug/log_test_static
-# echo :ldd
 make log_test_static-run
 log_rc
 
-# shared lib
-# note: needs LD_LIBRARY_PATH to put ./debug into the path for dynamically linked libraries
+# --------------------
+# shared C++ lib using cpip logger
+# note: needs LD_LIBRARY_PATH to put ./debug into the path for shared/dynamically linked libraries
+log_highlight 'log_test_shared'
 make log_shared
+echo "show shared linked ldd debug/liblog_shared.so>>"
+ldd debug/liblog_shared.so
+echo "<<ldd"
+
 make log_test_shared
-# uncomment to show that liblog_shared.so is dynamically linked
-# echo ldd:
-# LD_LIBRARY_PATH=./debug ldd debug/log_test_shared
-# echo :ldd
 LD_LIBRARY_PATH=./debug make log_test_shared-run
 log_rc
 
-# TODO test arduino
+# --------------------
+# (none) manual tests
+log_highlight 'manual'
+make man1
+make man1-run
+log_rc
 
-# exclude swig tests in windows/msys2 and macOS
-echo "OSTYPE: $OSTYPE"
+# --------------------
+# (src5) SWIG tests
+log_highlight "SWIG tests"
+echo "     OSTYPE: $OSTYPE"
+
+# --------------------
+# SWIG python test
 if [ "$OSTYPE" = 'linux-gnu' ] || [  "$OSTYPE" = 'darwin24' ]; then
-  echo "=== SWIG - python"
+  log_highlight "SWIG - python"
   make py_example
   make swig_py_test
   mkdir -p debug/py
   cp debug/libswig_py_test.so             debug/py/_example.so
   cp debug/py_example-dir/src5/example.py debug/py/example.py
   $pyexe auto_test.py
+  log_rc
 else
-  echo "SWIG - python: skipped"
+  log_highlight "SWIG - python: skipped"
 fi
 
+# --------------------
+# SWIG ruby test
 # TODO; fails on macos: if [ "$OSTYPE" = 'linux-gnu' ] || [  "$OSTYPE" = 'darwin24' ]; then
 if [  "$OSTYPE" = 'linux-gnu' ]; then
-  echo "=== SWIG - ruby"
+  log_highlight "SWIG - ruby"
   make rb_example
   make swig_rb_test
   mkdir -p debug/rb
@@ -95,16 +163,23 @@ if [  "$OSTYPE" = 'linux-gnu' ]; then
   #  DYLD_PRINT_LIBRARIES=1 DYLD_PRINT_STATISTICS=1 ruby -e "require_relative './debug/rb/example.so'"
   #  ls -al debug/rb
   ruby auto_test.rb
+  log_rc
 else
-  echo "SWIG - ruby: skipped"
+  log_highlight "SWIG - ruby: skipped"
 fi
 
+# --------------------
+# node test
 if [  "$OSTYPE" = 'linux-gnu' ]; then
-  echo "=== SWIG - node"
+  log_highlight "SWIG - node (does not work)"
   make js_example
   # TODO Currently does not work.
   # swig does generate the file but the link fails.
   # make swig_js_test  # currently fails
+  log_rc
 else
-  echo "SWIG - node: skipped"
+  log_highlight "SWIG - node: skipped"
 fi
+
+echo "Overall rc: ${OVERALLRC}"
+exit "${OVERALLRC}"

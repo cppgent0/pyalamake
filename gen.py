@@ -4,10 +4,21 @@ from src.pyalamake import alamake
 
 
 # -------------------
+# this script generates a set of targets that test most of pyalamake.
+# Run ./do_ut_alamake to see the coverage; see out/coverage/index.html for the report
+# currently it is 87% coverage
+# most of the remaining uncovered lines are:
+#   * from osal, i.e. lines for other OS
+#   * error lines, excps, etc. i.e. not the happy path
+
+# -------------------
 # create an shared arduino spec to be shared with multiple arduino projects
 def setup_arduino_shared():
     alamake.log.line(f'OS: {alamake.gbl.os_name}')
     sh1 = alamake.create_arduino_shared()
+    # uncomment to show arduino boards available
+    # sh1.print_board_list()
+
     # where the Arduino IDE saves it's libraries
     if alamake.is_macos:
         sh1.set_library_root('~/Library/Arduino15/libraries')
@@ -113,6 +124,53 @@ def gen_c_hello():
         # 'junk2', # uncomment; should give a warning
     ])
     tgt.add_include_directories(['src1'])
+    print(f'C compiler: {tgt.compiler}')
+
+
+# -------------------
+# generate a sample statically linked C library
+def gen_c_static_lib():
+    tgt = alamake.create('c_static', 'c-lib')
+    tgt.add_sources('src6/common.c')
+    tgt.add_include_directories('src6')
+    print(f'static C lib target_type: {tgt.target_type}')
+    print(f'static C lib compiler   : {tgt.compiler}')
+
+
+# --------------------
+# generate a test of using a static C library
+def gen_test_c_static():
+    tgt = alamake.create('test_c_static', 'c')
+    tgt.add_include_directories(['src6'])
+    tgt.add_include_directories(['src6'])
+    tgt.add_sources([
+        'src6/test_common.c',
+    ])
+    tgt.add_link_directories(alamake.gbl.build_dir)
+    tgt.add_link_libraries('c_static')
+
+
+# -------------------
+# generate a sample shared/dynamically linked C library
+def gen_c_shared_lib():
+    tgt = alamake.create('c_shared', 'c-lib')
+    tgt.set_type('shared')
+    tgt.add_sources('src6/common.c')
+    print(f'shared C lib target_type: {tgt.target_type}')
+    print(f'shared C lib compiler   : {tgt.compiler}')
+
+
+# --------------------
+# generate a test of using a shared/dynamically linked C library
+def gen_test_c_shared():
+    tgt = alamake.create('test_c_shared', 'c')
+    tgt.add_include_directories(['src6'])
+    tgt.add_include_directories(['src6'])
+    tgt.add_sources([
+        'src6/test_common.c',
+    ])
+    tgt.add_link_libraries('c_shared')
+    tgt.add_link_directories(alamake.gbl.build_dir)
 
 
 # === C++ apps from here on
@@ -126,6 +184,7 @@ def gen_cpp_hello():
         'src1/hello.cpp',
         # 'junk2', # uncomment; should give a warning
     ])
+    print(f'C++ compiler: {tgt.compiler}')
 
 
 # -------------------
@@ -148,6 +207,8 @@ def gen_log_static_lib(log_pkg):
     tgt = alamake.create('log_static', 'cpp-lib')
     tgt.add_sources(pkg.src)
     tgt.add_include_directories(log_pkg.include_dir)
+    print(f'static C++ lib target_type:{tgt.target_type}')
+    print(f'static C++ lib compiler   : {tgt.compiler}')
 
 
 # -------------------
@@ -170,6 +231,8 @@ def gen_log_shared_lib(log_pkg):
     log_lib.set_type('shared')
     log_lib.add_sources(pkg.src)
     log_lib.add_include_directories(log_pkg.include_dir)
+    print(f'shared C++ lib target_type:{log_lib.target_type}')
+    print(f'shared C++ lib compiler   : {log_lib.compiler}')
 
 
 # -------------------
@@ -187,9 +250,10 @@ def gen_log_test_shared(log_pkg):
 
 
 # -------------------
-# generate SWIG examples
-def gen_swig():
-    # --- ruby
+# generate SWIG examples for Ruby
+def gen_swig_ruby():
+    # TODO currently fails under msys2/windows
+    # TODO Ruby currently fails under macos
     tgt = alamake.create('rb_example', 'swig')
     tgt.engine('ruby')
     tgt.add_sources([
@@ -211,7 +275,11 @@ def gen_swig():
         ruby_link_name = 'ruby.3.3'
         tgt.add_link_libraries(ruby_link_name)
 
-    # --- python
+
+# -------------------
+# generate SWIG examples for Python
+def gen_swig_python():
+    # TODO currently fails under msys2/windows
     tgt = alamake.create('py_example', 'swig')
     tgt.engine('python')
     tgt.set_cpp()  # gens .cpp
@@ -230,7 +298,13 @@ def gen_swig():
         # TODO get python version automatically
         tgt.add_link_libraries('python3.12')
 
-    # --- javascript/napi
+
+# -------------------
+# generate SWIG examples for Node/Javascript
+def gen_swig_node():
+    # TODO currently fails under msys2/windows
+    # TODO currently fails under macos
+    # TODO currently fails under ubuntu
     tgt = alamake.create('js_example', 'swig')
     tgt.engine('napi')  # others: v8, jsc, node
     tgt.set_cpp()
@@ -266,6 +340,10 @@ def gen_manual():
 # uncomment to check CLI
 # tgt = alamake.create('bad1', 'bad_type')
 
+print(f'running pyalamake: {alamake.version}')
+alamake.cfg_quiet_clean(True)
+alamake.cfg_gen_compile_commands(False)
+
 pkg = alamake.find_package('cpip.logger')
 # uncomment to debug
 # alamake.ut_svc.log.dbg(f'pkg.include_dir: {pkg.include_dir}')
@@ -283,13 +361,13 @@ gen_gtest()
 # === C app related
 gen_c_hello()
 
-# # === C static library related
-# gen_c_static_lib(pkg)
-# gen_c_test_static(pkg)
-#
-# # === C shared library related
-# gen_c_shared_lib(pkg)
-# gen_c_test_shared(pkg)
+# === C static library related
+gen_c_static_lib()
+gen_test_c_static()
+
+# === C shared library related
+gen_c_shared_lib()
+gen_test_c_shared()
 
 # === C++ app related
 gen_cpp_hello()
@@ -304,10 +382,9 @@ gen_log_shared_lib(pkg)
 gen_log_test_shared(pkg)
 
 # === swig related
-if not alamake.is_win:
-    # TODO currently fails under msys2/windows
-    # TODO Ruby currently fails under macos
-    gen_swig()
+gen_swig_python()
+gen_swig_ruby()
+gen_swig_node()
 
 # === manual related
 gen_manual()

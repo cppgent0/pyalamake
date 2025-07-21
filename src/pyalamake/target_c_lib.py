@@ -1,10 +1,10 @@
 from .svc import svc
-from .target_c_cpp_base import TargetCCppBase
+from .target_c_cpp_lib_base import TargetCCppLibBase
 
 
 # --------------------
 ## generate a C Library target, static (default) or shared
-class TargetCLib(TargetCCppBase):
+class TargetCLib(TargetCCppLibBase):
     # --------------------
     ## create a C++ library instance
     #
