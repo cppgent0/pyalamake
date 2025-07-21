@@ -187,6 +187,7 @@ else
   log_highlight "SWIG - node: skipped"
 fi
 
+echo ""
 make current_os
 echo "Overall rc: ${OVERALLRC}"
 exit "${OVERALLRC}"
