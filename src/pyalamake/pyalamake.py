@@ -304,11 +304,14 @@ class AlaMake:
     #
     # @param path  the path to the makefile to generate; default: Makefile
     # @return None
-    def makefile(self, path='Makefile'):
+    def makefile(self):
+        svc.log.highlight('generating targets...')
+        self._gather_targets()
+
+        self._gen_root_makefile()
+        path = f'Makefile.{svc.gbl.os_name}'
         with open(path, 'w', encoding='utf-8') as self._fp:
-            svc.log.highlight('generating targets...')
-            self._gather_targets()
-            svc.log.highlight('generating makefile...')
+            svc.log.highlight(f'generating makefile {path}...')
             self._gen_rules()
             self._gen_targets()
             self._gen_clean()
@@ -384,15 +387,15 @@ class AlaMake:
 
         self._writeln('help:')
         self._writeln(f'\t@printf "Available targets:{bslash}n"')
-        lastrule = 'help'
+        last_rule = 'help'
         for rule, desc in sorted(all_help.items()):
-            if rule.startswith(f'{lastrule}-'):
-                rulepfx = '  '
+            if rule.startswith(f'{last_rule}-'):
+                rule_pfx = '  '
             else:
-                lastrule = rule
-                rulepfx = ''
+                last_rule = rule
+                rule_pfx = ''
             desc2 = desc.replace('"', f'{bslash}"')
-            self._writeln(f'\t@printf "  {rulepfx}\x1b[32;01m{rule: <35}\x1b[0m {desc2}{bslash}n"')
+            self._writeln(f'\t@printf "  {rule_pfx}\x1b[32;01m{rule: <35}\x1b[0m {desc2}{bslash}n"')
         self._writeln(f'\t@printf "{bslash}n"')
 
     # --------------------
@@ -445,3 +448,33 @@ class AlaMake:
             self._writeln(f'{rule}: {deps}')
         else:
             self._writeln(f'{rule}:')
+
+    # --------------------
+    ## generate root Makefile. This includes the correct file for the current OS
+    #
+    # @return None
+    def _gen_root_makefile(self):
+        content = """.phony: current_os
+OS_NAME := $(shell uname -s)
+ifeq ($(OS_NAME),Linux)
+    OS := ubuntu
+    include Makefile.ubuntu
+else ifeq ($(OS_NAME),Darwin)
+    OS := macos
+    include Makefile.macos
+else ifeq ($(OS_NAME),MSYS_NT-10.0-2610)
+    OS := msys2
+    include Makefile.msys2
+else
+    # Handle other operating systems or raise an error
+    $(error Unsupported operating system: $(OS_NAME))
+    $(error select one of: Linux, Darwin, MSYS_NT-10.0-2610)
+endif
+
+current_os:
+	@echo "Current OS: $(OS), uname: $(OS_NAME)"
+"""
+        path = 'Makefile'
+        svc.log.highlight('generating root Makefile...')
+        with open(path, 'w', encoding='utf-8') as self._fp:
+            self._fp.write(content)
