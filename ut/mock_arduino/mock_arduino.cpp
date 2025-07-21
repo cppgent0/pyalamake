@@ -65,9 +65,9 @@ void MockSerial::print(unsigned int v, int format)
 {
     char buf[30];
     if (format == DEC) {
-        sprintf(buf, "%d", v);
+        snprintf(buf, sizeof(buf), "%d", v);
     } else {
-        sprintf(buf, "%X", v);
+        snprintf(buf, sizeof(buf), "%X", v);
     }
     strcat(mock_values.serial_out, buf);
 }

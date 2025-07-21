@@ -23,6 +23,12 @@ function log_rc() {
   echo ""
 }
 
+if [ "$OSTYPE" = 'darwin24' ]; then
+  ldd_cmd="otool -L"
+else
+  ldd_cmd="ldd"
+fi
+
 # --------------------
 # ---- Main
 if [ "$1" = "clean" ]; then
@@ -51,8 +57,8 @@ log_rc
 # (src6) static C lib
 log_highlight 'c_static_lib'
 make c_static
-echo "show statically linked ldd debug/libc_static.a>>"
-ldd debug/libc_static.a
+echo "show statically linked ${ldd_cmd} debug/libc_static.a>>"
+${ldd_cmd} debug/libc_static.a
 echo "<<ldd"
 
 make test_c_static
@@ -63,8 +69,8 @@ log_rc
 # (src6) shared/dynamically linked C lib
 log_highlight 'c_shared_lib'
 make c_shared
-echo "show shared/dynamically linked ldd debug/libc_shared.so>>"
-ldd debug/libc_shared.so
+echo "show shared/dynamically linked ${ldd_cmd} debug/libc_shared.so>>"
+${ldd_cmd} debug/libc_shared.so
 echo "<<ldd"
 
 make test_c_shared
@@ -90,8 +96,8 @@ log_rc
 # (src4) static C++ lib using cpip logger
 log_highlight 'log_test_static'
 make log_static
-echo "show statically linked ldd debug/liblog_static.a>>"
-ldd debug/liblog_static.a
+echo "show statically linked ${ldd_cmd} debug/liblog_static.a>>"
+${ldd_cmd} debug/liblog_static.a
 echo "<<ldd"
 
 make log_test_static
@@ -103,8 +109,8 @@ log_rc
 # note: needs LD_LIBRARY_PATH to put ./debug into the path for shared/dynamically linked libraries
 log_highlight 'log_test_shared'
 make log_shared
-echo "show shared linked ldd debug/liblog_shared.so>>"
-ldd debug/liblog_shared.so
+echo "show shared linked ${ldd_cmd} debug/liblog_shared.so>>"
+${ldd_cmd} debug/liblog_shared.so
 echo "<<ldd"
 
 make log_test_shared

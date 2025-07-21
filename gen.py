@@ -270,7 +270,7 @@ def gen_swig_ruby():
     tgt.add_link_directories(alamake.osal.ruby_link_dirs())
     if alamake.gbl.os_name == 'macos':
         # -Wl,-rpath,@loader_path
-        tgt.add_link_options('-Wl,-rpath,@loader_path')
+        # tgt.add_link_options('-Wl,-rpath,@loader_path')
         # TODO get ruby version automatically
         ruby_link_name = 'ruby.3.3'
         tgt.add_link_libraries(ruby_link_name)
