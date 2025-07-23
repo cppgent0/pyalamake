@@ -454,26 +454,26 @@ class AlaMake:
     #
     # @return None
     def _gen_root_makefile(self):
-        content = """.phony: current_os
-OS_NAME := $(shell uname -s)
-ifeq ($(OS_NAME),Linux)
-    OS := ubuntu
-    include Makefile.ubuntu
-else ifeq ($(OS_NAME),Darwin)
-    OS := macos
-    include Makefile.macos
-else ifeq ($(OS_NAME),MSYS_NT-10.0-2610)
-    OS := msys2
-    include Makefile.msys2
-else
-    # Handle other operating systems or raise an error
-    $(error Unsupported operating system: $(OS_NAME))
-    $(error select one of: Linux, Darwin, MSYS_NT-10.0-2610)
-endif
-
-current_os:
-	@echo "Current OS: $(OS), uname: $(OS_NAME)"
-"""
+        content = ''
+        content += '.phony: current_os\n'
+        content += 'OS_NAME := $(shell uname -s)\n'
+        content += 'ifeq ($(OS_NAME),Linux)\n'
+        content += '    OS := ubuntu\n'
+        content += '    include Makefile.ubuntu\n'
+        content += 'else ifeq ($(OS_NAME),Darwin)\n'
+        content += '    OS := macos\n'
+        content += '    include Makefile.macos\n'
+        content += 'else ifeq ($(OS_NAME),MSYS_NT-10.0-2610)\n'
+        content += '    OS := msys2\n'
+        content += '    include Makefile.msys2\n'
+        content += 'else\n'
+        content += '    # Handle other operating systems or raise an error\n'
+        content += '    $(error Unsupported operating system: $(OS_NAME))\n'
+        content += '    $(error select one of: Linux, Darwin, MSYS_NT-10.0-2610)\n'
+        content += 'endif\n'
+        content += '\n'
+        content += 'current_os:\n'
+        content += '\t@echo "Current OS: $(OS), uname: $(OS_NAME)"\n'
         path = 'Makefile'
         svc.log.highlight('generating root Makefile...')
         with open(path, 'w', encoding='utf-8') as self._fp:
