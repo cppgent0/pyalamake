@@ -83,7 +83,7 @@ class TestTp001CppTarget(unittest.TestCase):
         pth.ver.verify_equal(['cpp_name-init', 'cpp_name-build', 'cpp_name-link'], tgt.rules)
         # targets to clean
         pth.ver.verify_equal({'cpp_name-dir/*.o': 1,  # obj files
-                              'cpp_name-dir/*.d': 1,  # dependecy files
+                              'cpp_name-dir/*.d': 1,  # dependency files
                               'cpp_name': 1},  # main executable
                              tgt.clean)
 

@@ -304,12 +304,15 @@ class AlaMake:
     #
     # @param path  the path to the makefile to generate; default: Makefile
     # @return None
-    def makefile(self):
+    def makefile(self, ut_path=None):
         svc.log.highlight('generating targets...')
         self._gather_targets()
 
         self._gen_root_makefile()
-        path = f'Makefile.{svc.gbl.os_name}'
+        if ut_path:
+            path = ut_path
+        else:
+            path = f'Makefile.{svc.gbl.os_name}'
         with open(path, 'w', encoding='utf-8') as self._fp:
             svc.log.highlight(f'generating makefile {path}...')
             self._gen_rules()

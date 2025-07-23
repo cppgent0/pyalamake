@@ -3,7 +3,6 @@ import shutil
 
 from falcon_logger import FalconLogger
 
-# from pyalamake.lib.pyalamake import alamake
 from src.pyalamake import alamake
 from tools.xplat_utils.os_specific import OsSpecific
 from ver.helpers import svc
@@ -16,7 +15,7 @@ logger.set_format('prefix')
 # --------------------
 ## helper functions for verification tests
 class Helper:
-    makefile_path = 'out/Makefile'
+    makefile_path = 'out/Makefile.ut'
 
     # --------------------
     ## constructor
