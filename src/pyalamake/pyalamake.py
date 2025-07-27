@@ -286,6 +286,7 @@ class AlaMake:
             svc.log.warn(f'{"get_port": <15}: module pyserial is not installed')
             return None
 
+        found_ports = []
         import serial.tools.list_ports
         ports = serial.tools.list_ports.comports()
         for port, desc, hwid in sorted(ports):
@@ -293,8 +294,12 @@ class AlaMake:
                 svc.log.ok(f'{"get_port": <15}: found port {port}: {desc} [{hwid}]')
                 return port
             # svc.log.dbg(f'port {port}: {desc} [{hwid}]')
+            found_ports.append(f'port {port}: {desc} [{hwid}]')
         svc.log.err(f'{"get_port": <15}: vid-pid not found: "{vid_pid}"')
         svc.log.err(f'{"get_port": <15}: check USB is connected and powered on')
+        svc.log.line(f'found these ports: >>')
+        svc.log.num_output(found_ports)
+        svc.log.line(f'<<')
         return None
 
     # === makefile related
@@ -460,19 +465,21 @@ class AlaMake:
         content = ''
         content += '.phony: current_os\n'
         content += 'OS_NAME := $(shell uname -s)\n'
+        # content += 'OS_NAME2 := $(shell uname -s | cut -c 1-4)\n'
         content += 'ifeq ($(OS_NAME),Linux)\n'
         content += '    OS := ubuntu\n'
         content += '    include Makefile.ubuntu\n'
         content += 'else ifeq ($(OS_NAME),Darwin)\n'
         content += '    OS := macos\n'
         content += '    include Makefile.macos\n'
-        content += 'else ifeq ($(OS_NAME),MSYS_NT-10.0-2610)\n'
+        # content += 'else ifeq ($(OS_NAME2),MSYS)\n'
+        content += 'else ifeq ($(findstring MSYS_NT,$(OS_NAME)),MSYS_NT)\n'
         content += '    OS := msys2\n'
-        content += '    include Makefile.msys2\n'
+        content += '    include Makefile.win\n'
         content += 'else\n'
         content += '    # Handle other operating systems or raise an error\n'
-        content += '    $(error Unsupported operating system: $(OS_NAME))\n'
-        content += '    $(error select one of: Linux, Darwin, MSYS_NT-10.0-2610)\n'
+        content += '    $(error Unsupported operating system: "$(OS_NAME)")\n'
+        content += '    $(error select one of: Linux, Darwin, MSYS_NT)\n'
         content += 'endif\n'
         content += '\n'
         content += 'current_os:\n'

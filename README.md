@@ -251,3 +251,23 @@ blink.add_sources([
 ])
 blink.add_include_directories(['src'])
 ```
+
+## Arduino Libraries on Windows/MSYS2
+
+* https://www.arduino.cc/en/software/
+* Download and install
+* create Arduino folder: ```mkdir ~/Arduino```
+* Open the IDE
+* click File | Preferences
+* change "Sketchbook location" to "c:\Users\micro\Arduino"
+* click Sketch | Include Library | Manage Libraries
+* Search for "Servo by Michael" or "Servo by Arduino"
+    * the author is Michael Margolis
+    * the version is 1.2.1 or later; most recent is 1.2.2
+* click Install
+* confirm it was installed correctly
+  ```bash
+  $ ls ~/Arduino/libraries
+  Servo
+  ```
+* close the IDE
