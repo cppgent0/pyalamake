@@ -297,9 +297,9 @@ class AlaMake:
             found_ports.append(f'port {port}: {desc} [{hwid}]')
         svc.log.err(f'{"get_port": <15}: vid-pid not found: "{vid_pid}"')
         svc.log.err(f'{"get_port": <15}: check USB is connected and powered on')
-        svc.log.line(f'found these ports: >>')
+        svc.log.line('found these ports: >>')
         svc.log.num_output(found_ports)
-        svc.log.line(f'<<')
+        svc.log.line('<<')
         return None
 
     # === makefile related
@@ -307,7 +307,7 @@ class AlaMake:
     # --------------------
     ## generate makefile
     #
-    # @param path  the path to the makefile to generate; default: Makefile
+    # @param ut_path  (UT only) the path to the makefile to generate; default: Makefile
     # @return None
     def makefile(self, ut_path=None):
         svc.log.highlight('generating targets...')

@@ -99,7 +99,7 @@ class AlaMakeAutoTest:
     # -------------------
     def _run_target(self, tgt):
         tgt_len = len(tgt)
-        self._log.highlight(f'running target {tgt}   {'=' * (35 - tgt_len)}')
+        self._log.highlight(f'running target {tgt}   {"=" * (35 - tgt_len)}')
         self._targets_todo[tgt]['done'] = True
         rc, lines = OsSpecific.run_cmd(f'make {tgt}')
         self.check_equal(0, rc, tgt)
@@ -119,7 +119,7 @@ class AlaMakeAutoTest:
         if cmd:
             self._targets_todo[cmd]['result'] = False
         self._checks_fail += 1
-        print(f'failed: line-todo')
+        print('failed: line-todo')
         print(f'  exp: {exp}')
         print(f'  act: {act}')
 
@@ -134,7 +134,7 @@ class AlaMakeAutoTest:
         self._log.raw('')
         self._log.highlight('Missing targets: >>')
         self._log.info(f'   {"target": <20}:  {"done": >6} {"passed": >6}')
-        self._log.info(f'   {'-' * 20}   {'-' * 6} {'-' * 6}')
+        self._log.info(f'   {"-" * 20}   {"-" * 6} {"-" * 6}')
         for cmd, info in self._targets_todo.items():
             self._log.info(f'   {cmd: <20}:  {str(info["done"]): >6} {str(info["result"]): >6}')
         self._log.raw('   <<')
