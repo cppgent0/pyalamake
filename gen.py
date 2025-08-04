@@ -297,6 +297,25 @@ def gen_swig_python():
         tgt.add_link_directories(alamake.osal.python_link_libs())
         # TODO get python version automatically
         tgt.add_link_libraries('python3.12')
+    elif alamake.gbl.os_name == 'win':
+        # TODO
+        # tgt.add_link_directories('debug')
+        # tgt.add_link_libraries('python312')
+        #
+        # tgt2 = alamake.create('py_dll_to_a', 'manual')
+        # cmd = 'gendef /c/Users/micro/AppData/Local/Programs/Python/Python312/python312.dll'
+        # tgt2.add_command(cmd)
+        # cmd = 'mv python312.def debug/'
+        # tgt2.add_command(cmd)
+        # cmd = 'dlltool ' \
+        #       '--def "debug/python312.def" ' \
+        #       '--output-lib debug/libpython312.a'
+        # tgt2.add_command(cmd)
+        # # tgt2.add_command('gendef "/c/Users/micro/AppData/Local/Programs/Python/Python312/python312.dll"')
+        # # tgt2.add_command('dlltool --def python312.def --output-lib debug/libpython312.a')
+        # tgt2.set_help('generate a python312.arun sample manual commands')
+        # tgt2.add_dependency('log_static')
+        pass
 
 
 # -------------------

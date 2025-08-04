@@ -133,10 +133,12 @@ echo "     OSTYPE: $OSTYPE"
 # SWIG python test
 if [ "$OSTYPE" = 'linux-gnu' ] || [  "$OSTYPE" = 'darwin24' ]; then
   log_highlight "SWIG - python"
+  # TODO for msys2 make py_dll_to_a
   make py_example
   make swig_py_test
   mkdir -p debug/py
   cp debug/libswig_py_test.so             debug/py/_example.so
+  # TODO for msys2: cp debug/libswig_py_test.dll debug/py/_example.dll
   cp debug/py_example-dir/src5/example.py debug/py/example.py
   $pyexe auto_test.py
   log_rc

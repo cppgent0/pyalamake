@@ -52,81 +52,81 @@ core-init:
 	@mkdir -p debug/core-dir
 
 -include debug/core-dir/CDC.cpp.d
-debug/core-dir/CDC.cpp.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/CDC.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/CDC.cpp -o debug/core-dir/CDC.cpp.o
+debug/core-dir/CDC.cpp.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/CDC.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/CDC.cpp -o debug/core-dir/CDC.cpp.o
 -include debug/core-dir/HardwareSerial.cpp.d
-debug/core-dir/HardwareSerial.cpp.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial.cpp -o debug/core-dir/HardwareSerial.cpp.o
+debug/core-dir/HardwareSerial.cpp.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial.cpp -o debug/core-dir/HardwareSerial.cpp.o
 -include debug/core-dir/HardwareSerial0.cpp.d
-debug/core-dir/HardwareSerial0.cpp.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial0.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial0.cpp -o debug/core-dir/HardwareSerial0.cpp.o
+debug/core-dir/HardwareSerial0.cpp.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial0.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial0.cpp -o debug/core-dir/HardwareSerial0.cpp.o
 -include debug/core-dir/HardwareSerial1.cpp.d
-debug/core-dir/HardwareSerial1.cpp.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial1.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial1.cpp -o debug/core-dir/HardwareSerial1.cpp.o
+debug/core-dir/HardwareSerial1.cpp.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial1.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial1.cpp -o debug/core-dir/HardwareSerial1.cpp.o
 -include debug/core-dir/HardwareSerial2.cpp.d
-debug/core-dir/HardwareSerial2.cpp.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial2.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial2.cpp -o debug/core-dir/HardwareSerial2.cpp.o
+debug/core-dir/HardwareSerial2.cpp.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial2.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial2.cpp -o debug/core-dir/HardwareSerial2.cpp.o
 -include debug/core-dir/HardwareSerial3.cpp.d
-debug/core-dir/HardwareSerial3.cpp.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial3.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial3.cpp -o debug/core-dir/HardwareSerial3.cpp.o
+debug/core-dir/HardwareSerial3.cpp.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial3.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial3.cpp -o debug/core-dir/HardwareSerial3.cpp.o
 -include debug/core-dir/IPAddress.cpp.d
-debug/core-dir/IPAddress.cpp.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/IPAddress.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/IPAddress.cpp -o debug/core-dir/IPAddress.cpp.o
+debug/core-dir/IPAddress.cpp.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/IPAddress.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/IPAddress.cpp -o debug/core-dir/IPAddress.cpp.o
 -include debug/core-dir/PluggableUSB.cpp.d
-debug/core-dir/PluggableUSB.cpp.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/PluggableUSB.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/PluggableUSB.cpp -o debug/core-dir/PluggableUSB.cpp.o
+debug/core-dir/PluggableUSB.cpp.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/PluggableUSB.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/PluggableUSB.cpp -o debug/core-dir/PluggableUSB.cpp.o
 -include debug/core-dir/Print.cpp.d
-debug/core-dir/Print.cpp.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Print.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Print.cpp -o debug/core-dir/Print.cpp.o
+debug/core-dir/Print.cpp.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Print.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Print.cpp -o debug/core-dir/Print.cpp.o
 -include debug/core-dir/Stream.cpp.d
-debug/core-dir/Stream.cpp.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Stream.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Stream.cpp -o debug/core-dir/Stream.cpp.o
+debug/core-dir/Stream.cpp.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Stream.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Stream.cpp -o debug/core-dir/Stream.cpp.o
 -include debug/core-dir/Tone.cpp.d
-debug/core-dir/Tone.cpp.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Tone.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Tone.cpp -o debug/core-dir/Tone.cpp.o
+debug/core-dir/Tone.cpp.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Tone.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Tone.cpp -o debug/core-dir/Tone.cpp.o
 -include debug/core-dir/USBCore.cpp.d
-debug/core-dir/USBCore.cpp.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/USBCore.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/USBCore.cpp -o debug/core-dir/USBCore.cpp.o
+debug/core-dir/USBCore.cpp.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/USBCore.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/USBCore.cpp -o debug/core-dir/USBCore.cpp.o
 -include debug/core-dir/WMath.cpp.d
-debug/core-dir/WMath.cpp.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WMath.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WMath.cpp -o debug/core-dir/WMath.cpp.o
+debug/core-dir/WMath.cpp.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WMath.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WMath.cpp -o debug/core-dir/WMath.cpp.o
 -include debug/core-dir/WString.cpp.d
-debug/core-dir/WString.cpp.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WString.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WString.cpp -o debug/core-dir/WString.cpp.o
+debug/core-dir/WString.cpp.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WString.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WString.cpp -o debug/core-dir/WString.cpp.o
 -include debug/core-dir/abi.cpp.d
-debug/core-dir/abi.cpp.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/abi.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/abi.cpp -o debug/core-dir/abi.cpp.o
+debug/core-dir/abi.cpp.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/abi.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/abi.cpp -o debug/core-dir/abi.cpp.o
 -include debug/core-dir/main.cpp.d
-debug/core-dir/main.cpp.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/main.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/main.cpp -o debug/core-dir/main.cpp.o
+debug/core-dir/main.cpp.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/main.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/main.cpp -o debug/core-dir/main.cpp.o
 -include debug/core-dir/new.cpp.d
-debug/core-dir/new.cpp.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/new.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/new.cpp -o debug/core-dir/new.cpp.o
+debug/core-dir/new.cpp.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/new.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/new.cpp -o debug/core-dir/new.cpp.o
 
 -include debug/core-dir/WInterrupts.c.d
-debug/core-dir/WInterrupts.c.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WInterrupts.c
-	avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WInterrupts.c -o debug/core-dir/WInterrupts.c.o
+debug/core-dir/WInterrupts.c.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WInterrupts.c
+	avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WInterrupts.c -o debug/core-dir/WInterrupts.c.o
 -include debug/core-dir/hooks.c.d
-debug/core-dir/hooks.c.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/hooks.c
-	avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/hooks.c -o debug/core-dir/hooks.c.o
+debug/core-dir/hooks.c.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/hooks.c
+	avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/hooks.c -o debug/core-dir/hooks.c.o
 -include debug/core-dir/wiring.c.d
-debug/core-dir/wiring.c.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring.c
-	avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring.c -o debug/core-dir/wiring.c.o
+debug/core-dir/wiring.c.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring.c
+	avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring.c -o debug/core-dir/wiring.c.o
 -include debug/core-dir/wiring_analog.c.d
-debug/core-dir/wiring_analog.c.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_analog.c
-	avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_analog.c -o debug/core-dir/wiring_analog.c.o
+debug/core-dir/wiring_analog.c.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_analog.c
+	avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_analog.c -o debug/core-dir/wiring_analog.c.o
 -include debug/core-dir/wiring_digital.c.d
-debug/core-dir/wiring_digital.c.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_digital.c
-	avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_digital.c -o debug/core-dir/wiring_digital.c.o
+debug/core-dir/wiring_digital.c.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_digital.c
+	avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_digital.c -o debug/core-dir/wiring_digital.c.o
 -include debug/core-dir/wiring_pulse.c.d
-debug/core-dir/wiring_pulse.c.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_pulse.c
-	avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_pulse.c -o debug/core-dir/wiring_pulse.c.o
+debug/core-dir/wiring_pulse.c.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_pulse.c
+	avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_pulse.c -o debug/core-dir/wiring_pulse.c.o
 -include debug/core-dir/wiring_shift.c.d
-debug/core-dir/wiring_shift.c.o: /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_shift.c
-	avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_shift.c -o debug/core-dir/wiring_shift.c.o
+debug/core-dir/wiring_shift.c.o: C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_shift.c
+	avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_shift.c -o debug/core-dir/wiring_shift.c.o
 
 #-- core: compile arduino core source files
-core-build:  /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/CDC.cpp /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial.cpp /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial0.cpp /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial1.cpp /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial2.cpp /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial3.cpp /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/IPAddress.cpp /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/PluggableUSB.cpp /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Print.cpp /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Stream.cpp /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Tone.cpp /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/USBCore.cpp /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WInterrupts.c /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WMath.cpp /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WString.cpp /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/abi.cpp /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/hooks.c /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/main.cpp /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/new.cpp /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring.c /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_analog.c /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_digital.c /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_pulse.c /c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_shift.c
+core-build:  C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/CDC.cpp C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial.cpp C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial0.cpp C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial1.cpp C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial2.cpp C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial3.cpp C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/IPAddress.cpp C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/PluggableUSB.cpp C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Print.cpp C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Stream.cpp C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Tone.cpp C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/USBCore.cpp C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WInterrupts.c C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WMath.cpp C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WString.cpp C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/abi.cpp C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/hooks.c C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/main.cpp C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/new.cpp C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring.c C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_analog.c C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_digital.c C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_pulse.c C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_shift.c
 
 #-- core: create arduino core library
 core-link: debug/core.a
@@ -174,16 +174,16 @@ blink-init:
 
 -include debug/blink-dir/src1/blink.cpp.d
 debug/blink-dir/src1/blink.cpp.o: src1/blink.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/c/Users/micro/Arduino/libraries/Servo/src"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  src1/blink.cpp -o debug/blink-dir/src1/blink.cpp.o
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-Ic:/Users/micro/Arduino/libraries/Servo/src"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  src1/blink.cpp -o debug/blink-dir/src1/blink.cpp.o
 -include debug/blink-dir/src1/common.cpp.d
 debug/blink-dir/src1/common.cpp.o: src1/common.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/c/Users/micro/Arduino/libraries/Servo/src"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  src1/common.cpp -o debug/blink-dir/src1/common.cpp.o
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-Ic:/Users/micro/Arduino/libraries/Servo/src"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  src1/common.cpp -o debug/blink-dir/src1/common.cpp.o
 -include debug/blink-dir/c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp.d
-debug/blink-dir/c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp.o: /c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/c/Users/micro/Arduino/libraries/Servo/src"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  /c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp -o debug/blink-dir/c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp.o
+debug/blink-dir/c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp.o: c:/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-Ic:/Users/micro/Arduino/libraries/Servo/src"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  c:/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp -o debug/blink-dir/c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp.o
 
 #-- blink: build sketch
-blink-build: src1/blink.cpp src1/common.cpp /c/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp 
+blink-build: src1/blink.cpp src1/common.cpp c:/Users/micro/Arduino/libraries/Servo/src/avr/Servo.cpp 
 
 #-- blink: link sketch and core
 blink-link: core debug/blink.hex
@@ -199,7 +199,7 @@ debug/blink.hex: debug/blink.elf debug/blink.eep
 
 #-- blink: upload to arduino
 blink-upload: blink-link
-	avrdude -v -C/c/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc/avrdude.conf -patmega328p -carduino -PCOM3 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
+	avrdude -v -CC:/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc/avrdude.conf -patmega328p -carduino -PCOM3 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
 
 #-- blink: clean files in this target
 blink-clean:
@@ -220,7 +220,7 @@ blink2-init:
 
 -include debug/blink2-dir/src2/blink.cpp.d
 debug/blink2-dir/src2/blink.cpp.o: src2/blink.cpp
-	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall  "-Isrc2"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/c/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  src2/blink.cpp -o debug/blink2-dir/src2/blink.cpp.o
+	avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall  "-Isrc2"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-IC:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  src2/blink.cpp -o debug/blink2-dir/src2/blink.cpp.o
 
 #-- blink2: build sketch
 blink2-build: src2/blink.cpp 
@@ -239,7 +239,7 @@ debug/blink2.hex: debug/blink2.elf debug/blink2.eep
 
 #-- blink2: upload to arduino
 blink2-upload: blink2-link
-	avrdude -v -C/c/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc/avrdude.conf -patmega328p -carduino -PCOM3 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
+	avrdude -v -CC:/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc/avrdude.conf -patmega328p -carduino -PCOM3 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
 
 #-- blink2: clean files in this target
 blink2-clean:
@@ -259,16 +259,16 @@ ut-init:
 
 -include debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.d
 debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o: ut/mock_arduino/mock_arduino.cpp
-	g++ -MMD -c "-I/c/msys64/mingw64/include" "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/mock_arduino/mock_arduino.cpp -o debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o
+	g++ -MMD -c "-Ic:/msys64/mingw64/include" "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/mock_arduino/mock_arduino.cpp -o debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o
 -include debug/ut-dir/ut/ut_test1.cpp.d
 debug/ut-dir/ut/ut_test1.cpp.o: ut/ut_test1.cpp
-	g++ -MMD -c "-I/c/msys64/mingw64/include" "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/ut_test1.cpp -o debug/ut-dir/ut/ut_test1.cpp.o
+	g++ -MMD -c "-Ic:/msys64/mingw64/include" "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/ut_test1.cpp -o debug/ut-dir/ut/ut_test1.cpp.o
 
 #-- ut: build source files
 ut-build: debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
 
 debug/ut: debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
-	g++ debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o   -Lc:\msys64\mingw64\lib  -lgtest -lpthread -lgcov -lgtest_main  -o debug/ut
+	g++ debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o   -Lc:/msys64/mingw64/lib  -lgtest -lpthread -lgcov -lgtest_main  -o debug/ut
 
 #-- ut: link
 ut-link: debug/ut ut-build
@@ -485,10 +485,10 @@ cpiptest-init:
 
 -include debug/cpiptest-dir/src3/main.cpp.d
 debug/cpiptest-dir/src3/main.cpp.o: src3/main.cpp
-	g++ -MMD -c "-Isrc3" "-I/y/cpip"  -D_GNU_SOURCE -std=c++20  src3/main.cpp -o debug/cpiptest-dir/src3/main.cpp.o
+	g++ -MMD -c "-Isrc3" "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  src3/main.cpp -o debug/cpiptest-dir/src3/main.cpp.o
 -include debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.d
-debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o: /y/cpip/cpip/logger/logger.cpp
-	g++ -MMD -c "-Isrc3" "-I/y/cpip"  -D_GNU_SOURCE -std=c++20  /y/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o
+debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o: y:/cpip/cpip/logger/logger.cpp
+	g++ -MMD -c "-Isrc3" "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  y:/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o
 
 #-- cpiptest: build source files
 cpiptest-build: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o 
@@ -519,8 +519,8 @@ log_static-init:
 	@mkdir -p debug/log_static-dir/y/cpip/cpip/logger
 
 -include debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.d
-debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o: /y/cpip/cpip/logger/logger.cpp
-	g++ -MMD  -c "-I/y/cpip"  -D_GNU_SOURCE -std=c++20  /y/cpip/cpip/logger/logger.cpp -o debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o
+debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o: y:/cpip/cpip/logger/logger.cpp
+	g++ -MMD  -c "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  y:/cpip/cpip/logger/logger.cpp -o debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o
 
 #-- log_static: build source files
 log_static-build: debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o 
@@ -546,7 +546,7 @@ log_test_static-init:
 
 -include debug/log_test_static-dir/src4/main.cpp.d
 debug/log_test_static-dir/src4/main.cpp.o: src4/main.cpp
-	g++ -MMD -c "-Isrc4" "-I/y/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_static-dir/src4/main.cpp.o
+	g++ -MMD -c "-Isrc4" "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_static-dir/src4/main.cpp.o
 
 #-- log_test_static: build source files
 log_test_static-build: debug/log_test_static-dir/src4/main.cpp.o 
@@ -575,8 +575,8 @@ log_shared-init:
 	@mkdir -p debug/log_shared-dir/y/cpip/cpip/logger
 
 -include debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.d
-debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o: /y/cpip/cpip/logger/logger.cpp
-	g++ -MMD -fPIC  -c "-I/y/cpip"  -D_GNU_SOURCE -std=c++20  /y/cpip/cpip/logger/logger.cpp -o debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o
+debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o: y:/cpip/cpip/logger/logger.cpp
+	g++ -MMD -fPIC  -c "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  y:/cpip/cpip/logger/logger.cpp -o debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o
 
 #-- log_shared: build source files
 log_shared-build: debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o 
@@ -602,7 +602,7 @@ log_test_shared-init:
 
 -include debug/log_test_shared-dir/src4/main.cpp.d
 debug/log_test_shared-dir/src4/main.cpp.o: src4/main.cpp
-	g++ -MMD -c "-Isrc4" "-I/y/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_shared-dir/src4/main.cpp.o
+	g++ -MMD -c "-Isrc4" "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_shared-dir/src4/main.cpp.o
 
 #-- log_test_shared: build source files
 log_test_shared-build: debug/log_test_shared-dir/src4/main.cpp.o 
@@ -630,15 +630,15 @@ py_example-init:
 	@mkdir -p debug
 	@mkdir -p debug/py_example-dir/src5
 
-debug/py_example-dir/src5\example.i.cpp: src5\example.i
-	swig -python -c++  -o debug/py_example-dir/src5\example.i.cpp src5\example.i 
+debug/py_example-dir/src5/example.i.cpp: src5/example.i
+	swig -python -c++  -o debug/py_example-dir/src5/example.i.cpp src5/example.i 
 
 #-- py_example: genned source files
-py_example-gen: debug/py_example-dir/src5\example.i.cpp 
+py_example-gen: debug/py_example-dir/src5/example.i.cpp 
 
 #-- py_example: clean files in this target
 py_example-clean:
-	@rm -f debug/py_example-dir/src5\example.i.cpp/*.cpp
+	@rm -f debug/py_example-dir/src5/example.i.cpp/*.cpp
 
 # ==== swig_py_test
 
@@ -649,7 +649,7 @@ swig_py_test-init:
 
 -include debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.d
 debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o: debug/py_example-dir/src5/example.i.cpp
-	g++ -MMD -fPIC  -c "-I/c/Users/micro/AppData/Local/Programs/Python/Python312/Include"  -D_GNU_SOURCE -std=c++20  debug/py_example-dir/src5/example.i.cpp -o debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o
+	g++ -MMD -fPIC  -c "-Ic:/Users/micro/AppData/Local/Programs/Python/Python312/Include"  -D_GNU_SOURCE -std=c++20  debug/py_example-dir/src5/example.i.cpp -o debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o
 
 #-- swig_py_test: build source files
 swig_py_test-build: debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
@@ -662,8 +662,8 @@ swig_py_test-shared: debug/libswig_py_test.dll
 
 #-- swig_py_test: clean files in this target
 swig_py_test-clean:
-	@rm -f debug/swig_py_test-dir/debug/py_example-dir/src5/*.o
-	@rm -f debug/swig_py_test-dir/debug/py_example-dir/src5/*.d
+	@rm -f debug/swig_py_test-dir/py_example-dir/src5/*.o
+	@rm -f debug/swig_py_test-dir/py_example-dir/src5/*.d
 	@rm -f debug/libswig_py_test.dll
 
 # ==== rb_example
@@ -673,15 +673,15 @@ rb_example-init:
 	@mkdir -p debug
 	@mkdir -p debug/rb_example-dir/src5
 
-debug/rb_example-dir/src5\example.i.c: src5\example.i
-	swig -ruby  -o debug/rb_example-dir/src5\example.i.c src5\example.i 
+debug/rb_example-dir/src5/example.i.c: src5/example.i
+	swig -ruby  -o debug/rb_example-dir/src5/example.i.c src5/example.i 
 
 #-- rb_example: genned source files
-rb_example-gen: debug/rb_example-dir/src5\example.i.c 
+rb_example-gen: debug/rb_example-dir/src5/example.i.c 
 
 #-- rb_example: clean files in this target
 rb_example-clean:
-	@rm -f debug/rb_example-dir/src5\example.i.c/*.c
+	@rm -f debug/rb_example-dir/src5/example.i.c/*.c
 
 # ==== swig_rb_test
 
@@ -692,21 +692,21 @@ swig_rb_test-init:
 
 -include debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.d
 debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o: debug/rb_example-dir/src5/example.i.c
-	g++ -MMD -fPIC  -c "-I/c/ruby/include/ruby-3.3.0" "-I/c/ruby/include/ruby-3.3.0/x64-mingw-ucrt"  -D_GNU_SOURCE -std=c++20  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
+	g++ -MMD -fPIC  -c "-Ic:/ruby/include/ruby-3.3.0" "-Ic:/ruby/include/ruby-3.3.0/x64-mingw-ucrt"  -D_GNU_SOURCE -std=c++20  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
 
 #-- swig_rb_test: build source files
 swig_rb_test-build: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
 
 debug/libswig_rb_test.dll: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
-	g++ -MMD --shared -fPIC debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o   -LC:\ruby\lib   -o debug/libswig_rb_test.dll
+	g++ -MMD --shared -fPIC debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o   -Lc:/ruby/lib   -o debug/libswig_rb_test.dll
 
 #-- swig_rb_test: link
 swig_rb_test-shared: debug/libswig_rb_test.dll
 
 #-- swig_rb_test: clean files in this target
 swig_rb_test-clean:
-	@rm -f debug/swig_rb_test-dir/debug/rb_example-dir/src5/*.o
-	@rm -f debug/swig_rb_test-dir/debug/rb_example-dir/src5/*.d
+	@rm -f debug/swig_rb_test-dir/rb_example-dir/src5/*.o
+	@rm -f debug/swig_rb_test-dir/rb_example-dir/src5/*.d
 	@rm -f debug/libswig_rb_test.dll
 
 # ==== js_example
@@ -716,15 +716,15 @@ js_example-init:
 	@mkdir -p debug
 	@mkdir -p debug/js_example-dir/src5
 
-debug/js_example-dir/src5\example.i.cpp: src5\example.i
-	swig -javascript -napi -c++  -o debug/js_example-dir/src5\example.i.cpp src5\example.i 
+debug/js_example-dir/src5/example.i.cpp: src5/example.i
+	swig -javascript -napi -c++  -o debug/js_example-dir/src5/example.i.cpp src5/example.i 
 
 #-- js_example: genned source files
-js_example-gen: debug/js_example-dir/src5\example.i.cpp 
+js_example-gen: debug/js_example-dir/src5/example.i.cpp 
 
 #-- js_example: clean files in this target
 js_example-clean:
-	@rm -f debug/js_example-dir/src5\example.i.cpp/*.cpp
+	@rm -f debug/js_example-dir/src5/example.i.cpp/*.cpp
 
 # ==== man1
 #-- run sample manual commands

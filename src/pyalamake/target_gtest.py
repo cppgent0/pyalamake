@@ -1,5 +1,3 @@
-import os
-
 from .svc import svc
 from .target_base import TargetBase
 
@@ -98,7 +96,7 @@ class TargetGtest(TargetBase):
         self._common_check()
 
         for covdir in self._cov_dirs:
-            if not os.path.isdir(covdir):
+            if not svc.osal.isdir(covdir):
                 svc.log.warn(f'{self.target}: coverage directory {covdir} not found')
 
     # --------------------

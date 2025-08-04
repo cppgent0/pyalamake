@@ -86,8 +86,8 @@ class TargetArduinoCore(TargetBase):
         self._libdir = svc.osal.arduino_core_libdir(self._shared.arduino_dir)
 
         self._inc_dirs = ''
-        for incdir in self._shared.core_includes:
-            self._inc_dirs += f' "-I{svc.osal.fix_path(incdir)}" '
+        for inc_dir in self._shared.core_includes:
+            self._inc_dirs += f' "-I{svc.osal.fix_path_win(inc_dir)}" '
 
         self._gen_core_compile()
         self._gen_core_link()
@@ -113,8 +113,8 @@ class TargetArduinoCore(TargetBase):
         self.add_rule(rule)
 
         self._gen_rule(rule, '', f'{self.target}: initialize for {svc.gbl.build_dir} build')
-        for blddir in self._build_dirs:
-            self._writeln(f'\t@mkdir -p {svc.osal.fix_path(blddir)}')
+        for bld_dir in self._build_dirs:
+            self._writeln(f'\t@mkdir -p {svc.osal.fix_path(bld_dir)}')
         self._writeln('')
 
     # --------------------
@@ -134,7 +134,7 @@ class TargetArduinoCore(TargetBase):
 
         src_deps = ''
         for (src, _, _) in sorted(cpp_files + c_files):
-            src_deps += f' {svc.osal.fix_path(src)}'
+            src_deps += f' {svc.osal.fix_path_win(src)}'
 
         self._gen_rule(rule, src_deps, f'{self.target}: compile arduino core source files')
         self._writeln('')
@@ -152,10 +152,10 @@ class TargetArduinoCore(TargetBase):
 
         for src, mmd_inc, obj in sorted(src_files):
             self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
-            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path(src)}')
+            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path_win(src)}')
             self._writeln(f'\t{self._shared.cpp} {self._shared.cpp_opts} '
                           f'{self._inc_dirs} {self._compile_opts} '
-                          f'{svc.osal.fix_path(src)} -o {svc.osal.fix_path(obj)}')
+                          f'{svc.osal.fix_path_win(src)} -o {svc.osal.fix_path(obj)}')
             self._objs.append(obj)
 
         self._writeln('')
@@ -175,10 +175,10 @@ class TargetArduinoCore(TargetBase):
 
         for src, mmd_inc, obj in sorted(src_files):
             self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
-            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path(src)}')
+            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path_win(src)}')
             self._writeln(f'\t{self._shared.cc} {self._shared.cc_opts} '
                           f'{self._inc_dirs} {self._compile_opts} '
-                          f'{svc.osal.fix_path(src)} -o {svc.osal.fix_path(obj)}')
+                          f'{svc.osal.fix_path_win(src)} -o {svc.osal.fix_path(obj)}')
             self._objs.append(obj)
 
         self._writeln('')

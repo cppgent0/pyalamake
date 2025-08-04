@@ -132,7 +132,7 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
     def _update_inc_dirs(self):
         self._inc_dirs = ''
         for inc_dir in self._inc_dirs_param.values:
-            self._inc_dirs += f'"-I{svc.osal.fix_path(inc_dir)}" '
+            self._inc_dirs += f'"-I{svc.osal.fix_path_win(inc_dir)}" '
 
     # === compilation/link flags
 
@@ -179,7 +179,8 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
     def _update_link_paths(self):
         self._link_paths = ''
         for link_dir in self._link_paths_param.values:
-            self._link_paths += f'-L{link_dir} '
+            path = svc.osal.fix_path_win(link_dir)
+            self._link_paths += f'-L{path} '
 
     # === macos specific
 
@@ -202,10 +203,10 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
     # @return obj: path to object file, dst_dir: path to the directory the object file is in
     def _get_obj_path(self, file):
         obj = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.o'
-        obj = obj.replace('//', '/')
+        obj = svc.osal.fix_path_win(obj)
 
         mmd_inc = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.d'
-        mmd_inc = mmd_inc.replace('//', '/')
+        mmd_inc = svc.osal.fix_path_win(mmd_inc)
 
         dst_dir = os.path.dirname(obj)
         return obj, mmd_inc, dst_dir
@@ -232,7 +233,8 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
         self._gen_rule(reset_rule, '', f'{self.target}: reset coverage info')
 
         for pattern in self._clean_cov:
-            self._writeln(f'\trm -f {svc.gbl.build_dir}/{pattern}')
+            path = svc.osal.fix_path(f'{svc.gbl.build_dir}/{pattern}')
+            self._writeln(f'\trm -f {path}')
         self._writeln('')
 
     # --------------------
@@ -259,7 +261,8 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
         if svc.gbl.quiet_clean:
             quiet_pfx = '@'
         for pattern in patterns:
-            self._writeln(f'\t{quiet_pfx}rm -f {svc.gbl.build_dir}/{pattern}')
+            path = svc.osal.fix_path(f'{svc.gbl.build_dir}/{pattern}')
+            self._writeln(f'\t{quiet_pfx}rm -f {path}')
         self._writeln('')
 
     # --------------------
@@ -268,11 +271,11 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
     # @return None
     def _common_check(self):
         for file in self._src_files_param.values:
-            if not os.path.isfile(file):
+            if not svc.osal.isfile(file):
                 svc.log.warn(f'{self.target}: source file {file} not found')
 
         for inc_dir in self._inc_dirs_param.values:
-            if not os.path.isdir(inc_dir):
+            if not svc.osal.isdir(inc_dir):
                 svc.log.warn(f'{self.target}: include directory {inc_dir} not found')
 
         # _link_libs_param  # can't do, these may be generated

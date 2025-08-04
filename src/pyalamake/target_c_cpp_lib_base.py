@@ -102,8 +102,8 @@ class TargetCCppLibBase(TargetBase):
         self.add_rule(rule)
 
         build_deps = ''
-        for file in self.sources:  # pylint: disable=E1101
-            obj, mmd_inc, dst_dir = self._get_obj_path(file)
+        for src_file in self.sources:  # pylint: disable=E1101
+            obj, mmd_inc, dst_dir = self._get_obj_path(src_file)
 
             # gen clean paths
             clean_path = dst_dir.replace(f'{svc.gbl.build_dir}/', '')
@@ -111,14 +111,14 @@ class TargetCCppLibBase(TargetBase):
             self.add_clean(f'{svc.osal.fix_path(clean_path)}/*.d')
 
             self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
-            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path(file)}')
+            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path_win(src_file)}')
             fpic = ''
             if self._lib_type == 'shared':
                 fpic = '-fPIC '
             self._writeln(f'\t{self._cxx} -MMD {fpic} -c {self._inc_dirs} {self._compile_opts} '
-                          f'{svc.osal.fix_path(file)} -o {svc.osal.fix_path(obj)}')
+                          f'{svc.osal.fix_path_win(src_file)} -o {svc.osal.fix_path(obj)}')
             self._objs += f'{svc.osal.fix_path(obj)} '
-            build_deps += f'{svc.osal.fix_path(file)} '
+            build_deps += f'{svc.osal.fix_path(src_file)} '
 
         self._writeln('')
 
@@ -140,9 +140,9 @@ class TargetCCppLibBase(TargetBase):
         lib_name = f'lib{self.target}.{extension}'
         lib = f'{svc.gbl.build_dir}/{lib_name}'
         self._writeln(f'{svc.osal.fix_path(lib)}: {self._objs}')
-        self._writeln(
-            f'\t{self._cxx} -MMD --shared -fPIC {self._objs} {self._link_opts} {self._link_paths} {self._libs} '
-            f'-o {svc.osal.fix_path(lib)}')
+        self._writeln(f'\t{self._cxx} -MMD --shared -fPIC {self._objs} {self._link_opts} {self._link_paths} '
+                      f'{self._libs} '
+                      f'-o {svc.osal.fix_path(lib)}')
         self._writeln('')
         ## see baseclass for definition of self.target
         self.add_clean(lib_name)

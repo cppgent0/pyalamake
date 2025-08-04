@@ -15,7 +15,7 @@ class PackageCpip:
         pkgname = pkgname.replace('cpip.', '')
         svc.log.line(f'finding cpip package: {pkgname}')
 
-        if not os.path.isdir(os.path.join('tools', 'xplat_utils')):
+        if not svc.osal.isdir(os.path.join('tools', 'xplat_utils')):
             svc.abort('xplat_utils is not installed, aborting')
 
         from tools.xplat_utils import main

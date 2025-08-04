@@ -1,3 +1,4 @@
+import os
 import unittest
 
 from medver_pytest import pth
@@ -31,7 +32,7 @@ class TestTp009Osal(unittest.TestCase):
 
     # --------------------
     # @pytest.mark.skip(reason='skip')
-    def test_tp009_osal_ubu(self):
+    def test_tp009_osal_ubu(self):  # pylint: disable=too-many-statements
         pth.proto.protocol('tp-009', 'check osal conversions')
         pth.proto.add_objective('check the OSAL functions for cross-platform behavior')
         pth.proto.add_precondition('do_install has been run')
@@ -39,6 +40,50 @@ class TestTp009Osal(unittest.TestCase):
         # clean up from previous run
         svc.helper.del_build_dir()
         svc.helper.del_makefile()
+
+        # check fix_path is compatible with os.path
+        pth.proto.step('check os.path.isfile/isdir')
+        if svc.mut.gbl.os_name == 'win':
+            # NOTE: os.path.isfile/isdir do not work with "/c/xx" formats, use osal.isdir/isfile instead
+
+            # === isfile
+            path = 'y:/cpip/cpip/logger/logger.cpp'
+            pth.ver.verify_equal(True, os.path.isfile(path))
+            pth.ver.verify_equal(True, svc.mut.osal.isfile(path))
+            path = '/y/cpip/cpip/logger/logger.cpp'
+            pth.ver.verify_equal(False, os.path.isfile(path))
+            pth.ver.verify_equal(True, svc.mut.osal.isfile(path))
+
+            # no drive, with backslashes or forward slashes
+            path = 'tools\\install\\do_install_msys2'
+            pth.ver.verify_equal(True, os.path.isfile(path))
+            pth.ver.verify_equal(True, svc.mut.osal.isfile(path))
+            path = 'tools/install/do_install_msys2'
+            pth.ver.verify_equal(True, os.path.isfile(path))
+            pth.ver.verify_equal(True, svc.mut.osal.isfile(path))
+
+            # === isdir
+            path = 'y:/cpip/cpip/logger'
+            pth.ver.verify_equal(True, os.path.isdir(path))
+            pth.ver.verify_equal(True, svc.mut.osal.isdir(path))
+            path = '/y/cpip/cpip/logger'
+            pth.ver.verify_equal(False, os.path.isdir(path))
+            pth.ver.verify_equal(True, svc.mut.osal.isdir(path))
+
+            path = 'c:/msys64/mingw64/include'
+            pth.ver.verify_equal(True, os.path.isdir(path))
+            pth.ver.verify_equal(True, svc.mut.osal.isdir(path))
+            path = '/c/msys64/mingw64/include'
+            pth.ver.verify_equal(False, os.path.isdir(path))
+            pth.ver.verify_equal(True, svc.mut.osal.isdir(path))
+
+            # no drive, with backslashes or forward slashes
+            path = 'tools\\install'
+            pth.ver.verify_equal(True, os.path.isdir(path))
+            pth.ver.verify_equal(True, svc.mut.osal.isdir(path))
+            path = 'tools/install'
+            pth.ver.verify_equal(True, os.path.isdir(path))
+            pth.ver.verify_equal(True, svc.mut.osal.isdir(path))
 
         pth.proto.step('check OSAL fix_path() for ubuntu')
         svc.mut.gbl.os_name = 'ubuntu'

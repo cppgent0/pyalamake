@@ -23,6 +23,7 @@ class Gbl:
     def __init__(self):
         ## holds the current OS name
         self.os_name = 'unknown'
+        # NOTE: has to use os.path.isfile here since the current OS is unknown
         if os.path.isfile('/sys/firmware/devicetree/base/model'):
             self.os_name = 'rpi'
         elif sys.platform == 'win32':

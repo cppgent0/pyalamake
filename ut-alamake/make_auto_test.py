@@ -128,6 +128,7 @@ class AlaMakeAutoTest:
                            f'{str(info["result"]): >6} {info["rc"]: >6}')
         self._log.raw('   <<')
 
+
 # -------------------
 def main():
     tst = AlaMakeAutoTest()

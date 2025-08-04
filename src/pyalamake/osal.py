@@ -9,6 +9,44 @@ from .svc import svc
 ## Operating System Abstraction Layer; provides functions to make cross-platform behavior similar
 class Osal:
     # --------------------
+    ## check if a path to a file exists
+    # note: use this function instead of os.path.isfile otherwise it may fail on windows/msys2
+    #
+    # @param path   the path to fix
+    # @return the fixed path
+    @classmethod
+    def isfile(cls, path):
+        path = os.path.expanduser(path)
+        if svc.gbl.os_name == 'win':
+            # assumes there is only one ":" and it is for a drive letter
+            m = re.search(r'/(.)/(.*)', path)
+            if m:
+                drive = m.group(1).lower()
+                path = f'{drive}:/{m.group(2)}'
+        path = path.replace('\\', '/')
+        path = path.replace('//', '/')
+        return os.path.isfile(path)
+
+    # --------------------
+    ## check if a path exists
+    # note: use this function instead of os.path.isdir otherwise it may fail on windows/msys2
+    #
+    # @param path   the path to fix
+    # @return the fixed path
+    @classmethod
+    def isdir(cls, path):
+        path = os.path.expanduser(path)
+        if svc.gbl.os_name == 'win':
+            # assumes there is only one ":" and it is for a drive letter
+            m = re.search(r'/(.)/(.*)', path)
+            if m:
+                drive = m.group(1).lower()
+                path = f'{drive}:/{m.group(2)}'
+        path = path.replace('\\', '/')
+        path = path.replace('//', '/')
+        return os.path.isdir(path)
+
+    # --------------------
     ## fix paths for cross-platforms
     #
     # @param path   the path to fix
@@ -22,6 +60,24 @@ class Osal:
             if m:
                 drive = m.group(2).lower()
                 path = f'{m.group(1)}/{drive}/{m.group(3)}'
+        path = path.replace('\\', '/')
+        path = path.replace('//', '/')
+        return path
+
+    # --------------------
+    ## fix paths to be windows/msys2 compatible
+    #
+    # @param path   the path to fix
+    # @return the fixed path
+    @classmethod
+    def fix_path_win(cls, path):
+        path = os.path.expanduser(path)
+        if svc.gbl.os_name == 'win':
+            m = re.search(r'(.*)/(.)/(.*)', path)
+            if m:
+                # convert "/c:/xx" to c/xx
+                drive = m.group(2).lower()
+                path = f'{m.group(1)}{drive}:/{m.group(3)}'
         path = path.replace('\\', '/')
         path = path.replace('//', '/')
         return path
@@ -137,7 +193,6 @@ class Osal:
             path = '/opt/homebrew/etc'
         elif svc.gbl.os_name == 'win':
             path = f'{arduino_root_dir}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
-            # TODO /c/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc
         else:
             path = f'{arduino_root_dir}/hardware/tools'
         # do not fix_path()

@@ -95,13 +95,13 @@ class TargetCCppBase(TargetBase):
             self.add_clean(f'{clean_path}/*.d')
 
             fixed_obj = svc.osal.fix_path(obj)
-            fixed_file = svc.osal.fix_path(file)
+            fixed_src = svc.osal.fix_path_win(file)
             self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
-            self._writeln(f'{fixed_obj}: {fixed_file}')
+            self._writeln(f'{fixed_obj}: {svc.osal.fix_path_win(file)}')
             self._writeln(f'\t{self._cxx} -MMD -c {self._inc_dirs} {self._compile_opts} '
-                          f'{fixed_file} -o {fixed_obj}')
+                          f'{fixed_src} -o {fixed_obj}')
             self._objs += f'{fixed_obj} '
-            build_deps += f'{fixed_file} '
+            build_deps += f'{fixed_src} '
 
         self._writeln('')
 

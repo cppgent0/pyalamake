@@ -49,7 +49,7 @@ class TestTp004GtestTarget(unittest.TestCase):
         pth.ver.verify_equal('gtest', tgt.target_type, reqids=['srs-130'])  # gtest exists
         pth.ver.verify_equal([], tgt.sources)  # initially empty
         if svc.mut.is_win:
-            inc_dirs = ['c:/msys64/mingw64/include']
+            inc_dirs = ['/c/msys64/mingw64/include']
         else:
             inc_dirs = []
         pth.ver.verify_equal(inc_dirs, tgt.include_directories)  # initially empty
@@ -63,14 +63,14 @@ class TestTp004GtestTarget(unittest.TestCase):
         # --- include dirs
         tgt.add_include_directories('inc1')  # add a string
         if svc.mut.is_win:
-            inc_dirs = ['c:/msys64/mingw64/include', 'inc1']
+            inc_dirs = ['/c/msys64/mingw64/include', 'inc1']
         else:
             inc_dirs = ['inc1']
         pth.ver.verify_equal(inc_dirs, tgt.include_directories, reqids=['srs-003'])  # has added include dirs
 
         tgt.add_include_directories(['inc2', 'inc3'])  # add a list
         if svc.mut.is_win:
-            inc_dirs = ['c:/msys64/mingw64/include', 'inc1', 'inc2', 'inc3']
+            inc_dirs = ['/c/msys64/mingw64/include', 'inc1', 'inc2', 'inc3']
         else:
             inc_dirs = ['inc1', 'inc2', 'inc3']
         pth.ver.verify_equal(inc_dirs, tgt.include_directories, reqids=['srs-003'])  # has added include dirs
