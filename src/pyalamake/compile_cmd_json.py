@@ -118,7 +118,7 @@ class _CompileCmdJson(CompileCmdJsonBase):
     # @return None
     def save(self):
         # print(f'@@ DBG found: {self._count}')
-        with open('compile_commands.json', 'w', encoding='utf-8') as fp:
+        with open('compile_commands.json', 'w', encoding='utf-8', newline='\n') as fp:
             json.dump(self._compile_cmds, fp, indent=2, sort_keys=True)
 
     # --------------------

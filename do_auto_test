@@ -118,6 +118,11 @@ LD_LIBRARY_PATH=./debug make log_test_shared-run
 log_rc
 
 # --------------------
+# gtest of cpip logger
+make ut_cpip
+debug/ut_cpip
+
+# --------------------
 # (none) manual tests
 log_highlight 'manual'
 make man1

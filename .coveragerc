@@ -1,0 +1,16 @@
+[run]
+branch=True
+source = src/pyalamake
+
+[report]
+omit = conftest.py
+       out/*
+       ut/*
+       venv/*
+       ver/*
+       tools/*
+       tools/xplat_utils/*
+       src/pyalamake/build_info.py
+
+[html]
+directory = ./out/coverage

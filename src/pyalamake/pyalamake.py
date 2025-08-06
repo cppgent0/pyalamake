@@ -318,7 +318,7 @@ class AlaMake:
             path = ut_path
         else:
             path = f'Makefile.{svc.gbl.os_name}'
-        with open(path, 'w', encoding='utf-8') as self._fp:
+        with open(path, 'w', encoding='utf-8', newline='\n') as self._fp:
             svc.log.highlight(f'generating makefile {path}...')
             self._gen_rules()
             self._gen_targets()
@@ -491,5 +491,5 @@ class AlaMake:
         content += '\t@echo "Current OS: $(OS), uname: $(OS_NAME)"\n'
         path = 'Makefile'
         svc.log.highlight('generating root Makefile...')
-        with open(path, 'w', encoding='utf-8') as self._fp:
+        with open(path, 'w', encoding='utf-8', newline='\n') as self._fp:
             self._fp.write(content)

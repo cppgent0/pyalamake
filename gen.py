@@ -90,7 +90,7 @@ def gen_arduino_blink2(sh1):
 
 # -------------------
 # generate a gtest app to check the Arduino Blink2 target
-def gen_gtest():
+def gen_gtest_ard():
     tgt = alamake.create('ut', 'gtest')
 
     # add homebrew dirs if running on macOS
@@ -110,6 +110,30 @@ def gen_gtest():
     # tgt.add_link_files('/usr/lib/x86_64-linux-gnu/libgtest_main.a')
     tgt.add_link_libraries('gtest_main')
     tgt.add_coverage(['src2'])
+
+
+# -------------------
+# generate a gtest app to check the use of Cpip
+def gen_gtest_cpip(log_pkg):
+    tgt = alamake.create('ut_cpip', 'gtest')
+
+    # add homebrew dirs if running on macOS
+    tgt.add_homebrew()
+
+    tgt.add_include_directories([
+        'src7',
+    ])
+    tgt.add_sources([
+        'src7/ut_logger.cpp',
+    ])
+
+    # note: library automatically has gtest, pthread and gcovr
+    # uncomment to test add_link_files()
+    # tgt.add_link_files('/usr/lib/x86_64-linux-gnu/libgtest_main.a')
+    tgt.add_link_libraries('gtest_main')
+    tgt.add_coverage(['src7'])
+    tgt.add_sources(log_pkg.src)
+    tgt.add_include_directories(log_pkg.include_dir)
 
 
 # === C apps from here on
@@ -375,7 +399,7 @@ gen_arduino_blink(shared1)
 gen_arduino_blink2(shared1)
 
 # test the Arduino blink2 source code via GTest
-gen_gtest()
+gen_gtest_ard()
 
 # === C app related
 gen_c_hello()
@@ -400,6 +424,8 @@ gen_log_test_static(pkg)
 gen_log_shared_lib(pkg)
 gen_log_test_shared(pkg)
 
+gen_gtest_cpip(pkg)
+
 # === swig related
 gen_swig_python()
 gen_swig_ruby()
@@ -414,3 +440,20 @@ gen_manual()
 
 # === generate makefile for all targets
 alamake.makefile()
+
+# double-check Makefile.xxx for " /y/" or " /c/"
+rc = 0
+alamake.log.raw('')
+alamake.log.start('double-checking Makefiles for path errors')
+for path in ['Makefile.win', 'Makefile.macos', 'Makefile.ubuntu']:
+    alamake.log.highlight(f'Checking {path}')
+    with open(path, 'r', encoding='utf-8') as fp:
+        for line_number, line in enumerate(fp, 1):
+            if ' /y/' in line or ' /c/' in line:
+                rc += 1
+                alamake.log.output(line_number, line.strip())
+alamake.log.check(rc == 0, f'Found {rc} bad lines')
+if rc > 0:
+    alamake.abort('found errors in lines')
+
+alamake.log.raw('')
