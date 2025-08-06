@@ -38,6 +38,12 @@ class AlaMake:
         svc.log.highlight('creating targets...')
 
     # --------------------
+    ## abort session
+    def abort(self, msg):
+        print('here22')
+        svc.abort(msg)
+
+    # --------------------
     ## return True if OS is RPI
     @property
     def is_rpi(self):

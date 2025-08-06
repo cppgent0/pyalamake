@@ -1,6 +1,6 @@
-.PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-shared test_c_static test_c_static-init test_c_static-build test_c_static-link c_shared c_shared-init c_shared-build c_shared-shared test_c_shared test_c_shared-init test_c_shared-build test_c_shared-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-shared log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared js_example js_example-init js_example-gen man1 
+.PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-shared test_c_static test_c_static-init test_c_static-build test_c_static-link c_shared c_shared-init c_shared-build c_shared-shared test_c_shared test_c_shared-init test_c_shared-build test_c_shared-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-shared log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link ut_cpip ut_cpip-init ut_cpip-build ut_cpip-link py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared js_example js_example-init js_example-gen man1 
 #-- build all
-all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-shared test_c_static test_c_static-init test_c_static-build test_c_static-link c_shared c_shared-init c_shared-build c_shared-shared test_c_shared test_c_shared-init test_c_shared-build test_c_shared-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-shared log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared js_example js_example-init js_example-gen man1 
+all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-shared test_c_static test_c_static-init test_c_static-build test_c_static-link c_shared c_shared-init c_shared-build c_shared-shared test_c_shared test_c_shared-init test_c_shared-build test_c_shared-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-shared log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link ut_cpip ut_cpip-init ut_cpip-build ut_cpip-link py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared js_example js_example-init js_example-gen man1 
 #-- build core
 core: core-init core-build core-link
 #-- build blink
@@ -31,6 +31,8 @@ log_test_static: log_test_static-init log_test_static-build log_test_static-link
 log_shared: log_shared-init log_shared-build log_shared-shared
 #-- build log_test_shared
 log_test_shared: log_test_shared-init log_test_shared-build log_test_shared-link
+#-- build ut_cpip
+ut_cpip: ut_cpip-init ut_cpip-build ut_cpip-link
 #-- build py_example
 py_example: py_example-init py_example-gen
 #-- build swig_py_test
@@ -623,6 +625,57 @@ log_test_shared-clean:
 	@rm -f debug/log_test_shared-dir/src4/*.d
 	@rm -f debug/log_test_shared
 
+# ==== ut_cpip
+
+#-- ut_cpip: initialize for debug build
+ut_cpip-init:
+	@mkdir -p debug
+	@mkdir -p debug/ut_cpip-dir/src7
+	@mkdir -p debug/ut_cpip-dir/Users/arrizza/projects/cpip/cpip/logger
+
+-include debug/ut_cpip-dir/src7/ut_logger.cpp.d
+debug/ut_cpip-dir/src7/ut_logger.cpp.o: src7/ut_logger.cpp
+	g++ -MMD -c "-I/opt/homebrew/Cellar/googletest/1.17.0/include" "-Isrc7" "-I/Users/arrizza/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  src7/ut_logger.cpp -o debug/ut_cpip-dir/src7/ut_logger.cpp.o
+-include debug/ut_cpip-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.d
+debug/ut_cpip-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o: /Users/arrizza/projects/cpip/cpip/logger/logger.cpp
+	g++ -MMD -c "-I/opt/homebrew/Cellar/googletest/1.17.0/include" "-Isrc7" "-I/Users/arrizza/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  /Users/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/ut_cpip-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o
+
+#-- ut_cpip: build source files
+ut_cpip-build: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
+
+debug/ut_cpip: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
+	g++ debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o  --coverage  -L/opt/homebrew/Cellar/googletest/1.17.0/lib  -lgtest -lpthread -lgtest_main  -o debug/ut_cpip
+
+#-- ut_cpip: link
+ut_cpip-link: debug/ut_cpip ut_cpip-build
+
+#-- ut_cpip: show coverage
+ut_cpip-cov:
+	gcovr --html-details --sort=uncovered-percent --print-summary -o debug/ut_cpip.html --filter src7 
+	@echo "see debug/ut_cpip.html" for HTML report
+
+#-- ut_cpip: run executable
+ut_cpip-run: ut_cpip-link
+	debug/ut_cpip $(filter-out $@,$(MAKECMDGOALS))
+
+#-- ut_cpip: reset coverage info
+ut_cpip-cov-reset:
+	rm -f debug/ut_cpip-dir/src7/*.gcda
+	rm -f debug/ut_cpip-dir/Users/arrizza/projects/cpip/cpip/logger/*.gcda
+
+#-- ut_cpip: clean files in this target
+ut_cpip-clean: ut_cpip-cov-reset
+	@rm -f debug/ut_cpip-dir/src7/*.o
+	@rm -f debug/ut_cpip-dir/src7/*.d
+	@rm -f debug/ut_cpip-dir/src7/*.gcno
+	@rm -f debug/ut_cpip-dir/Users/arrizza/projects/cpip/cpip/logger/*.o
+	@rm -f debug/ut_cpip-dir/Users/arrizza/projects/cpip/cpip/logger/*.d
+	@rm -f debug/ut_cpip-dir/Users/arrizza/projects/cpip/cpip/logger/*.gcno
+	@rm -f debug/ut_cpip
+	@rm -f debug/ut_cpip.html
+	@rm -f debug/ut_cpip.css
+	@rm -f debug/ut_cpip.**.html
+
 # ==== py_example
 
 #-- py_example: initialize for debug build
@@ -733,7 +786,7 @@ man1: log_static
 	@echo "line2 - sample command line"
 
 #-- clean files
-clean: core-clean blink-clean blink2-clean ut-clean hello_c-clean c_static-clean test_c_static-clean c_shared-clean test_c_shared-clean hello-clean cpiptest-clean log_static-clean log_test_static-clean log_shared-clean log_test_shared-clean py_example-clean swig_py_test-clean rb_example-clean swig_rb_test-clean js_example-clean man1-clean 
+clean: core-clean blink-clean blink2-clean ut-clean hello_c-clean c_static-clean test_c_static-clean c_shared-clean test_c_shared-clean hello-clean cpiptest-clean log_static-clean log_test_static-clean log_shared-clean log_test_shared-clean ut_cpip-clean py_example-clean swig_py_test-clean rb_example-clean swig_rb_test-clean js_example-clean man1-clean 
 
 help:
 	@printf "Available targets:\n"
@@ -850,4 +903,12 @@ help:
 	@printf "    [32;01mut-init                            [0m ut: initialize for debug build\n"
 	@printf "    [32;01mut-link                            [0m ut: link\n"
 	@printf "    [32;01mut-run                             [0m ut: run executable\n"
+	@printf "  [32;01mut_cpip                            [0m build ut_cpip\n"
+	@printf "    [32;01mut_cpip-build                      [0m ut_cpip: build source files\n"
+	@printf "    [32;01mut_cpip-clean                      [0m ut_cpip: clean files in this target\n"
+	@printf "    [32;01mut_cpip-cov                        [0m ut_cpip: show coverage\n"
+	@printf "    [32;01mut_cpip-cov-reset                  [0m ut_cpip: reset coverage info\n"
+	@printf "    [32;01mut_cpip-init                       [0m ut_cpip: initialize for debug build\n"
+	@printf "    [32;01mut_cpip-link                       [0m ut_cpip: link\n"
+	@printf "    [32;01mut_cpip-run                        [0m ut_cpip: run executable\n"
 	@printf "\n"

@@ -28,9 +28,9 @@
             "cov_pct": "100.0%"
         },
         "macOS 15.5, Python 3.12": {
-            "num_runs": 15,
-            "run_date": "2025-07-19",
-            "cov_pct": "84%"
+            "num_runs": 32,
+            "run_date": "2025-08-06",
+            "cov_pct": "100.0%"
         }
     },
     "rpi": {}

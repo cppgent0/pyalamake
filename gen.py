@@ -453,6 +453,8 @@ for path in ['Makefile.win', 'Makefile.macos', 'Makefile.ubuntu']:
                 rc += 1
                 alamake.log.output(line_number, line.strip())
 alamake.log.check(rc == 0, f'Found {rc} bad lines')
+# uncomment to debug
+# rc = 1
 if rc > 0:
     alamake.abort('found errors in lines')
 
