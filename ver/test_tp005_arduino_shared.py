@@ -57,7 +57,7 @@ class TestTp005ArduinoShared(unittest.TestCase):
         pth.proto.step('create core')
         svc.mut.create('utcore', 'arduino-core', shared=sh1)
         svc.mut.ut_svc.log.ut_mode = True
-        svc.mut.ut_svc.log.ut_lines = []
+        svc.mut.ut_svc.log.ut_clear()
         failed = False
         try:
             sh1.check()
@@ -68,7 +68,7 @@ class TestTp005ArduinoShared(unittest.TestCase):
 
         pth.proto.step('print board list')
         svc.mut.ut_svc.log.ut_mode = True
-        svc.mut.ut_svc.log.ut_lines = []
+        svc.mut.ut_svc.log.ut_clear()
         sh4 = svc.mut.create_arduino_shared()
         sh4.print_board_list()
         # TODO works if -k tp005, fails otherwise
@@ -84,7 +84,7 @@ class TestTp005ArduinoShared(unittest.TestCase):
         sh2.set_avrdude_port('/dev/ttyUT2')
 
         svc.mut.ut_svc.log.ut_mode = True
-        svc.mut.ut_svc.log.ut_lines = []
+        svc.mut.ut_svc.log.ut_clear()
         with pytest.raises(SystemExit) as excp:
             sh2.check()  # should abort
         pth.ver.verify_equal(SystemExit, excp.type)  # sys.exit abort
@@ -96,7 +96,7 @@ class TestTp005ArduinoShared(unittest.TestCase):
 
         pth.proto.step('ensure invalid boardid() fails')
         svc.mut.ut_svc.log.ut_mode = True
-        svc.mut.ut_svc.log.ut_lines = []
+        svc.mut.ut_svc.log.ut_clear()
         sh3 = svc.mut.create_arduino_shared()
         with pytest.raises(SystemExit) as excp:
             sh3.set_boardid('xxuno')  # should abort
