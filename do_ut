@@ -18,10 +18,7 @@ function run_ut() {
   fi
 
   debug/ut "$@"
-  if [ "$OVERALLRC" != 0 ]; then
-    return
-  fi
-
+  cmn_check_rc
   cmn_makefile_coverage_run ut
 }
 
