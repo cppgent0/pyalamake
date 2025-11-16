@@ -7,32 +7,48 @@ from tools.xplat_utils.os_specific import OsSpecific
 ## tests of all make targets
 class AlaMakeAutoTest:
     # -------------------
+    ## constructor
     def __init__(self):
+        ## holds logger
         self._log = FalconLogger(max_entries=1, loop_delay=0.001)
         # self._log.set_format('prefix')
 
+        ## holds number checks that are run
         self._checks_run = 0
+        ## holds number checks that passed
         self._checks_pass = 0
+        ## holds number checks that failed
         self._checks_fail = 0
 
+        ## the targets to be done
         self._targets_todo = {}
 
     # -------------------
+    ## initialize
+    # @return None
     def init(self):
         # self.gen_clean()
         self.make_help()  # do this first to get all commands
 
     # -------------------
+    ## terminate
+    # report succes
+    # @return None
     def term(self):
         self._report()
 
     # -------------------
+    ## run the autotest
+    # @return None
     def run(self):
         self.make_clean()
         self.do_all_tgts()
         # self.make_man1()
 
     # -------------------
+    ## clean then generate the makefile
+    #
+    # @return None
     def gen_clean(self):
         from tools.xplat_utils.utils_fs import UtilsFs
 
@@ -54,6 +70,9 @@ class AlaMakeAutoTest:
         #   needed by 'blink-build'.  Stop.
 
     # -------------------
+    ## run make help
+    #
+    # @return None
     def make_help(self):
         rc, lines = OsSpecific.run_cmd('make help')
         self.check_equal(0, rc, None)
@@ -72,11 +91,17 @@ class AlaMakeAutoTest:
                 }
 
     # -------------------
+    ## run make clean
+    #
+    # @return None
     def make_clean(self):
         tgt = 'clean'
         self._run_target(tgt)
 
     # -------------------
+    ## run all the targets one by one
+    #
+    # @return None
     def do_all_tgts(self):
         for tgt, info in self._targets_todo.items():
             if info['done']:
@@ -86,6 +111,10 @@ class AlaMakeAutoTest:
             self._run_target(tgt)
 
     # -------------------
+    ## run the given target
+    #
+    # @param tgt   the target to run
+    # @return None
     def _run_target(self, tgt):
         tgt_len = len(tgt)
         self._log.highlight(f'running target {tgt}   {"=" * (35 - tgt_len)}')
@@ -98,6 +127,13 @@ class AlaMakeAutoTest:
         self._log.raw('')
 
     # -------------------
+    ## check if the actual value matches the expected value
+    # for the current target
+    #
+    # @param exp   the expected value
+    # @param act   the actual value
+    # @param tgt   the current target
+    # @return None
     def check_equal(self, exp, act, tgt):
         self._checks_run += 1
         if exp == act:
@@ -112,6 +148,9 @@ class AlaMakeAutoTest:
         print(f'  act: {act}')
 
     # -------------------
+    ## report the results from the autotest
+    #
+    # @return None
     def _report(self):
         self._log.raw('')
         self._log.highlight('Test results:')

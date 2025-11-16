@@ -10,3 +10,10 @@ cmn_do_clean '' "$1"
 
 # repo ok: clean cpp/arduino objects
 cmn_makefile clean
+
+if [ "$1" = "full" ]; then
+  echo "---- clean arduino-cli and related directories"
+  rm "$HOME/bin/arduino-cli"
+  rm -rf "$HOME/.arduino15"
+  rm -rf "$HOME/Arduino"
+fi

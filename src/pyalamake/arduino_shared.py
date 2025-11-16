@@ -44,7 +44,7 @@ class ArduinoShared:
     ar = None
     ## arduino copies an object file
     obj_copy = None
-    ## path to avrdude
+    ## path to avrdude bin
     avrdude_dir = None
 
     # core related
@@ -71,18 +71,18 @@ class ArduinoShared:
         ## arduino directory that holds common files and arduino library
         self.arduino_dir = svc.osal.arduino_root_dir()
         ## arduino AVR C++ compiler
-        self.cpp = 'avr-g++'
+        self.cpp = f'{svc.osal.arduino_tools_dir()}/avr-g++'
         ## arduino AVR C compiler
-        self.cc = 'avr-gcc'
+        self.cc = f'{svc.osal.arduino_tools_dir()}/avr-gcc'
         ## arduino AVR linker
-        self.ar = 'avr-ar'
+        self.ar = f'{svc.osal.arduino_tools_dir()}/avr-ar'
         ## arduino copies an object file
-        self.obj_copy = 'avr-objcopy'
-        ## path to avrdude.conf
-        self.avrdude_dir = svc.osal.avrdude_dir(self.arduino_dir)
+        self.obj_copy = f'{svc.osal.arduino_tools_dir()}/avr-objcopy'
+        ## path to avrdude bin
+        self.avrdude_dir = svc.osal.avrdude_dir()
 
         ## additional include directories for the arduino library
-        self.core_includes = svc.osal.arduino_core_includes(self.arduino_dir)
+        self.core_includes = svc.osal.arduino_core_includes()
 
     # --------------------
     ## set location of the root directory
@@ -162,7 +162,7 @@ class ArduinoShared:
         # set values based on board id
         self.f_cpu = info['build.f_cpu']
         self.mcu = info['build.mcu']
-        self.avrdude = info['upload.tool']
+        self.avrdude = info["upload.tool"]
         self.avrdude_baudrate = info['upload.speed']
         self.avrdude_protocol = info['upload.protocol']
 

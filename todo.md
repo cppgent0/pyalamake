@@ -2,6 +2,9 @@
 
 #### hi:
 
+* check if other FQBNs work, Cirrent: arduino:avr:nano:cpu=atmega328old
+
+
 * convert all target_base and target_base_min to private variables where possible
 * add api.md:
     * doc all public functions

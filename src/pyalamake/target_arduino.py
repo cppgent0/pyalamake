@@ -225,13 +225,14 @@ class TargetArduino(TargetBase):
         rule = f'{self.target}-upload'
         # don't add rule
 
-        avrdude_conf = f'{self._shared.avrdude_dir}/avrdude.conf'
+        avrdude_conf = f'{svc.osal.avrdude_conf_dir()}/avrdude.conf'
         avrdude_protocol = self._shared.avrdude_protocol
         avrdude_args = f'-C{svc.osal.fix_path_win(avrdude_conf)} -p{self._shared.mcu} -c{avrdude_protocol} ' \
                        f'-P{self._shared.avrdude_port} -b{self._shared.avrdude_baudrate}'
 
         self._gen_rule(rule, f'{self.target}-link', f'{self.target}: upload to arduino')
-        self._writeln(f'\t{self._shared.avrdude} -v {avrdude_args} -D '
+        avrdude_path = f'{self._shared.avrdude_dir}/{self._shared.avrdude}'
+        self._writeln(f'\t{avrdude_path} -v {avrdude_args} -D '
                       f'-Uflash:w:{svc.osal.fix_path(self._hexfile)}:i '
                       f'-Ueeprom:w:{svc.osal.fix_path(self._eepfile)}:i')
         self._writeln('')

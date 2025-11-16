@@ -13,7 +13,6 @@ from .svc import svc
 # --------------------
 ## class to generate a makefile using a set of rules defined in python
 class AlaMake:
-
     # --------------------
     ## constructor
     def __init__(self):
@@ -39,6 +38,8 @@ class AlaMake:
 
     # --------------------
     ## abort session
+    # @param msg  the message to print
+    # @return does not return
     def abort(self, msg):
         print('here22')
         svc.abort(msg)

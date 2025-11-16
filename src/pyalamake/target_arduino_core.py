@@ -83,7 +83,7 @@ class TargetArduinoCore(TargetBase):
 
         self.add_clean(self._shared.corelib_name)
 
-        self._libdir = svc.osal.arduino_core_libdir(self._shared.arduino_dir)
+        self._libdir = svc.osal.arduino_core_lib_dir()
 
         self._inc_dirs = ''
         for inc_dir in self._shared.core_includes:
