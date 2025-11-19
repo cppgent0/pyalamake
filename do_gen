@@ -6,9 +6,7 @@ tag="do_gen"
 cmn_main_setup "$tag"
 cmn_activate_env
 
-# TODO del; if not needed
-# $pyexe gen.py
-
+# repo ok:
 # gen with coverage
 rm -rf out/coverage
 coverage run --rcfile .coveragerc --append gen.py
