@@ -254,8 +254,8 @@ blink.add_include_directories(['src'])
 
 ## Arduino Libraries on Windows/MSYS2
 
-* https://www.arduino.cc/en/software/
-* Download and install
+*
+* Download and install [Arduino Libraries](https://www.arduino.cc/en/software/)
 * create Arduino folder: ```mkdir ~/Arduino```
 * Open the IDE
 * click File | Preferences
