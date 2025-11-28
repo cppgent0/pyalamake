@@ -6,8 +6,7 @@ if [ "$1" = "full" ]; then
   tools/xplat_utils/install/do_install_full_ubu_py
   
   # repo ok: needs cpp/arduino build install as well
-  sudo tools/xplat_utils/install/do_install_build_common_ubu
-  # NOT sudo:
+  tools/xplat_utils/install/do_install_build_common_ubu
   tools/xplat_utils/install/do_install_build_arduino_ubu
 
   # repo ok:
@@ -42,13 +41,7 @@ cmn_setup_outdir
 echo "---> ${tag}: checking for out of date pip modules ..."
 cmn_pip_outofdate
 
- # repo ok:
+# repo ok:
 cmn_cpip_pull
+cmn_arduino_install
 deactivate
-
-echo "---- install Servo"
-arduino-cli lib update-index
-arduino-cli lib install Servo
-ls -al ~/Arduino/libraries
-# arduino-cli lib list
-echo

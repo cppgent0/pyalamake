@@ -8,7 +8,7 @@ from tools.xplat_utils.os_specific import OsSpecific
 from ver.helpers import svc
 from ver.helpers.cmd_runner import CmdRunner
 
-logger = FalconLogger(max_entries=1, loop_delay=0.001, mode='normal')
+logger = FalconLogger(max_entries=1, loop_delay=0.001, mode='immediate')
 logger.set_format('prefix')
 
 
@@ -47,7 +47,7 @@ class Helper:
     # @param ptobj  reference to the pytest object
     # @return None
     def init_each_test(self, ptobj):
-        logger.line('')
+        logger.raw('')
         svc.pytself = ptobj
 
     # --------------------
