@@ -41,7 +41,8 @@ cmn_setup_outdir
 echo "---> ${tag}: checking for out of date pip modules ..."
 cmn_pip_outofdate
 
+cmn_arduino_install
+
 # repo ok:
 cmn_cpip_pull
-cmn_arduino_install
 deactivate
