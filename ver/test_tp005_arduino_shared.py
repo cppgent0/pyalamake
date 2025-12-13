@@ -127,10 +127,10 @@ class TestTp005ArduinoShared(unittest.TestCase):
         home = os.path.expanduser('~')
         if svc.mut.is_macos:
             pth.ver.verify_equal(f'{home}/Library/Arduino15', sh1.arduino_dir, reqids=['srs-152'])
-            pth.ver.verify_equal('/opt/homebrew/etc', sh1.avrdude_dir)
+            pth.ver.verify_equal(f'{sh1.arduino_dir}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin', sh1.avrdude_dir)
         elif svc.mut.is_win:
             pth.ver.verify_equal(f'{home}/AppData/Local/Arduino15', sh1.arduino_dir, reqids=['srs-152'])
-            pth.ver.verify_equal(f'{home}/AppData/Local/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc',
+            pth.ver.verify_equal(f'{sh1.arduino_dir}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc',
                                  sh1.avrdude_dir)
         else:  # ubuntu
             pth.ver.verify_equal(f'{home}/.arduino15', sh1.arduino_dir, reqids=['srs-152'])

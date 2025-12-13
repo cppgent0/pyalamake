@@ -201,7 +201,7 @@ debug/blink.hex: debug/blink.elf debug/blink.eep
 
 #-- blink: upload to arduino
 blink-upload: blink-link
-	/opt/homebrew/etc/avrdude -v -C/opt/homebrew/etc/avrdude.conf -patmega328p -carduino -P/dev/cu.usbserial-14440 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
+	/Users/arrizza/Library/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin/avrdude -v -C/Users/arrizza/Library/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc/avrdude.conf -patmega328p -carduino -P/dev/cu.usbserial-14440 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
 
 #-- blink: clean files in this target
 blink-clean:
@@ -241,7 +241,7 @@ debug/blink2.hex: debug/blink2.elf debug/blink2.eep
 
 #-- blink2: upload to arduino
 blink2-upload: blink2-link
-	/opt/homebrew/etc/avrdude -v -C/opt/homebrew/etc/avrdude.conf -patmega328p -carduino -P/dev/cu.usbserial-14440 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
+	/Users/arrizza/Library/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin/avrdude -v -C/Users/arrizza/Library/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc/avrdude.conf -patmega328p -carduino -P/dev/cu.usbserial-14440 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
 
 #-- blink2: clean files in this target
 blink2-clean:
@@ -314,13 +314,13 @@ hello_c-init:
 
 -include debug/hello_c-dir/src6/hello.c.d
 debug/hello_c-dir/src6/hello.c.o: src6/hello.c
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/gcc-15 -MMD -c "-Isrc6" "-Isrc1"  -D_GNU_SOURCE -std=c17  src6/hello.c -o debug/hello_c-dir/src6/hello.c.o
+	gcc-15 -MMD -c "-Isrc6" "-Isrc1"  -D_GNU_SOURCE -std=c17  src6/hello.c -o debug/hello_c-dir/src6/hello.c.o
 
 #-- hello_c: build source files
 hello_c-build: debug/hello_c-dir/src6/hello.c.o 
 
 debug/hello_c: debug/hello_c-dir/src6/hello.c.o 
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/gcc-15 debug/hello_c-dir/src6/hello.c.o     -o debug/hello_c
+	gcc-15 debug/hello_c-dir/src6/hello.c.o     -o debug/hello_c
 
 #-- hello_c: link
 hello_c-link: debug/hello_c
@@ -344,7 +344,7 @@ c_static-init:
 
 -include debug/c_static-dir/src6/common.c.d
 debug/c_static-dir/src6/common.c.o: src6/common.c
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/gcc-15 -MMD  -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/common.c -o debug/c_static-dir/src6/common.c.o
+	gcc-15 -MMD  -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/common.c -o debug/c_static-dir/src6/common.c.o
 
 #-- c_static: build source files
 c_static-build: debug/c_static-dir/src6/common.c.o 
@@ -370,13 +370,13 @@ test_c_static-init:
 
 -include debug/test_c_static-dir/src6/test_common.c.d
 debug/test_c_static-dir/src6/test_common.c.o: src6/test_common.c
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/gcc-15 -MMD -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/test_common.c -o debug/test_c_static-dir/src6/test_common.c.o
+	gcc-15 -MMD -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/test_common.c -o debug/test_c_static-dir/src6/test_common.c.o
 
 #-- test_c_static: build source files
 test_c_static-build: debug/test_c_static-dir/src6/test_common.c.o 
 
 debug/test_c_static: debug/test_c_static-dir/src6/test_common.c.o 
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/gcc-15 debug/test_c_static-dir/src6/test_common.c.o   -Ldebug  -lc_static  -o debug/test_c_static
+	gcc-15 debug/test_c_static-dir/src6/test_common.c.o   -Ldebug  -lc_static  -o debug/test_c_static
 
 #-- test_c_static: link
 test_c_static-link: debug/test_c_static
@@ -400,13 +400,13 @@ c_shared-init:
 
 -include debug/c_shared-dir/src6/common.c.d
 debug/c_shared-dir/src6/common.c.o: src6/common.c
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/gcc-15 -MMD -fPIC  -c  -D_GNU_SOURCE -std=c17  src6/common.c -o debug/c_shared-dir/src6/common.c.o
+	gcc-15 -MMD -fPIC  -c  -D_GNU_SOURCE -std=c17  src6/common.c -o debug/c_shared-dir/src6/common.c.o
 
 #-- c_shared: build source files
 c_shared-build: debug/c_shared-dir/src6/common.c.o 
 
 debug/libc_shared.so: debug/c_shared-dir/src6/common.c.o 
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/gcc-15 -MMD --shared -fPIC debug/c_shared-dir/src6/common.c.o     -o debug/libc_shared.so
+	gcc-15 -MMD --shared -fPIC debug/c_shared-dir/src6/common.c.o     -o debug/libc_shared.so
 
 #-- c_shared: link
 c_shared-shared: debug/libc_shared.so
@@ -426,13 +426,13 @@ test_c_shared-init:
 
 -include debug/test_c_shared-dir/src6/test_common.c.d
 debug/test_c_shared-dir/src6/test_common.c.o: src6/test_common.c
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/gcc-15 -MMD -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/test_common.c -o debug/test_c_shared-dir/src6/test_common.c.o
+	gcc-15 -MMD -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/test_common.c -o debug/test_c_shared-dir/src6/test_common.c.o
 
 #-- test_c_shared: build source files
 test_c_shared-build: debug/test_c_shared-dir/src6/test_common.c.o 
 
 debug/test_c_shared: debug/test_c_shared-dir/src6/test_common.c.o 
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/gcc-15 debug/test_c_shared-dir/src6/test_common.c.o   -Ldebug  -lc_shared  -o debug/test_c_shared
+	gcc-15 debug/test_c_shared-dir/src6/test_common.c.o   -Ldebug  -lc_shared  -o debug/test_c_shared
 
 #-- test_c_shared: link
 test_c_shared-link: debug/test_c_shared
@@ -456,13 +456,13 @@ hello-init:
 
 -include debug/hello-dir/src1/hello.cpp.d
 debug/hello-dir/src1/hello.cpp.o: src1/hello.cpp
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15 -MMD -c "-Isrc1"  -D_GNU_SOURCE -std=c++20  src1/hello.cpp -o debug/hello-dir/src1/hello.cpp.o
+	g++-15 -MMD -c "-Isrc1"  -D_GNU_SOURCE -std=c++20  src1/hello.cpp -o debug/hello-dir/src1/hello.cpp.o
 
 #-- hello: build source files
 hello-build: debug/hello-dir/src1/hello.cpp.o 
 
 debug/hello: debug/hello-dir/src1/hello.cpp.o 
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15 debug/hello-dir/src1/hello.cpp.o     -o debug/hello
+	g++-15 debug/hello-dir/src1/hello.cpp.o     -o debug/hello
 
 #-- hello: link
 hello-link: debug/hello
@@ -487,16 +487,16 @@ cpiptest-init:
 
 -include debug/cpiptest-dir/src3/main.cpp.d
 debug/cpiptest-dir/src3/main.cpp.o: src3/main.cpp
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15 -MMD -c "-Isrc3" "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src3/main.cpp -o debug/cpiptest-dir/src3/main.cpp.o
+	g++-15 -MMD -c "-Isrc3" "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src3/main.cpp -o debug/cpiptest-dir/src3/main.cpp.o
 -include debug/cpiptest-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.d
 debug/cpiptest-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o: /Users/arrizza/projects/cpip/cpip/logger/logger.cpp
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15 -MMD -c "-Isrc3" "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /Users/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o
+	g++-15 -MMD -c "-Isrc3" "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /Users/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- cpiptest: build source files
 cpiptest-build: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
 
 debug/cpiptest: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15 debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o     -o debug/cpiptest
+	g++-15 debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o     -o debug/cpiptest
 
 #-- cpiptest: link
 cpiptest-link: debug/cpiptest
@@ -522,7 +522,7 @@ log_static-init:
 
 -include debug/log_static-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.d
 debug/log_static-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o: /Users/arrizza/projects/cpip/cpip/logger/logger.cpp
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15 -MMD  -c "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /Users/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/log_static-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o
+	g++-15 -MMD  -c "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /Users/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/log_static-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- log_static: build source files
 log_static-build: debug/log_static-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
@@ -548,13 +548,13 @@ log_test_static-init:
 
 -include debug/log_test_static-dir/src4/main.cpp.d
 debug/log_test_static-dir/src4/main.cpp.o: src4/main.cpp
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15 -MMD -c "-Isrc4" "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_static-dir/src4/main.cpp.o
+	g++-15 -MMD -c "-Isrc4" "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_static-dir/src4/main.cpp.o
 
 #-- log_test_static: build source files
 log_test_static-build: debug/log_test_static-dir/src4/main.cpp.o 
 
 debug/log_test_static: debug/log_test_static-dir/src4/main.cpp.o 
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15 debug/log_test_static-dir/src4/main.cpp.o   -Ldebug  -llog_static  -o debug/log_test_static
+	g++-15 debug/log_test_static-dir/src4/main.cpp.o   -Ldebug  -llog_static  -o debug/log_test_static
 
 #-- log_test_static: link
 log_test_static-link: debug/log_test_static
@@ -578,13 +578,13 @@ log_shared-init:
 
 -include debug/log_shared-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.d
 debug/log_shared-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o: /Users/arrizza/projects/cpip/cpip/logger/logger.cpp
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15 -MMD -fPIC  -c "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /Users/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/log_shared-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o
+	g++-15 -MMD -fPIC  -c "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /Users/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/log_shared-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- log_shared: build source files
 log_shared-build: debug/log_shared-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
 
 debug/liblog_shared.so: debug/log_shared-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15 -MMD --shared -fPIC debug/log_shared-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o     -o debug/liblog_shared.so
+	g++-15 -MMD --shared -fPIC debug/log_shared-dir/Users/arrizza/projects/cpip/cpip/logger/logger.cpp.o     -o debug/liblog_shared.so
 
 #-- log_shared: link
 log_shared-shared: debug/liblog_shared.so
@@ -604,13 +604,13 @@ log_test_shared-init:
 
 -include debug/log_test_shared-dir/src4/main.cpp.d
 debug/log_test_shared-dir/src4/main.cpp.o: src4/main.cpp
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15 -MMD -c "-Isrc4" "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_shared-dir/src4/main.cpp.o
+	g++-15 -MMD -c "-Isrc4" "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_shared-dir/src4/main.cpp.o
 
 #-- log_test_shared: build source files
 log_test_shared-build: debug/log_test_shared-dir/src4/main.cpp.o 
 
 debug/log_test_shared: debug/log_test_shared-dir/src4/main.cpp.o 
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15 debug/log_test_shared-dir/src4/main.cpp.o   -Ldebug  -llog_shared  -o debug/log_test_shared
+	g++-15 debug/log_test_shared-dir/src4/main.cpp.o   -Ldebug  -llog_shared  -o debug/log_test_shared
 
 #-- log_test_shared: link
 log_test_shared-link: debug/log_test_shared
@@ -702,13 +702,13 @@ swig_py_test-init:
 
 -include debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.d
 debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o: debug/py_example-dir/src5/example.i.cpp
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15 -MMD -fPIC  -c "-I/opt/homebrew/opt/python@3.12/Frameworks/Python.framework/Versions/3.12/include/python3.12"  -D_GNU_SOURCE -std=c++20  debug/py_example-dir/src5/example.i.cpp -o debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o
+	g++-15 -MMD -fPIC  -c "-I/opt/homebrew/opt/python@3.12/Frameworks/Python.framework/Versions/3.12/include/python3.12"  -D_GNU_SOURCE -std=c++20  debug/py_example-dir/src5/example.i.cpp -o debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o
 
 #-- swig_py_test: build source files
 swig_py_test-build: debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
 
 debug/libswig_py_test.so: debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15 -MMD --shared -fPIC debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o   -L/opt/homebrew/opt/python@3.12/Frameworks/Python.framework/Versions/3.12/lib  -lpython3.12  -o debug/libswig_py_test.so
+	g++-15 -MMD --shared -fPIC debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o   -L/opt/homebrew/opt/python@3.12/Frameworks/Python.framework/Versions/3.12/lib  -lpython3.12  -o debug/libswig_py_test.so
 
 #-- swig_py_test: link
 swig_py_test-shared: debug/libswig_py_test.so
@@ -745,13 +745,13 @@ swig_rb_test-init:
 
 -include debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.d
 debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o: debug/rb_example-dir/src5/example.i.c
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15 -MMD -fPIC  -c "-I/Users/arrizza/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0" "-I/Users/arrizza/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0/arm64-darwin23"  -D_GNU_SOURCE -std=c++20  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
+	g++-15 -MMD -fPIC  -c "-I/Users/arrizza/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0" "-I/Users/arrizza/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0/arm64-darwin23"  -D_GNU_SOURCE -std=c++20  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
 
 #-- swig_rb_test: build source files
 swig_rb_test-build: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
 
 debug/libswig_rb_test.so: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
-	/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15 -MMD --shared -fPIC debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o   -L/Users/arrizza/.asdf/installs/ruby/3.3.5/lib  -lruby.3.3  -o debug/libswig_rb_test.so
+	g++-15 -MMD --shared -fPIC debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o   -L/Users/arrizza/.asdf/installs/ruby/3.3.5/lib  -lruby.3.3  -o debug/libswig_rb_test.so
 
 #-- swig_rb_test: link
 swig_rb_test-shared: debug/libswig_rb_test.so

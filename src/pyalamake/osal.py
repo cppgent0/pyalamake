@@ -110,7 +110,7 @@ class Osal:
     @classmethod
     def cpp_compiler(cls):
         if svc.gbl.os_name == 'macos':
-            comp = '/opt/homebrew/Cellar/gcc/15.1.0/bin/g++-15'
+            comp = 'g++-15'
         else:
             comp = 'g++'
         return comp
@@ -121,7 +121,7 @@ class Osal:
     @classmethod
     def c_compiler(cls):
         if svc.gbl.os_name == 'macos':
-            comp = '/opt/homebrew/Cellar/gcc/15.1.0/bin/gcc-15'
+            comp = 'gcc-15'
         else:
             comp = 'gcc'
         return comp
@@ -196,7 +196,7 @@ class Osal:
     @classmethod
     def avrdude_dir(cls):
         if svc.gbl.os_name == 'macos':
-            path = '/opt/homebrew/etc'
+            path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin'
         elif svc.gbl.os_name == 'win':
             path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
         else:
@@ -211,7 +211,7 @@ class Osal:
     @classmethod
     def avrdude_conf_dir(cls):
         if svc.gbl.os_name == 'macos':
-            path = '/opt/homebrew/etc'
+            path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
         elif svc.gbl.os_name == 'win':
             path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
         else:
