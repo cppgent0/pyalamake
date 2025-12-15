@@ -17,6 +17,8 @@ class Gbl:
     quiet_clean = False
     ## generate the compile_commands.json file
     gen_compile_commands = True
+    ## makefile variables
+    mf_variables = None
 
     # --------------------
     ## constructor

@@ -4,6 +4,7 @@ from .arduino_shared import ArduinoShared
 from .compile_cmd_json import CompileCmdJson
 from .constants_version import ConstantsVersion
 from .gbl import Gbl
+from .makefile_variables import MakefileVariables
 from .osal import Osal
 from .package_cpip import PackageCpip
 from .package_opengl import PackageOpengl
@@ -19,6 +20,7 @@ class AlaMake:
         svc.log = FalconLogger()
         svc.log.set_format('prefix')
         svc.gbl = Gbl()
+        svc.gbl.mf_variables = MakefileVariables()
         svc.osal = Osal  # not an instance, it is the class
 
         svc.log.line(f'OS name: {svc.gbl.os_name}')
@@ -327,6 +329,7 @@ class AlaMake:
             path = f'Makefile.{svc.gbl.os_name}'
         with open(path, 'w', encoding='utf-8', newline='\n') as self._fp:
             svc.log.highlight(f'generating makefile {path}...')
+            self._gen_variables()
             self._gen_rules()
             self._gen_targets()
             self._gen_clean()
@@ -347,6 +350,16 @@ class AlaMake:
             tgt.gen_target()
             tgt.gen_clean()
             self._rules[tgt.target] = tgt.rules
+
+    # --------------------
+    ## generate variables to simplify the Makefile
+    # @return None
+    def _gen_variables(self):
+        self._writeln('# pyalamake variables')
+        for name, value in sorted(svc.gbl.mf_variables.generator()):
+            self._writeln(f'{name: <18} := {value}')
+
+        self._writeln('')
 
     # --------------------
     ## generate all rules

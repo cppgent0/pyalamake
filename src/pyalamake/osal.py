@@ -144,9 +144,9 @@ class Osal:
     # --------------------
     ## get the library directory for arduino core source files
     #
-    # @return the root libdir
+    # @return the arduino core's root source directory
     @classmethod
-    def arduino_core_lib_dir(cls):
+    def arduino_core_src_dir(cls):
         if svc.gbl.os_name == 'macos':
             path = f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino'
         elif svc.gbl.os_name == 'win':

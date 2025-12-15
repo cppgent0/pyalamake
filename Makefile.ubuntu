@@ -1,3 +1,13 @@
+# pyalamake variables
+PAM_ARD_CORE_SRC   := /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
+PAM_AVRDUDE_DIR    := /home/arrizza/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin
+PAM_AVR_AR         := /home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar
+PAM_AVR_CC         := /home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc
+PAM_AVR_GCC        := /home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++
+PAM_AVR_OBJCOPY    := /home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-objcopy
+PAM_CORE_INC0      := /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
+PAM_CORE_INC1      := /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard
+
 .PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-shared test_c_static test_c_static-init test_c_static-build test_c_static-link c_shared c_shared-init c_shared-build c_shared-shared test_c_shared test_c_shared-init test_c_shared-build test_c_shared-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-shared log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link ut_cpip ut_cpip-init ut_cpip-build ut_cpip-link py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared js_example js_example-init js_example-gen man1 
 #-- build all
 all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-shared test_c_static test_c_static-init test_c_static-build test_c_static-link c_shared c_shared-init c_shared-build c_shared-shared test_c_shared test_c_shared-init test_c_shared-build test_c_shared-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-shared log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link ut_cpip ut_cpip-init ut_cpip-build ut_cpip-link py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared js_example js_example-init js_example-gen man1 
@@ -54,111 +64,111 @@ core-init:
 	@mkdir -p debug/core-dir
 
 -include debug/core-dir/CDC.cpp.d
-debug/core-dir/CDC.cpp.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/CDC.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/CDC.cpp -o debug/core-dir/CDC.cpp.o
+debug/core-dir/CDC.cpp.o: $(PAM_ARD_CORE_SRC)/CDC.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/CDC.cpp -o debug/core-dir/CDC.cpp.o
 -include debug/core-dir/HardwareSerial.cpp.d
-debug/core-dir/HardwareSerial.cpp.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial.cpp -o debug/core-dir/HardwareSerial.cpp.o
+debug/core-dir/HardwareSerial.cpp.o: $(PAM_ARD_CORE_SRC)/HardwareSerial.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/HardwareSerial.cpp -o debug/core-dir/HardwareSerial.cpp.o
 -include debug/core-dir/HardwareSerial0.cpp.d
-debug/core-dir/HardwareSerial0.cpp.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial0.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial0.cpp -o debug/core-dir/HardwareSerial0.cpp.o
+debug/core-dir/HardwareSerial0.cpp.o: $(PAM_ARD_CORE_SRC)/HardwareSerial0.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/HardwareSerial0.cpp -o debug/core-dir/HardwareSerial0.cpp.o
 -include debug/core-dir/HardwareSerial1.cpp.d
-debug/core-dir/HardwareSerial1.cpp.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial1.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial1.cpp -o debug/core-dir/HardwareSerial1.cpp.o
+debug/core-dir/HardwareSerial1.cpp.o: $(PAM_ARD_CORE_SRC)/HardwareSerial1.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/HardwareSerial1.cpp -o debug/core-dir/HardwareSerial1.cpp.o
 -include debug/core-dir/HardwareSerial2.cpp.d
-debug/core-dir/HardwareSerial2.cpp.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial2.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial2.cpp -o debug/core-dir/HardwareSerial2.cpp.o
+debug/core-dir/HardwareSerial2.cpp.o: $(PAM_ARD_CORE_SRC)/HardwareSerial2.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/HardwareSerial2.cpp -o debug/core-dir/HardwareSerial2.cpp.o
 -include debug/core-dir/HardwareSerial3.cpp.d
-debug/core-dir/HardwareSerial3.cpp.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial3.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial3.cpp -o debug/core-dir/HardwareSerial3.cpp.o
+debug/core-dir/HardwareSerial3.cpp.o: $(PAM_ARD_CORE_SRC)/HardwareSerial3.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/HardwareSerial3.cpp -o debug/core-dir/HardwareSerial3.cpp.o
 -include debug/core-dir/IPAddress.cpp.d
-debug/core-dir/IPAddress.cpp.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/IPAddress.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/IPAddress.cpp -o debug/core-dir/IPAddress.cpp.o
+debug/core-dir/IPAddress.cpp.o: $(PAM_ARD_CORE_SRC)/IPAddress.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/IPAddress.cpp -o debug/core-dir/IPAddress.cpp.o
 -include debug/core-dir/PluggableUSB.cpp.d
-debug/core-dir/PluggableUSB.cpp.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/PluggableUSB.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/PluggableUSB.cpp -o debug/core-dir/PluggableUSB.cpp.o
+debug/core-dir/PluggableUSB.cpp.o: $(PAM_ARD_CORE_SRC)/PluggableUSB.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/PluggableUSB.cpp -o debug/core-dir/PluggableUSB.cpp.o
 -include debug/core-dir/Print.cpp.d
-debug/core-dir/Print.cpp.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Print.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Print.cpp -o debug/core-dir/Print.cpp.o
+debug/core-dir/Print.cpp.o: $(PAM_ARD_CORE_SRC)/Print.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/Print.cpp -o debug/core-dir/Print.cpp.o
 -include debug/core-dir/Stream.cpp.d
-debug/core-dir/Stream.cpp.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Stream.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Stream.cpp -o debug/core-dir/Stream.cpp.o
+debug/core-dir/Stream.cpp.o: $(PAM_ARD_CORE_SRC)/Stream.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/Stream.cpp -o debug/core-dir/Stream.cpp.o
 -include debug/core-dir/Tone.cpp.d
-debug/core-dir/Tone.cpp.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Tone.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Tone.cpp -o debug/core-dir/Tone.cpp.o
+debug/core-dir/Tone.cpp.o: $(PAM_ARD_CORE_SRC)/Tone.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/Tone.cpp -o debug/core-dir/Tone.cpp.o
 -include debug/core-dir/USBCore.cpp.d
-debug/core-dir/USBCore.cpp.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/USBCore.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/USBCore.cpp -o debug/core-dir/USBCore.cpp.o
+debug/core-dir/USBCore.cpp.o: $(PAM_ARD_CORE_SRC)/USBCore.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/USBCore.cpp -o debug/core-dir/USBCore.cpp.o
 -include debug/core-dir/WMath.cpp.d
-debug/core-dir/WMath.cpp.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WMath.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WMath.cpp -o debug/core-dir/WMath.cpp.o
+debug/core-dir/WMath.cpp.o: $(PAM_ARD_CORE_SRC)/WMath.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/WMath.cpp -o debug/core-dir/WMath.cpp.o
 -include debug/core-dir/WString.cpp.d
-debug/core-dir/WString.cpp.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WString.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WString.cpp -o debug/core-dir/WString.cpp.o
+debug/core-dir/WString.cpp.o: $(PAM_ARD_CORE_SRC)/WString.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/WString.cpp -o debug/core-dir/WString.cpp.o
 -include debug/core-dir/abi.cpp.d
-debug/core-dir/abi.cpp.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/abi.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/abi.cpp -o debug/core-dir/abi.cpp.o
+debug/core-dir/abi.cpp.o: $(PAM_ARD_CORE_SRC)/abi.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/abi.cpp -o debug/core-dir/abi.cpp.o
 -include debug/core-dir/main.cpp.d
-debug/core-dir/main.cpp.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/main.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/main.cpp -o debug/core-dir/main.cpp.o
+debug/core-dir/main.cpp.o: $(PAM_ARD_CORE_SRC)/main.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/main.cpp -o debug/core-dir/main.cpp.o
 -include debug/core-dir/new.cpp.d
-debug/core-dir/new.cpp.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/new.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/new.cpp -o debug/core-dir/new.cpp.o
+debug/core-dir/new.cpp.o: $(PAM_ARD_CORE_SRC)/new.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/new.cpp -o debug/core-dir/new.cpp.o
 
 -include debug/core-dir/WInterrupts.c.d
-debug/core-dir/WInterrupts.c.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WInterrupts.c
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WInterrupts.c -o debug/core-dir/WInterrupts.c.o
+debug/core-dir/WInterrupts.c.o: $(PAM_ARD_CORE_SRC)/WInterrupts.c
+	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/WInterrupts.c -o debug/core-dir/WInterrupts.c.o
 -include debug/core-dir/hooks.c.d
-debug/core-dir/hooks.c.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/hooks.c
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/hooks.c -o debug/core-dir/hooks.c.o
+debug/core-dir/hooks.c.o: $(PAM_ARD_CORE_SRC)/hooks.c
+	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/hooks.c -o debug/core-dir/hooks.c.o
 -include debug/core-dir/wiring.c.d
-debug/core-dir/wiring.c.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring.c
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring.c -o debug/core-dir/wiring.c.o
+debug/core-dir/wiring.c.o: $(PAM_ARD_CORE_SRC)/wiring.c
+	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/wiring.c -o debug/core-dir/wiring.c.o
 -include debug/core-dir/wiring_analog.c.d
-debug/core-dir/wiring_analog.c.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_analog.c
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_analog.c -o debug/core-dir/wiring_analog.c.o
+debug/core-dir/wiring_analog.c.o: $(PAM_ARD_CORE_SRC)/wiring_analog.c
+	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/wiring_analog.c -o debug/core-dir/wiring_analog.c.o
 -include debug/core-dir/wiring_digital.c.d
-debug/core-dir/wiring_digital.c.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_digital.c
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_digital.c -o debug/core-dir/wiring_digital.c.o
+debug/core-dir/wiring_digital.c.o: $(PAM_ARD_CORE_SRC)/wiring_digital.c
+	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/wiring_digital.c -o debug/core-dir/wiring_digital.c.o
 -include debug/core-dir/wiring_pulse.c.d
-debug/core-dir/wiring_pulse.c.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_pulse.c
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_pulse.c -o debug/core-dir/wiring_pulse.c.o
+debug/core-dir/wiring_pulse.c.o: $(PAM_ARD_CORE_SRC)/wiring_pulse.c
+	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/wiring_pulse.c -o debug/core-dir/wiring_pulse.c.o
 -include debug/core-dir/wiring_shift.c.d
-debug/core-dir/wiring_shift.c.o: /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_shift.c
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  -g -Os -Wall  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_shift.c -o debug/core-dir/wiring_shift.c.o
+debug/core-dir/wiring_shift.c.o: $(PAM_ARD_CORE_SRC)/wiring_shift.c
+	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/wiring_shift.c -o debug/core-dir/wiring_shift.c.o
 
 #-- core: compile arduino core source files
-core-build:  /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/CDC.cpp /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial.cpp /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial0.cpp /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial1.cpp /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial2.cpp /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/HardwareSerial3.cpp /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/IPAddress.cpp /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/PluggableUSB.cpp /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Print.cpp /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Stream.cpp /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/Tone.cpp /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/USBCore.cpp /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WInterrupts.c /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WMath.cpp /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/WString.cpp /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/abi.cpp /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/hooks.c /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/main.cpp /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/new.cpp /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring.c /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_analog.c /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_digital.c /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_pulse.c /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino/wiring_shift.c
+core-build:  $(PAM_ARD_CORE_SRC)/CDC.cpp $(PAM_ARD_CORE_SRC)/HardwareSerial.cpp $(PAM_ARD_CORE_SRC)/HardwareSerial0.cpp $(PAM_ARD_CORE_SRC)/HardwareSerial1.cpp $(PAM_ARD_CORE_SRC)/HardwareSerial2.cpp $(PAM_ARD_CORE_SRC)/HardwareSerial3.cpp $(PAM_ARD_CORE_SRC)/IPAddress.cpp $(PAM_ARD_CORE_SRC)/PluggableUSB.cpp $(PAM_ARD_CORE_SRC)/Print.cpp $(PAM_ARD_CORE_SRC)/Stream.cpp $(PAM_ARD_CORE_SRC)/Tone.cpp $(PAM_ARD_CORE_SRC)/USBCore.cpp $(PAM_ARD_CORE_SRC)/WInterrupts.c $(PAM_ARD_CORE_SRC)/WMath.cpp $(PAM_ARD_CORE_SRC)/WString.cpp $(PAM_ARD_CORE_SRC)/abi.cpp $(PAM_ARD_CORE_SRC)/hooks.c $(PAM_ARD_CORE_SRC)/main.cpp $(PAM_ARD_CORE_SRC)/new.cpp $(PAM_ARD_CORE_SRC)/wiring.c $(PAM_ARD_CORE_SRC)/wiring_analog.c $(PAM_ARD_CORE_SRC)/wiring_digital.c $(PAM_ARD_CORE_SRC)/wiring_pulse.c $(PAM_ARD_CORE_SRC)/wiring_shift.c
 
 #-- core: create arduino core library
 core-link: debug/core.a
 
 debug/core.a:  debug/core-dir/CDC.cpp.o debug/core-dir/HardwareSerial.cpp.o debug/core-dir/HardwareSerial0.cpp.o debug/core-dir/HardwareSerial1.cpp.o debug/core-dir/HardwareSerial2.cpp.o debug/core-dir/HardwareSerial3.cpp.o debug/core-dir/IPAddress.cpp.o debug/core-dir/PluggableUSB.cpp.o debug/core-dir/Print.cpp.o debug/core-dir/Stream.cpp.o debug/core-dir/Tone.cpp.o debug/core-dir/USBCore.cpp.o debug/core-dir/WMath.cpp.o debug/core-dir/WString.cpp.o debug/core-dir/abi.cpp.o debug/core-dir/main.cpp.o debug/core-dir/new.cpp.o debug/core-dir/WInterrupts.c.o debug/core-dir/hooks.c.o debug/core-dir/wiring.c.o debug/core-dir/wiring_analog.c.o debug/core-dir/wiring_digital.c.o debug/core-dir/wiring_pulse.c.o debug/core-dir/wiring_shift.c.o
 	rm -f debug/core.a
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/CDC.cpp.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/HardwareSerial.cpp.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/HardwareSerial0.cpp.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/HardwareSerial1.cpp.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/HardwareSerial2.cpp.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/HardwareSerial3.cpp.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/IPAddress.cpp.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/PluggableUSB.cpp.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/Print.cpp.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/Stream.cpp.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/Tone.cpp.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/USBCore.cpp.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/WInterrupts.c.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/WMath.cpp.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/WString.cpp.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/abi.cpp.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/hooks.c.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/main.cpp.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/new.cpp.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/wiring.c.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/wiring_analog.c.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/wiring_digital.c.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/wiring_pulse.c.o
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar rcs debug/core.a debug/core-dir/wiring_shift.c.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/CDC.cpp.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/HardwareSerial.cpp.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/HardwareSerial0.cpp.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/HardwareSerial1.cpp.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/HardwareSerial2.cpp.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/HardwareSerial3.cpp.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/IPAddress.cpp.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/PluggableUSB.cpp.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/Print.cpp.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/Stream.cpp.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/Tone.cpp.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/USBCore.cpp.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/WInterrupts.c.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/WMath.cpp.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/WString.cpp.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/abi.cpp.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/hooks.c.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/main.cpp.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/new.cpp.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/wiring.c.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/wiring_analog.c.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/wiring_digital.c.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/wiring_pulse.c.o
+	$(PAM_AVR_AR) rcs debug/core.a debug/core-dir/wiring_shift.c.o
 
 #-- core: clean files in this target
 core-clean:
@@ -176,13 +186,13 @@ blink-init:
 
 -include debug/blink-dir/src1/blink.cpp.d
 debug/blink-dir/src1/blink.cpp.o: src1/blink.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  src1/blink.cpp -o debug/blink-dir/src1/blink.cpp.o
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src1/blink.cpp -o debug/blink-dir/src1/blink.cpp.o
 -include debug/blink-dir/src1/common.cpp.d
 debug/blink-dir/src1/common.cpp.o: src1/common.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  src1/common.cpp -o debug/blink-dir/src1/common.cpp.o
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src1/common.cpp -o debug/blink-dir/src1/common.cpp.o
 -include debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.d
 debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.o: /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp -o debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.o
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp -o debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.o
 
 #-- blink: build sketch
 blink-build: src1/blink.cpp src1/common.cpp /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp 
@@ -191,17 +201,17 @@ blink-build: src1/blink.cpp src1/common.cpp /home/arrizza/Arduino/libraries/Serv
 blink-link: core debug/blink.hex
 
 debug/blink.elf: debug/blink-dir/src1/blink.cpp.o debug/blink-dir/src1/common.cpp.o debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink.elf debug/blink-dir/src1/blink.cpp.o debug/blink-dir/src1/common.cpp.o debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a -lm
+	$(PAM_AVR_CC) -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink.elf debug/blink-dir/src1/blink.cpp.o debug/blink-dir/src1/common.cpp.o debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a -lm
 
 debug/blink.eep: debug/blink.elf
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-objcopy -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 debug/blink.elf debug/blink.eep
+	$(PAM_AVR_OBJCOPY) -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 debug/blink.elf debug/blink.eep
 
 debug/blink.hex: debug/blink.elf debug/blink.eep
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-objcopy -O ihex -R .eeprom debug/blink.elf debug/blink.hex
+	$(PAM_AVR_OBJCOPY) -O ihex -R .eeprom debug/blink.elf debug/blink.hex
 
 #-- blink: upload to arduino
 blink-upload: blink-link
-	/home/arrizza/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin/avrdude -v -C/home/arrizza/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc/avrdude.conf -patmega328p -carduino -P/dev/ttyUSB0 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
+	$(PAM_AVRDUDE_DIR)/avrdude -v -C/home/arrizza/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc/avrdude.conf -patmega328p -carduino -P/dev/ttyUSB0 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
 
 #-- blink: clean files in this target
 blink-clean:
@@ -222,7 +232,7 @@ blink2-init:
 
 -include debug/blink2-dir/src2/blink.cpp.d
 debug/blink2-dir/src2/blink.cpp.o: src2/blink.cpp
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall  "-Isrc2"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino"  "-I/home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard"  src2/blink.cpp -o debug/blink2-dir/src2/blink.cpp.o
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall  "-Isrc2"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src2/blink.cpp -o debug/blink2-dir/src2/blink.cpp.o
 
 #-- blink2: build sketch
 blink2-build: src2/blink.cpp 
@@ -231,17 +241,17 @@ blink2-build: src2/blink.cpp
 blink2-link: core debug/blink2.hex
 
 debug/blink2.elf: debug/blink2-dir/src2/blink.cpp.o  debug/core.a
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink2.elf debug/blink2-dir/src2/blink.cpp.o  debug/core.a -lm
+	$(PAM_AVR_CC) -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink2.elf debug/blink2-dir/src2/blink.cpp.o  debug/core.a -lm
 
 debug/blink2.eep: debug/blink2.elf
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-objcopy -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 debug/blink2.elf debug/blink2.eep
+	$(PAM_AVR_OBJCOPY) -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 debug/blink2.elf debug/blink2.eep
 
 debug/blink2.hex: debug/blink2.elf debug/blink2.eep
-	/home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-objcopy -O ihex -R .eeprom debug/blink2.elf debug/blink2.hex
+	$(PAM_AVR_OBJCOPY) -O ihex -R .eeprom debug/blink2.elf debug/blink2.hex
 
 #-- blink2: upload to arduino
 blink2-upload: blink2-link
-	/home/arrizza/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin/avrdude -v -C/home/arrizza/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc/avrdude.conf -patmega328p -carduino -P/dev/ttyUSB0 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
+	$(PAM_AVRDUDE_DIR)/avrdude -v -C/home/arrizza/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc/avrdude.conf -patmega328p -carduino -P/dev/ttyUSB0 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
 
 #-- blink2: clean files in this target
 blink2-clean:

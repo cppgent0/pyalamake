@@ -34,18 +34,9 @@ class ArduinoShared:
     ## debug compile options
     debug_compile_opts = None
 
-    ## arduino directory that holds common files and arduino library
-    arduino_dir = None
-    ## arduino AVR C++ compiler
-    cpp = None
-    ## arduino AVR C compiler
-    cc = None
-    ## arduino AVR linker
-    ar = None
-    ## arduino copies an object file
-    obj_copy = None
-    ## path to avrdude bin
-    avrdude_dir = None
+    # TODO del; not used?
+    # ## arduino directory that holds common files and arduino library
+    # arduino_dir = None
 
     # core related
     ## name of core target
@@ -56,8 +47,8 @@ class ArduinoShared:
     corelib_name = None
     ## the path to the core lib
     coredir = None
-    ## additional include directories for the arduino library
-    core_includes = []
+    # ## additional include directories for the arduino library
+    # core_includes = []
 
     ## holds library root directory
     library_root = ''
@@ -68,21 +59,65 @@ class ArduinoShared:
         ## debug compile options
         self.debug_compile_opts = ['-g', '-Os', '-Wall']
 
-        ## arduino directory that holds common files and arduino library
-        self.arduino_dir = svc.osal.arduino_root_dir()
-        ## arduino AVR C++ compiler
-        self.cpp = f'{svc.osal.arduino_tools_dir()}/avr-g++'
-        ## arduino AVR C compiler
-        self.cc = f'{svc.osal.arduino_tools_dir()}/avr-gcc'
-        ## arduino AVR linker
-        self.ar = f'{svc.osal.arduino_tools_dir()}/avr-ar'
-        ## arduino copies an object file
-        self.obj_copy = f'{svc.osal.arduino_tools_dir()}/avr-objcopy'
-        ## path to avrdude bin
-        self.avrdude_dir = svc.osal.avrdude_dir()
+        # ## additional include directories for the arduino library. These stay as paths.
+        # # They should be converted to mf_variables in target_arduino_core and target_arduino
+        # self.core_includes = svc.osal.arduino_core_includes()
 
-        ## additional include directories for the arduino library
-        self.core_includes = svc.osal.arduino_core_includes()
+        # TODO not used, but add it to makefile_variables anyway
+        # ## arduino directory that holds common files and arduino library
+        # self.arduino_dir = svc.osal.arduino_root_dir()
+
+        # TODO convert these to makefile_variables
+        # self.core_includes
+        # TODO add    osal.arduino_core_lib_dir
+        # see target_arduino_core
+
+    # --------------------
+    ## arduino AVR C++ compiler
+    @property
+    def cc(self):
+        # svc.log.dbg('@@@@@ in arduino_shared: cc')
+        return svc.gbl.mf_variables.set_get('PAM_AVR_CC', f'{svc.osal.arduino_tools_dir()}/avr-gcc')
+
+    # --------------------
+    ## arduino AVR C++ compiler
+    @property
+    def cpp(self):
+        # svc.log.dbg('@@@@@ in arduino_shared: cpp')
+        return svc.gbl.mf_variables.set_get('PAM_AVR_GCC', f'{svc.osal.arduino_tools_dir()}/avr-g++')
+
+    # --------------------
+    ## arduino AVR linker
+    @property
+    def ar(self):
+        # svc.log.dbg('@@@@@ in arduino_shared: ar')
+        return svc.gbl.mf_variables.set_get('PAM_AVR_AR', f'{svc.osal.arduino_tools_dir()}/avr-ar')
+
+    # --------------------
+    ## path to avrdude bin
+    @property
+    def avrdude_dir(self):
+        # svc.log.dbg('@@@@@ in arduino_shared: avrdude_dir')
+        return svc.gbl.mf_variables.set_get('PAM_AVRDUDE_DIR', svc.osal.avrdude_dir())
+
+    # --------------------
+    ## avr copy an object file
+    @property
+    def obj_copy(self):
+        # svc.log.dbg('@@@@@ in arduino_shared: avr_objcopy')
+        return svc.gbl.mf_variables.set_get('PAM_AVR_OBJCOPY', f'{svc.osal.arduino_tools_dir()}/avr-objcopy')
+
+    # --------------------
+    ## additional include directories for the arduino library. These stay as paths.
+    # They should be converted to mf_variables in target_arduino_core and target_arduino
+    @property
+    def core_includes(self):
+        inc_paths = []
+        for posn, path in enumerate(svc.osal.arduino_core_includes()):
+            new_path = svc.gbl.mf_variables.set_get(f'PAM_CORE_INC{posn}', path)
+            inc_paths.append(new_path)
+
+        return inc_paths
 
     # --------------------
     ## set location of the root directory
