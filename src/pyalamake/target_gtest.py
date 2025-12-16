@@ -170,9 +170,9 @@ class TargetGtest(TargetBase):
             self._add_clean_cov(f'{clean_path}/*.gcda')
 
             self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
-            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path_win(file)}')
+            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path(file)}')
             self._writeln(f'\t{self._cxx} -MMD -c {self._inc_dirs} {self._compile_opts} '
-                          f'{svc.osal.fix_path_win(file)} -o {svc.osal.fix_path(obj)}')
+                          f'{svc.osal.fix_path(file)} -o {svc.osal.fix_path(obj)}')
             self._objs += f'{svc.osal.fix_path(obj)} '
             build_deps += f'{svc.osal.fix_path(file)} '
         self._writeln('')

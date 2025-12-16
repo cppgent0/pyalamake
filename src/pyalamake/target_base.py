@@ -132,7 +132,7 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
     def _update_inc_dirs(self):
         self._inc_dirs = ''
         for inc_dir in self._inc_dirs_param.values:
-            self._inc_dirs += f'"-I{svc.osal.fix_path_win(inc_dir)}" '
+            self._inc_dirs += f'"-I{svc.osal.fix_path(inc_dir)}" '
 
     # === compilation/link flags
 
@@ -179,7 +179,7 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
     def _update_link_paths(self):
         self._link_paths = ''
         for link_dir in self._link_paths_param.values:
-            path = svc.osal.fix_path_win(link_dir)
+            path = svc.osal.fix_path(link_dir)
             self._link_paths += f'-L{path} '
 
     # === macos specific
@@ -203,10 +203,10 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
     # @return obj: path to object file, dst_dir: path to the directory the object file is in
     def _get_obj_path(self, file):
         obj = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.o'
-        obj = svc.osal.fix_path_win(obj)
+        obj = svc.osal.fix_path(obj)
 
         mmd_inc = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.d'
-        mmd_inc = svc.osal.fix_path_win(mmd_inc)
+        mmd_inc = svc.osal.fix_path(mmd_inc)
 
         dst_dir = os.path.dirname(obj)
         return obj, mmd_inc, dst_dir

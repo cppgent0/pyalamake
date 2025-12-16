@@ -1,5 +1,7 @@
 # pyalamake variables
 PAM_ARD_CORE_SRC   := /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
+PAM_ARD_LIB_DIR    := /home/arrizza/Arduino/libraries
+PAM_AVRDUDE_CONF_DIR := /home/arrizza/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc
 PAM_AVRDUDE_DIR    := /home/arrizza/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin
 PAM_AVR_AR         := /home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar
 PAM_AVR_CC         := /home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc
@@ -182,26 +184,26 @@ core-clean:
 blink-init:
 	@mkdir -p debug
 	@mkdir -p debug/blink-dir/src1
-	@mkdir -p debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr
+	@mkdir -p debug/blink-dir/$(PAM_ARD_LIB_DIR)/Servo/src/avr
 
 -include debug/blink-dir/src1/blink.cpp.d
 debug/blink-dir/src1/blink.cpp.o: src1/blink.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src1/blink.cpp -o debug/blink-dir/src1/blink.cpp.o
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I$(PAM_ARD_LIB_DIR)/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src1/blink.cpp -o debug/blink-dir/src1/blink.cpp.o
 -include debug/blink-dir/src1/common.cpp.d
 debug/blink-dir/src1/common.cpp.o: src1/common.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src1/common.cpp -o debug/blink-dir/src1/common.cpp.o
--include debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.d
-debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.o: /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp -o debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.o
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I$(PAM_ARD_LIB_DIR)/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src1/common.cpp -o debug/blink-dir/src1/common.cpp.o
+-include debug/blink-dir/$(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp.d
+debug/blink-dir/$(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp.o: $(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I$(PAM_ARD_LIB_DIR)/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  $(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp -o debug/blink-dir/$(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp.o
 
 #-- blink: build sketch
-blink-build: src1/blink.cpp src1/common.cpp /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp 
+blink-build: src1/blink.cpp src1/common.cpp $(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp 
 
 #-- blink: link sketch and core
 blink-link: core debug/blink.hex
 
-debug/blink.elf: debug/blink-dir/src1/blink.cpp.o debug/blink-dir/src1/common.cpp.o debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a
-	$(PAM_AVR_CC) -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink.elf debug/blink-dir/src1/blink.cpp.o debug/blink-dir/src1/common.cpp.o debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a -lm
+debug/blink.elf: debug/blink-dir/src1/blink.cpp.o debug/blink-dir/src1/common.cpp.o debug/blink-dir/$(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp.o  debug/core.a
+	$(PAM_AVR_CC) -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink.elf debug/blink-dir/src1/blink.cpp.o debug/blink-dir/src1/common.cpp.o debug/blink-dir/$(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp.o  debug/core.a -lm
 
 debug/blink.eep: debug/blink.elf
 	$(PAM_AVR_OBJCOPY) -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 debug/blink.elf debug/blink.eep
@@ -211,7 +213,7 @@ debug/blink.hex: debug/blink.elf debug/blink.eep
 
 #-- blink: upload to arduino
 blink-upload: blink-link
-	$(PAM_AVRDUDE_DIR)/avrdude -v -C/home/arrizza/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc/avrdude.conf -patmega328p -carduino -P/dev/ttyUSB0 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
+	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -P/dev/ttyUSB0 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
 
 #-- blink: clean files in this target
 blink-clean:
@@ -220,8 +222,8 @@ blink-clean:
 	@rm -f debug/blink.hex
 	@rm -f debug/blink-dir/src1/*.o
 	@rm -f debug/blink-dir/src1/*.d
-	@rm -f debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/*.o
-	@rm -f debug/blink-dir/home/arrizza/Arduino/libraries/Servo/src/avr/*.d
+	@rm -f debug/blink-dir/$(PAM_ARD_LIB_DIR)/Servo/src/avr/*.o
+	@rm -f debug/blink-dir/$(PAM_ARD_LIB_DIR)/Servo/src/avr/*.d
 
 # ==== blink2
 
@@ -251,7 +253,7 @@ debug/blink2.hex: debug/blink2.elf debug/blink2.eep
 
 #-- blink2: upload to arduino
 blink2-upload: blink2-link
-	$(PAM_AVRDUDE_DIR)/avrdude -v -C/home/arrizza/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc/avrdude.conf -patmega328p -carduino -P/dev/ttyUSB0 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
+	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -P/dev/ttyUSB0 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
 
 #-- blink2: clean files in this target
 blink2-clean:

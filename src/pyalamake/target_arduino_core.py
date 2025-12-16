@@ -85,10 +85,9 @@ class TargetArduinoCore(TargetBase):
 
         self._core_src_dir = svc.osal.arduino_core_src_dir()
 
-        # TODO do inc_dirs
         self._inc_dirs = ''
         for inc_dir in self._shared.core_includes:
-            self._inc_dirs += f' "-I{svc.osal.fix_path_win(inc_dir)}" '
+            self._inc_dirs += f' "-I{inc_dir}" '
 
         self._gen_core_compile()
         self._gen_core_link()
@@ -135,7 +134,7 @@ class TargetArduinoCore(TargetBase):
 
         src_deps = ''
         for (short_src, _, _) in sorted(cpp_files + c_files):
-            src_deps += f' {svc.osal.fix_path_win(short_src)}'
+            src_deps += f' {svc.osal.fix_path(short_src)}'
 
         self._gen_rule(rule, src_deps, f'{self.target}: compile arduino core source files')
         self._writeln('')
@@ -145,7 +144,7 @@ class TargetArduinoCore(TargetBase):
     #
     # @return list of source files
     def _gen_core_cpp_compile(self):
-        core_src_variable = svc.gbl.mf_variables.set_get('PAM_ARD_CORE_SRC', svc.osal.fix_path_win(self._core_src_dir))
+        core_src_variable = svc.gbl.mf_variables.set_get('PAM_ARD_CORE_SRC', svc.osal.fix_path(self._core_src_dir))
         src_files = []
         for src in glob.glob(f'{self._core_src_dir}/*.cpp', recursive=True):
             obj = src.replace(self._core_src_dir, self._shared.coredir) + '.o'
@@ -169,7 +168,7 @@ class TargetArduinoCore(TargetBase):
     #
     # @return list of source files
     def _gen_core_c_compile(self):
-        core_src_variable = svc.gbl.mf_variables.set_get('PAM_ARD_CORE_SRC', svc.osal.fix_path_win(self._core_src_dir))
+        core_src_variable = svc.gbl.mf_variables.set_get('PAM_ARD_CORE_SRC', svc.osal.fix_path(self._core_src_dir))
         src_files = []
         for src in glob.glob(f'{self._core_src_dir}/*.c', recursive=True):
             obj = src.replace(self._core_src_dir, self._shared.coredir) + '.o'

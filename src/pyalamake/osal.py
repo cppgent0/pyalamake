@@ -47,30 +47,12 @@ class Osal:
         return os.path.isdir(path)
 
     # --------------------
-    ## fix paths for cross-platforms
-    #
-    # @param path   the path to fix
-    # @return the fixed path
-    @classmethod
-    def fix_path(cls, path):
-        path = os.path.expanduser(path)
-        if svc.gbl.os_name == 'win':
-            # assumes there is only one ":" and it is for a drive letter
-            m = re.search(r'(.*)(.):(.*)', path)
-            if m:
-                drive = m.group(2).lower()
-                path = f'{m.group(1)}/{drive}/{m.group(3)}'
-        path = path.replace('\\', '/')
-        path = path.replace('//', '/')
-        return path
-
-    # --------------------
     ## fix paths to be windows/msys2 compatible
     #
     # @param path   the path to fix
     # @return the fixed path
     @classmethod
-    def fix_path_win(cls, path):
+    def fix_path(cls, path):
         path = os.path.expanduser(path)
         if svc.gbl.os_name == 'win':
             m = re.search(r'(.*)/(.)/(.*)', path)
@@ -138,6 +120,21 @@ class Osal:
             path = os.path.expanduser('~/AppData/Local/Arduino15')
         else:  # ubuntu
             path = os.path.expanduser('~/.arduino15')
+        # do not fix_path()
+        return path
+
+    # --------------------
+    ## get the root of the arduino libraries
+    #
+    # @return the root arduino library directory
+    @classmethod
+    def arduino_library_dir(cls):
+        if svc.gbl.os_name == 'macos':
+            path = os.path.expanduser('~/Library/Arduino15/libraries')
+        elif svc.gbl.os_name == 'win':
+            path = os.path.expanduser('~/AppData/Local/Arduino15/libraries')
+        else:  # ubuntu
+            path = os.path.expanduser('~/Arduino/libraries')
         # do not fix_path()
         return path
 

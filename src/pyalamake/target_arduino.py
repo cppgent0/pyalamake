@@ -63,7 +63,7 @@ class TargetArduino(TargetBase):
     def _update_inc_dirs(self):
         super()._update_inc_dirs()
         for inc_dir in self._shared.core_includes:
-            self._inc_dirs += f' "-I{svc.osal.fix_path_win(inc_dir)}" '
+            self._inc_dirs += f' "-I{inc_dir}" '
 
     # --------------------
     ## add an arduino library to list of libraries.
@@ -171,12 +171,12 @@ class TargetArduino(TargetBase):
             self.add_clean(f'{svc.osal.fix_path(clean_path)}/*.d')
 
             self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
-            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path_win(file)}')
+            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path(file)}')
             self._writeln(f'\t{self._shared.cpp} {self._shared.cpp_opts} '
                           f'{self._compile_opts} {self._inc_dirs} '
-                          f'{svc.osal.fix_path_win(file)} -o {svc.osal.fix_path(obj)}')
+                          f'{svc.osal.fix_path(file)} -o {svc.osal.fix_path(obj)}')
             self._app_deps += f'{svc.osal.fix_path(obj)} '
-            build_deps += f'{svc.osal.fix_path_win(file)} '
+            build_deps += f'{svc.osal.fix_path(file)} '
 
         self._writeln('')
 
@@ -225,9 +225,12 @@ class TargetArduino(TargetBase):
         rule = f'{self.target}-upload'
         # don't add rule
 
-        avrdude_conf = f'{svc.osal.avrdude_conf_dir()}/avrdude.conf'
+        avrdude_conf_dir = svc.gbl.mf_variables.set_get('PAM_AVRDUDE_CONF_DIR',
+                                                        svc.osal.fix_path(svc.osal.avrdude_conf_dir()))
+        avrdude_conf = f'{avrdude_conf_dir}/avrdude.conf'
+
         avrdude_protocol = self._shared.avrdude_protocol
-        avrdude_args = f'-C{svc.osal.fix_path_win(avrdude_conf)} -p{self._shared.mcu} -c{avrdude_protocol} ' \
+        avrdude_args = f'-C{svc.osal.fix_path(avrdude_conf)} -p{self._shared.mcu} -c{avrdude_protocol} ' \
                        f'-P{self._shared.avrdude_port} -b{self._shared.avrdude_baudrate}'
 
         self._gen_rule(rule, f'{self.target}-link', f'{self.target}: upload to arduino')

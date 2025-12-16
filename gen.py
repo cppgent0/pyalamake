@@ -19,14 +19,6 @@ def setup_arduino_shared():
     # uncomment to show arduino boards available
     # sh1.print_board_list()
 
-    # where the Arduino IDE saves it's libraries
-    if alamake.is_macos:
-        sh1.set_library_root('~/Library/Arduino15/libraries')
-    elif alamake.is_win:
-        sh1.set_library_root('~/Arduino/libraries')
-    else:  # ubuntu
-        sh1.set_library_root('~/Arduino/libraries')
-
     # set the Arduino Board ID
     sh1.set_boardid('nano-atmega328old')
     # sh1.set_boardid('uno')

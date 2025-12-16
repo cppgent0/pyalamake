@@ -34,10 +34,6 @@ class ArduinoShared:
     ## debug compile options
     debug_compile_opts = None
 
-    # TODO del; not used?
-    # ## arduino directory that holds common files and arduino library
-    # arduino_dir = None
-
     # core related
     ## name of core target
     core_tgt = None
@@ -47,30 +43,12 @@ class ArduinoShared:
     corelib_name = None
     ## the path to the core lib
     coredir = None
-    # ## additional include directories for the arduino library
-    # core_includes = []
-
-    ## holds library root directory
-    library_root = ''
 
     # --------------------
     ## constructor
     def __init__(self):
         ## debug compile options
         self.debug_compile_opts = ['-g', '-Os', '-Wall']
-
-        # ## additional include directories for the arduino library. These stay as paths.
-        # # They should be converted to mf_variables in target_arduino_core and target_arduino
-        # self.core_includes = svc.osal.arduino_core_includes()
-
-        # TODO not used, but add it to makefile_variables anyway
-        # ## arduino directory that holds common files and arduino library
-        # self.arduino_dir = svc.osal.arduino_root_dir()
-
-        # TODO convert these to makefile_variables
-        # self.core_includes
-        # TODO add    osal.arduino_core_lib_dir
-        # see target_arduino_core
 
     # --------------------
     ## arduino AVR C++ compiler
@@ -114,19 +92,16 @@ class ArduinoShared:
     def core_includes(self):
         inc_paths = []
         for posn, path in enumerate(svc.osal.arduino_core_includes()):
-            new_path = svc.gbl.mf_variables.set_get(f'PAM_CORE_INC{posn}', path)
+            new_path = svc.gbl.mf_variables.set_get(f'PAM_CORE_INC{posn}', svc.osal.fix_path(path))
             inc_paths.append(new_path)
 
         return inc_paths
 
     # --------------------
-    ## set location of the root directory
-    #
-    # @param rootdir  the path to the root dir
-    # @return None
-    def set_library_root(self, rootdir):
-        ## see ArduinoShared.Library_root
-        self.library_root = rootdir
+    ## holds library root directory e.g. where Servo is held
+    @property
+    def library_root(self):
+        return svc.gbl.mf_variables.set_get('PAM_ARD_LIB_DIR', svc.osal.arduino_library_dir())
 
     # --------------------
     ## set the avrdude port
