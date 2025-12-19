@@ -26,8 +26,15 @@ class TargetCCppBase(TargetBase):
         ## list of build directories
         self._build_dirs = {}
 
-    # target_type() is c/c++ specific
     # compiler() setter/getter are c/c++ specific
+
+    # --------------------
+    ## return target type
+    #
+    # @return cpp target
+    @property
+    def target_type(self):
+        return self._target_type
 
     # --------------------
     ## check target for any issues

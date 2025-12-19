@@ -96,9 +96,11 @@ class _CompileCmdJson(CompileCmdJsonBase):
             self._curr_cmd = {}
             return
 
+        svc.log.dbg(f'@@@1 {line}')
         m = re.search(r'(.*\.o):\s+(.*)', line)
         if not m:
             return
+        svc.log.dbg(f'@@@2 {line}')
 
         obj_file = m.group(1)
         src_file = m.group(2)
@@ -167,6 +169,10 @@ class _CompileCmdJson(CompileCmdJsonBase):
     # @param cmd  the command to get info about
     # @return None
     def _get_full_path(self, cmd):
+        if cmd.startswith('$'):
+            m = re.match(r'\$\((.*)\)', cmd)
+            cmd = svc.gbl.mf_variables.get_value(m.group(1))
+
         result = subprocess.run(f'which {cmd}',
                                 shell=True,  # Execute via shell
                                 capture_output=True,  # Capture stdout and stderr

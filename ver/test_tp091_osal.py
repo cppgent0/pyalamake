@@ -8,7 +8,7 @@ from ver.helpers.helper import Helper
 
 
 # -------------------
-class TestTp009Osal(unittest.TestCase):
+class TestTp091Osal(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -32,8 +32,8 @@ class TestTp009Osal(unittest.TestCase):
 
     # --------------------
     # @pytest.mark.skip(reason='skip')
-    def test_tp009_osal_ubu(self):  # pylint: disable=too-many-statements
-        pth.proto.protocol('tp-009', 'check osal conversions')
+    def test_tp091_osal_ubu(self):  # pylint: disable=too-many-statements
+        pth.proto.protocol('tp-091', 'check osal conversions')
         pth.proto.add_objective('check the OSAL functions for cross-platform behavior')
         pth.proto.add_precondition('do_install has been run')
 
@@ -85,6 +85,14 @@ class TestTp009Osal(unittest.TestCase):
             pth.ver.verify_equal(True, os.path.isdir(path))
             pth.ver.verify_equal(True, svc.mut.osal.isdir(path))
 
+        if svc.mut.gbl.os_name == 'ubuntu':
+            pth.ver.verify_equal('$(HOME)/bin/file0', svc.mut.osal.fix_path('/home/arrizza\\bin//file0'))
+        elif svc.mut.gbl.os_name == 'macos':
+            pth.ver.verify_equal('$(HOME)/bin/file0', svc.mut.osal.fix_path('/Users/arrizza\\bin//file0'))
+        elif svc.mut.gbl.os_name == 'win':
+            # $HOME not used
+            pth.ver.verify_equal('c:/Users/micro/bin/file0', svc.mut.osal.fix_path('c:\\Users/micro\\bin//file0'))
+
         pth.proto.step('check OSAL fix_path() for ubuntu')
         svc.mut.gbl.os_name = 'ubuntu'
         pth.ver.verify_equal('/usr/bin/file1', svc.mut.osal.fix_path('/usr/bin/file1'))
@@ -97,9 +105,9 @@ class TestTp009Osal(unittest.TestCase):
 
         pth.proto.step('check OSAL fix_path() for win')
         svc.mut.gbl.os_name = 'win'
-        pth.ver.verify_equal('/c/User/bob/file1', svc.mut.osal.fix_path('C:\\User\\bob\\file1'))
-        pth.ver.verify_equal('/d/User/bob/file2', svc.mut.osal.fix_path('D:\\User\\bob\\file2'))
-        pth.ver.verify_equal('/y/User/bob/file3', svc.mut.osal.fix_path('Y:\\User\\bob/file3'))
+        pth.ver.verify_equal('C:/User/bob/file1', svc.mut.osal.fix_path('C:\\User\\bob\\file1'))
+        pth.ver.verify_equal('D:/User/bob/file2', svc.mut.osal.fix_path('D:\\User\\bob\\file2'))
+        pth.ver.verify_equal('Y:/User/bob/file3', svc.mut.osal.fix_path('Y:\\User\\bob/file3'))
         pth.ver.verify_equal('/c/User/bob/file4', svc.mut.osal.fix_path('/c/User/bob/file4'))
 
         # with prefixes

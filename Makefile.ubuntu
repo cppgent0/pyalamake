@@ -1,14 +1,14 @@
 # pyalamake variables
-PAM_ARD_CORE_SRC   := /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
+PAM_ARD_CORE_SRC   := $(HOME)/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
 PAM_ARD_LIB_DIR    := /home/arrizza/Arduino/libraries
-PAM_AVRDUDE_CONF_DIR := /home/arrizza/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc
+PAM_AVRDUDE_CONF_DIR := $(HOME)/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc
 PAM_AVRDUDE_DIR    := /home/arrizza/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin
 PAM_AVR_AR         := /home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar
 PAM_AVR_CC         := /home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc
 PAM_AVR_GCC        := /home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++
 PAM_AVR_OBJCOPY    := /home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-objcopy
-PAM_CORE_INC0      := /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
-PAM_CORE_INC1      := /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard
+PAM_CORE_INC0      := $(HOME)/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
+PAM_CORE_INC1      := $(HOME)/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard
 
 .PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-shared test_c_static test_c_static-init test_c_static-build test_c_static-link c_shared c_shared-init c_shared-build c_shared-shared test_c_shared test_c_shared-init test_c_shared-build test_c_shared-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-shared log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link ut_cpip ut_cpip-init ut_cpip-build ut_cpip-link py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared js_example js_example-init js_example-gen man1 
 #-- build all
@@ -495,20 +495,20 @@ hello-clean:
 cpiptest-init:
 	@mkdir -p debug
 	@mkdir -p debug/cpiptest-dir/src3
-	@mkdir -p debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger
+	@mkdir -p debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger
 
 -include debug/cpiptest-dir/src3/main.cpp.d
 debug/cpiptest-dir/src3/main.cpp.o: src3/main.cpp
-	g++ -MMD -c "-Isrc3" "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src3/main.cpp -o debug/cpiptest-dir/src3/main.cpp.o
--include debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.d
-debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o: /home/arrizza/projects/cpip/cpip/logger/logger.cpp
-	g++ -MMD -c "-Isrc3" "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /home/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o
+	g++ -MMD -c "-Isrc3" "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  src3/main.cpp -o debug/cpiptest-dir/src3/main.cpp.o
+-include debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.d
+debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/projects/cpip/cpip/logger/logger.cpp
+	g++ -MMD -c "-Isrc3" "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- cpiptest: build source files
-cpiptest-build: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
+cpiptest-build: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o 
 
-debug/cpiptest: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
-	g++ debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o     -o debug/cpiptest
+debug/cpiptest: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o 
+	g++ debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o     -o debug/cpiptest
 
 #-- cpiptest: link
 cpiptest-link: debug/cpiptest
@@ -521,8 +521,8 @@ cpiptest-run: cpiptest-link
 cpiptest-clean:
 	@rm -f debug/cpiptest-dir/src3/*.o
 	@rm -f debug/cpiptest-dir/src3/*.d
-	@rm -f debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/*.o
-	@rm -f debug/cpiptest-dir/home/arrizza/projects/cpip/cpip/logger/*.d
+	@rm -f debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger/*.o
+	@rm -f debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger/*.d
 	@rm -f debug/cpiptest
 
 # ==== log_static
@@ -530,25 +530,25 @@ cpiptest-clean:
 #-- log_static: initialize for debug build
 log_static-init:
 	@mkdir -p debug
-	@mkdir -p debug/log_static-dir/home/arrizza/projects/cpip/cpip/logger
+	@mkdir -p debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger
 
--include debug/log_static-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.d
-debug/log_static-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o: /home/arrizza/projects/cpip/cpip/logger/logger.cpp
-	g++ -MMD  -c "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /home/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/log_static-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o
+-include debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.d
+debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/projects/cpip/cpip/logger/logger.cpp
+	g++ -MMD  -c "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- log_static: build source files
-log_static-build: debug/log_static-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
+log_static-build: debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o 
 
-debug/liblog_static.a: debug/log_static-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
-	ar rcs debug/liblog_static.a debug/log_static-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o    
+debug/liblog_static.a: debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o 
+	ar rcs debug/liblog_static.a debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o    
 
 #-- log_static: link
 log_static-shared: debug/liblog_static.a
 
 #-- log_static: clean files in this target
 log_static-clean:
-	@rm -f debug/log_static-dir/home/arrizza/projects/cpip/cpip/logger/*.o
-	@rm -f debug/log_static-dir/home/arrizza/projects/cpip/cpip/logger/*.d
+	@rm -f debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger/*.o
+	@rm -f debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger/*.d
 	@rm -f debug/liblog_static.a
 
 # ==== log_test_static
@@ -560,7 +560,7 @@ log_test_static-init:
 
 -include debug/log_test_static-dir/src4/main.cpp.d
 debug/log_test_static-dir/src4/main.cpp.o: src4/main.cpp
-	g++ -MMD -c "-Isrc4" "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_static-dir/src4/main.cpp.o
+	g++ -MMD -c "-Isrc4" "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_static-dir/src4/main.cpp.o
 
 #-- log_test_static: build source files
 log_test_static-build: debug/log_test_static-dir/src4/main.cpp.o 
@@ -586,25 +586,25 @@ log_test_static-clean:
 #-- log_shared: initialize for debug build
 log_shared-init:
 	@mkdir -p debug
-	@mkdir -p debug/log_shared-dir/home/arrizza/projects/cpip/cpip/logger
+	@mkdir -p debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger
 
--include debug/log_shared-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.d
-debug/log_shared-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o: /home/arrizza/projects/cpip/cpip/logger/logger.cpp
-	g++ -MMD -fPIC  -c "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /home/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/log_shared-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o
+-include debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.d
+debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/projects/cpip/cpip/logger/logger.cpp
+	g++ -MMD -fPIC  -c "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- log_shared: build source files
-log_shared-build: debug/log_shared-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
+log_shared-build: debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o 
 
-debug/liblog_shared.so: debug/log_shared-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
-	g++ -MMD --shared -fPIC debug/log_shared-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o     -o debug/liblog_shared.so
+debug/liblog_shared.so: debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o 
+	g++ -MMD --shared -fPIC debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o     -o debug/liblog_shared.so
 
 #-- log_shared: link
 log_shared-shared: debug/liblog_shared.so
 
 #-- log_shared: clean files in this target
 log_shared-clean:
-	@rm -f debug/log_shared-dir/home/arrizza/projects/cpip/cpip/logger/*.o
-	@rm -f debug/log_shared-dir/home/arrizza/projects/cpip/cpip/logger/*.d
+	@rm -f debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger/*.o
+	@rm -f debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger/*.d
 	@rm -f debug/liblog_shared.so
 
 # ==== log_test_shared
@@ -616,7 +616,7 @@ log_test_shared-init:
 
 -include debug/log_test_shared-dir/src4/main.cpp.d
 debug/log_test_shared-dir/src4/main.cpp.o: src4/main.cpp
-	g++ -MMD -c "-Isrc4" "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_shared-dir/src4/main.cpp.o
+	g++ -MMD -c "-Isrc4" "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_shared-dir/src4/main.cpp.o
 
 #-- log_test_shared: build source files
 log_test_shared-build: debug/log_test_shared-dir/src4/main.cpp.o 
@@ -643,20 +643,20 @@ log_test_shared-clean:
 ut_cpip-init:
 	@mkdir -p debug
 	@mkdir -p debug/ut_cpip-dir/src7
-	@mkdir -p debug/ut_cpip-dir/home/arrizza/projects/cpip/cpip/logger
+	@mkdir -p debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger
 
 -include debug/ut_cpip-dir/src7/ut_logger.cpp.d
 debug/ut_cpip-dir/src7/ut_logger.cpp.o: src7/ut_logger.cpp
-	g++ -MMD -c "-Isrc7" "-I/home/arrizza/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  src7/ut_logger.cpp -o debug/ut_cpip-dir/src7/ut_logger.cpp.o
--include debug/ut_cpip-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.d
-debug/ut_cpip-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o: /home/arrizza/projects/cpip/cpip/logger/logger.cpp
-	g++ -MMD -c "-Isrc7" "-I/home/arrizza/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  /home/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/ut_cpip-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o
+	g++ -MMD -c "-Isrc7" "-I$(HOME)/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  src7/ut_logger.cpp -o debug/ut_cpip-dir/src7/ut_logger.cpp.o
+-include debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.d
+debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/projects/cpip/cpip/logger/logger.cpp
+	g++ -MMD -c "-Isrc7" "-I$(HOME)/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- ut_cpip: build source files
-ut_cpip-build: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
+ut_cpip-build: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o 
 
-debug/ut_cpip: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o 
-	g++ debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/home/arrizza/projects/cpip/cpip/logger/logger.cpp.o    -lgtest -lpthread -lgcov -lgtest_main  -o debug/ut_cpip
+debug/ut_cpip: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o 
+	g++ debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o    -lgtest -lpthread -lgcov -lgtest_main  -o debug/ut_cpip
 
 #-- ut_cpip: link
 ut_cpip-link: debug/ut_cpip ut_cpip-build
@@ -673,16 +673,16 @@ ut_cpip-run: ut_cpip-link
 #-- ut_cpip: reset coverage info
 ut_cpip-cov-reset:
 	rm -f debug/ut_cpip-dir/src7/*.gcda
-	rm -f debug/ut_cpip-dir/home/arrizza/projects/cpip/cpip/logger/*.gcda
+	rm -f debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/*.gcda
 
 #-- ut_cpip: clean files in this target
 ut_cpip-clean: ut_cpip-cov-reset
 	@rm -f debug/ut_cpip-dir/src7/*.o
 	@rm -f debug/ut_cpip-dir/src7/*.d
 	@rm -f debug/ut_cpip-dir/src7/*.gcno
-	@rm -f debug/ut_cpip-dir/home/arrizza/projects/cpip/cpip/logger/*.o
-	@rm -f debug/ut_cpip-dir/home/arrizza/projects/cpip/cpip/logger/*.d
-	@rm -f debug/ut_cpip-dir/home/arrizza/projects/cpip/cpip/logger/*.gcno
+	@rm -f debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/*.o
+	@rm -f debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/*.d
+	@rm -f debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/*.gcno
 	@rm -f debug/ut_cpip
 	@rm -f debug/ut_cpip.html
 	@rm -f debug/ut_cpip.css

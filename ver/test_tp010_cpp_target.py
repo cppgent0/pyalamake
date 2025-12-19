@@ -8,7 +8,7 @@ from ver.helpers.helper import Helper
 
 
 # -------------------
-class TestTp001CppTarget(unittest.TestCase):
+class TestTp010CppTarget(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -32,8 +32,8 @@ class TestTp001CppTarget(unittest.TestCase):
 
     # --------------------
     # @pytest.mark.skip(reason='skip')
-    def test_tp001_cpp_target(self):
-        pth.proto.protocol('tp-001', 'gen for cpp targets')
+    def test_tp010_cpp_target(self):
+        pth.proto.protocol('tp-010', 'gen for cpp targets')
         pth.proto.add_objective('check the generation of a C++ target')
         pth.proto.add_precondition('do_install has been run')
 
@@ -51,6 +51,9 @@ class TestTp001CppTarget(unittest.TestCase):
         pth.ver.verify_equal([], tgt.sources)  # initially empty
         pth.ver.verify_equal([], tgt.include_directories)  # initially empty
         pth.ver.verify_equal([], tgt.link_libraries)  # initially empty
+        pth.ver.verify_equal('g++', tgt.compiler)
+        tgt.compiler = 'cpp'
+        pth.ver.verify_equal('cpp', tgt.compiler)
 
         # related globals
         pth.ver.verify_equal('debug', pamsvc.gbl.build_dir, reqids=['srs-001'])  # default is debug
@@ -96,22 +99,21 @@ class TestTp001CppTarget(unittest.TestCase):
             svc.log.info(line)
         pth.ver.verify_equal(10, len(svc.log.ut_lines))
         pth.ver.verify_equal('Available targets:', svc.log.ut_lines[0])
-        pth.ver.verify_equal('  \x1b[32;01mall                                \x1b[0m build all', svc.log.ut_lines[1])
-        pth.ver.verify_equal('  \x1b[32;01mclean                              \x1b[0m clean files', svc.log.ut_lines[2])
-        pth.ver.verify_equal('  \x1b[32;01mcpp_name                           \x1b[0m build cpp_name',
-                             svc.log.ut_lines[3])
-        pth.ver.verify_equal('    \x1b[32;01mcpp_name-build                     \x1b[0m cpp_name: build source files',
-                             svc.log.ut_lines[4])
-        pth.ver.verify_equal(
-            '    \x1b[32;01mcpp_name-clean                     \x1b[0m cpp_name: clean files in this target',
-            svc.log.ut_lines[5])
-        pth.ver.verify_equal(
-            '    \x1b[32;01mcpp_name-init                      \x1b[0m cpp_name: initialize for debug build',
-            svc.log.ut_lines[6])
-        pth.ver.verify_equal('    \x1b[32;01mcpp_name-link                      \x1b[0m cpp_name: link',
-                             svc.log.ut_lines[7])
-        line = '    \x1b[32;01mcpp_name-run                       '
-        line += '\x1b[0m cpp_name: run executable'
-        pth.ver.verify_equal(line, svc.log.ut_lines[8])
-        pth.ver.verify_equal('  \x1b[32;01mhelp                               \x1b[0m this help info',
-                             svc.log.ut_lines[9])
+        pth.ver.verify_equal('  \x1b[32;01mall                              '
+                             '  \x1b[0m build all', svc.log.ut_lines[1])
+        pth.ver.verify_equal('  \x1b[32;01mclean                            '
+                             '  \x1b[0m clean files', svc.log.ut_lines[2])
+        pth.ver.verify_equal('  \x1b[32;01mcpp_name                         '
+                             '  \x1b[0m build cpp_name', svc.log.ut_lines[3])
+        pth.ver.verify_equal('    \x1b[32;01mcpp_name-build                 '
+                             '    \x1b[0m cpp_name: build source files', svc.log.ut_lines[4])
+        pth.ver.verify_equal('    \x1b[32;01mcpp_name-clean                 '
+                             '    \x1b[0m cpp_name: clean files in this target', svc.log.ut_lines[5])
+        pth.ver.verify_equal('    \x1b[32;01mcpp_name-init                  '
+                             '    \x1b[0m cpp_name: initialize for debug build', svc.log.ut_lines[6])
+        pth.ver.verify_equal('    \x1b[32;01mcpp_name-link                  '
+                             '    \x1b[0m cpp_name: link', svc.log.ut_lines[7])
+        pth.ver.verify_equal('    \x1b[32;01mcpp_name-run                   '
+                             '    \x1b[0m cpp_name: run executable', svc.log.ut_lines[8])
+        pth.ver.verify_equal('  \x1b[32;01mhelp                             '
+                             '  \x1b[0m this help info', svc.log.ut_lines[9])

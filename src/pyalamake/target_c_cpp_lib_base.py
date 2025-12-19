@@ -30,8 +30,15 @@ class TargetCCppLibBase(TargetBase):
         ## library type: static, shared
         self._lib_type = 'static'
 
-    # target_type() is c/c++ specific
     # compiler() getter/setter are c/c++ specific
+
+    # --------------------
+    ## return target type
+    #
+    # @return cpp target
+    @property
+    def target_type(self):
+        return self._target_type
 
     # --------------------
     ## set the library type to generate
@@ -42,6 +49,12 @@ class TargetCCppLibBase(TargetBase):
         if val not in valid_types:
             svc.abort(f'invalid library type, expected {valid_types}, actual: {val}')
         self._lib_type = val
+
+    # --------------------
+    ## return library type
+    @property
+    def lib_type(self):
+        return self._lib_type
 
     # --------------------
     ## check target for any issues
@@ -155,7 +168,7 @@ class TargetCCppLibBase(TargetBase):
     #
     # @return None
     def _gen_static_library(self):
-        rule = f'{self.target}-shared'
+        rule = f'{self.target}-static'
         self.add_rule(rule)
 
         lib_name = f'lib{self.target}.a'

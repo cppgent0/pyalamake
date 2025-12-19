@@ -1,3 +1,5 @@
+import os
+
 from .svc import svc
 
 
@@ -30,12 +32,21 @@ class MakefileVariables:
     # --------------------
     def get_use(self, name):
         if name not in self._variables:
-            svc.log.warn(f'get_use: Makefile variable: {name} not in current list:')
+            svc.log.warn(f'get_use: Makefile variable: {name} not in current list')
         return f'$({name})'
 
     # --------------------
     def get_value(self, name):
         if name not in self._variables:
-            svc.log.warn(f'get_value: Makefile variable: {name} not in current list:')
+            svc.log.warn(f'get_value: Makefile variable: {name} not in current list')
             return ''
         return self._variables[name]
+
+    # --------------------
+    def unfix_path(self, path):
+        for variable, val in self._variables.items():
+            path = path.replace(f'$({variable})', val)
+        home = os.path.expanduser('~')
+        path = path.replace('$(HOME)', home)
+        path = path.replace('//', '/')
+        return path

@@ -16,15 +16,7 @@ class Osal:
     # @return the fixed path
     @classmethod
     def isfile(cls, path):
-        path = os.path.expanduser(path)
-        if svc.gbl.os_name == 'win':
-            # assumes there is only one ":" and it is for a drive letter
-            m = re.search(r'/(.)/(.*)', path)
-            if m:
-                drive = m.group(1).lower()
-                path = f'{drive}:/{m.group(2)}'
-        path = path.replace('\\', '/')
-        path = path.replace('//', '/')
+        path = cls._unfix_path(path)
         return os.path.isfile(path)
 
     # --------------------
@@ -35,7 +27,14 @@ class Osal:
     # @return the fixed path
     @classmethod
     def isdir(cls, path):
+        path = cls._unfix_path(path)
+        return os.path.isdir(path)
+
+    # --------------------
+    @classmethod
+    def _unfix_path(cls, path):
         path = os.path.expanduser(path)
+        path = svc.gbl.mf_variables.unfix_path(path)
         if svc.gbl.os_name == 'win':
             # assumes there is only one ":" and it is for a drive letter
             m = re.search(r'/(.)/(.*)', path)
@@ -44,7 +43,7 @@ class Osal:
                 path = f'{drive}:/{m.group(2)}'
         path = path.replace('\\', '/')
         path = path.replace('//', '/')
-        return os.path.isdir(path)
+        return path
 
     # --------------------
     ## fix paths to be windows/msys2 compatible
@@ -53,14 +52,24 @@ class Osal:
     # @return the fixed path
     @classmethod
     def fix_path(cls, path):
-        path = os.path.expanduser(path)
-        if svc.gbl.os_name == 'win':
-            m = re.search(r'(.*)/(.)/(.*)', path)
-            if m:
-                # convert "/c:/xx" to c/xx
-                drive = m.group(2).lower()
-                path = f'{m.group(1)}{drive}:/{m.group(3)}'
+        # path = os.path.expanduser(path)
         path = path.replace('\\', '/')
+        path = path.replace('//', '/')
+        if svc.gbl.os_name == 'win':
+            # convert "stuff/c:/xx" to stuff/c/xx
+            # note: if the path starts with "c:/" then it is left as is
+            # make can handle c:/abc/def format as long as it is at the start of the path
+            # print(f'@@ in win1; {path}')
+            m = re.search(r'(.*)/(.):/(.*)', path)
+            if m:
+                drive = m.group(2).lower()
+                path = f'{m.group(1)}/{drive}/{m.group(3)}'
+                # print(f'@@ in win2; {path} "{m.group(1)}" "{m.group(2)}" "{m.group(3)}"')
+        else:
+            # DO NOT use HOME for windows; but okay for macos and ubuntu
+            home = os.path.expanduser('~')
+            if path.startswith(home) or path.startswith('~'):
+                path = path.replace(home, '$(HOME)')
         path = path.replace('//', '/')
         return path
 

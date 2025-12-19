@@ -50,15 +50,20 @@ class TestTp006ArduinoCoreTarget(unittest.TestCase):
         pth.ver.verify_equal('core', core.target)
         pth.ver.verify_equal('arduino_core', core.target_type, reqids=['srs-160'])  # core exists
 
+        # --- values set during gen_target()
+        svc.mut.makefile(svc.helper.makefile_path)
+
+        # for key, val in svc.mut.ut_svc.gbl.mf_variables.generator():
+        #     print(f'@@@ MF: key: {key: <15}  {val}')
+        # for line in svc.mut.ut_svc.log.ut_lines:
+        #     print(f'@@@ line: {line}')
+
         failed = False
         try:
             core.check()
         except SystemExit:
             failed = True
         pth.ver.verify_false(failed, reqids=['srs-161'])  # check() should not abort
-
-        # --- values set during gen_target()
-        svc.mut.makefile(svc.helper.makefile_path)
 
         pth.ver.verify_equal(['core-init', 'core-build', 'core-link'], core.rules)
         # targets to clean

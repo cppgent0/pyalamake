@@ -63,7 +63,7 @@ class TargetArduino(TargetBase):
     def _update_inc_dirs(self):
         super()._update_inc_dirs()
         for inc_dir in self._shared.core_includes:
-            self._inc_dirs += f' "-I{inc_dir}" '
+            self._inc_dirs += f' "-I{svc.osal.fix_path(inc_dir)}" '
 
     # --------------------
     ## add an arduino library to list of libraries.

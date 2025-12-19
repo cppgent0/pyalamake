@@ -87,7 +87,7 @@ class TargetArduinoCore(TargetBase):
 
         self._inc_dirs = ''
         for inc_dir in self._shared.core_includes:
-            self._inc_dirs += f' "-I{inc_dir}" '
+            self._inc_dirs += f' "-I{svc.osal.fix_path(inc_dir)}" '
 
         self._gen_core_compile()
         self._gen_core_link()

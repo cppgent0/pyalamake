@@ -43,7 +43,6 @@ class AlaMake:
     # @param msg  the message to print
     # @return does not return
     def abort(self, msg):
-        print('here22')
         svc.abort(msg)
 
     # --------------------

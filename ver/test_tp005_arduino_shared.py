@@ -126,25 +126,25 @@ class TestTp005ArduinoShared(unittest.TestCase):
         # these are only for ubuntu based arduino
         home = os.path.expanduser('~')
         if svc.mut.is_macos:
-            pth.ver.verify_equal(f'{home}/Library/Arduino15', sh1.arduino_dir, reqids=['srs-152'])
-            pth.ver.verify_equal(f'{sh1.arduino_dir}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin', sh1.avrdude_dir)
+            pth.ver.verify_equal(f'{home}/Library/Arduino15', sh1.arduino_library_dir, reqids=['srs-152'])
+            path = f'{svc.mut.osal.arduino_root_dir}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin'
+            pth.ver.verify_equal(path, sh1.avrdude_dir)
         elif svc.mut.is_win:
-            pth.ver.verify_equal(f'{home}/AppData/Local/Arduino15', sh1.arduino_dir, reqids=['srs-152'])
-            pth.ver.verify_equal(f'{sh1.arduino_dir}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc',
-                                 sh1.avrdude_dir)
+            pth.ver.verify_equal(f'{home}/AppData/Local/Arduino15', sh1.arduino_library_dir, reqids=['srs-152'])
+            path = f'{svc.mut.osal.arduino_root_dirr}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
+            pth.ver.verify_equal(path, sh1.avrdude_dir)
         else:  # ubuntu
-            pth.ver.verify_equal(f'{home}/.arduino15', sh1.arduino_dir, reqids=['srs-152'])
-            pth.ver.verify_equal(f'{sh1.arduino_dir}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin',
-                                 sh1.avrdude_dir)
+            pth.ver.verify_equal('$(PAM_ARD_LIB_DIR)', sh1.library_root, reqids=['srs-152'])
+            pth.ver.verify_equal('$(PAM_AVRDUDE_DIR)', sh1.avrdude_dir)
 
         tool_bin = svc.mut.osal.arduino_tools_dir()
-        pth.ver.verify_equal(f'{sh1.arduino_dir}/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin',
-                             tool_bin)
+        path = f'{svc.mut.osal.arduino_root_dir()}/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin'
+        pth.ver.verify_equal(path, tool_bin)
 
-        pth.ver.verify_equal(f'{tool_bin}/avr-g++', sh1.cpp)
-        pth.ver.verify_equal(f'{tool_bin}/avr-gcc', sh1.cc)
-        pth.ver.verify_equal(f'{tool_bin}/avr-ar', sh1.ar)
-        pth.ver.verify_equal(f'{tool_bin}/avr-objcopy', sh1.obj_copy)
+        pth.ver.verify_equal('$(PAM_AVR_GCC)', sh1.cpp)
+        pth.ver.verify_equal('$(PAM_AVR_CC)', sh1.cc)
+        pth.ver.verify_equal('$(PAM_AVR_AR)', sh1.ar)
+        pth.ver.verify_equal('$(PAM_AVR_OBJCOPY)', sh1.obj_copy)
 
         # === core related
         pth.ver.verify_none(sh1.core_tgt)  # name of core target
@@ -152,22 +152,8 @@ class TestTp005ArduinoShared(unittest.TestCase):
         pth.ver.verify_none(sh1.corelib_name)  # name of the lib
         pth.ver.verify_none(sh1.coredir)  # the build dir
 
-        # these are only for ubuntu based arduino
-        core_root = f'{sh1.arduino_dir}/packages/arduino/hardware/avr/1.8.6'
-        if svc.mut.is_macos:
-            path = f'{core_root}/cores/arduino'
-        elif svc.mut.is_win:
-            path = f'{core_root}/cores/arduino'
-        else:
-            path = f'{core_root}/cores/arduino'
-        pth.ver.verify_equal(path, sh1.core_includes[0], reqids=['srs-152'])
-        if svc.mut.is_macos:
-            path = f'{core_root}/variants/standard'
-        elif svc.mut.is_win:
-            path = f'{core_root}/variants/standard'
-        else:
-            path = f'{core_root}/variants/standard'
-        pth.ver.verify_equal(path, sh1.core_includes[1])
+        pth.ver.verify_equal('$(PAM_CORE_INC0)', sh1.core_includes[0], reqids=['srs-152'])
+        pth.ver.verify_equal('$(PAM_CORE_INC1)', sh1.core_includes[1], reqids=['srs-152'])
 
     # --------------------
     def _check_boardid(self, sh1):

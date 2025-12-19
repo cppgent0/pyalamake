@@ -36,14 +36,6 @@ class TargetCpp(TargetCCppBase):
         self._build_dirs = {}
 
     # --------------------
-    ## return target type
-    #
-    # @return cpp target
-    @property
-    def target_type(self):
-        return self._target_type
-
-    # --------------------
     ## return compiler to use
     # @return compiler to use
     @property

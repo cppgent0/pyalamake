@@ -59,6 +59,7 @@ class TestTp090ListParam(unittest.TestCase):
                                             self, None, None)
 
         app = App()
+        self.captured.readouterr()
         # initially empty
         pth.ver.verify_equal([], app.sources)
         # handle string
@@ -91,6 +92,7 @@ class TestTp090ListParam(unittest.TestCase):
                 return val.endswith('.cpp')
 
         app = App()
+        self.captured.readouterr()
         app.add_includes('src1.h')
         app.add_includes('src2.cpp')  # should be skipped
         pth.ver.verify_equal(['src1.h'], app.includes)
@@ -113,6 +115,7 @@ class TestTp090ListParam(unittest.TestCase):
                     self.opts += f'--{opt} '
 
         app = App()
+        self.captured.readouterr()
         app.add_options('opt1')  # should match ListParams.tag
         app.add_options('opt2')
         pth.ver.verify_equal(['opt1', 'opt2'], app.options)
@@ -143,6 +146,7 @@ class TestTp090ListParam(unittest.TestCase):
                     self.opts2 += f'--{opt} '
 
         app = App()
+        self.captured.readouterr()
         app.add_options('opt1')  # should match ListParams.tag
         app.add_options(['opt2', 'opt3', 'opt4'])
         pth.ver.verify_equal(['opt1', 'opt2', 'opt3', 'opt4'], app.options)
@@ -170,34 +174,39 @@ class TestTp090ListParam(unittest.TestCase):
                 self._opts_param = ListParam('stuff', 'string',
                                              self, None, None)
 
+        # empty it
         self.captured.readouterr()
         app = App()
+
+        self.captured.readouterr()
         with pytest.raises(SystemExit) as excp:
             app.add_stuff(1.234)  # should raise excp
         pth.ver.verify_equal(SystemExit, excp.type)  # sys.exit abort
         out, _ = self.captured.readouterr()
         pth.ver.verify_equal('ABRT stuff: can only add strings: 1.234 is <class \'float\'>', out.strip())
 
+        self.captured.readouterr()
         with pytest.raises(SystemExit) as excp:
             app.add_stuff([2.345, 567])  # should raise excp
         pth.ver.verify_equal(SystemExit, excp.type)  # sys.exit abort
         out, _ = self.captured.readouterr()
         pth.ver.verify_equal('ABRT stuff: accepts only str or list of str, 2.345 is <class \'float\'>', out.strip())
 
+        self.captured.readouterr()
         with pytest.raises(SystemExit) as excp:
             app.remove_stuff(99)  # should raise excp
         pth.ver.verify_equal(SystemExit, excp.type)  # sys.exit abort
         out, _ = self.captured.readouterr()
         pth.ver.verify_equal('ABRT stuff: can only remove strings: 99 is <class \'int\'>', out.strip())
 
+        self.captured.readouterr()
         with pytest.raises(SystemExit) as excp:
             app.remove_stuff([32, 2.345])  # should raise excp
         pth.ver.verify_equal(SystemExit, excp.type)  # sys.exit abort
         out, _ = self.captured.readouterr()
         pth.ver.verify_equal('ABRT stuff: accepts only str or list of str, 32 is <class \'int\'>', out.strip())
 
-        # --------------------
-
+    # --------------------
     def _check_bad_parm_type(self):
         pth.proto.step('check bad value type passed')
 
