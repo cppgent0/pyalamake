@@ -1,3 +1,6 @@
+from .svc import svc
+
+
 # --------------------
 ## base class for all targets
 class TargetBaseMin:  # pylint: disable=too-many-instance-attributes
@@ -62,13 +65,18 @@ class TargetBaseMin:  # pylint: disable=too-many-instance-attributes
     # === help text
 
     # --------------------
-    ## add halp line for the given rule
+    ## add halp line for the given rule.
+    # replaces the help text if it already exists
     #
     # @param rule   the rule this help applies to
     # @param desc   the description for this help
     # @return None
     def _add_help(self, rule, desc):
-        # note: replaces the help text if it already exists
+        if rule in self._help:
+            svc.log.warn(f'add_help: target "{rule}" already has description')
+            svc.log.warn(f'   prev: {self._help[rule]}')
+            svc.log.warn(f'   curr: {desc}')
+            svc.log.warn('   replacing...')
         self._help[rule] = desc
 
     # --------------------

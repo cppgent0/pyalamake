@@ -23,8 +23,6 @@ class AlaMake:
         svc.gbl.mf_variables = MakefileVariables()
         svc.osal = Osal  # not an instance, it is the class
 
-        svc.log.line(f'OS name: {svc.gbl.os_name}')
-
         ## list of targets
         self._targets = []
 
@@ -36,7 +34,6 @@ class AlaMake:
         self._rules = {}
         ## the list of help info
         self._help = {}
-        svc.log.highlight('creating targets...')
 
     # --------------------
     ## abort session
@@ -276,9 +273,8 @@ class AlaMake:
         elif pkgname == 'opengl':
             pkg = PackageOpengl()
         else:
-            svc.log.err(f'unknown package: {pkgname}')
-            svc.abort()
-            return 'unknown'  # not needed, but stops IDE and pylint warnings
+            svc.abort(f'unknown package: {pkgname}')
+            return 'unknown'  # pragma: no cover  ; not needed, but stops IDE and pylint warnings
 
         return pkg.find(pkgname)
 
@@ -290,7 +286,7 @@ class AlaMake:
     def get_port(self, vid_pid):
         try:
             import serial
-        except ModuleNotFoundError:
+        except ModuleNotFoundError:  # pragma: no cover ; defence only
             svc.log.warn(f'{"get_port": <15}: module pyserial is not installed')
             return None
 
@@ -318,14 +314,15 @@ class AlaMake:
     # @param ut_path  (UT only) the path to the makefile to generate; default: Makefile
     # @return None
     def makefile(self, ut_path=None):
-        svc.log.highlight('generating targets...')
+        svc.log.start(f'generating makefile for OS {svc.gbl.os_name}...')
+
         self._gather_targets()
 
         self._gen_root_makefile()
-        if ut_path:
+        if ut_path:  # pragma: no cover ; only path used in UTs
             path = ut_path
         else:
-            path = f'Makefile.{svc.gbl.os_name}'
+            path = f'Makefile.{svc.gbl.os_name}' # pragma: no cover ; not used in UTs
         with open(path, 'w', encoding='utf-8', newline='\n') as self._fp:
             svc.log.highlight(f'generating makefile {path}...')
             self._gen_variables()
@@ -406,7 +403,7 @@ class AlaMake:
         bslash = '\\'
         self._add_help('help', 'this help info')
 
-        # gather all the help
+        # gather all the help from all other targets
         all_help = {}
         all_help.update(self._help)
         for tgt in self._targets:
@@ -453,7 +450,6 @@ class AlaMake:
     # @param desc     the help line
     # @return None
     def _add_help(self, target, desc):
-        # TODO duplicate of function in target_base
         if target in self._help:
             svc.log.warn(f'add_help: target "{target}" already has description')
             svc.log.warn(f'   prev: {self._help[target]}')

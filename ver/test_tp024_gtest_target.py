@@ -10,7 +10,7 @@ from ver.helpers.helper import Helper
 # pylint: disable=protected-access, too-many-statements
 
 # -------------------
-class TestTp004GtestTarget(unittest.TestCase):
+class TestTp024GtestTarget(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -34,8 +34,8 @@ class TestTp004GtestTarget(unittest.TestCase):
 
     # --------------------
     # @pytest.mark.skip(reason='skip')
-    def test_tp004_gtest_target(self):
-        pth.proto.protocol('tp-004', 'gen for gtest targets')
+    def test_tp024_gtest_target(self):
+        pth.proto.protocol('tp024', 'gen for gtest targets')
         pth.proto.add_objective('check the generation of a C++ gtest target')
         pth.proto.add_precondition('do_install has been run')
 

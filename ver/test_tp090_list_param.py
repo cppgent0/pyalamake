@@ -38,7 +38,7 @@ class TestTp090ListParam(unittest.TestCase):
     # --------------------
     # @pytest.mark.skip(reason='skip')
     def test_tp090_list_param(self):
-        pth.proto.protocol('tp-090', 'check list_param')
+        pth.proto.protocol('tp090', 'check list_param')
         pth.proto.add_objective('check the handling of parameters for compile/link')
         pth.proto.add_precondition('do_install has been run')
 
@@ -48,6 +48,7 @@ class TestTp090ListParam(unittest.TestCase):
         self._check_remove()
         self._check_bad_types()
         self._check_bad_parm_type()
+        print('')  # fixes output when PASSED
 
     # --------------------
     def _check_simple_path(self):

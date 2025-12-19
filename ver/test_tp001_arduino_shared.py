@@ -11,7 +11,7 @@ from ver.helpers.helper import Helper
 # pylint: disable=protected-access, too-many-statements
 
 # -------------------
-class TestTp005ArduinoShared(unittest.TestCase):
+class TestTp001ArduinoShared(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -35,8 +35,8 @@ class TestTp005ArduinoShared(unittest.TestCase):
 
     # --------------------
     # @pytest.mark.skip(reason='skip')
-    def test_tp005_arduino_shared(self):
-        pth.proto.protocol('tp-005', 'gen for arduino shared components')
+    def test_tp001_arduino_shared(self):
+        pth.proto.protocol('tp001', 'gen for arduino shared components')
         pth.proto.add_objective('check the generation of an Arduino Shared component')
         pth.proto.add_precondition('do_install has been run')
 
@@ -71,7 +71,7 @@ class TestTp005ArduinoShared(unittest.TestCase):
         svc.mut.ut_svc.log.ut_clear()
         sh4 = svc.mut.create_arduino_shared()
         sh4.print_board_list()
-        # TODO works if -k tp005, fails otherwise
+        # TODO works if -k tp001, fails otherwise
         # # length depends on content of boards.json
         # pth.ver.verify_equal(39, len(svc.mut.ut_svc.log.ut_lines))
         # pth.ver.verify_equal('     Available boards:', svc.mut.ut_svc.log.ut_lines[0])

@@ -8,7 +8,7 @@ from ver.helpers.helper import Helper
 
 
 # -------------------
-class TestTp007ArduinoTarget(unittest.TestCase):
+class TestTp003ArduinoTarget(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -32,8 +32,8 @@ class TestTp007ArduinoTarget(unittest.TestCase):
 
     # --------------------
     # @pytest.mark.skip(reason='skip')
-    def test_tp007_arduino_target(self):
-        pth.proto.protocol('tp-007', 'gen for arduino targets')
+    def test_tp003_arduino_target(self):
+        pth.proto.protocol('tp003', 'gen for arduino targets')
         pth.proto.add_objective('check the generation of an Arduino target')
         pth.proto.add_precondition('do_install has been run')
 
@@ -44,7 +44,8 @@ class TestTp007ArduinoTarget(unittest.TestCase):
         pth.proto.step('create arduino_shared component')
         sh1 = svc.mut.create_arduino_shared()
         sh1.set_boardid('uno')
-        sh1.set_avrdude_port('/dev/ttyACM0')
+        sh1.set_avrdude_port('/dev/ttyACM0')  # doesn't exist
+        sh1.set_avrdude_port('/dev/ttyUSB0')  # should exist
 
         core = svc.mut.create('core1', 'arduino-core', shared=sh1)
         core.check()

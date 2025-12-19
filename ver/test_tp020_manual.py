@@ -32,7 +32,7 @@ class TestTp020Manual(unittest.TestCase):
     # --------------------
     # @pytest.mark.skip(reason='skip')
     def test_tp020_manual(self):
-        pth.proto.protocol('tp-020', 'gen for manual')
+        pth.proto.protocol('tp020', 'gen for manual')
         pth.proto.add_objective('check the generation of a manual target')
         pth.proto.add_precondition('do_install has been run')
 

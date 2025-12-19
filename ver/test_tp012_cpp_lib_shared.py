@@ -33,7 +33,7 @@ class TestTp012CppLibShared(unittest.TestCase):
     # --------------------
     # @pytest.mark.skip(reason='skip')
     def test_tp012_cpp_lib_shared(self):
-        pth.proto.protocol('tp-012', 'gen for cpp shared lib')
+        pth.proto.protocol('tp012', 'gen for cpp shared lib')
         pth.proto.add_objective('check the generation of a C++ shared lib target')
         pth.proto.add_precondition('do_install has been run')
 

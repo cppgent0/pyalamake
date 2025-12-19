@@ -32,8 +32,8 @@ class TestTp017CLibStatic(unittest.TestCase):
 
     # --------------------
     # @pytest.mark.skip(reason='skip')
-    def test_tp017_c_lib_static(self):
-        pth.proto.protocol('tp-017', 'gen for c static lib')
+    def test_tp017_c_lib_static(self):  # pylint: disable=too-many-statements
+        pth.proto.protocol('tp017', 'gen for c static lib')
         pth.proto.add_objective('check the generation of a C static lib target')
         pth.proto.add_precondition('do_install has been run')
 

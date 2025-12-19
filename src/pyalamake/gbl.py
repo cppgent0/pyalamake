@@ -26,16 +26,16 @@ class Gbl:
         ## holds the current OS name
         self.os_name = 'unknown'
         # NOTE: has to use os.path.isfile here since the current OS is unknown
-        if os.path.isfile('/sys/firmware/devicetree/base/model'):
+        if os.path.isfile('/sys/firmware/devicetree/base/model'):  # pragma: no cover
             self.os_name = 'rpi'
-        elif sys.platform == 'win32':
+        elif sys.platform == 'win32':  # pragma: no cover
             self.os_name = 'win'
-        elif sys.platform == 'darwin':
+        elif sys.platform == 'darwin':  # pragma: no cover
             self.os_name = 'macos'
         elif sys.platform == 'linux':
             self.os_name = 'ubuntu'
         else:
-            print(f'unrecognized OS: "{sys.platform}"')
+            print(f'unrecognized OS: "{sys.platform}"')  # pragma: no cover ; defence only
 
     # --------------------
     ## override the default build directory name

@@ -213,7 +213,7 @@ class ArduinoShared:
     def _check_port_exists(self, port):
         try:
             import serial
-        except ModuleNotFoundError:
+        except ModuleNotFoundError:  # pragma: no cover ; defence check, never fails
             svc.log.warn(f'{"arduino_shared": <15}: module pyserial is not installed')
             return
 

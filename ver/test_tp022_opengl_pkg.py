@@ -1,6 +1,5 @@
 import unittest
 
-import pytest
 from medver_pytest import pth
 
 from ver.helpers import svc
@@ -8,7 +7,7 @@ from ver.helpers.helper import Helper
 
 
 # -------------------
-class TestTp008Pyalamake(unittest.TestCase):
+class TestTp022OpenglPkg(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -32,21 +31,18 @@ class TestTp008Pyalamake(unittest.TestCase):
 
     # --------------------
     # @pytest.mark.skip(reason='skip')
-    def test_tp008_pyalamake(self):
-        pth.proto.protocol('tp-008', 'remaining pyalamake functions')
-        pth.proto.add_objective('check the remaining functions in pyalamake main')
+    def test_tp022_opengl_pkg(self):
+        pth.proto.protocol('tp022', 'gen for opengl package')
+        pth.proto.add_objective('check the functions for OpenGL package')
         pth.proto.add_precondition('do_install has been run')
 
         # clean up from previous run
         svc.helper.del_build_dir()
         svc.helper.del_makefile()
 
-        pth.proto.step('check gbl()')
-        pth.ver.verify_equal('debug', svc.mut.gbl.build_dir)
-        svc.mut.gbl.set_build_dir('release')
-        pth.ver.verify_equal('release', svc.mut.gbl.build_dir, reqids=['srs-180'])
+        pth.proto.step('check opengl info')
 
-        pth.proto.step('check invalid target type')
-        with pytest.raises(SystemExit) as excp:
-            svc.mut.create('bad', 'unknown')
-        pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-181'])  # sys.exit abort
+        pkg = svc.mut.find_package('opengl')
+        pth.ver.verify_not_none(pkg)
+        pth.ver.verify_equal('/usr/include', pkg.include_dir)
+        pth.ver.verify_equal(['glut', 'GLU', 'GL'], pkg.link_libs)

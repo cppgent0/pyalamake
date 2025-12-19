@@ -10,7 +10,7 @@ from ver.helpers.helper import Helper
 # pylint: disable=protected-access, too-many-statements
 
 # -------------------
-class TestTp002TargetBase(unittest.TestCase):
+class TestTp070TargetBase(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -34,8 +34,8 @@ class TestTp002TargetBase(unittest.TestCase):
 
     # --------------------
     # @pytest.mark.skip(reason='skip')
-    def test_tp002_target_base(self):
-        pth.proto.protocol('tp-002', 'common behavior in target base')
+    def test_tp070_target_base(self):
+        pth.proto.protocol('tp070', 'common behavior in target base')
         pth.proto.add_objective('check TargetBase functions for setting common args')
         pth.proto.add_precondition('do_install has been run')
 

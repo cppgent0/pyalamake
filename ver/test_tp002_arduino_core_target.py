@@ -7,7 +7,7 @@ from ver.helpers.helper import Helper
 
 
 # -------------------
-class TestTp006ArduinoCoreTarget(unittest.TestCase):
+class TestTp002ArduinoCoreTarget(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -31,8 +31,8 @@ class TestTp006ArduinoCoreTarget(unittest.TestCase):
 
     # --------------------
     # @pytest.mark.skip(reason='skip')
-    def test_tp006_arduino_core_target(self):
-        pth.proto.protocol('tp-006', 'gen for arduino core targets')
+    def test_tp002_arduino_core_target(self):
+        pth.proto.protocol('tp002', 'gen for arduino core targets')
         pth.proto.add_objective('check the generation of an Arduino Core target')
         pth.proto.add_precondition('do_install has been run')
 

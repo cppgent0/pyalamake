@@ -32,8 +32,8 @@ class TestTp016CLibShared(unittest.TestCase):
 
     # --------------------
     # @pytest.mark.skip(reason='skip')
-    def test_tp016_c_shared_lib(self):
-        pth.proto.protocol('tp-016', 'gen for c shared lib')
+    def test_tp016_c_shared_lib(self):  # pylint: disable=too-many-statements
+        pth.proto.protocol('tp016', 'gen for c shared lib')
         pth.proto.add_objective('check the generation of a C shared lib target')
         pth.proto.add_precondition('do_install has been run')
 

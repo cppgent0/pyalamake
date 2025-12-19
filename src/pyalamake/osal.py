@@ -36,8 +36,9 @@ class Osal:
         path = os.path.expanduser(path)
         path = svc.gbl.mf_variables.unfix_path(path)
         if svc.gbl.os_name == 'win':
-            # assumes there is only one ":" and it is for a drive letter
-            m = re.search(r'/(.)/(.*)', path)
+            # assumes there is only one character and it is for a drive letter
+            # can only be done at the start of the path
+            m = re.search(r'^/(.)/(.*)', path)
             if m:
                 drive = m.group(1).lower()
                 path = f'{drive}:/{m.group(2)}'

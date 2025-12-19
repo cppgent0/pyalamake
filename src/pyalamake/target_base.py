@@ -96,23 +96,6 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
         ## info for cleaning the coverage generated
         self._clean_cov = {}
 
-    # === help text
-
-    # --------------------
-    ## add halp line for the given rule
-    # Note: overrides TargetBaseMin._add_help()
-    #
-    # @param rule   the rule this help applies to
-    # @param desc   the description for this help
-    # @return None
-    def _add_help(self, rule, desc):
-        if rule in self._help:
-            svc.log.warn(f'add_help: target "{rule}" already has description')
-            svc.log.warn(f'   prev: {self._help[rule]}')
-            svc.log.warn(f'   curr: {desc}')
-            svc.log.warn('   replacing...')
-        self._help[rule] = desc
-
     # === source files
 
     # --------------------
@@ -190,7 +173,7 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
     #
     # @return None
     def add_homebrew(self):
-        if svc.gbl.os_name == 'macos':
+        if svc.gbl.os_name == 'macos':  # pragma: no cover ; only used on macos
             self.add_link_directories(svc.osal.homebrew_link_dirs())  # pylint: disable=E1101
             self.add_include_directories(svc.osal.homebrew_inc_dirs())  # pylint: disable=E1101
 

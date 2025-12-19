@@ -33,7 +33,7 @@ class TestTp010CppTarget(unittest.TestCase):
     # --------------------
     # @pytest.mark.skip(reason='skip')
     def test_tp010_cpp_target(self):
-        pth.proto.protocol('tp-010', 'gen for cpp targets')
+        pth.proto.protocol('tp010', 'gen for cpp targets')
         pth.proto.add_objective('check the generation of a C++ target')
         pth.proto.add_precondition('do_install has been run')
 

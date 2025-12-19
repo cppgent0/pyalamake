@@ -146,7 +146,7 @@ class TargetCCppLibBase(TargetBase):
         rule = f'{self.target}-shared'
         self.add_rule(rule)
 
-        if svc.gbl.os_name == 'win':
+        if svc.gbl.os_name == 'win':  # pragma: no cover ; used only on windows
             extension = 'dll'
         else:
             extension = 'so'

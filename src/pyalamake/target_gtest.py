@@ -43,13 +43,13 @@ class TargetGtest(TargetBase):
 
         ## list of link libraries to add
         self.add_link_libraries(['gtest', 'pthread'])  # pylint: disable=E1101
-        if svc.gbl.os_name != 'macos':
+        if svc.gbl.os_name != 'macos':  # pragma: no cover ; only skipped on macos
             self.add_link_libraries('gcov')  # pylint: disable=E1101
 
         ## list of link directories to add
         self.add_link_directories(svc.osal.gtest_link_dirs())  # pylint: disable=E1101
 
-        if svc.gbl.os_name == 'macos':
+        if svc.gbl.os_name == 'macos':  # pragma: no cover ; only used on macos
             self.add_link_options('--coverage')
 
         ## list of coverage directories

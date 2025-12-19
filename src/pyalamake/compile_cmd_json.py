@@ -96,11 +96,9 @@ class _CompileCmdJson(CompileCmdJsonBase):
             self._curr_cmd = {}
             return
 
-        svc.log.dbg(f'@@@1 {line}')
         m = re.search(r'(.*\.o):\s+(.*)', line)
         if not m:
             return
-        svc.log.dbg(f'@@@2 {line}')
 
         obj_file = m.group(1)
         src_file = m.group(2)
