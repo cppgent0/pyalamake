@@ -215,10 +215,10 @@ class TestTp061OsalMacos(unittest.TestCase):
         if OsSpecific.os_name == 'macos':
             # only run on actual platform
             pth.ver.verify_equal([
-                '/opt/homebrew/Cellar/ruby/3.3.5/include/ruby-3.3.0',
-                '/opt/homebrew/Cellar/ruby/3.3.5/include/ruby-3.3.0'
+                '/Users/arrizza/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0',
+                '/Users/arrizza/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0/arm64-darwin23',
             ], svc.mut.osal.ruby_includes())
-            pth.ver.verify_equal(['/usr/lib'], svc.mut.osal.ruby_link_dirs())
+            pth.ver.verify_equal(['/Users/arrizza/.asdf/installs/ruby/3.3.5/lib'], svc.mut.osal.ruby_link_dirs())
             pth.ver.verify_equal([], svc.mut.osal.ruby_link_libs())
 
     # -------------------
@@ -227,6 +227,9 @@ class TestTp061OsalMacos(unittest.TestCase):
 
         if OsSpecific.os_name == 'macos':
             # only run on actual platform
-            pth.ver.verify_equal(['c:/Users/micro/AppData/Local/Programs/Python/Python312/Include'],
-                                 svc.mut.osal.python_includes())
-            pth.ver.verify_equal(['/opt/homebrew/Cellar/ruby/3.3.5/lib'], svc.mut.osal.python_link_libs())
+            pth.ver.verify_equal([
+                '/opt/homebrew/opt/python@3.12/Frameworks/Python.framework/Versions/3.12/include/python3.12'
+            ], svc.mut.osal.python_includes())
+            pth.ver.verify_equal([
+                '/opt/homebrew/opt/python@3.12/Frameworks/Python.framework/Versions/3.12/lib'
+            ], svc.mut.osal.python_link_libs())

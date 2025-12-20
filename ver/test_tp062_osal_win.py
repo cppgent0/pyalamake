@@ -150,7 +150,8 @@ class TestTp062OsalWin(unittest.TestCase):
         home = os.path.expanduser('~')
         if OsSpecific.os_name != 'win':
             # windows doesn't use $(HOME)
-            pth.ver.verify_equal('/home/arrizza/bin/file0', svc.mut.osal.fix_path(f'{home}\\bin//file0'))
+            home = os.path.expanduser('~')
+            pth.ver.verify_equal(f'{home}/bin/file0', svc.mut.osal.fix_path(f'{home}\\bin//file0'))
 
         pth.proto.step('win: fix_path() with prefix in the path')
         if OsSpecific.os_name == 'win':

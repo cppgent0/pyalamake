@@ -2,6 +2,7 @@ import unittest
 
 from medver_pytest import pth
 
+from tools.xplat_utils.os_specific import OsSpecific
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
@@ -47,10 +48,14 @@ class TestTp071TargetBaseMisc(unittest.TestCase):
 
         pth.proto.step('check for warnings for missing include directories')
         tgt = svc.mut.create('cpp3', 'cpp')
+        tgt.add_homebrew()
         tgt.add_compile_options('-comp_opt=1')
         tgt.add_link_options('-link_opt=2')
         tgt.add_include_directories('inc_dir3')
-        tgt.add_include_directories('/usr/include')
+        if OsSpecific.os_name == 'macos':
+            tgt.add_include_directories('/opt/homebrew/include')
+        else:
+            tgt.add_include_directories('/usr/include')
         tgt.add_link_directories('link_dir4')
         tgt.check()
         tgt2 = svc.mut.create('cpp4', 'cpp')
@@ -63,5 +68,3 @@ class TestTp071TargetBaseMisc(unittest.TestCase):
                              svc.mut.ut_svc.log.ut_lines[2])
         pth.ver.verify_equal('WARN cpp3: include directory inc_dir3 not found',
                              svc.mut.ut_svc.log.ut_lines[7])
-
-        # TODO call add_homebrew() for macos runs

@@ -126,11 +126,10 @@ class TestTp001ArduinoShared(unittest.TestCase):
         # these are only for ubuntu based arduino
         home = os.path.expanduser('~')
         if svc.mut.is_macos:
-            pth.ver.verify_equal(f'{home}/Library/Arduino15', sh1.arduino_library_dir, reqids=['srs-152'])
-            path = f'{svc.mut.osal.arduino_root_dir}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin'
-            pth.ver.verify_equal(path, sh1.avrdude_dir)
+            pth.ver.verify_equal(f'$(PAM_ARD_LIB_DIR)', sh1.library_root, reqids=['srs-152'])
+            pth.ver.verify_equal(f'$(PAM_AVRDUDE_DIR)', sh1.avrdude_dir)
         elif svc.mut.is_win:
-            pth.ver.verify_equal(f'{home}/AppData/Local/Arduino15', sh1.arduino_library_dir, reqids=['srs-152'])
+            pth.ver.verify_equal(f'{home}/AppData/Local/Arduino15', sh1.library_root, reqids=['srs-152'])
             path = f'{svc.mut.osal.arduino_root_dirr}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
             pth.ver.verify_equal(path, sh1.avrdude_dir)
         else:  # ubuntu
