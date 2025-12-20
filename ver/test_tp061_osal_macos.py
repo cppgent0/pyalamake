@@ -212,13 +212,21 @@ class TestTp061OsalMacos(unittest.TestCase):
     def _check_ruby(self):
         pth.proto.step('macos: check ruby functions')
 
-        pth.ver.verify_equal(['/usr/include/ruby-3.2.0', '/usr/include/x86_64-linux-gnu/ruby-3.2.0'],
-                             svc.mut.osal.ruby_includes())
-        pth.ver.verify_equal(['/usr/lib'], svc.mut.osal.ruby_link_dirs())
+        if OsSpecific.os_name == 'macos':
+            # only run on actual platform
+            pth.ver.verify_equal([
+                '/opt/homebrew/Cellar/ruby/3.3.5/include/ruby-3.3.0',
+                '/opt/homebrew/Cellar/ruby/3.3.5/include/ruby-3.3.0'
+            ], svc.mut.osal.ruby_includes())
+            pth.ver.verify_equal(['/usr/lib'], svc.mut.osal.ruby_link_dirs())
+            pth.ver.verify_equal([], svc.mut.osal.ruby_link_libs())
 
     # -------------------
     def _check_python(self):
         pth.proto.step('macos: check python functions')
 
-        pth.ver.verify_equal(['/usr/include/python3.12'], svc.mut.osal.python_includes())
-        pth.ver.verify_equal(['/usr/lib/x86_64-linux-gnu'], svc.mut.osal.python_link_libs())
+        if OsSpecific.os_name == 'macos':
+            # only run on actual platform
+            pth.ver.verify_equal(['c:/Users/micro/AppData/Local/Programs/Python/Python312/Include'],
+                                 svc.mut.osal.python_includes())
+            pth.ver.verify_equal(['/opt/homebrew/Cellar/ruby/3.3.5/lib'], svc.mut.osal.python_link_libs())

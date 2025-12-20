@@ -33,7 +33,7 @@ class TestTp060OsalUbu(unittest.TestCase):
 
     # --------------------
     # @pytest.mark.skip(reason='skip')
-    def test_tp060_osal(self):
+    def test_tp060_osal_ubu(self):
         pth.proto.protocol('tp060', 'check osal conversions in Ubuntu')
         pth.proto.add_objective('check the OSAL functions for cross-platform behavior')
         pth.proto.add_precondition('do_install has been run')
@@ -212,13 +212,21 @@ class TestTp060OsalUbu(unittest.TestCase):
     def _check_ruby(self):
         pth.proto.step('ubu: check ruby functions')
 
-        pth.ver.verify_equal(['/usr/include/ruby-3.2.0', '/usr/include/x86_64-linux-gnu/ruby-3.2.0'],
-                             svc.mut.osal.ruby_includes())
-        pth.ver.verify_equal(['/usr/lib'], svc.mut.osal.ruby_link_dirs())
+        if OsSpecific.os_name == 'ubu':
+            # only run on actual platform
+            pth.ver.verify_equal([
+                '/usr/include/ruby-3.2.0',
+                '/usr/include/x86_64-linux-gnu/ruby-3.2.0'
+            ], svc.mut.osal.ruby_includes())
+            pth.ver.verify_equal(['/usr/lib'], svc.mut.osal.ruby_link_dirs())
+            pth.ver.verify_equal([], svc.mut.osal.ruby_link_libs())
 
     # -------------------
     def _check_python(self):
         pth.proto.step('ubu: check python functions')
 
-        pth.ver.verify_equal(['/usr/include/python3.12'], svc.mut.osal.python_includes())
-        pth.ver.verify_equal(['/usr/lib/x86_64-linux-gnu'], svc.mut.osal.python_link_libs())
+        if OsSpecific.os_name == 'ubu':
+            # only run on actual platform
+            pth.ver.verify_equal(['/usr/include/python3.12'],
+                                 svc.mut.osal.python_includes())
+            pth.ver.verify_equal(['/usr/lib/x86_64-linux-gnu'], svc.mut.osal.python_link_libs())

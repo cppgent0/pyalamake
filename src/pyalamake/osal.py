@@ -389,10 +389,5 @@ class Osal:
         import sysconfig
         libs = [sysconfig.get_config_var('LIBDIR')]
 
-        # TODO del;
-        # libs = []
-        # if svc.gbl.os_name == 'macos':
-        #     libs.append(
-        #         '/opt/homebrew/Cellar/python@3.10/3.10.15/Frameworks/Python.framework/Versions/3.10/lib/python3.10/config-3.10-darwin')
         # do not fix_path()
         return libs
