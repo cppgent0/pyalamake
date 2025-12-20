@@ -48,6 +48,12 @@ class TestTp061OsalMacos(unittest.TestCase):
         self._check_isfile()
         self._check_isdir()
         self._check_fix_path()
+        self._check_homebrew()
+        self._check_compilers()
+        self._check_arduino()
+        self._check_gtest()
+        self._check_ruby()
+        self._check_python()
 
     # -------------------
     def _check_isfile(self):
@@ -148,8 +154,71 @@ class TestTp061OsalMacos(unittest.TestCase):
         pth.ver.verify_equal(path, svc.mut.osal.fix_path('out\\dir1/dir2'))
         pth.ver.verify_equal(path, svc.mut.osal.fix_path('out/dir1//dir2'))
 
-        # pth.ver.verify_equal('$(HOME)/bin/file0', svc.mut.osal.fix_path('/home/arrizza\\bin//file0'))
-        # pth.ver.verify_equal('$(HOME)/bin/file0', svc.mut.osal.fix_path('/Users/arrizza\\bin//file0'))
-        #
-        # pth.ver.verify_equal('/usr/bin/file1', svc.mut.osal.fix_path('/usr/bin/file1'))
-        # pth.ver.verify_equal('/usr/bin/file2', svc.mut.osal.fix_path('/usr\\bin//file2'))
+        home = os.path.expanduser('~')
+        if OsSpecific.os_name != 'win':
+            # windows doesn't use $(HOME)
+            pth.ver.verify_equal('$(HOME)/bin/file0', svc.mut.osal.fix_path(f'{home}\\bin//file0'))
+
+        pth.proto.step('macos: fix_path() with prefix in the path')
+        if OsSpecific.os_name == 'win':
+            pth.ver.verify_equal('pre/fix/c/User/bob/file1', svc.mut.osal.fix_path('pre/fix/C:\\User\\bob\\file1'))
+            pth.ver.verify_equal('pre/fix/d/User/bob/file2', svc.mut.osal.fix_path('pre/fix/D:\\User\\bob\\file2'))
+            pth.ver.verify_equal('pre/fix/y/User/bob/file3', svc.mut.osal.fix_path('pre/fix/Y:\\User\\bob/file3'))
+            pth.ver.verify_equal('pre/fix/c/User/bob/file4', svc.mut.osal.fix_path('pre/fix//c/User/bob/file4'))
+
+    # -------------------
+    def _check_homebrew(self):
+        pth.proto.step('macos: check homebrew functions')
+
+        pth.ver.verify_equal([], svc.mut.osal.homebrew_link_dirs())
+        pth.ver.verify_equal([], svc.mut.osal.homebrew_inc_dirs())
+
+    # -------------------
+    def _check_compilers(self):
+        pth.proto.step('macos: check compiler functions')
+
+        pth.ver.verify_equal('g++-15', svc.mut.osal.cpp_compiler())
+        pth.ver.verify_equal('gcc-15', svc.mut.osal.c_compiler())
+
+    # -------------------
+    def _check_arduino(self):
+        pth.proto.step('macos: check arduino functions')
+
+        home = os.path.expanduser('~')
+        pth.ver.verify_equal(f'{home}/Library/Arduino15', svc.mut.osal.arduino_root_dir())
+        pth.ver.verify_equal(f'{home}/Library/Arduino15/libraries', svc.mut.osal.arduino_library_dir())
+        pth.ver.verify_equal(f'{home}/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino',
+                             svc.mut.osal.arduino_core_src_dir())
+        pth.ver.verify_equal([
+            f'{home}/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino',
+            f'{home}/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard',
+        ],
+            svc.mut.osal.arduino_core_includes())
+        pth.ver.verify_equal(f'{home}/Library/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin',
+                             svc.mut.osal.arduino_tools_dir())
+        pth.ver.verify_equal(f'{home}/Library/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin',
+                             svc.mut.osal.avrdude_dir())
+        pth.ver.verify_equal(f'{home}/Library/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc',
+                             svc.mut.osal.avrdude_conf_dir())
+
+    # -------------------
+    def _check_gtest(self):
+        pth.proto.step('macos: check gtest functions')
+
+        pth.ver.verify_equal(['/opt/homebrew/Cellar/googletest/1.17.0/include'], svc.mut.osal.gtest_includes())
+        pth.ver.verify_equal(['/opt/homebrew/Cellar/googletest/1.17.0/lib'], svc.mut.osal.gtest_link_dirs())
+
+    # -------------------
+    def _check_ruby(self):
+        pth.proto.step('macos: check ruby functions')
+
+        pth.ver.verify_equal(['/usr/include/ruby-3.2.0', '/usr/include/x86_64-linux-gnu/ruby-3.2.0'],
+                             svc.mut.osal.ruby_includes())
+        pth.ver.verify_equal(['/usr/lib'], svc.mut.osal.ruby_link_dirs())
+
+    # -------------------
+    def _check_python(self):
+        pth.proto.step('macos: check python functions')
+
+        pth.ver.verify_equal(['/usr/include/python3.12'], svc.mut.osal.python_includes())
+        pth.ver.verify_equal(['/usr/lib/x86_64-linux-gnu'], svc.mut.osal.python_link_libs())
