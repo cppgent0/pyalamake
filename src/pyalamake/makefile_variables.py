@@ -8,6 +8,9 @@ class MakefileVariables:
     # --------------------
     def __init__(self):
         self._variables = {}
+        home = os.path.expanduser('~')
+        home = home.replace('\\', '/')
+        self._variables['HOME'] = home
 
     # --------------------
     def generator(self):
@@ -23,6 +26,8 @@ class MakefileVariables:
 
     # --------------------
     def set(self, name, val):
+        val = val.replace('\\', '/')
+        val = val.replace('//', '/')
         if name in self._variables and self._variables[name] != val:
             svc.log.warn(f'set: Makefile variable: {name} changed:')
             svc.log.warn(f'   was: "{self._variables[name]}"')

@@ -84,6 +84,7 @@ class TargetArduinoCore(TargetBase):
         self.add_clean(self._shared.corelib_name)
 
         self._core_src_dir = svc.osal.arduino_core_src_dir()
+        self._core_src_dir = self._core_src_dir.replace('\\', '/')
 
         self._inc_dirs = ''
         for inc_dir in self._shared.core_includes:
@@ -147,6 +148,7 @@ class TargetArduinoCore(TargetBase):
         core_src_variable = svc.gbl.mf_variables.set_get('PAM_ARD_CORE_SRC', svc.osal.fix_path(self._core_src_dir))
         src_files = []
         for src in glob.glob(f'{self._core_src_dir}/*.cpp', recursive=True):
+            src = src.replace('\\', '/')
             obj = src.replace(self._core_src_dir, self._shared.coredir) + '.o'
             mmd_inc = src.replace(self._core_src_dir, self._shared.coredir) + '.d'
             short_src = src.replace(self._core_src_dir, core_src_variable)
@@ -171,6 +173,7 @@ class TargetArduinoCore(TargetBase):
         core_src_variable = svc.gbl.mf_variables.set_get('PAM_ARD_CORE_SRC', svc.osal.fix_path(self._core_src_dir))
         src_files = []
         for src in glob.glob(f'{self._core_src_dir}/*.c', recursive=True):
+            src = src.replace('\\', '/')
             obj = src.replace(self._core_src_dir, self._shared.coredir) + '.o'
             mmd_inc = src.replace(self._core_src_dir, self._shared.coredir) + '.d'
             short_src = src.replace(self._core_src_dir, core_src_variable)
