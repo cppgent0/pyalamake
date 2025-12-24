@@ -1,3 +1,4 @@
+import os
 import re
 
 from .svc import svc
@@ -9,7 +10,9 @@ class PathHandle:
     def __init__(self, path):
         self._raw = path
 
+        home = os.path.expanduser('~')
         self._fixed = path
+        self._fixed = self._fixed.replace('~', home)
         self._fixed = self._fixed.replace('\\', '/')
         self._fixed = self._fixed.replace('//', '/')
 
