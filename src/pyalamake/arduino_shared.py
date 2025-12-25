@@ -1,6 +1,7 @@
 import json
 import os
 
+from .path_handle import PathHandle
 from .svc import svc
 
 
@@ -92,7 +93,8 @@ class ArduinoShared:
     def core_includes(self):
         inc_paths = []
         for posn, path in enumerate(svc.osal.arduino_core_includes()):
-            new_path = svc.gbl.mf_variables.set_get(f'PAM_CORE_INC{posn}', svc.osal.fix_path(path))
+            new_path = PathHandle(path).fixed
+            new_path = svc.gbl.mf_variables.set_get(f'PAM_CORE_INC{posn}', new_path)
             inc_paths.append(new_path)
 
         return inc_paths

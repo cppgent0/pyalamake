@@ -322,7 +322,7 @@ class AlaMake:
         if ut_path:  # pragma: no cover ; only path used in UTs
             path = ut_path
         else:
-            path = f'Makefile.{svc.gbl.os_name}' # pragma: no cover ; not used in UTs
+            path = f'Makefile.{svc.gbl.os_name}'  # pragma: no cover ; not used in UTs
         with open(path, 'w', encoding='utf-8', newline='\n') as self._fp:
             svc.log.highlight(f'generating makefile {path}...')
             self._gen_variables()

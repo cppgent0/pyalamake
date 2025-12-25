@@ -1,5 +1,6 @@
 import os
 
+from .path_handle import PathHandle
 from .svc import svc
 
 
@@ -26,8 +27,8 @@ class MakefileVariables:
 
     # --------------------
     def set(self, name, val):
-        val = val.replace('\\', '/')
-        val = val.replace('//', '/')
+        if not isinstance(val, PathHandle):
+            val = PathHandle(val).fixed
         if name in self._variables and self._variables[name] != val:
             svc.log.warn(f'set: Makefile variable: {name} changed:')
             svc.log.warn(f'   was: "{self._variables[name]}"')

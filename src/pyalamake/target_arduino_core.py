@@ -1,5 +1,6 @@
 import glob
 
+from .path_handle import PathHandle
 from .svc import svc
 from .target_base import TargetBase
 
@@ -83,12 +84,13 @@ class TargetArduinoCore(TargetBase):
 
         self.add_clean(self._shared.corelib_name)
 
-        self._core_src_dir = svc.osal.arduino_core_src_dir()
-        self._core_src_dir = self._core_src_dir.replace('\\', '/')
+        self._core_src_dir = PathHandle(svc.osal.arduino_core_src_dir())
 
         self._inc_dirs = ''
         for inc_dir in self._shared.core_includes:
-            self._inc_dirs += f' "-I{svc.osal.fix_path(inc_dir)}" '
+            if isinstance(inc_dir, PathHandle):
+                inc_dir = inc_dir.fixed
+            self._inc_dirs += f' "-I{inc_dir}" '
 
         self._gen_core_compile()
         self._gen_core_link()
@@ -115,7 +117,8 @@ class TargetArduinoCore(TargetBase):
 
         self._gen_rule(rule, '', f'{self.target}: initialize for {svc.gbl.build_dir} build')
         for bld_dir in self._build_dirs:
-            self._writeln(f'\t@mkdir -p {svc.osal.fix_path(bld_dir)}')
+            bld_dir = PathHandle(bld_dir)
+            self._writeln(f'\t@mkdir -p {bld_dir.fixed}')
         self._writeln('')
 
     # --------------------
@@ -134,8 +137,8 @@ class TargetArduinoCore(TargetBase):
         self.add_clean(f'{self._shared.core_tgt}-dir/*.d')
 
         src_deps = ''
-        for (short_src, _, _) in sorted(cpp_files + c_files):
-            src_deps += f' {svc.osal.fix_path(short_src)}'
+        for (short_src, _, _) in sorted(cpp_files + c_files, key=lambda x: x[0].fixed):
+            src_deps += f' {short_src.fixed}'
 
         self._gen_rule(rule, src_deps, f'{self.target}: compile arduino core source files')
         self._writeln('')
@@ -145,24 +148,8 @@ class TargetArduinoCore(TargetBase):
     #
     # @return list of source files
     def _gen_core_cpp_compile(self):
-        core_src_variable = svc.gbl.mf_variables.set_get('PAM_ARD_CORE_SRC', svc.osal.fix_path(self._core_src_dir))
-        src_files = []
-        for src in glob.glob(f'{self._core_src_dir}/*.cpp', recursive=True):
-            src = src.replace('\\', '/')
-            obj = src.replace(self._core_src_dir, self._shared.coredir) + '.o'
-            mmd_inc = src.replace(self._core_src_dir, self._shared.coredir) + '.d'
-            short_src = src.replace(self._core_src_dir, core_src_variable)
-            src_files.append((short_src, mmd_inc, obj))
-
-        for short_src, mmd_inc, obj in sorted(src_files):
-            self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
-            self._writeln(f'{svc.osal.fix_path(obj)}: {short_src}')
-            self._writeln(f'\t{self._shared.cpp} {self._shared.cpp_opts} '
-                          f'{self._inc_dirs} {self._compile_opts} '
-                          f'{short_src} -o {svc.osal.fix_path(obj)}')
-            self._objs.append(obj)
-
-        self._writeln('')
+        src_files = self._gather_src_files('*.cpp')
+        self.gen_core_src_compiles(src_files, self._shared.cpp, self._shared.cpp_opts)
         return src_files
 
     # --------------------
@@ -170,25 +157,33 @@ class TargetArduinoCore(TargetBase):
     #
     # @return list of source files
     def _gen_core_c_compile(self):
-        core_src_variable = svc.gbl.mf_variables.set_get('PAM_ARD_CORE_SRC', svc.osal.fix_path(self._core_src_dir))
-        src_files = []
-        for src in glob.glob(f'{self._core_src_dir}/*.c', recursive=True):
-            src = src.replace('\\', '/')
-            obj = src.replace(self._core_src_dir, self._shared.coredir) + '.o'
-            mmd_inc = src.replace(self._core_src_dir, self._shared.coredir) + '.d'
-            short_src = src.replace(self._core_src_dir, core_src_variable)
-            src_files.append((short_src, mmd_inc, obj))
+        src_files = self._gather_src_files('*.c')
+        self.gen_core_src_compiles(src_files, self._shared.cc, self._shared.cc_opts)
+        return src_files
 
-        for short_src, mmd_inc, obj in sorted(src_files):
-            self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
-            self._writeln(f'{svc.osal.fix_path(obj)}: {short_src}')
-            self._writeln(f'\t{self._shared.cc} {self._shared.cc_opts} '
+    # --------------------
+    def _gather_src_files(self, core_src_pattern):
+        core_src_variable = svc.gbl.mf_variables.set_get('PAM_ARD_CORE_SRC', self._core_src_dir.fixed)
+        src_files = []
+        for src in glob.glob(f'{self._core_src_dir.fixed}/{core_src_pattern}', recursive=True):
+            src_ph = PathHandle(src)
+            obj = PathHandle(src_ph.fixed.replace(self._core_src_dir.fixed, self._shared.coredir) + '.o')
+            mmd_inc = PathHandle(src_ph.fixed.replace(self._core_src_dir.fixed, self._shared.coredir) + '.d')
+            short_src = PathHandle(src_ph.fixed.replace(self._core_src_dir.fixed, core_src_variable))
+            src_files.append((short_src, mmd_inc, obj))
+        return src_files
+
+    # --------------------
+    def gen_core_src_compiles(self, src_files, compiler, compiler_opts):
+        for short_src, mmd_inc, obj in sorted(src_files, key=lambda x: x[0].fixed):
+            self._writeln(f'-include {mmd_inc.fixed}')
+            self._writeln(f'{obj.fixed}: {short_src.fixed}')
+            self._writeln(f'\t{compiler} {compiler_opts} '
                           f'{self._inc_dirs} {self._compile_opts} '
-                          f'{short_src} -o {svc.osal.fix_path(obj)}')
+                          f'{short_src.fixed} -o {obj.fixed}')
             self._objs.append(obj)
 
         self._writeln('')
-        return src_files
 
     # --------------------
     ## generate link rule
@@ -203,8 +198,8 @@ class TargetArduinoCore(TargetBase):
 
         obj_deps = ''
         for obj in self._objs:
-            obj_deps += f' {svc.osal.fix_path(obj)}'
+            obj_deps += f' {obj.fixed}'
         self._writeln(f'{self._shared.corelib}: {obj_deps}')
         self._writeln(f'\trm -f {self._shared.corelib}')
-        for obj in sorted(self._objs):
-            self._writeln(f'\t{self._shared.ar} rcs {self._shared.corelib} {svc.osal.fix_path(obj)}')
+        for obj in sorted(self._objs, key=lambda x: x.fixed):
+            self._writeln(f'\t{self._shared.ar} rcs {self._shared.corelib} {obj.fixed}')

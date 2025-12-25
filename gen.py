@@ -140,7 +140,7 @@ def gen_c_hello():
         # 'junk2', # uncomment; should give a warning
     ])
     tgt.add_include_directories(['src1'])
-    print(f'C compiler: {tgt.compiler}')
+    alamake.log.line(f'C compiler: {tgt.compiler}')
 
 
 # -------------------
@@ -149,8 +149,8 @@ def gen_c_static_lib():
     tgt = alamake.create('c_static', 'c-lib')
     tgt.add_sources('src6/common.c')
     tgt.add_include_directories('src6')
-    print(f'static C lib target_type: {tgt.target_type}')
-    print(f'static C lib compiler   : {tgt.compiler}')
+    alamake.log.line(f'static C lib target_type: {tgt.target_type}')
+    alamake.log.line(f'static C lib compiler   : {tgt.compiler}')
 
 
 # --------------------
@@ -172,8 +172,8 @@ def gen_c_shared_lib():
     tgt = alamake.create('c_shared', 'c-lib')
     tgt.set_type('shared')
     tgt.add_sources('src6/common.c')
-    print(f'shared C lib target_type: {tgt.target_type}')
-    print(f'shared C lib compiler   : {tgt.compiler}')
+    alamake.log.line(f'shared C lib target_type: {tgt.target_type}')
+    alamake.log.line(f'shared C lib compiler   : {tgt.compiler}')
 
 
 # --------------------
@@ -200,7 +200,7 @@ def gen_cpp_hello():
         'src1/hello.cpp',
         # 'junk2', # uncomment; should give a warning
     ])
-    print(f'C++ compiler: {tgt.compiler}')
+    alamake.log.line(f'C++ compiler: {tgt.compiler}')
 
 
 # -------------------
@@ -223,8 +223,8 @@ def gen_log_static_lib(log_pkg):
     tgt = alamake.create('log_static', 'cpp-lib')
     tgt.add_sources(pkg.src)
     tgt.add_include_directories(log_pkg.include_dir)
-    print(f'static C++ lib target_type:{tgt.target_type}')
-    print(f'static C++ lib compiler   : {tgt.compiler}')
+    alamake.log.line(f'static C++ lib target_type:{tgt.target_type}')
+    alamake.log.line(f'static C++ lib compiler   : {tgt.compiler}')
 
 
 # -------------------
@@ -247,8 +247,8 @@ def gen_log_shared_lib(log_pkg):
     log_lib.set_type('shared')
     log_lib.add_sources(pkg.src)
     log_lib.add_include_directories(log_pkg.include_dir)
-    print(f'shared C++ lib target_type:{log_lib.target_type}')
-    print(f'shared C++ lib compiler   : {log_lib.compiler}')
+    alamake.log.line(f'shared C++ lib target_type:{log_lib.target_type}')
+    alamake.log.line(f'shared C++ lib compiler   : {log_lib.compiler}')
 
 
 # -------------------
@@ -370,84 +370,91 @@ def gen_manual():
 
 
 # -------------------
+def check_bad_paths():
+    rc = 0
+    alamake.log.raw('')
+    alamake.log.start('double-checking Makefiles for path errors')
+    for path in ['Makefile.win', 'Makefile.macos', 'Makefile.ubuntu']:
+        alamake.log.highlight(f'Checking {path}')
+        with open(path, 'r', encoding='utf-8') as fp:
+            for line_number, line in enumerate(fp, 1):
+                if ' /y/' in line or ' /c/' in line:
+                    rc += 1
+                    alamake.log.output(line_number, line.strip())
+    alamake.log.check(rc == 0, f'Found {rc} bad lines')
+    # uncomment to debug
+    # rc = 1
+    if rc > 0:
+        alamake.abort('found errors in lines')
+
+    alamake.log.raw('')
+
+
+# -------------------
 # ---- mainline
 
 # uncomment to check CLI
 # tgt = alamake.create('bad1', 'bad_type')
 
-print(f'running pyalamake: {alamake.version}')
+alamake.log.start(f'running pyalamake: {alamake.version}')
 alamake.cfg_quiet_clean(True)
 alamake.cfg_gen_compile_commands(False)
 
 pkg = alamake.find_package('cpip.logger')
 # uncomment to debug
-# alamake.ut_svc.log.dbg(f'pkg.include_dir: {pkg.include_dir}')
-# alamake.ut_svc.log.dbg(f'pkg.src        : {pkg.src}')
+# alamake.log.dbg(f'pkg.include_dir: {pkg.include_dir}')
+# alamake.log.dbg(f'pkg.src        : {pkg.src}')
 
 # === arduino related
 shared1 = setup_arduino_shared()
 gen_arduino_core(shared1)
-gen_arduino_blink(shared1)
-gen_arduino_blink2(shared1)
+# HERE
 
-# test the Arduino blink2 source code via GTest
-gen_gtest_ard()
-
-# === C app related
-gen_c_hello()
-
-# === C static library related
-gen_c_static_lib()
-gen_test_c_static()
-
-# === C shared library related
-gen_c_shared_lib()
-gen_test_c_shared()
-
-# === C++ app related
-gen_cpp_hello()
-gen_cpiptest(pkg)
-
-# === C++ static library related
-gen_log_static_lib(pkg)
-gen_log_test_static(pkg)
-
-# === C++ shared library related
-gen_log_shared_lib(pkg)
-gen_log_test_shared(pkg)
-
-gen_gtest_cpip(pkg)
-
-# === swig related
-gen_swig_python()
-gen_swig_ruby()
-gen_swig_node()
-
-# === manual related
-gen_manual()
-
-# === cfg related
-# uncomment to test
-# alamake.cfg_quiet_clean()
+# gen_arduino_blink(shared1)
+# gen_arduino_blink2(shared1)
+#
+# # test the Arduino blink2 source code via GTest
+# gen_gtest_ard()
+#
+# # === C app related
+# gen_c_hello()
+#
+# # === C static library related
+# gen_c_static_lib()
+# gen_test_c_static()
+#
+# # === C shared library related
+# gen_c_shared_lib()
+# gen_test_c_shared()
+#
+# # === C++ app related
+# gen_cpp_hello()
+# gen_cpiptest(pkg)
+#
+# # === C++ static library related
+# gen_log_static_lib(pkg)
+# gen_log_test_static(pkg)
+#
+# # === C++ shared library related
+# gen_log_shared_lib(pkg)
+# gen_log_test_shared(pkg)
+#
+# gen_gtest_cpip(pkg)
+#
+# # === swig related
+# gen_swig_python()
+# gen_swig_ruby()
+# gen_swig_node()
+#
+# # === manual related
+# gen_manual()
+#
+# # === cfg related
+# # uncomment to test
+# # alamake.cfg_quiet_clean()
 
 # === generate makefile for all targets
 alamake.makefile()
-
-# double-check Makefile.xxx for " /y/" or " /c/"
-rc = 0
-alamake.log.raw('')
-alamake.log.start('double-checking Makefiles for path errors')
-for path in ['Makefile.win', 'Makefile.macos', 'Makefile.ubuntu']:
-    alamake.log.highlight(f'Checking {path}')
-    with open(path, 'r', encoding='utf-8') as fp:
-        for line_number, line in enumerate(fp, 1):
-            if ' /y/' in line or ' /c/' in line:
-                rc += 1
-                alamake.log.output(line_number, line.strip())
-alamake.log.check(rc == 0, f'Found {rc} bad lines')
-# uncomment to debug
-# rc = 1
-if rc > 0:
-    alamake.abort('found errors in lines')
-
-alamake.log.raw('')
+#
+ # double-check Makefile.xxx for " /y/" or " /c/"
+# check_bad_paths()

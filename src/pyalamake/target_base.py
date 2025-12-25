@@ -1,6 +1,7 @@
 import os
 
 from .list_param import ListParam
+from .path_handle import PathHandle
 from .svc import svc
 from .target_base_min import TargetBaseMin
 
@@ -244,8 +245,8 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
         if svc.gbl.quiet_clean:
             quiet_pfx = '@'
         for pattern in patterns:
-            path = svc.osal.fix_path(f'{svc.gbl.build_dir}/{pattern}')
-            self._writeln(f'\t{quiet_pfx}rm -f {path}')
+            path = PathHandle(f'{svc.gbl.build_dir}/{pattern}')
+            self._writeln(f'\t{quiet_pfx}rm -f {path.fixed}')
         self._writeln('')
 
     # --------------------

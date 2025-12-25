@@ -63,7 +63,7 @@ class TargetArduino(TargetBase):
     def _update_inc_dirs(self):
         super()._update_inc_dirs()
         for inc_dir in self._shared.core_includes:
-            self._inc_dirs += f' "-I{svc.osal.fix_path(inc_dir)}" '
+            self._inc_dirs += f' "-I{inc_dir.fixed}" '
 
     # --------------------
     ## add an arduino library to list of libraries.
@@ -148,7 +148,8 @@ class TargetArduino(TargetBase):
         self._gen_rule(rule, '', f'{self.target}: initialize for {svc.gbl.build_dir} build')
 
         for bld_dir in self._build_dirs:
-            self._writeln(f'\t@mkdir -p {svc.osal.fix_path(bld_dir)}')
+            bld_dir = PathHandle(bld_dir)
+            self._writeln(f'\t@mkdir -p {bld_dir.fixed}')
         self._writeln('')
 
     # --------------------

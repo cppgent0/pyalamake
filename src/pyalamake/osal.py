@@ -169,21 +169,26 @@ class Osal:
     # @return the list of include directories
     @classmethod
     def arduino_core_includes(cls):
-        if svc.gbl.os_name == 'macos':
-            incs = [
-                f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino',
-                f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/variants/standard',
-            ]
-        elif svc.gbl.os_name == 'win':
-            incs = [
-                f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino',
-                f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/variants/standard',
-            ]
-        else:  # ubuntu
-            incs = [
-                f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino',
-                f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/variants/standard',
-            ]
+        incs = [
+            f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino',
+            f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/variants/standard',
+        ]
+        # TODO del;
+        # if svc.gbl.os_name == 'macos':
+        #     incs = [
+        #         f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino',
+        #         f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/variants/standard',
+        #     ]
+        # elif svc.gbl.os_name == 'win':
+        #     incs = [
+        #         f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino',
+        #         f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/variants/standard',
+        #     ]
+        # else:  # ubuntu
+        #     incs = [
+        #         f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino',
+        #         f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/variants/standard',
+        #     ]
         # do not fix_path()
         return incs
 
