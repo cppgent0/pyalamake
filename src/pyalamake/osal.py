@@ -53,6 +53,9 @@ class Osal:
     # @return the fixed path
     @classmethod
     def fix_path(cls, path):
+        import inspect
+        print(f"@@@@@@ FIX_PATH: {inspect.stack()[1].filename} {inspect.stack()[1].lineno}")
+        print(f"@@@@@@ FIX_PATH: {inspect.stack()[1].function}(), path={path} ")
         # path = os.path.expanduser(path)
         path = path.replace('\\', '/')
         path = path.replace('//', '/')
@@ -205,12 +208,14 @@ class Osal:
     # @return the avrdude directory
     @classmethod
     def avrdude_dir(cls):
-        if svc.gbl.os_name == 'macos':
-            path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin'
-        elif svc.gbl.os_name == 'win':
-            path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin'
-        else:
-            path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin'
+        path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin'
+        # TODO del;
+        # if svc.gbl.os_name == 'macos':
+        #     path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin'
+        # elif svc.gbl.os_name == 'win':
+        #     path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin'
+        # else:
+        #     path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin'
         # do not fix_path()
         return path
 
@@ -220,12 +225,14 @@ class Osal:
     # @return the avrdude directory
     @classmethod
     def avrdude_conf_dir(cls):
-        if svc.gbl.os_name == 'macos':
-            path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
-        elif svc.gbl.os_name == 'win':
-            path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
-        else:
-            path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
+        path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
+        # TODO del;
+        # if svc.gbl.os_name == 'macos':
+        #     path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
+        # elif svc.gbl.os_name == 'win':
+        #     path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
+        # else:
+        #     path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
         # do not fix_path()
         return path
 

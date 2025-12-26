@@ -1,6 +1,7 @@
 import os
 
 from .svc import svc
+from .path_handle import PathHandle
 
 
 # --------------------
@@ -108,11 +109,9 @@ class ListParam:
                 continue
 
             if self._parm_type == 'path':
-                updated_val = os.path.expanduser(val)
+                updated_val = PathHandle(val).fixed
             else:  # parm_type == 'string'
                 updated_val = val
-            updated_val = os.path.normpath(updated_val)
-            updated_val = svc.osal.fix_path(updated_val)
 
             if updated_val in self._values:
                 svc.log.line(f'{self._tag}: {val} is already added: {self._values}')

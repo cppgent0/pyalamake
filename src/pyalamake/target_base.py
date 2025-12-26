@@ -116,7 +116,7 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
     def _update_inc_dirs(self):
         self._inc_dirs = ''
         for inc_dir in self._inc_dirs_param.values:
-            self._inc_dirs += f'"-I{svc.osal.fix_path(inc_dir)}" '
+            self._inc_dirs += f'"-I{PathHandle(inc_dir).fixed}" '
 
     # === compilation/link flags
 
@@ -163,8 +163,7 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
     def _update_link_paths(self):
         self._link_paths = ''
         for link_dir in self._link_paths_param.values:
-            path = svc.osal.fix_path(link_dir)
-            self._link_paths += f'-L{path} '
+            self._link_paths += f'-L{PathHandle(link_dir).fixed} '
 
     # === macos specific
 
@@ -218,7 +217,7 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
         self._gen_rule(reset_rule, '', f'{self.target}: reset coverage info')
 
         for pattern in self._clean_cov:
-            path = svc.osal.fix_path(f'{svc.gbl.build_dir}/{pattern}')
+            path = f'{PathHandle(svc.gbl.build_dir).fixed}/{pattern}'
             self._writeln(f'\trm -f {path}')
         self._writeln('')
 

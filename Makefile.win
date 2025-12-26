@@ -11,9 +11,9 @@ PAM_AVR_OBJCOPY      := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/
 PAM_CORE_INC0        := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
 PAM_CORE_INC1        := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard
 
-.PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link
+.PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-static
 #-- build all
-all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link
+all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-static
 #-- build core
 core: core-init core-build core-link
 #-- build blink
@@ -24,6 +24,8 @@ blink2: blink2-init blink2-build blink2-link
 ut: ut-init ut-build ut-link
 #-- build hello_c
 hello_c: hello_c-init hello_c-build hello_c-link
+#-- build c_static
+c_static: c_static-init c_static-build c_static-static
 
 # ==== core
 
@@ -314,8 +316,34 @@ hello_c-clean:
 	@rm -f debug/hello_c-dir/src6/*.d
 	@rm -f debug/hello_c
 
+# ==== c_static
+
+#-- c_static: initialize for debug build
+c_static-init:
+	@mkdir -p debug
+	@mkdir -p debug/c_static-dir/src6
+
+-include debug/c_static-dir/src6/common.c.d
+debug/c_static-dir/src6/common.c.o: src6/common.c
+	gcc -MMD  -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/common.c -o debug/c_static-dir/src6/common.c.o
+
+#-- c_static: build source files
+c_static-build: debug/c_static-dir/src6/common.c.o 
+
+debug/libc_static.a: debug/c_static-dir/src6/common.c.o 
+	ar rcs debug/libc_static.a debug/c_static-dir/src6/common.c.o    
+
+#-- c_static: link
+c_static-static: debug/libc_static.a
+
+#-- c_static: clean files in this target
+c_static-clean:
+	@rm -f debug/c_static-dir/src6/*.o
+	@rm -f debug/c_static-dir/src6/*.d
+	@rm -f debug/libc_static.a
+
 #-- clean files
-clean: core-clean blink-clean blink2-clean ut-clean hello_c-clean 
+clean: core-clean blink-clean blink2-clean ut-clean hello_c-clean c_static-clean 
 
 help:
 	@printf "Available targets:\n"
@@ -332,6 +360,11 @@ help:
 	@printf "    [32;01mblink2-init                        [0m blink2: initialize for debug build\n"
 	@printf "    [32;01mblink2-link                        [0m blink2: link sketch and core\n"
 	@printf "    [32;01mblink2-upload                      [0m blink2: upload to arduino\n"
+	@printf "  [32;01mc_static                           [0m build c_static\n"
+	@printf "    [32;01mc_static-build                     [0m c_static: build source files\n"
+	@printf "    [32;01mc_static-clean                     [0m c_static: clean files in this target\n"
+	@printf "    [32;01mc_static-init                      [0m c_static: initialize for debug build\n"
+	@printf "    [32;01mc_static-static                    [0m c_static: link\n"
 	@printf "  [32;01mclean                              [0m clean files\n"
 	@printf "  [32;01mcore                               [0m build core\n"
 	@printf "    [32;01mcore-build                         [0m core: compile arduino core source files\n"

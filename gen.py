@@ -417,10 +417,11 @@ gen_gtest_ard()
 
 # === C app related
 gen_c_hello()
+
+# === C static library related
+gen_c_static_lib()
 # HERE
 
-# # === C static library related
-# gen_c_static_lib()
 # gen_test_c_static()
 #
 # # === C shared library related

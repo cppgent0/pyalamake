@@ -1,3 +1,4 @@
+from .path_handle import PathHandle
 from .svc import svc
 from .target_base import TargetBase
 
@@ -137,7 +138,7 @@ class TargetGtest(TargetBase):
 
         self._gen_rule(rule, '', f'{self.target}: initialize for {svc.gbl.build_dir} build')
         for bld_dir in self._build_dirs:
-            self._writeln(f'\t@mkdir -p {svc.osal.fix_path(bld_dir)}')
+            self._writeln(f'\t@mkdir -p {PathHandle(bld_dir).fixed}')
         self._writeln('')
 
     # --------------------
@@ -160,21 +161,24 @@ class TargetGtest(TargetBase):
         build_deps = ''
         for file in self.sources:  # pylint: disable=E1101
             obj, mmd_inc, dst_dir = self._get_obj_path(file)
+            file_ph = PathHandle(file)
+            mmd_inc_ph = PathHandle(mmd_inc)
+            obj_ph = PathHandle(obj)
 
             # gen clean paths
-            clean_path = svc.osal.fix_path(dst_dir.replace(f'{svc.gbl.build_dir}/', ''))
-            self.add_clean(f'{clean_path}/*.o')
-            self.add_clean(f'{clean_path}/*.d')
+            clean_path = PathHandle(dst_dir.replace(f'{svc.gbl.build_dir}/', ''))
+            self.add_clean(f'{clean_path.fixed}/*.o')
+            self.add_clean(f'{clean_path.fixed}/*.d')
             # coverage related cleans
-            self.add_clean(f'{clean_path}/*.gcno')
-            self._add_clean_cov(f'{clean_path}/*.gcda')
+            self.add_clean(f'{clean_path.fixed}/*.gcno')
+            self._add_clean_cov(f'{clean_path.fixed}/*.gcda')
 
-            self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
-            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path(file)}')
+            self._writeln(f'-include {mmd_inc_ph.fixed}')
+            self._writeln(f'{obj_ph.fixed}: {file_ph.fixed}')
             self._writeln(f'\t{self._cxx} -MMD -c {self._inc_dirs} {self._compile_opts} '
-                          f'{svc.osal.fix_path(file)} -o {svc.osal.fix_path(obj)}')
-            self._objs += f'{svc.osal.fix_path(obj)} '
-            build_deps += f'{svc.osal.fix_path(file)} '
+                          f'{file_ph.fixed} -o {obj_ph.fixed}')
+            self._objs += f'{obj_ph.fixed} '
+            build_deps += f'{file_ph.fixed} '
         self._writeln('')
 
         self._gen_rule(rule, self._objs, f'{self.target}: build source files')

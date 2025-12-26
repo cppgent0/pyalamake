@@ -1,3 +1,4 @@
+from .path_handle import PathHandle
 from .svc import svc
 from .target_base import TargetBase
 
@@ -103,7 +104,7 @@ class TargetCCppLibBase(TargetBase):
 
         self._gen_rule(rule, '', f'{self.target}: initialize for {svc.gbl.build_dir} build')
         for bld_dir in self._build_dirs:
-            self._writeln(f'\t@mkdir -p {svc.osal.fix_path(bld_dir)}')
+            self._writeln(f'\t@mkdir -p {PathHandle(bld_dir).fixed}')
         self._writeln('')
 
     # --------------------
@@ -117,21 +118,24 @@ class TargetCCppLibBase(TargetBase):
         build_deps = ''
         for src_file in self.sources:  # pylint: disable=E1101
             obj, mmd_inc, dst_dir = self._get_obj_path(src_file)
+            obj_ph = PathHandle(obj)
+            mmd_inc_ph = PathHandle(mmd_inc)
+            src_file_ph = PathHandle(src_file)
 
             # gen clean paths
-            clean_path = dst_dir.replace(f'{svc.gbl.build_dir}/', '')
-            self.add_clean(f'{svc.osal.fix_path(clean_path)}/*.o')
-            self.add_clean(f'{svc.osal.fix_path(clean_path)}/*.d')
+            clean_path = PathHandle(dst_dir.replace(f'{svc.gbl.build_dir}/', ''))
+            self.add_clean(f'{clean_path.fixed}/*.o')
+            self.add_clean(f'{clean_path.fixed}/*.d')
 
-            self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
-            self._writeln(f'{svc.osal.fix_path(obj)}: {svc.osal.fix_path(src_file)}')
+            self._writeln(f'-include {mmd_inc_ph.fixed}')
+            self._writeln(f'{obj_ph.fixed}: {src_file_ph.fixed}')
             fpic = ''
             if self._lib_type == 'shared':
                 fpic = '-fPIC '
             self._writeln(f'\t{self._cxx} -MMD {fpic} -c {self._inc_dirs} {self._compile_opts} '
-                          f'{svc.osal.fix_path(src_file)} -o {svc.osal.fix_path(obj)}')
-            self._objs += f'{svc.osal.fix_path(obj)} '
-            build_deps += f'{svc.osal.fix_path(src_file)} '
+                          f'{src_file_ph.fixed} -o {obj_ph.fixed}')
+            self._objs += f'{obj_ph.fixed} '
+            build_deps += f'{src_file_ph.fixed} '
 
         self._writeln('')
 
@@ -172,10 +176,10 @@ class TargetCCppLibBase(TargetBase):
         self.add_rule(rule)
 
         lib_name = f'lib{self.target}.a'
-        lib = f'{svc.gbl.build_dir}/{lib_name}'
-        self._writeln(f'{svc.osal.fix_path(lib)}: {self._objs}')
+        lib = f'{PathHandle(svc.gbl.build_dir).fixed}/{lib_name}'
+        self._writeln(f'{lib}: {self._objs}')
         self._writeln(
-            f'\tar rcs {svc.osal.fix_path(lib)} {self._objs} {self._link_opts} {self._link_paths} {self._libs}')
+            f'\tar rcs {lib} {self._objs} {self._link_opts} {self._link_paths} {self._libs}')
         self._writeln('')
         ## see baseclass for definition of self.target
         self.add_clean(lib_name)

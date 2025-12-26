@@ -1,3 +1,4 @@
+from .path_handle import PathHandle
 from .svc import svc
 from .target_base import TargetBase
 
@@ -81,7 +82,7 @@ class TargetCCppBase(TargetBase):
 
         self._gen_rule(rule, '', f'{self.target}: initialize for {svc.gbl.build_dir} build')
         for bld_dir in self._build_dirs:
-            self._writeln(f'\t@mkdir -p {svc.osal.fix_path(bld_dir)}')
+            self._writeln(f'\t@mkdir -p {PathHandle(bld_dir).fixed}')
         self._writeln('')
 
     # --------------------
@@ -95,20 +96,21 @@ class TargetCCppBase(TargetBase):
         build_deps = ''
         for file in self.sources:  # pylint: disable=E1101
             obj, mmd_inc, dst_dir = self._get_obj_path(file)
+            obj_ph = PathHandle(obj)
+            mmd_inc_ph = PathHandle(mmd_inc)
+            file_ph = PathHandle(file)
 
             # gen clean paths
-            clean_path = svc.osal.fix_path(dst_dir.replace(f'{svc.gbl.build_dir}/', ''))
-            self.add_clean(f'{clean_path}/*.o')
-            self.add_clean(f'{clean_path}/*.d')
+            clean_path = PathHandle(dst_dir.replace(f'{svc.gbl.build_dir}/', ''))
+            self.add_clean(f'{clean_path.fixed}/*.o')
+            self.add_clean(f'{clean_path.fixed}/*.d')
 
-            fixed_obj = svc.osal.fix_path(obj)
-            fixed_src = svc.osal.fix_path(file)
-            self._writeln(f'-include {svc.osal.fix_path(mmd_inc)}')
-            self._writeln(f'{fixed_obj}: {svc.osal.fix_path(file)}')
+            self._writeln(f'-include {mmd_inc_ph.fixed}')
+            self._writeln(f'{obj_ph.fixed}: {file_ph.fixed}')
             self._writeln(f'\t{self._cxx} -MMD -c {self._inc_dirs} {self._compile_opts} '
-                          f'{fixed_src} -o {fixed_obj}')
-            self._objs += f'{fixed_obj} '
-            build_deps += f'{fixed_src} '
+                          f'{file_ph.fixed} -o {obj_ph.fixed}')
+            self._objs += f'{obj_ph.fixed} '
+            build_deps += f'{file_ph.fixed} '
 
         self._writeln('')
 
@@ -123,17 +125,16 @@ class TargetCCppBase(TargetBase):
         rule = f'{self.target}-link'
         self.add_rule(rule)
 
-        exe = f'{svc.gbl.build_dir}/{self.target}'
-        fixed_exe = svc.osal.fix_path(exe)
-        self._writeln(f'{fixed_exe}: {self._objs}')
+        exe = PathHandle(f'{svc.gbl.build_dir}/{self.target}')
+        self._writeln(f'{exe.fixed}: {self._objs}')
         # FYI "-Xlinker -Map=debug/x.map" to see the contents
         self._writeln(f'\t{self._cxx} {self._objs} {self._link_opts} {self._link_paths} {self._libs} '
-                      f'-o {fixed_exe}')
+                      f'-o {exe.fixed}')
         self._writeln('')
         ## see baseclass for definition of self.target
         self.add_clean(self.target)
 
-        self._gen_rule(rule, exe, f'{self.target}: link')
+        self._gen_rule(rule, exe.fixed, f'{self.target}: link')
         self._writeln('')
 
     # --------------------
@@ -144,9 +145,9 @@ class TargetCCppBase(TargetBase):
         rule = f'{self.target}-run'
         # don't add rule
 
-        exe = f'{svc.gbl.build_dir}/{self.target}'
+        exe = PathHandle(f'{svc.gbl.build_dir}/{self.target}')
 
         self._gen_empty_rule()
         self._gen_rule(rule, f'{self.target}-link', f'{self.target}: run executable')
-        self._writeln(f'\t@{svc.osal.fix_path(exe)} $(filter-out $@,$(MAKECMDGOALS))')
+        self._writeln(f'\t@{exe.fixed} $(filter-out $@,$(MAKECMDGOALS))')
         self._writeln('')
