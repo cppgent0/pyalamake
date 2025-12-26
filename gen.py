@@ -408,17 +408,17 @@ pkg = alamake.find_package('cpip.logger')
 # === arduino related
 shared1 = setup_arduino_shared()
 gen_arduino_core(shared1)
+
+gen_arduino_blink(shared1)
+gen_arduino_blink2(shared1)
+
+# test the Arduino blink2 source code via GTest
+gen_gtest_ard()
+
+# === C app related
+gen_c_hello()
 # HERE
 
-# gen_arduino_blink(shared1)
-# gen_arduino_blink2(shared1)
-#
-# # test the Arduino blink2 source code via GTest
-# gen_gtest_ard()
-#
-# # === C app related
-# gen_c_hello()
-#
 # # === C static library related
 # gen_c_static_lib()
 # gen_test_c_static()
@@ -456,5 +456,5 @@ gen_arduino_core(shared1)
 # === generate makefile for all targets
 alamake.makefile()
 #
- # double-check Makefile.xxx for " /y/" or " /c/"
+# double-check Makefile.xxx for " /y/" or " /c/"
 # check_bad_paths()

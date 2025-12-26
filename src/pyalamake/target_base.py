@@ -186,11 +186,12 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
     # @param file  the filename to use for the object file
     # @return obj: path to object file, dst_dir: path to the directory the object file is in
     def _get_obj_path(self, file):
-        obj = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.o'
-        obj = svc.osal.fix_path(obj)
+        if not isinstance(file, PathHandle):
+            file = PathHandle(file)
 
-        mmd_inc = f'{svc.gbl.build_dir}/{self.target}-dir/{file}.d'
-        mmd_inc = svc.osal.fix_path(mmd_inc)
+        bld_root_dir = f'{svc.gbl.build_dir}/{self.target}-dir'
+        obj = f'{bld_root_dir}/{file.embedded}.o'
+        mmd_inc = f'{bld_root_dir}/{file.embedded}.d'
 
         dst_dir = os.path.dirname(obj)
         return obj, mmd_inc, dst_dir

@@ -353,7 +353,7 @@ class AlaMake:
     def _gen_variables(self):
         self._writeln('# pyalamake variables')
         for name, value in sorted(svc.gbl.mf_variables.generator()):
-            self._writeln(f'{name: <18} := {value}')
+            self._writeln(f'{name: <20} := {value}')
 
         self._writeln('')
 

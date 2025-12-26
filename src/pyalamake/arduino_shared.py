@@ -55,35 +55,30 @@ class ArduinoShared:
     ## arduino AVR C++ compiler
     @property
     def cc(self):
-        # svc.log.dbg('@@@@@ in arduino_shared: cc')
         return svc.gbl.mf_variables.set_get('PAM_AVR_CC', f'{svc.osal.arduino_tools_dir()}/avr-gcc')
 
     # --------------------
     ## arduino AVR C++ compiler
     @property
     def cpp(self):
-        # svc.log.dbg('@@@@@ in arduino_shared: cpp')
         return svc.gbl.mf_variables.set_get('PAM_AVR_GCC', f'{svc.osal.arduino_tools_dir()}/avr-g++')
 
     # --------------------
     ## arduino AVR linker
     @property
     def ar(self):
-        # svc.log.dbg('@@@@@ in arduino_shared: ar')
         return svc.gbl.mf_variables.set_get('PAM_AVR_AR', f'{svc.osal.arduino_tools_dir()}/avr-ar')
 
     # --------------------
     ## path to avrdude bin
     @property
     def avrdude_dir(self):
-        # svc.log.dbg('@@@@@ in arduino_shared: avrdude_dir')
         return svc.gbl.mf_variables.set_get('PAM_AVRDUDE_DIR', svc.osal.avrdude_dir())
 
     # --------------------
     ## avr copy an object file
     @property
     def obj_copy(self):
-        # svc.log.dbg('@@@@@ in arduino_shared: avr_objcopy')
         return svc.gbl.mf_variables.set_get('PAM_AVR_OBJCOPY', f'{svc.osal.arduino_tools_dir()}/avr-objcopy')
 
     # --------------------
@@ -103,7 +98,8 @@ class ArduinoShared:
     ## holds library root directory e.g. where Servo is held
     @property
     def library_root(self):
-        return svc.gbl.mf_variables.set_get('PAM_ARD_LIB_DIR', svc.osal.arduino_library_dir())
+        svc.gbl.mf_variables.set('PAM_ARD_LIB_DIR', svc.osal.arduino_library_dir())
+        return svc.osal.arduino_library_dir()
 
     # --------------------
     ## set the avrdude port

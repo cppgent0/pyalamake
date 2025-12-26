@@ -117,7 +117,6 @@ class _CompileCmdJson(CompileCmdJsonBase):
     #
     # @return None
     def save(self):
-        # print(f'@@ DBG found: {self._count}')
         with open('compile_commands.json', 'w', encoding='utf-8', newline='\n') as fp:
             json.dump(self._compile_cmds, fp, indent=2, sort_keys=True)
 
@@ -128,7 +127,6 @@ class _CompileCmdJson(CompileCmdJsonBase):
     # @param src_file  the src file name
     # @return None
     def _handle_line1(self, obj_file, src_file):
-        # print(f'@@ DBG line1 {self._count: >2}: {obj_file} {src_file}')
         root_path = os.getcwd()
         self._curr_cmd['directory'] = root_path
         if src_file.startswith('/'):
@@ -158,7 +156,6 @@ class _CompileCmdJson(CompileCmdJsonBase):
                 token = self._get_full_path(token)
 
             tokens.append(token)
-        # print(f'@@ DBG line2 {self._count: >2}: {tokens}')
         self._curr_cmd['arguments'] = tokens
 
     # --------------------

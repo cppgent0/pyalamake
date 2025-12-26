@@ -113,9 +113,6 @@ class ListParam:
                 updated_val = val
             updated_val = os.path.normpath(updated_val)
             updated_val = svc.osal.fix_path(updated_val)
-            # uncomment to debug
-            # print(f"@@@@1 val    :{val}")
-            # print(f"@@@@2 updated:{updated_val}")
 
             if updated_val in self._values:
                 svc.log.line(f'{self._tag}: {val} is already added: {self._values}')

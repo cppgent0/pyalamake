@@ -1,17 +1,29 @@
 # pyalamake variables
-HOME               := C:/Users/micro
-PAM_ARD_CORE_SRC   := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
-PAM_AVR_AR         := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar
-PAM_AVR_CC         := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc
-PAM_AVR_GCC        := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++
-PAM_CORE_INC0      := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
-PAM_CORE_INC1      := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard
+HOME                 := C:/Users/micro
+PAM_ARD_CORE_SRC     := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
+PAM_ARD_LIB_DIR      := C:/Users/micro/AppData/Local/Arduino15/libraries
+PAM_AVRDUDE_CONF_DIR := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc
+PAM_AVRDUDE_DIR      := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin
+PAM_AVR_AR           := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar
+PAM_AVR_CC           := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc
+PAM_AVR_GCC          := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++
+PAM_AVR_OBJCOPY      := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-objcopy
+PAM_CORE_INC0        := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
+PAM_CORE_INC1        := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard
 
-.PHONY : all clean help  core core-init core-build core-link
+.PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link
 #-- build all
-all:  core core-init core-build core-link
+all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link
 #-- build core
 core: core-init core-build core-link
+#-- build blink
+blink: blink-init blink-build blink-link
+#-- build blink2
+blink2: blink2-init blink2-build blink2-link
+#-- build ut
+ut: ut-init ut-build ut-link
+#-- build hello_c
+hello_c: hello_c-init hello_c-build hello_c-link
 
 # ==== core
 
@@ -133,17 +145,212 @@ core-clean:
 	@rm -f debug/core-dir/*.o
 	@rm -f debug/core-dir/*.d
 
+# ==== blink
+
+#-- blink: initialize for debug build
+blink-init:
+	@mkdir -p debug
+	@mkdir -p debug/blink-dir/src1
+	@mkdir -p debug/blink-dir/c/Users/micro/AppData/Local/Arduino15/libraries/Servo/src/avr
+
+-include debug/blink-dir/src1/blink.cpp.d
+debug/blink-dir/src1/blink.cpp.o: src1/blink.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-IC:/Users/micro/AppData/Local/Arduino15/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src1/blink.cpp -o debug/blink-dir/src1/blink.cpp.o
+-include debug/blink-dir/src1/common.cpp.d
+debug/blink-dir/src1/common.cpp.o: src1/common.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-IC:/Users/micro/AppData/Local/Arduino15/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src1/common.cpp -o debug/blink-dir/src1/common.cpp.o
+-include debug/blink-dir/c/Users/micro/AppData/Local/Arduino15/libraries/Servo/src/avr/Servo.cpp.d
+debug/blink-dir/c/Users/micro/AppData/Local/Arduino15/libraries/Servo/src/avr/Servo.cpp.o: C:/Users/micro/AppData/Local/Arduino15/libraries/Servo/src/avr/Servo.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-IC:/Users/micro/AppData/Local/Arduino15/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  C:/Users/micro/AppData/Local/Arduino15/libraries/Servo/src/avr/Servo.cpp -o debug/blink-dir/c/Users/micro/AppData/Local/Arduino15/libraries/Servo/src/avr/Servo.cpp.o
+
+#-- blink: build sketch
+blink-build: src1/blink.cpp src1/common.cpp C:/Users/micro/AppData/Local/Arduino15/libraries/Servo/src/avr/Servo.cpp 
+
+#-- blink: link sketch and core
+blink-link: core debug/blink.hex
+
+debug/blink.elf: debug/blink-dir/src1/blink.cpp.o debug/blink-dir/src1/common.cpp.o debug/blink-dir/c/Users/micro/AppData/Local/Arduino15/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a
+	$(PAM_AVR_CC) -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink.elf debug/blink-dir/src1/blink.cpp.o debug/blink-dir/src1/common.cpp.o debug/blink-dir/c/Users/micro/AppData/Local/Arduino15/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a -lm
+
+debug/blink.eep: debug/blink.elf
+	$(PAM_AVR_OBJCOPY) -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 debug/blink.elf debug/blink.eep
+
+debug/blink.hex: debug/blink.elf debug/blink.eep
+	$(PAM_AVR_OBJCOPY) -O ihex -R .eeprom debug/blink.elf debug/blink.hex
+
+#-- blink: upload to arduino
+blink-upload: blink-link
+	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -PCOM3 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
+
+#-- blink: clean files in this target
+blink-clean:
+	@rm -f debug/blink.elf
+	@rm -f debug/blink.eep
+	@rm -f debug/blink.hex
+	@rm -f debug/blink-dir/src1/*.o
+	@rm -f debug/blink-dir/src1/*.d
+	@rm -f debug/blink-dir/c/Users/micro/AppData/Local/Arduino15/libraries/Servo/src/avr/*.o
+	@rm -f debug/blink-dir/c/Users/micro/AppData/Local/Arduino15/libraries/Servo/src/avr/*.d
+
+# ==== blink2
+
+#-- blink2: initialize for debug build
+blink2-init:
+	@mkdir -p debug
+	@mkdir -p debug/blink2-dir/src2
+
+-include debug/blink2-dir/src2/blink.cpp.d
+debug/blink2-dir/src2/blink.cpp.o: src2/blink.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall  "-Isrc2"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src2/blink.cpp -o debug/blink2-dir/src2/blink.cpp.o
+
+#-- blink2: build sketch
+blink2-build: src2/blink.cpp 
+
+#-- blink2: link sketch and core
+blink2-link: core debug/blink2.hex
+
+debug/blink2.elf: debug/blink2-dir/src2/blink.cpp.o  debug/core.a
+	$(PAM_AVR_CC) -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink2.elf debug/blink2-dir/src2/blink.cpp.o  debug/core.a -lm
+
+debug/blink2.eep: debug/blink2.elf
+	$(PAM_AVR_OBJCOPY) -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 debug/blink2.elf debug/blink2.eep
+
+debug/blink2.hex: debug/blink2.elf debug/blink2.eep
+	$(PAM_AVR_OBJCOPY) -O ihex -R .eeprom debug/blink2.elf debug/blink2.hex
+
+#-- blink2: upload to arduino
+blink2-upload: blink2-link
+	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -PCOM3 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
+
+#-- blink2: clean files in this target
+blink2-clean:
+	@rm -f debug/blink2.elf
+	@rm -f debug/blink2.eep
+	@rm -f debug/blink2.hex
+	@rm -f debug/blink2-dir/src2/*.o
+	@rm -f debug/blink2-dir/src2/*.d
+
+# ==== ut
+
+#-- ut: initialize for debug build
+ut-init:
+	@mkdir -p debug
+	@mkdir -p debug/ut-dir/ut/mock_arduino
+	@mkdir -p debug/ut-dir/ut
+
+-include debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.d
+debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o: ut/mock_arduino/mock_arduino.cpp
+	g++ -MMD -c "-Ic:/msys64/mingw64/include" "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/mock_arduino/mock_arduino.cpp -o debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o
+-include debug/ut-dir/ut/ut_test1.cpp.d
+debug/ut-dir/ut/ut_test1.cpp.o: ut/ut_test1.cpp
+	g++ -MMD -c "-Ic:/msys64/mingw64/include" "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/ut_test1.cpp -o debug/ut-dir/ut/ut_test1.cpp.o
+
+#-- ut: build source files
+ut-build: debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
+
+debug/ut: debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
+	g++ debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o   -Lc:/msys64/mingw64/lib  -lgtest -lpthread -lgcov -lgtest_main  -o debug/ut
+
+#-- ut: link
+ut-link: debug/ut ut-build
+
+#-- ut: show coverage
+ut-cov:
+	gcovr --html-details --sort=uncovered-percent --print-summary -o debug/ut.html --filter src2 
+	@echo "see debug/ut.html" for HTML report
+
+# used to pass args in cpp and gtest cmd lines
+%:
+	@:
+#-- ut: run executable
+ut-run: ut-link
+	debug/ut $(filter-out $@,$(MAKECMDGOALS))
+
+#-- ut: reset coverage info
+ut-cov-reset:
+	rm -f debug/ut-dir/ut/mock_arduino/*.gcda
+	rm -f debug/ut-dir/ut/*.gcda
+
+#-- ut: clean files in this target
+ut-clean: ut-cov-reset
+	@rm -f debug/ut-dir/ut/mock_arduino/*.o
+	@rm -f debug/ut-dir/ut/mock_arduino/*.d
+	@rm -f debug/ut-dir/ut/mock_arduino/*.gcno
+	@rm -f debug/ut-dir/ut/*.o
+	@rm -f debug/ut-dir/ut/*.d
+	@rm -f debug/ut-dir/ut/*.gcno
+	@rm -f debug/ut
+	@rm -f debug/ut.html
+	@rm -f debug/ut.css
+	@rm -f debug/ut.**.html
+
+# ==== hello_c
+
+#-- hello_c: initialize for debug build
+hello_c-init:
+	@mkdir -p debug
+	@mkdir -p debug/hello_c-dir/src6
+
+-include debug/hello_c-dir/src6/hello.c.d
+debug/hello_c-dir/src6/hello.c.o: src6/hello.c
+	gcc -MMD -c "-Isrc6" "-Isrc1"  -D_GNU_SOURCE -std=c17  src6/hello.c -o debug/hello_c-dir/src6/hello.c.o
+
+#-- hello_c: build source files
+hello_c-build: debug/hello_c-dir/src6/hello.c.o 
+
+debug/hello_c: debug/hello_c-dir/src6/hello.c.o 
+	gcc debug/hello_c-dir/src6/hello.c.o     -o debug/hello_c
+
+#-- hello_c: link
+hello_c-link: debug/hello_c
+
+#-- hello_c: run executable
+hello_c-run: hello_c-link
+	@debug/hello_c $(filter-out $@,$(MAKECMDGOALS))
+
+#-- hello_c: clean files in this target
+hello_c-clean:
+	@rm -f debug/hello_c-dir/src6/*.o
+	@rm -f debug/hello_c-dir/src6/*.d
+	@rm -f debug/hello_c
+
 #-- clean files
-clean: core-clean 
+clean: core-clean blink-clean blink2-clean ut-clean hello_c-clean 
 
 help:
 	@printf "Available targets:\n"
 	@printf "  [32;01mall                                [0m build all\n"
+	@printf "  [32;01mblink                              [0m build blink\n"
+	@printf "    [32;01mblink-build                        [0m blink: build sketch\n"
+	@printf "    [32;01mblink-clean                        [0m blink: clean files in this target\n"
+	@printf "    [32;01mblink-init                         [0m blink: initialize for debug build\n"
+	@printf "    [32;01mblink-link                         [0m blink: link sketch and core\n"
+	@printf "    [32;01mblink-upload                       [0m blink: upload to arduino\n"
+	@printf "  [32;01mblink2                             [0m build blink2\n"
+	@printf "    [32;01mblink2-build                       [0m blink2: build sketch\n"
+	@printf "    [32;01mblink2-clean                       [0m blink2: clean files in this target\n"
+	@printf "    [32;01mblink2-init                        [0m blink2: initialize for debug build\n"
+	@printf "    [32;01mblink2-link                        [0m blink2: link sketch and core\n"
+	@printf "    [32;01mblink2-upload                      [0m blink2: upload to arduino\n"
 	@printf "  [32;01mclean                              [0m clean files\n"
 	@printf "  [32;01mcore                               [0m build core\n"
 	@printf "    [32;01mcore-build                         [0m core: compile arduino core source files\n"
 	@printf "    [32;01mcore-clean                         [0m core: clean files in this target\n"
 	@printf "    [32;01mcore-init                          [0m core: initialize for debug build\n"
 	@printf "    [32;01mcore-link                          [0m core: create arduino core library\n"
+	@printf "  [32;01mhello_c                            [0m build hello_c\n"
+	@printf "    [32;01mhello_c-build                      [0m hello_c: build source files\n"
+	@printf "    [32;01mhello_c-clean                      [0m hello_c: clean files in this target\n"
+	@printf "    [32;01mhello_c-init                       [0m hello_c: initialize for debug build\n"
+	@printf "    [32;01mhello_c-link                       [0m hello_c: link\n"
+	@printf "    [32;01mhello_c-run                        [0m hello_c: run executable\n"
 	@printf "  [32;01mhelp                               [0m this help info\n"
+	@printf "  [32;01mut                                 [0m build ut\n"
+	@printf "    [32;01mut-build                           [0m ut: build source files\n"
+	@printf "    [32;01mut-clean                           [0m ut: clean files in this target\n"
+	@printf "    [32;01mut-cov                             [0m ut: show coverage\n"
+	@printf "    [32;01mut-cov-reset                       [0m ut: reset coverage info\n"
+	@printf "    [32;01mut-init                            [0m ut: initialize for debug build\n"
+	@printf "    [32;01mut-link                            [0m ut: link\n"
+	@printf "    [32;01mut-run                             [0m ut: run executable\n"
 	@printf "\n"

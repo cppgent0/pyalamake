@@ -60,12 +60,10 @@ class Osal:
             # convert "stuff/c:/xx" to stuff/c/xx
             # note: if the path starts with "c:/" then it is left as is
             # make can handle c:/abc/def format as long as it is at the start of the path
-            # print(f'@@ in win1; {path}')
             m = re.search(r'(.*)/(.):/(.*)', path)
             if m:
                 drive = m.group(2).lower()
                 path = f'{m.group(1)}/{drive}/{m.group(3)}'
-                # print(f'@@ in win2; {path} "{m.group(1)}" "{m.group(2)}" "{m.group(3)}"')
         else:
             # DO NOT use HOME for windows; but okay for macos and ubuntu
             home = os.path.expanduser('~')
@@ -276,9 +274,6 @@ class Osal:
             cls._get_ruby_inc1(),
             cls._get_ruby_inc2()
         ]
-        # uncomment to debug
-        # print(f'@@@DBG inc1:{incs[0]}')
-        # print(f'@@@DBG inc2:{incs[1]}')
 
         # do not fix_path()
         return incs
@@ -331,9 +326,6 @@ class Osal:
     def ruby_link_dirs(cls):
         dirs = [cls._get_ruby_lib()]
 
-        # uncomment to debug
-        # print(f'@@@DBG link:{dirs[0]}')
-
         # do not fix_path()
         return dirs
 
@@ -357,8 +349,6 @@ class Osal:
         else:  # ubuntu
             lib = '/usr/lib'
 
-        # uncomment to debug
-        # print(f'@@@DBG lib:{lib}')
         return lib
 
     # --------------------

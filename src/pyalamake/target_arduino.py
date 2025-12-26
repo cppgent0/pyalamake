@@ -1,3 +1,4 @@
+from .path_handle import PathHandle
 from .svc import svc
 from .target_base import TargetBase
 
@@ -63,7 +64,9 @@ class TargetArduino(TargetBase):
     def _update_inc_dirs(self):
         super()._update_inc_dirs()
         for inc_dir in self._shared.core_includes:
-            self._inc_dirs += f' "-I{inc_dir.fixed}" '
+            if isinstance(inc_dir, PathHandle):
+                inc_dir = inc_dir.fixed
+            self._inc_dirs += f' "-I{inc_dir}" '
 
     # --------------------
     ## add an arduino library to list of libraries.
@@ -75,8 +78,9 @@ class TargetArduino(TargetBase):
     def add_library(self, lib):
         if lib == 'Servo':
             svc.log.line(f'adding arduino library: {lib}')
-            self.add_sources(f'{self._shared.library_root}/Servo/src/avr/Servo.cpp')  # pylint: disable=E1101
-            self.add_include_directories(f'{self._shared.library_root}/Servo/src')  # pylint: disable=E1101
+            path = PathHandle(f'{self._shared.library_root}/Servo/src')
+            self.add_sources(f'{path.embedded}/avr/Servo.cpp')  # pylint: disable=E1101
+            self.add_include_directories(path.fixed)  # pylint: disable=E1101
             self.add_compile_options('-DARDUINO_ARCH_AVR')  # pylint: disable=E1101
         else:
             svc.abort(f'{self.target} target_arduino: unknown arduino library: {lib}')
