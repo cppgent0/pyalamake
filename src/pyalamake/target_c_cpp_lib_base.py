@@ -46,7 +46,7 @@ class TargetCCppLibBase(TargetBase):
     #
     # @param val  the type to set: static or shared
     def set_type(self, val):
-        valid_types = ['static', 'shared']
+        valid_types = ['static', 'shared', 'bundle']
         if val not in valid_types:
             svc.abort(f'invalid library type, expected {valid_types}, actual: {val}')
         self._lib_type = val
@@ -75,7 +75,7 @@ class TargetCCppLibBase(TargetBase):
         self._gen_args()
         self._gen_init()
         self._gen_lib()
-        if self._lib_type == 'shared':
+        if self._lib_type in ['shared', 'bundle']:
             self._gen_shared_library()
         else:
             self._gen_static_library()
@@ -154,13 +154,19 @@ class TargetCCppLibBase(TargetBase):
         if svc.gbl.os_name == 'win':  # pragma: no cover ; used only on windows
             extension = 'dll'
             fpic = ''
+        elif svc.gbl.os_name == 'macos':
+            fpic = ''
+            if self._lib_type == 'bundle':
+                extension = 'bundle'
+            else:
+                extension = 'so'
         else:
             fpic = '-fPIC '
             extension = 'so'
         lib_name = f'lib{self.target}.{extension}'
         lib = PathHandle(f'{svc.gbl.build_dir}/{lib_name}')
         self._writeln(f'{lib.fixed}: {self._objs}')
-        self._writeln(f'\t{self._cxx} -MMD --shared {fpic} {self._objs} {self._link_paths} {self._link_opts} '
+        self._writeln(f'\t{self._cxx} -MMD -{self._lib_type} {self._link_opts} {fpic} {self._objs} {self._link_paths} '
                       f'{self._libs} '
                       f'-o {lib.fixed}')
         self._writeln('')

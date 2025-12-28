@@ -14,6 +14,7 @@ ifeq ($(OS),Windows_NT)
         $(error select one of: Linux, Darwin, MINGW64)
     endif
 else
+    OS=unset
     OS_NAME := $(shell uname -s)
     ifeq ($(OS_NAME),Linux)
         PLATFORM := ubuntu

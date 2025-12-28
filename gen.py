@@ -286,11 +286,10 @@ def gen_swig_ruby():
     tgt.add_include_directories(alamake.osal.ruby_includes())
     tgt.add_link_directories(alamake.osal.ruby_link_dirs())
     if alamake.gbl.os_name == 'macos':
-        # -Wl,-rpath,@loader_path
-        # tgt.add_link_options('-Wl,-rpath,@loader_path')
-        # TODO get ruby version automatically
-        ruby_link_name = 'ruby.3.3'
-        tgt.add_link_libraries(ruby_link_name)
+
+        tgt.set_type('bundle')
+        tgt.add_link_options(['-undefined', 'dynamic_lookup'])
+        tgt.add_link_libraries('ruby.3.3')
     elif alamake.gbl.os_name == 'win':
         tgt.add_link_libraries(alamake.osal.ruby_link_libs())
         # TODO convert to ucrt64 g++?

@@ -45,6 +45,8 @@ function check_static_lib() {
 function check_shared_lib() {
   if [ "$OSTYPE" = "cygwin" ]; then
     lib_path="$1".dll
+  elif [ "$OSTYPE" = "darwin24" ]; then
+    lib_path="$1".bundle
   else
     lib_path="$1".so
   fi
@@ -171,29 +173,34 @@ echo "     OSTYPE: $OSTYPE"
   $pyexe auto_test.py
   log_rc
 
-## --------------------
-## SWIG ruby test
-## TODO; fails on macos: if [ "$OSTYPE" = 'linux-gnu' ] || [  "$OSTYPE" = 'darwin24' ]; then
-if [  "$OSTYPE" = 'linux-gnu' ]; then
+# --------------------
+# SWIG ruby test
+if [ "$OSTYPE" = 'linux-gnu' ] ||  [ "$OSTYPE" = 'darwin24' ]; then
   log_highlight "SWIG - ruby"
   make rb_example
   make swig_rb_test
+  check_shared_lib "debug/libswig_rb_test"
+
   mkdir -p debug/rbdir
   if [ "$OSTYPE" = "cygwin" ]; then
     cp debug/libswig_rb_test.dll debug/rbdir/example.dll
+  elif [ "$OSTYPE" = "darwin24" ]; then
+    cp debug/libswig_rb_test.bundle debug/rbdir/example.bundle
   else
     cp debug/libswig_rb_test.so debug/rbdir/example.so
   fi
 
-  # TODO: fails on macos
-  #  install_name_tool -change "debug/libswig_rb_test.so" "/Users/arrizza/projects/web/pyalamake/debug/rb/example.so" /Users/arrizza/projects/web/pyalamake/debug/rb/example.so
-  #  echo "cmd: otool -L ./debug/rb/example.so"
-  #  otool -L ./debug/rb/example.so
-  #  echo "cmd: file ./debug/rb/example.so"
-  #  file ./debug/rb/example.so
-  #  echo "cmd: DYLD_PRINT_LIBRARIES=1 DYLD_PRINT_STATISTICS=1 ruby -e \"require_relative './debug/rb/example.so'\""
-  #  DYLD_PRINT_LIBRARIES=1 DYLD_PRINT_STATISTICS=1 ruby -e "require_relative './debug/rb/example.so'"
-  #  ls -al debug/rb
+  # for debug on macos
+  #  echo "cmd: otool -D ./debug/rbdir/example.bundle"
+  #  install_name_tool -change "debug/libswig_rb_test.bundle" "/Users/arrizza/projects/web/pyalamake/debug/rbdir/example.bundle" /Users/arrizza/projects/web/pyalamake/debug/rbdir/example.bundle
+  #  echo "cmd: otool -L ./debug/rbdir/example.bundle"
+  #  otool -L ./debug/rbdir/example.bundle
+  #  echo "cmd: file ./debug/rbdir/example.bundle"
+  #  file ./debug/rbdir/example.bundle
+  #  echo "cmd: DYLD_PRINT_LIBRARIES=1 DYLD_PRINT_STATISTICS=1 ruby -e \"require_relative './debug/rbdir/example.bundle'\""
+  #  DYLD_PRINT_LIBRARIES=1 DYLD_PRINT_STATISTICS=1 ruby -e "require_relative './debug/rbdir/example.bundle'"
+  #  ls -al debug/rbdir
+
   ruby auto_test.rb
   log_rc
 else

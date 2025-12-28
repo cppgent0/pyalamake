@@ -1,14 +1,15 @@
 # pyalamake variables
-PAM_ARD_CORE_SRC   := $(HOME)/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
-PAM_ARD_LIB_DIR    := /Users/arrizza/Library/Arduino15/libraries
-PAM_AVRDUDE_CONF_DIR := $(HOME)/Library/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc
-PAM_AVRDUDE_DIR    := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin
-PAM_AVR_AR         := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar
-PAM_AVR_CC         := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc
-PAM_AVR_GCC        := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++
-PAM_AVR_OBJCOPY    := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-objcopy
-PAM_CORE_INC0      := $(HOME)/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
-PAM_CORE_INC1      := $(HOME)/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard
+HOME                 := /Users/arrizza
+PAM_ARD_CORE_SRC     := /Users/arrizza/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
+PAM_ARD_LIB_DIR      := /Users/arrizza/Library/Arduino15/libraries
+PAM_AVRDUDE_CONF_DIR := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc
+PAM_AVRDUDE_DIR      := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin
+PAM_AVR_AR           := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar
+PAM_AVR_CC           := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc
+PAM_AVR_GCC          := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++
+PAM_AVR_OBJCOPY      := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-objcopy
+PAM_CORE_INC0        := /Users/arrizza/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
+PAM_CORE_INC1        := /Users/arrizza/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard
 
 .PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-static test_c_static test_c_static-init test_c_static-build test_c_static-link c_shared c_shared-init c_shared-build c_shared-shared test_c_shared test_c_shared-init test_c_shared-build test_c_shared-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-static log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link ut_cpip ut_cpip-init ut_cpip-build ut_cpip-link py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared js_example js_example-init js_example-gen man1 
 #-- build all
@@ -184,26 +185,26 @@ core-clean:
 blink-init:
 	@mkdir -p debug
 	@mkdir -p debug/blink-dir/src1
-	@mkdir -p debug/blink-dir/$(PAM_ARD_LIB_DIR)/Servo/src/avr
+	@mkdir -p debug/blink-dir/os_home/Library/Arduino15/libraries/Servo/src/avr
 
 -include debug/blink-dir/src1/blink.cpp.d
 debug/blink-dir/src1/blink.cpp.o: src1/blink.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I$(PAM_ARD_LIB_DIR)/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src1/blink.cpp -o debug/blink-dir/src1/blink.cpp.o
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/Users/arrizza/Library/Arduino15/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src1/blink.cpp -o debug/blink-dir/src1/blink.cpp.o
 -include debug/blink-dir/src1/common.cpp.d
 debug/blink-dir/src1/common.cpp.o: src1/common.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I$(PAM_ARD_LIB_DIR)/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src1/common.cpp -o debug/blink-dir/src1/common.cpp.o
--include debug/blink-dir/$(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp.d
-debug/blink-dir/$(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp.o: $(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I$(PAM_ARD_LIB_DIR)/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  $(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp -o debug/blink-dir/$(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp.o
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/Users/arrizza/Library/Arduino15/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src1/common.cpp -o debug/blink-dir/src1/common.cpp.o
+-include debug/blink-dir/os_home/Library/Arduino15/libraries/Servo/src/avr/Servo.cpp.d
+debug/blink-dir/os_home/Library/Arduino15/libraries/Servo/src/avr/Servo.cpp.o: /Users/arrizza/Library/Arduino15/libraries/Servo/src/avr/Servo.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/Users/arrizza/Library/Arduino15/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  /Users/arrizza/Library/Arduino15/libraries/Servo/src/avr/Servo.cpp -o debug/blink-dir/os_home/Library/Arduino15/libraries/Servo/src/avr/Servo.cpp.o
 
 #-- blink: build sketch
-blink-build: src1/blink.cpp src1/common.cpp $(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp 
+blink-build: src1/blink.cpp src1/common.cpp /Users/arrizza/Library/Arduino15/libraries/Servo/src/avr/Servo.cpp 
 
 #-- blink: link sketch and core
 blink-link: core debug/blink.hex
 
-debug/blink.elf: debug/blink-dir/src1/blink.cpp.o debug/blink-dir/src1/common.cpp.o debug/blink-dir/$(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp.o  debug/core.a
-	$(PAM_AVR_CC) -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink.elf debug/blink-dir/src1/blink.cpp.o debug/blink-dir/src1/common.cpp.o debug/blink-dir/$(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp.o  debug/core.a -lm
+debug/blink.elf: debug/blink-dir/src1/blink.cpp.o debug/blink-dir/src1/common.cpp.o debug/blink-dir/os_home/Library/Arduino15/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a
+	$(PAM_AVR_CC) -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink.elf debug/blink-dir/src1/blink.cpp.o debug/blink-dir/src1/common.cpp.o debug/blink-dir/os_home/Library/Arduino15/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a -lm
 
 debug/blink.eep: debug/blink.elf
 	$(PAM_AVR_OBJCOPY) -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 debug/blink.elf debug/blink.eep
@@ -213,7 +214,7 @@ debug/blink.hex: debug/blink.elf debug/blink.eep
 
 #-- blink: upload to arduino
 blink-upload: blink-link
-	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -P/dev/cu.usbserial-14140 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
+	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -P/dev/cu.usbserial-14440 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
 
 #-- blink: clean files in this target
 blink-clean:
@@ -222,8 +223,8 @@ blink-clean:
 	@rm -f debug/blink.hex
 	@rm -f debug/blink-dir/src1/*.o
 	@rm -f debug/blink-dir/src1/*.d
-	@rm -f debug/blink-dir/$(PAM_ARD_LIB_DIR)/Servo/src/avr/*.o
-	@rm -f debug/blink-dir/$(PAM_ARD_LIB_DIR)/Servo/src/avr/*.d
+	@rm -f debug/blink-dir/os_home/Library/Arduino15/libraries/Servo/src/avr/*.o
+	@rm -f debug/blink-dir/os_home/Library/Arduino15/libraries/Servo/src/avr/*.d
 
 # ==== blink2
 
@@ -253,7 +254,7 @@ debug/blink2.hex: debug/blink2.elf debug/blink2.eep
 
 #-- blink2: upload to arduino
 blink2-upload: blink2-link
-	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -P/dev/cu.usbserial-14140 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
+	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -P/dev/cu.usbserial-14440 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
 
 #-- blink2: clean files in this target
 blink2-clean:
@@ -418,7 +419,7 @@ debug/c_shared-dir/src6/common.c.o: src6/common.c
 c_shared-build: debug/c_shared-dir/src6/common.c.o 
 
 debug/libc_shared.so: debug/c_shared-dir/src6/common.c.o 
-	gcc-15 -MMD --shared -fPIC debug/c_shared-dir/src6/common.c.o     -o debug/libc_shared.so
+	gcc-15 -MMD -shared   debug/c_shared-dir/src6/common.c.o    -o debug/libc_shared.so
 
 #-- c_shared: link
 c_shared-shared: debug/libc_shared.so
@@ -495,20 +496,20 @@ hello-clean:
 cpiptest-init:
 	@mkdir -p debug
 	@mkdir -p debug/cpiptest-dir/src3
-	@mkdir -p debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger
+	@mkdir -p debug/cpiptest-dir/os_home/projects/cpip/cpip/logger
 
 -include debug/cpiptest-dir/src3/main.cpp.d
 debug/cpiptest-dir/src3/main.cpp.o: src3/main.cpp
-	g++-15 -MMD -c "-Isrc3" "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  src3/main.cpp -o debug/cpiptest-dir/src3/main.cpp.o
--include debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.d
-debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/projects/cpip/cpip/logger/logger.cpp
-	g++-15 -MMD -c "-Isrc3" "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o
+	g++-15 -MMD -c "-Isrc3" "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src3/main.cpp -o debug/cpiptest-dir/src3/main.cpp.o
+-include debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.d
+debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: /Users/arrizza/projects/cpip/cpip/logger/logger.cpp
+	g++-15 -MMD -c "-Isrc3" "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /Users/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- cpiptest: build source files
-cpiptest-build: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o 
+cpiptest-build: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
 
-debug/cpiptest: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o 
-	g++-15 debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o     -o debug/cpiptest
+debug/cpiptest: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
+	g++-15 debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o     -o debug/cpiptest
 
 #-- cpiptest: link
 cpiptest-link: debug/cpiptest
@@ -521,8 +522,8 @@ cpiptest-run: cpiptest-link
 cpiptest-clean:
 	@rm -f debug/cpiptest-dir/src3/*.o
 	@rm -f debug/cpiptest-dir/src3/*.d
-	@rm -f debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger/*.o
-	@rm -f debug/cpiptest-dir/$(HOME)/projects/cpip/cpip/logger/*.d
+	@rm -f debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/*.o
+	@rm -f debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/*.d
 	@rm -f debug/cpiptest
 
 # ==== log_static
@@ -530,25 +531,25 @@ cpiptest-clean:
 #-- log_static: initialize for debug build
 log_static-init:
 	@mkdir -p debug
-	@mkdir -p debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger
+	@mkdir -p debug/log_static-dir/os_home/projects/cpip/cpip/logger
 
--include debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.d
-debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/projects/cpip/cpip/logger/logger.cpp
-	g++-15 -MMD  -c "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o
+-include debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.d
+debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: /Users/arrizza/projects/cpip/cpip/logger/logger.cpp
+	g++-15 -MMD  -c "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /Users/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- log_static: build source files
-log_static-build: debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o 
+log_static-build: debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
 
-debug/liblog_static.a: debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o 
-	ar rcs debug/liblog_static.a debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o    
+debug/liblog_static.a: debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
+	ar rcs debug/liblog_static.a debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o    
 
 #-- log_static: link
 log_static-static: debug/liblog_static.a
 
 #-- log_static: clean files in this target
 log_static-clean:
-	@rm -f debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger/*.o
-	@rm -f debug/log_static-dir/$(HOME)/projects/cpip/cpip/logger/*.d
+	@rm -f debug/log_static-dir/os_home/projects/cpip/cpip/logger/*.o
+	@rm -f debug/log_static-dir/os_home/projects/cpip/cpip/logger/*.d
 	@rm -f debug/liblog_static.a
 
 # ==== log_test_static
@@ -560,7 +561,7 @@ log_test_static-init:
 
 -include debug/log_test_static-dir/src4/main.cpp.d
 debug/log_test_static-dir/src4/main.cpp.o: src4/main.cpp
-	g++-15 -MMD -c "-Isrc4" "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_static-dir/src4/main.cpp.o
+	g++-15 -MMD -c "-Isrc4" "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_static-dir/src4/main.cpp.o
 
 #-- log_test_static: build source files
 log_test_static-build: debug/log_test_static-dir/src4/main.cpp.o 
@@ -586,25 +587,25 @@ log_test_static-clean:
 #-- log_shared: initialize for debug build
 log_shared-init:
 	@mkdir -p debug
-	@mkdir -p debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger
+	@mkdir -p debug/log_shared-dir/os_home/projects/cpip/cpip/logger
 
--include debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.d
-debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/projects/cpip/cpip/logger/logger.cpp
-	g++-15 -MMD -fPIC  -c "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o
+-include debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.d
+debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: /Users/arrizza/projects/cpip/cpip/logger/logger.cpp
+	g++-15 -MMD -fPIC  -c "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /Users/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- log_shared: build source files
-log_shared-build: debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o 
+log_shared-build: debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
 
-debug/liblog_shared.so: debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o 
-	g++-15 -MMD --shared -fPIC debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o     -o debug/liblog_shared.so
+debug/liblog_shared.so: debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
+	g++-15 -MMD -shared   debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o    -o debug/liblog_shared.so
 
 #-- log_shared: link
 log_shared-shared: debug/liblog_shared.so
 
 #-- log_shared: clean files in this target
 log_shared-clean:
-	@rm -f debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger/*.o
-	@rm -f debug/log_shared-dir/$(HOME)/projects/cpip/cpip/logger/*.d
+	@rm -f debug/log_shared-dir/os_home/projects/cpip/cpip/logger/*.o
+	@rm -f debug/log_shared-dir/os_home/projects/cpip/cpip/logger/*.d
 	@rm -f debug/liblog_shared.so
 
 # ==== log_test_shared
@@ -616,7 +617,7 @@ log_test_shared-init:
 
 -include debug/log_test_shared-dir/src4/main.cpp.d
 debug/log_test_shared-dir/src4/main.cpp.o: src4/main.cpp
-	g++-15 -MMD -c "-Isrc4" "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_shared-dir/src4/main.cpp.o
+	g++-15 -MMD -c "-Isrc4" "-I/Users/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_shared-dir/src4/main.cpp.o
 
 #-- log_test_shared: build source files
 log_test_shared-build: debug/log_test_shared-dir/src4/main.cpp.o 
@@ -643,20 +644,20 @@ log_test_shared-clean:
 ut_cpip-init:
 	@mkdir -p debug
 	@mkdir -p debug/ut_cpip-dir/src7
-	@mkdir -p debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger
+	@mkdir -p debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger
 
 -include debug/ut_cpip-dir/src7/ut_logger.cpp.d
 debug/ut_cpip-dir/src7/ut_logger.cpp.o: src7/ut_logger.cpp
-	g++ -MMD -c "-I/opt/homebrew/Cellar/googletest/1.17.0/include" "-Isrc7" "-I$(HOME)/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  src7/ut_logger.cpp -o debug/ut_cpip-dir/src7/ut_logger.cpp.o
--include debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.d
-debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/projects/cpip/cpip/logger/logger.cpp
-	g++ -MMD -c "-I/opt/homebrew/Cellar/googletest/1.17.0/include" "-Isrc7" "-I$(HOME)/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o
+	g++ -MMD -c "-I/opt/homebrew/Cellar/googletest/1.17.0/include" "-Isrc7" "-I/Users/arrizza/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  src7/ut_logger.cpp -o debug/ut_cpip-dir/src7/ut_logger.cpp.o
+-include debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.d
+debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: /Users/arrizza/projects/cpip/cpip/logger/logger.cpp
+	g++ -MMD -c "-I/opt/homebrew/Cellar/googletest/1.17.0/include" "-Isrc7" "-I/Users/arrizza/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  /Users/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- ut_cpip: build source files
-ut_cpip-build: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o 
+ut_cpip-build: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
 
-debug/ut_cpip: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o 
-	g++ debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/logger.cpp.o  --coverage  -L/opt/homebrew/Cellar/googletest/1.17.0/lib  -lgtest -lpthread -lgtest_main  -o debug/ut_cpip
+debug/ut_cpip: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
+	g++ debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o  --coverage  -L/opt/homebrew/Cellar/googletest/1.17.0/lib  -lgtest -lpthread -lgtest_main  -o debug/ut_cpip
 
 #-- ut_cpip: link
 ut_cpip-link: debug/ut_cpip ut_cpip-build
@@ -673,16 +674,16 @@ ut_cpip-run: ut_cpip-link
 #-- ut_cpip: reset coverage info
 ut_cpip-cov-reset:
 	rm -f debug/ut_cpip-dir/src7/*.gcda
-	rm -f debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/*.gcda
+	rm -f debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/*.gcda
 
 #-- ut_cpip: clean files in this target
 ut_cpip-clean: ut_cpip-cov-reset
 	@rm -f debug/ut_cpip-dir/src7/*.o
 	@rm -f debug/ut_cpip-dir/src7/*.d
 	@rm -f debug/ut_cpip-dir/src7/*.gcno
-	@rm -f debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/*.o
-	@rm -f debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/*.d
-	@rm -f debug/ut_cpip-dir/$(HOME)/projects/cpip/cpip/logger/*.gcno
+	@rm -f debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/*.o
+	@rm -f debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/*.d
+	@rm -f debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/*.gcno
 	@rm -f debug/ut_cpip
 	@rm -f debug/ut_cpip.html
 	@rm -f debug/ut_cpip.css
@@ -720,7 +721,7 @@ debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o: debug/py_examp
 swig_py_test-build: debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
 
 debug/libswig_py_test.so: debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
-	g++-15 -MMD --shared -fPIC debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o   -L/opt/homebrew/opt/python@3.12/Frameworks/Python.framework/Versions/3.12/lib  -lpython3.12  -o debug/libswig_py_test.so
+	g++-15 -MMD -shared   debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o  -L/opt/homebrew/opt/python@3.12/Frameworks/Python.framework/Versions/3.12/lib  -lpython3.12  -o debug/libswig_py_test.so
 
 #-- swig_py_test: link
 swig_py_test-shared: debug/libswig_py_test.so
@@ -757,22 +758,22 @@ swig_rb_test-init:
 
 -include debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.d
 debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o: debug/rb_example-dir/src5/example.i.c
-	g++-15 -MMD -fPIC  -c "-I$(HOME)/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0" "-I$(HOME)/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0/arm64-darwin23"  -D_GNU_SOURCE -std=c++20  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
+	g++-15 -MMD  -c "-I/Users/arrizza/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0" "-I/Users/arrizza/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0/arm64-darwin23"  -D_GNU_SOURCE -std=c++20  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
 
 #-- swig_rb_test: build source files
 swig_rb_test-build: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
 
-debug/libswig_rb_test.so: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
-	g++-15 -MMD --shared -fPIC debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o   -L$(HOME)/.asdf/installs/ruby/3.3.5/lib  -lruby.3.3  -o debug/libswig_rb_test.so
+debug/libswig_rb_test.bundle: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
+	g++-15 -MMD -bundle -undefined dynamic_lookup   debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o  -L/Users/arrizza/.asdf/installs/ruby/3.3.5/lib  -lruby.3.3  -o debug/libswig_rb_test.bundle
 
 #-- swig_rb_test: link
-swig_rb_test-shared: debug/libswig_rb_test.so
+swig_rb_test-shared: debug/libswig_rb_test.bundle
 
 #-- swig_rb_test: clean files in this target
 swig_rb_test-clean:
 	@rm -f debug/swig_rb_test-dir/rb_example-dir/src5/*.o
 	@rm -f debug/swig_rb_test-dir/rb_example-dir/src5/*.d
-	@rm -f debug/libswig_rb_test.so
+	@rm -f debug/libswig_rb_test.bundle
 
 # ==== js_example
 
