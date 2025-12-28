@@ -34,6 +34,7 @@ class PathHandle:
 
         # print(f'home: {home_pfx} {self._embedded}')
         if self._embedded.startswith(home_pfx):
+            # make the embedded paths more similar
             self._embedded = self._embedded.replace(home_pfx, 'os_home')
 
     # --------------------

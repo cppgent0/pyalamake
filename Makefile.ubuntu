@@ -194,11 +194,11 @@ debug/blink-dir/src1/blink.cpp.o: src1/blink.cpp
 debug/blink-dir/src1/common.cpp.o: src1/common.cpp
 	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src1/common.cpp -o debug/blink-dir/src1/common.cpp.o
 -include debug/blink-dir/os_home/Arduino/libraries/Servo/src/avr/Servo.cpp.d
-debug/blink-dir/os_home/Arduino/libraries/Servo/src/avr/Servo.cpp.o: os_home/Arduino/libraries/Servo/src/avr/Servo.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  os_home/Arduino/libraries/Servo/src/avr/Servo.cpp -o debug/blink-dir/os_home/Arduino/libraries/Servo/src/avr/Servo.cpp.o
+debug/blink-dir/os_home/Arduino/libraries/Servo/src/avr/Servo.cpp.o: /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp -o debug/blink-dir/os_home/Arduino/libraries/Servo/src/avr/Servo.cpp.o
 
 #-- blink: build sketch
-blink-build: src1/blink.cpp src1/common.cpp os_home/Arduino/libraries/Servo/src/avr/Servo.cpp 
+blink-build: src1/blink.cpp src1/common.cpp /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp 
 
 #-- blink: link sketch and core
 blink-link: core debug/blink.hex
