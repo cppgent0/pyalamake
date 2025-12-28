@@ -155,12 +155,7 @@ class Osal:
     # @return the arduino core's root source directory
     @classmethod
     def arduino_core_src_dir(cls):
-        if svc.gbl.os_name == 'macos':
-            path = f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino'
-        elif svc.gbl.os_name == 'win':
-            path = f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino'
-        else:  # ubuntu
-            path = f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino'
+        path = f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino'
         # do not fix_path()
         return path
 
@@ -174,22 +169,6 @@ class Osal:
             f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino',
             f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/variants/standard',
         ]
-        # TODO del;
-        # if svc.gbl.os_name == 'macos':
-        #     incs = [
-        #         f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino',
-        #         f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/variants/standard',
-        #     ]
-        # elif svc.gbl.os_name == 'win':
-        #     incs = [
-        #         f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino',
-        #         f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/variants/standard',
-        #     ]
-        # else:  # ubuntu
-        #     incs = [
-        #         f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino',
-        #         f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/variants/standard',
-        #     ]
         # do not fix_path()
         return incs
 
@@ -209,13 +188,6 @@ class Osal:
     @classmethod
     def avrdude_dir(cls):
         path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin'
-        # TODO del;
-        # if svc.gbl.os_name == 'macos':
-        #     path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin'
-        # elif svc.gbl.os_name == 'win':
-        #     path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin'
-        # else:
-        #     path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin'
         # do not fix_path()
         return path
 
@@ -226,13 +198,6 @@ class Osal:
     @classmethod
     def avrdude_conf_dir(cls):
         path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
-        # TODO del;
-        # if svc.gbl.os_name == 'macos':
-        #     path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
-        # elif svc.gbl.os_name == 'win':
-        #     path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
-        # else:
-        #     path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
         # do not fix_path()
         return path
 
@@ -271,12 +236,6 @@ class Osal:
     # @return the list of include directories
     @classmethod
     def ruby_includes(cls):
-        # TODO del; check if these work in msys2
-        # incs = []
-        # if svc.gbl.os_name == 'win':
-        #     incs.append('C:/Ruby33-x64/include/ruby-3.3.0')
-        #     incs.append('C:/Ruby33-x64/include/ruby-3.3.0/x64-mingw-ucrt')
-
         incs = [
             cls._get_ruby_inc1(),
             cls._get_ruby_inc2()
@@ -302,6 +261,8 @@ class Osal:
             elif svc.gbl.os_name == 'ubuntu':
                 inc1 = '/usr/include/ruby-3.2.0'
             else:
+                # TODO del; check if these work in msys2
+                #  C:/Ruby33-x64/include/ruby-3.3.0
                 inc1 = 'unknown_inc1'
         return inc1
 
@@ -342,14 +303,12 @@ class Osal:
     # @return link library
     @classmethod
     def _get_ruby_lib(cls):
-        # TODO check if this works in msys2
         cmd = ['ruby', '-rrbconfig', '-e', 'puts RbConfig::CONFIG["libdir"]']
         result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
         lines = result.stdout.strip().splitlines()
         if lines:
             lib = lines[0].strip()
         elif svc.gbl.os_name == 'macos':
-            # best guess
             lib = '/opt/homebrew/Cellar/ruby/3.3.5/lib'
         elif svc.gbl.os_name == 'win':
             lib = 'C:/ruby/lib'
@@ -376,7 +335,6 @@ class Osal:
     # @return the list of include directories
     @classmethod
     def python_includes(cls):
-        # python3 -c "import sysconfig; print(sysconfig.get_path('include'))"
         import sysconfig
         incs = [sysconfig.get_path('include')]
         # do not fix_path()
@@ -390,12 +348,12 @@ class Osal:
     def python_link_libs(cls):
         import sysconfig
         if svc.gbl.os_name == 'win':
-            # print(f"platlibdir    : {sysconfig.get_config_var('platlibdir')}")
-            # print(f"installed_base: {sysconfig.get_config_var('installed_base')}")
-            # print(f"platbase      : {sysconfig.get_config_var('platbase')}")
             libs = [sysconfig.get_config_var('installed_base'), 'c:/msys64/mingw64/lib']
         else:
             libs = [sysconfig.get_config_var('LIBDIR')]
+        # print(f"platlibdir    : {sysconfig.get_config_var('platlibdir')}")
+        # print(f"installed_base: {sysconfig.get_config_var('installed_base')}")
+        # print(f"platbase      : {sysconfig.get_config_var('platbase')}")
         # libs = [sysconfig.get_config_var('prefix')]
 
         # do not fix_path()

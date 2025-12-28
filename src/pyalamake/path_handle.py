@@ -26,6 +26,8 @@ class PathHandle:
                 drive = m.group(2).lower()
                 self._embedded = f'{m.group(1)}/{drive}/{m.group(3)}'
                 self._fixed = self._embedded
+        if self._embedded.startswith(home):
+            self._embedded = self._embedded.replace(home, 'os_home')
 
     # --------------------
     @property
