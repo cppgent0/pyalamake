@@ -494,6 +494,7 @@ class AlaMake:
         content += '        $(error select one of: Linux, Darwin, MINGW64)\n'
         content += '    endif\n'
         content += 'else\n'
+        content += '    OS := "unset"\n'
         content += '    OS_NAME := $(shell uname -s)\n'
         content += '    ifeq ($(OS_NAME),Linux)\n'
         content += '        PLATFORM := ubuntu\n'
