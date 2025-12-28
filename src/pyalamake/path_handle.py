@@ -11,6 +11,11 @@ class PathHandle:
         self._raw = path
 
         home = os.path.expanduser('~')
+        home_pfx = home
+        if svc.gbl.os_name == 'win':
+            home_pfx = home_pfx.replace('\\', '/')
+            home_pfx = home_pfx.replace('//', '/')
+
         self._fixed = path
         self._fixed = self._fixed.replace('~', home)
         self._fixed = self._fixed.replace('\\', '/')
@@ -26,8 +31,10 @@ class PathHandle:
                 drive = m.group(2).lower()
                 self._embedded = f'{m.group(1)}/{drive}/{m.group(3)}'
                 self._fixed = self._embedded
-        if self._embedded.startswith(home):
-            self._embedded = self._embedded.replace(home, 'os_home')
+
+        # print(f'home: {home_pfx} {self._embedded}')
+        if self._embedded.startswith(home_pfx):
+            self._embedded = self._embedded.replace(home_pfx, 'os_home')
 
     # --------------------
     @property

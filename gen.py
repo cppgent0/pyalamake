@@ -371,7 +371,7 @@ def check_bad_paths():
         alamake.log.highlight(f'Checking {path}')
         with open(path, 'r', encoding='utf-8') as fp:
             for line_number, line in enumerate(fp, 1):
-                if ' /y/' in line or ' /c/' in line:
+                if ' /y/' in line or ' /c/' in line or ' /os_home/' in line:
                     rc += 1
                     alamake.log.output(line_number, line.strip())
     alamake.log.check(rc == 0, f'Found {rc} bad lines')

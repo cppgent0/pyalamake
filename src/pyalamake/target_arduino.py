@@ -79,7 +79,7 @@ class TargetArduino(TargetBase):
         if lib == 'Servo':
             svc.log.line(f'adding arduino library: {lib}')
             path = PathHandle(f'{self._shared.library_root}/Servo/src')
-            self.add_sources(f'{path.embedded}/avr/Servo.cpp')  # pylint: disable=E1101
+            self.add_sources(f'{path.fixed}/avr/Servo.cpp')  # pylint: disable=E1101
             self.add_include_directories(path.fixed)  # pylint: disable=E1101
             self.add_compile_options('-DARDUINO_ARCH_AVR')  # pylint: disable=E1101
         else:
