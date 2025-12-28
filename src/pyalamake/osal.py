@@ -46,34 +46,34 @@ class Osal:
         path = path.replace('//', '/')
         return path
 
-    # --------------------
-    ## fix paths to be windows/msys2 compatible
-    #
-    # @param path   the path to fix
-    # @return the fixed path
-    @classmethod
-    def fix_path(cls, path):
-        import inspect
-        print(f"@@@@@@ FIX_PATH: {inspect.stack()[1].filename} {inspect.stack()[1].lineno}")
-        print(f"@@@@@@ FIX_PATH: {inspect.stack()[1].function}(), path={path} ")
-        # path = os.path.expanduser(path)
-        path = path.replace('\\', '/')
-        path = path.replace('//', '/')
-        if svc.gbl.os_name == 'win':
-            # convert "stuff/c:/xx" to stuff/c/xx
-            # note: if the path starts with "c:/" then it is left as is
-            # make can handle c:/abc/def format as long as it is at the start of the path
-            m = re.search(r'(.*)/(.):/(.*)', path)
-            if m:
-                drive = m.group(2).lower()
-                path = f'{m.group(1)}/{drive}/{m.group(3)}'
-        else:
-            # DO NOT use HOME for windows; but okay for macos and ubuntu
-            home = os.path.expanduser('~')
-            if path.startswith(home) or path.startswith('~'):
-                path = path.replace(home, '$(HOME)')
-        path = path.replace('//', '/')
-        return path
+    # # --------------------
+    # ## fix paths to be windows/msys2 compatible
+    # #
+    # # @param path   the path to fix
+    # # @return the fixed path
+    # @classmethod
+    # def fix_path(cls, path):
+    #     import inspect
+    #     print(f"@@@@@@ FIX_PATH: {inspect.stack()[1].filename} {inspect.stack()[1].lineno}")
+    #     print(f"@@@@@@ FIX_PATH: {inspect.stack()[1].function}(), path={path} ")
+    #     # path = os.path.expanduser(path)
+    #     path = path.replace('\\', '/')
+    #     path = path.replace('//', '/')
+    #     if svc.gbl.os_name == 'win':
+    #         # convert "stuff/c:/xx" to stuff/c/xx
+    #         # note: if the path starts with "c:/" then it is left as is
+    #         # make can handle c:/abc/def format as long as it is at the start of the path
+    #         m = re.search(r'(.*)/(.):/(.*)', path)
+    #         if m:
+    #             drive = m.group(2).lower()
+    #             path = f'{m.group(1)}/{drive}/{m.group(3)}'
+    #     else:
+    #         # DO NOT use HOME for windows; but okay for macos and ubuntu
+    #         home = os.path.expanduser('~')
+    #         if path.startswith(home) or path.startswith('~'):
+    #             path = path.replace(home, '$(HOME)')
+    #     path = path.replace('//', '/')
+    #     return path
 
     # --------------------
     ## get the homebrew link libraries root directory
@@ -322,7 +322,7 @@ class Osal:
             elif svc.gbl.os_name == 'ubuntu':
                 inc2 = '/usr/include/x86_64-linux-gnu/ruby-3.2.0'
             else:
-                inc2 = 'unknown_inc2'
+                inc2 = 'C:/ruby/include/ruby-3.3.0/x64-mingw-ucrt'
         return inc2
 
     # --------------------
@@ -352,7 +352,7 @@ class Osal:
             # best guess
             lib = '/opt/homebrew/Cellar/ruby/3.3.5/lib'
         elif svc.gbl.os_name == 'win':
-            lib = 'C:/Ruby33-x64/lib'
+            lib = 'C:/ruby/lib'
         else:  # ubuntu
             lib = '/usr/lib'
 
@@ -389,7 +389,14 @@ class Osal:
     @classmethod
     def python_link_libs(cls):
         import sysconfig
-        libs = [sysconfig.get_config_var('LIBDIR')]
+        if svc.gbl.os_name == 'win':
+            # print(f"platlibdir    : {sysconfig.get_config_var('platlibdir')}")
+            # print(f"installed_base: {sysconfig.get_config_var('installed_base')}")
+            # print(f"platbase      : {sysconfig.get_config_var('platbase')}")
+            libs = [sysconfig.get_config_var('installed_base'), 'c:/msys64/mingw64/lib']
+        else:
+            libs = [sysconfig.get_config_var('LIBDIR')]
+        # libs = [sysconfig.get_config_var('prefix')]
 
         # do not fix_path()
         return libs

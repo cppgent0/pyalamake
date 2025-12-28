@@ -5,7 +5,9 @@
 # ============================================================================
 # require 'serialport'
 
-require_relative './debug/rb/example.so'
+# require_relative './debug/rbdir/example.so'
+srequire_relative './debug/rbdir/example'
+
 # TODO: these fail on macos
 # require_relative './debug/libswig_rb_test.so'
 # require_relative './debug/swig_rb_test.so'

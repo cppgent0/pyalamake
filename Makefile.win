@@ -11,9 +11,9 @@ PAM_AVR_OBJCOPY      := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/
 PAM_CORE_INC0        := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
 PAM_CORE_INC1        := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard
 
-.PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-static
+.PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-static test_c_static test_c_static-init test_c_static-build test_c_static-link c_shared c_shared-init c_shared-build c_shared-shared test_c_shared test_c_shared-init test_c_shared-build test_c_shared-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-static log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link ut_cpip ut_cpip-init ut_cpip-build ut_cpip-link py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared js_example js_example-init js_example-gen man1 
 #-- build all
-all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-static
+all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-static test_c_static test_c_static-init test_c_static-build test_c_static-link c_shared c_shared-init c_shared-build c_shared-shared test_c_shared test_c_shared-init test_c_shared-build test_c_shared-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-static log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link ut_cpip ut_cpip-init ut_cpip-build ut_cpip-link py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared js_example js_example-init js_example-gen man1 
 #-- build core
 core: core-init core-build core-link
 #-- build blink
@@ -26,6 +26,38 @@ ut: ut-init ut-build ut-link
 hello_c: hello_c-init hello_c-build hello_c-link
 #-- build c_static
 c_static: c_static-init c_static-build c_static-static
+#-- build test_c_static
+test_c_static: test_c_static-init test_c_static-build test_c_static-link
+#-- build c_shared
+c_shared: c_shared-init c_shared-build c_shared-shared
+#-- build test_c_shared
+test_c_shared: test_c_shared-init test_c_shared-build test_c_shared-link
+#-- build hello
+hello: hello-init hello-build hello-link
+#-- build cpiptest
+cpiptest: cpiptest-init cpiptest-build cpiptest-link
+#-- build log_static
+log_static: log_static-init log_static-build log_static-static
+#-- build log_test_static
+log_test_static: log_test_static-init log_test_static-build log_test_static-link
+#-- build log_shared
+log_shared: log_shared-init log_shared-build log_shared-shared
+#-- build log_test_shared
+log_test_shared: log_test_shared-init log_test_shared-build log_test_shared-link
+#-- build ut_cpip
+ut_cpip: ut_cpip-init ut_cpip-build ut_cpip-link
+#-- build py_example
+py_example: py_example-init py_example-gen
+#-- build swig_py_test
+swig_py_test: swig_py_test-init swig_py_test-build swig_py_test-shared
+#-- build rb_example
+rb_example: rb_example-init rb_example-gen
+#-- build swig_rb_test
+swig_rb_test: swig_rb_test-init swig_rb_test-build swig_rb_test-shared
+#-- build js_example
+js_example: js_example-init js_example-gen
+#-- build man1
+man1:
 
 # ==== core
 
@@ -342,8 +374,432 @@ c_static-clean:
 	@rm -f debug/c_static-dir/src6/*.d
 	@rm -f debug/libc_static.a
 
+# ==== test_c_static
+
+#-- test_c_static: initialize for debug build
+test_c_static-init:
+	@mkdir -p debug
+	@mkdir -p debug/test_c_static-dir/src6
+
+-include debug/test_c_static-dir/src6/test_common.c.d
+debug/test_c_static-dir/src6/test_common.c.o: src6/test_common.c
+	gcc -MMD -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/test_common.c -o debug/test_c_static-dir/src6/test_common.c.o
+
+#-- test_c_static: build source files
+test_c_static-build: debug/test_c_static-dir/src6/test_common.c.o 
+
+debug/test_c_static: debug/test_c_static-dir/src6/test_common.c.o 
+	gcc debug/test_c_static-dir/src6/test_common.c.o   -Ldebug  -lc_static  -o debug/test_c_static
+
+#-- test_c_static: link
+test_c_static-link: debug/test_c_static
+
+#-- test_c_static: run executable
+test_c_static-run: test_c_static-link
+	@debug/test_c_static $(filter-out $@,$(MAKECMDGOALS))
+
+#-- test_c_static: clean files in this target
+test_c_static-clean:
+	@rm -f debug/test_c_static-dir/src6/*.o
+	@rm -f debug/test_c_static-dir/src6/*.d
+	@rm -f debug/test_c_static
+
+# ==== c_shared
+
+#-- c_shared: initialize for debug build
+c_shared-init:
+	@mkdir -p debug
+	@mkdir -p debug/c_shared-dir/src6
+
+-include debug/c_shared-dir/src6/common.c.d
+debug/c_shared-dir/src6/common.c.o: src6/common.c
+	gcc -MMD  -c  -D_GNU_SOURCE -std=c17  src6/common.c -o debug/c_shared-dir/src6/common.c.o
+
+#-- c_shared: build source files
+c_shared-build: debug/c_shared-dir/src6/common.c.o 
+
+debug/libc_shared.dll: debug/c_shared-dir/src6/common.c.o 
+	gcc -MMD --shared  debug/c_shared-dir/src6/common.c.o     -o debug/libc_shared.dll
+
+#-- c_shared: link
+c_shared-shared: debug/libc_shared.dll
+
+#-- c_shared: clean files in this target
+c_shared-clean:
+	@rm -f debug/c_shared-dir/src6/*.o
+	@rm -f debug/c_shared-dir/src6/*.d
+	@rm -f debug/libc_shared.dll
+
+# ==== test_c_shared
+
+#-- test_c_shared: initialize for debug build
+test_c_shared-init:
+	@mkdir -p debug
+	@mkdir -p debug/test_c_shared-dir/src6
+
+-include debug/test_c_shared-dir/src6/test_common.c.d
+debug/test_c_shared-dir/src6/test_common.c.o: src6/test_common.c
+	gcc -MMD -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/test_common.c -o debug/test_c_shared-dir/src6/test_common.c.o
+
+#-- test_c_shared: build source files
+test_c_shared-build: debug/test_c_shared-dir/src6/test_common.c.o 
+
+debug/test_c_shared: debug/test_c_shared-dir/src6/test_common.c.o 
+	gcc debug/test_c_shared-dir/src6/test_common.c.o   -Ldebug  -lc_shared  -o debug/test_c_shared
+
+#-- test_c_shared: link
+test_c_shared-link: debug/test_c_shared
+
+#-- test_c_shared: run executable
+test_c_shared-run: test_c_shared-link
+	@debug/test_c_shared $(filter-out $@,$(MAKECMDGOALS))
+
+#-- test_c_shared: clean files in this target
+test_c_shared-clean:
+	@rm -f debug/test_c_shared-dir/src6/*.o
+	@rm -f debug/test_c_shared-dir/src6/*.d
+	@rm -f debug/test_c_shared
+
+# ==== hello
+
+#-- hello: initialize for debug build
+hello-init:
+	@mkdir -p debug
+	@mkdir -p debug/hello-dir/src1
+
+-include debug/hello-dir/src1/hello.cpp.d
+debug/hello-dir/src1/hello.cpp.o: src1/hello.cpp
+	g++ -MMD -c "-Isrc1"  -D_GNU_SOURCE -std=c++20  src1/hello.cpp -o debug/hello-dir/src1/hello.cpp.o
+
+#-- hello: build source files
+hello-build: debug/hello-dir/src1/hello.cpp.o 
+
+debug/hello: debug/hello-dir/src1/hello.cpp.o 
+	g++ debug/hello-dir/src1/hello.cpp.o     -o debug/hello
+
+#-- hello: link
+hello-link: debug/hello
+
+#-- hello: run executable
+hello-run: hello-link
+	@debug/hello $(filter-out $@,$(MAKECMDGOALS))
+
+#-- hello: clean files in this target
+hello-clean:
+	@rm -f debug/hello-dir/src1/*.o
+	@rm -f debug/hello-dir/src1/*.d
+	@rm -f debug/hello
+
+# ==== cpiptest
+
+#-- cpiptest: initialize for debug build
+cpiptest-init:
+	@mkdir -p debug
+	@mkdir -p debug/cpiptest-dir/src3
+	@mkdir -p debug/cpiptest-dir/y/cpip/cpip/logger
+
+-include debug/cpiptest-dir/src3/main.cpp.d
+debug/cpiptest-dir/src3/main.cpp.o: src3/main.cpp
+	g++ -MMD -c "-Isrc3" "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  src3/main.cpp -o debug/cpiptest-dir/src3/main.cpp.o
+-include debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.d
+debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o: y:/cpip/cpip/logger/logger.cpp
+	g++ -MMD -c "-Isrc3" "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  y:/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o
+
+#-- cpiptest: build source files
+cpiptest-build: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o 
+
+debug/cpiptest: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o 
+	g++ debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o     -o debug/cpiptest
+
+#-- cpiptest: link
+cpiptest-link: debug/cpiptest
+
+#-- cpiptest: run executable
+cpiptest-run: cpiptest-link
+	@debug/cpiptest $(filter-out $@,$(MAKECMDGOALS))
+
+#-- cpiptest: clean files in this target
+cpiptest-clean:
+	@rm -f debug/cpiptest-dir/src3/*.o
+	@rm -f debug/cpiptest-dir/src3/*.d
+	@rm -f debug/cpiptest-dir/y/cpip/cpip/logger/*.o
+	@rm -f debug/cpiptest-dir/y/cpip/cpip/logger/*.d
+	@rm -f debug/cpiptest
+
+# ==== log_static
+
+#-- log_static: initialize for debug build
+log_static-init:
+	@mkdir -p debug
+	@mkdir -p debug/log_static-dir/y/cpip/cpip/logger
+
+-include debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.d
+debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o: y:/cpip/cpip/logger/logger.cpp
+	g++ -MMD  -c "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  y:/cpip/cpip/logger/logger.cpp -o debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o
+
+#-- log_static: build source files
+log_static-build: debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o 
+
+debug/liblog_static.a: debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o 
+	ar rcs debug/liblog_static.a debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o    
+
+#-- log_static: link
+log_static-static: debug/liblog_static.a
+
+#-- log_static: clean files in this target
+log_static-clean:
+	@rm -f debug/log_static-dir/y/cpip/cpip/logger/*.o
+	@rm -f debug/log_static-dir/y/cpip/cpip/logger/*.d
+	@rm -f debug/liblog_static.a
+
+# ==== log_test_static
+
+#-- log_test_static: initialize for debug build
+log_test_static-init:
+	@mkdir -p debug
+	@mkdir -p debug/log_test_static-dir/src4
+
+-include debug/log_test_static-dir/src4/main.cpp.d
+debug/log_test_static-dir/src4/main.cpp.o: src4/main.cpp
+	g++ -MMD -c "-Isrc4" "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_static-dir/src4/main.cpp.o
+
+#-- log_test_static: build source files
+log_test_static-build: debug/log_test_static-dir/src4/main.cpp.o 
+
+debug/log_test_static: debug/log_test_static-dir/src4/main.cpp.o 
+	g++ debug/log_test_static-dir/src4/main.cpp.o   -Ldebug  -llog_static  -o debug/log_test_static
+
+#-- log_test_static: link
+log_test_static-link: debug/log_test_static
+
+#-- log_test_static: run executable
+log_test_static-run: log_test_static-link
+	@debug/log_test_static $(filter-out $@,$(MAKECMDGOALS))
+
+#-- log_test_static: clean files in this target
+log_test_static-clean:
+	@rm -f debug/log_test_static-dir/src4/*.o
+	@rm -f debug/log_test_static-dir/src4/*.d
+	@rm -f debug/log_test_static
+
+# ==== log_shared
+
+#-- log_shared: initialize for debug build
+log_shared-init:
+	@mkdir -p debug
+	@mkdir -p debug/log_shared-dir/y/cpip/cpip/logger
+
+-include debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.d
+debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o: y:/cpip/cpip/logger/logger.cpp
+	g++ -MMD  -c "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  y:/cpip/cpip/logger/logger.cpp -o debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o
+
+#-- log_shared: build source files
+log_shared-build: debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o 
+
+debug/liblog_shared.dll: debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o 
+	g++ -MMD --shared  debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o     -o debug/liblog_shared.dll
+
+#-- log_shared: link
+log_shared-shared: debug/liblog_shared.dll
+
+#-- log_shared: clean files in this target
+log_shared-clean:
+	@rm -f debug/log_shared-dir/y/cpip/cpip/logger/*.o
+	@rm -f debug/log_shared-dir/y/cpip/cpip/logger/*.d
+	@rm -f debug/liblog_shared.dll
+
+# ==== log_test_shared
+
+#-- log_test_shared: initialize for debug build
+log_test_shared-init:
+	@mkdir -p debug
+	@mkdir -p debug/log_test_shared-dir/src4
+
+-include debug/log_test_shared-dir/src4/main.cpp.d
+debug/log_test_shared-dir/src4/main.cpp.o: src4/main.cpp
+	g++ -MMD -c "-Isrc4" "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_shared-dir/src4/main.cpp.o
+
+#-- log_test_shared: build source files
+log_test_shared-build: debug/log_test_shared-dir/src4/main.cpp.o 
+
+debug/log_test_shared: debug/log_test_shared-dir/src4/main.cpp.o 
+	g++ debug/log_test_shared-dir/src4/main.cpp.o   -Ldebug  -llog_shared  -o debug/log_test_shared
+
+#-- log_test_shared: link
+log_test_shared-link: debug/log_test_shared
+
+#-- log_test_shared: run executable
+log_test_shared-run: log_test_shared-link
+	@debug/log_test_shared $(filter-out $@,$(MAKECMDGOALS))
+
+#-- log_test_shared: clean files in this target
+log_test_shared-clean:
+	@rm -f debug/log_test_shared-dir/src4/*.o
+	@rm -f debug/log_test_shared-dir/src4/*.d
+	@rm -f debug/log_test_shared
+
+# ==== ut_cpip
+
+#-- ut_cpip: initialize for debug build
+ut_cpip-init:
+	@mkdir -p debug
+	@mkdir -p debug/ut_cpip-dir/src7
+	@mkdir -p debug/ut_cpip-dir/y/cpip/cpip/logger
+
+-include debug/ut_cpip-dir/src7/ut_logger.cpp.d
+debug/ut_cpip-dir/src7/ut_logger.cpp.o: src7/ut_logger.cpp
+	g++ -MMD -c "-Ic:/msys64/mingw64/include" "-Isrc7" "-Iy:/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  src7/ut_logger.cpp -o debug/ut_cpip-dir/src7/ut_logger.cpp.o
+-include debug/ut_cpip-dir/y/cpip/cpip/logger/logger.cpp.d
+debug/ut_cpip-dir/y/cpip/cpip/logger/logger.cpp.o: y:/cpip/cpip/logger/logger.cpp
+	g++ -MMD -c "-Ic:/msys64/mingw64/include" "-Isrc7" "-Iy:/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  y:/cpip/cpip/logger/logger.cpp -o debug/ut_cpip-dir/y/cpip/cpip/logger/logger.cpp.o
+
+#-- ut_cpip: build source files
+ut_cpip-build: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/y/cpip/cpip/logger/logger.cpp.o 
+
+debug/ut_cpip: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/y/cpip/cpip/logger/logger.cpp.o 
+	g++ debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/y/cpip/cpip/logger/logger.cpp.o   -Lc:/msys64/mingw64/lib  -lgtest -lpthread -lgcov -lgtest_main  -o debug/ut_cpip
+
+#-- ut_cpip: link
+ut_cpip-link: debug/ut_cpip ut_cpip-build
+
+#-- ut_cpip: show coverage
+ut_cpip-cov:
+	gcovr --html-details --sort=uncovered-percent --print-summary -o debug/ut_cpip.html --filter src7 
+	@echo "see debug/ut_cpip.html" for HTML report
+
+#-- ut_cpip: run executable
+ut_cpip-run: ut_cpip-link
+	debug/ut_cpip $(filter-out $@,$(MAKECMDGOALS))
+
+#-- ut_cpip: reset coverage info
+ut_cpip-cov-reset:
+	rm -f debug/ut_cpip-dir/src7/*.gcda
+	rm -f debug/ut_cpip-dir/y/cpip/cpip/logger/*.gcda
+
+#-- ut_cpip: clean files in this target
+ut_cpip-clean: ut_cpip-cov-reset
+	@rm -f debug/ut_cpip-dir/src7/*.o
+	@rm -f debug/ut_cpip-dir/src7/*.d
+	@rm -f debug/ut_cpip-dir/src7/*.gcno
+	@rm -f debug/ut_cpip-dir/y/cpip/cpip/logger/*.o
+	@rm -f debug/ut_cpip-dir/y/cpip/cpip/logger/*.d
+	@rm -f debug/ut_cpip-dir/y/cpip/cpip/logger/*.gcno
+	@rm -f debug/ut_cpip
+	@rm -f debug/ut_cpip.html
+	@rm -f debug/ut_cpip.css
+	@rm -f debug/ut_cpip.**.html
+
+# ==== py_example
+
+#-- py_example: initialize for debug build
+py_example-init:
+	@mkdir -p debug
+	@mkdir -p debug/py_example-dir/src5
+
+debug/py_example-dir/src5/example.i.cpp: src5/example.i
+	swig -python -c++  -o debug/py_example-dir/src5/example.i.cpp src5/example.i 
+
+#-- py_example: genned source files
+py_example-gen: debug/py_example-dir/src5/example.i.cpp 
+
+#-- py_example: clean files in this target
+py_example-clean:
+	@rm -f debug/py_example-dir/src5/example.i.cpp/*.cpp
+
+# ==== swig_py_test
+
+#-- swig_py_test: initialize for debug build
+swig_py_test-init:
+	@mkdir -p debug
+	@mkdir -p debug/swig_py_test-dir/debug/py_example-dir/src5
+
+-include debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.d
+debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o: debug/py_example-dir/src5/example.i.cpp
+	g++ -MMD  -c "-IC:/Users/micro/AppData/Local/Programs/Python/Python312/Include"  -D_GNU_SOURCE -std=c++20  debug/py_example-dir/src5/example.i.cpp -o debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o
+
+#-- swig_py_test: build source files
+swig_py_test-build: debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
+
+debug/libswig_py_test.dll: debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
+	g++ -MMD --shared  debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o  -LC:/Users/micro/AppData/Local/Programs/Python/Python312 -Lc:/msys64/mingw64/lib  -static-libgcc -static-libstdc++ -Wl,-Bstatic -lwinpthread -Wl,-Bdynamic  -lpython312  -o debug/libswig_py_test.dll
+
+#-- swig_py_test: link
+swig_py_test-shared: debug/libswig_py_test.dll
+
+#-- swig_py_test: clean files in this target
+swig_py_test-clean:
+	@rm -f debug/swig_py_test-dir/py_example-dir/src5/*.o
+	@rm -f debug/swig_py_test-dir/py_example-dir/src5/*.d
+	@rm -f debug/libswig_py_test.dll
+
+# ==== rb_example
+
+#-- rb_example: initialize for debug build
+rb_example-init:
+	@mkdir -p debug
+	@mkdir -p debug/rb_example-dir/src5
+
+debug/rb_example-dir/src5/example.i.c: src5/example.i
+	swig -ruby  -o debug/rb_example-dir/src5/example.i.c src5/example.i 
+
+#-- rb_example: genned source files
+rb_example-gen: debug/rb_example-dir/src5/example.i.c 
+
+#-- rb_example: clean files in this target
+rb_example-clean:
+	@rm -f debug/rb_example-dir/src5/example.i.c/*.c
+
+# ==== swig_rb_test
+
+#-- swig_rb_test: initialize for debug build
+swig_rb_test-init:
+	@mkdir -p debug
+	@mkdir -p debug/swig_rb_test-dir/debug/rb_example-dir/src5
+
+-include debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.d
+debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o: debug/rb_example-dir/src5/example.i.c
+	g++ -MMD  -c "-IC:/ruby/include/ruby-3.3.0" "-IC:/ruby/include/ruby-3.3.0/x64-mingw-ucrt"  -D_GNU_SOURCE -std=c++20 -lucrt -lmsvcrt-os  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
+
+#-- swig_rb_test: build source files
+swig_rb_test-build: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
+
+debug/libswig_rb_test.dll: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
+	g++ -MMD --shared  debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o  -LC:/ruby/lib   -lx64-ucrt-ruby330.dll  -o debug/libswig_rb_test.dll
+
+#-- swig_rb_test: link
+swig_rb_test-shared: debug/libswig_rb_test.dll
+
+#-- swig_rb_test: clean files in this target
+swig_rb_test-clean:
+	@rm -f debug/swig_rb_test-dir/rb_example-dir/src5/*.o
+	@rm -f debug/swig_rb_test-dir/rb_example-dir/src5/*.d
+	@rm -f debug/libswig_rb_test.dll
+
+# ==== js_example
+
+#-- js_example: initialize for debug build
+js_example-init:
+	@mkdir -p debug
+	@mkdir -p debug/js_example-dir/src5
+
+debug/js_example-dir/src5/example.i.cpp: src5/example.i
+	swig -javascript -napi -c++  -o debug/js_example-dir/src5/example.i.cpp src5/example.i 
+
+#-- js_example: genned source files
+js_example-gen: debug/js_example-dir/src5/example.i.cpp 
+
+#-- js_example: clean files in this target
+js_example-clean:
+	@rm -f debug/js_example-dir/src5/example.i.cpp/*.cpp
+
+# ==== man1
+#-- run sample manual commands
+man1: log_static
+	@echo "line1 - sample command line"
+	@echo "line2 - sample command line"
+
 #-- clean files
-clean: core-clean blink-clean blink2-clean ut-clean hello_c-clean c_static-clean 
+clean: core-clean blink-clean blink2-clean ut-clean hello_c-clean c_static-clean test_c_static-clean c_shared-clean test_c_shared-clean hello-clean cpiptest-clean log_static-clean log_test_static-clean log_shared-clean log_test_shared-clean ut_cpip-clean py_example-clean swig_py_test-clean rb_example-clean swig_rb_test-clean js_example-clean man1-clean 
 
 help:
 	@printf "Available targets:\n"
@@ -360,6 +816,11 @@ help:
 	@printf "    [32;01mblink2-init                        [0m blink2: initialize for debug build\n"
 	@printf "    [32;01mblink2-link                        [0m blink2: link sketch and core\n"
 	@printf "    [32;01mblink2-upload                      [0m blink2: upload to arduino\n"
+	@printf "  [32;01mc_shared                           [0m build c_shared\n"
+	@printf "    [32;01mc_shared-build                     [0m c_shared: build source files\n"
+	@printf "    [32;01mc_shared-clean                     [0m c_shared: clean files in this target\n"
+	@printf "    [32;01mc_shared-init                      [0m c_shared: initialize for debug build\n"
+	@printf "    [32;01mc_shared-shared                    [0m c_shared: link\n"
 	@printf "  [32;01mc_static                           [0m build c_static\n"
 	@printf "    [32;01mc_static-build                     [0m c_static: build source files\n"
 	@printf "    [32;01mc_static-clean                     [0m c_static: clean files in this target\n"
@@ -371,6 +832,18 @@ help:
 	@printf "    [32;01mcore-clean                         [0m core: clean files in this target\n"
 	@printf "    [32;01mcore-init                          [0m core: initialize for debug build\n"
 	@printf "    [32;01mcore-link                          [0m core: create arduino core library\n"
+	@printf "  [32;01mcpiptest                           [0m build cpiptest\n"
+	@printf "    [32;01mcpiptest-build                     [0m cpiptest: build source files\n"
+	@printf "    [32;01mcpiptest-clean                     [0m cpiptest: clean files in this target\n"
+	@printf "    [32;01mcpiptest-init                      [0m cpiptest: initialize for debug build\n"
+	@printf "    [32;01mcpiptest-link                      [0m cpiptest: link\n"
+	@printf "    [32;01mcpiptest-run                       [0m cpiptest: run executable\n"
+	@printf "  [32;01mhello                              [0m build hello\n"
+	@printf "    [32;01mhello-build                        [0m hello: build source files\n"
+	@printf "    [32;01mhello-clean                        [0m hello: clean files in this target\n"
+	@printf "    [32;01mhello-init                         [0m hello: initialize for debug build\n"
+	@printf "    [32;01mhello-link                         [0m hello: link\n"
+	@printf "    [32;01mhello-run                          [0m hello: run executable\n"
 	@printf "  [32;01mhello_c                            [0m build hello_c\n"
 	@printf "    [32;01mhello_c-build                      [0m hello_c: build source files\n"
 	@printf "    [32;01mhello_c-clean                      [0m hello_c: clean files in this target\n"
@@ -378,6 +851,63 @@ help:
 	@printf "    [32;01mhello_c-link                       [0m hello_c: link\n"
 	@printf "    [32;01mhello_c-run                        [0m hello_c: run executable\n"
 	@printf "  [32;01mhelp                               [0m this help info\n"
+	@printf "  [32;01mjs_example                         [0m build js_example\n"
+	@printf "    [32;01mjs_example-clean                   [0m js_example: clean files in this target\n"
+	@printf "    [32;01mjs_example-gen                     [0m js_example: genned source files\n"
+	@printf "    [32;01mjs_example-init                    [0m js_example: initialize for debug build\n"
+	@printf "  [32;01mlog_shared                         [0m build log_shared\n"
+	@printf "    [32;01mlog_shared-build                   [0m log_shared: build source files\n"
+	@printf "    [32;01mlog_shared-clean                   [0m log_shared: clean files in this target\n"
+	@printf "    [32;01mlog_shared-init                    [0m log_shared: initialize for debug build\n"
+	@printf "    [32;01mlog_shared-shared                  [0m log_shared: link\n"
+	@printf "  [32;01mlog_static                         [0m build log_static\n"
+	@printf "    [32;01mlog_static-build                   [0m log_static: build source files\n"
+	@printf "    [32;01mlog_static-clean                   [0m log_static: clean files in this target\n"
+	@printf "    [32;01mlog_static-init                    [0m log_static: initialize for debug build\n"
+	@printf "    [32;01mlog_static-static                  [0m log_static: link\n"
+	@printf "  [32;01mlog_test_shared                    [0m build log_test_shared\n"
+	@printf "    [32;01mlog_test_shared-build              [0m log_test_shared: build source files\n"
+	@printf "    [32;01mlog_test_shared-clean              [0m log_test_shared: clean files in this target\n"
+	@printf "    [32;01mlog_test_shared-init               [0m log_test_shared: initialize for debug build\n"
+	@printf "    [32;01mlog_test_shared-link               [0m log_test_shared: link\n"
+	@printf "    [32;01mlog_test_shared-run                [0m log_test_shared: run executable\n"
+	@printf "  [32;01mlog_test_static                    [0m build log_test_static\n"
+	@printf "    [32;01mlog_test_static-build              [0m log_test_static: build source files\n"
+	@printf "    [32;01mlog_test_static-clean              [0m log_test_static: clean files in this target\n"
+	@printf "    [32;01mlog_test_static-init               [0m log_test_static: initialize for debug build\n"
+	@printf "    [32;01mlog_test_static-link               [0m log_test_static: link\n"
+	@printf "    [32;01mlog_test_static-run                [0m log_test_static: run executable\n"
+	@printf "  [32;01mman1                               [0m run sample manual commands\n"
+	@printf "  [32;01mpy_example                         [0m build py_example\n"
+	@printf "    [32;01mpy_example-clean                   [0m py_example: clean files in this target\n"
+	@printf "    [32;01mpy_example-gen                     [0m py_example: genned source files\n"
+	@printf "    [32;01mpy_example-init                    [0m py_example: initialize for debug build\n"
+	@printf "  [32;01mrb_example                         [0m build rb_example\n"
+	@printf "    [32;01mrb_example-clean                   [0m rb_example: clean files in this target\n"
+	@printf "    [32;01mrb_example-gen                     [0m rb_example: genned source files\n"
+	@printf "    [32;01mrb_example-init                    [0m rb_example: initialize for debug build\n"
+	@printf "  [32;01mswig_py_test                       [0m build swig_py_test\n"
+	@printf "    [32;01mswig_py_test-build                 [0m swig_py_test: build source files\n"
+	@printf "    [32;01mswig_py_test-clean                 [0m swig_py_test: clean files in this target\n"
+	@printf "    [32;01mswig_py_test-init                  [0m swig_py_test: initialize for debug build\n"
+	@printf "    [32;01mswig_py_test-shared                [0m swig_py_test: link\n"
+	@printf "  [32;01mswig_rb_test                       [0m build swig_rb_test\n"
+	@printf "    [32;01mswig_rb_test-build                 [0m swig_rb_test: build source files\n"
+	@printf "    [32;01mswig_rb_test-clean                 [0m swig_rb_test: clean files in this target\n"
+	@printf "    [32;01mswig_rb_test-init                  [0m swig_rb_test: initialize for debug build\n"
+	@printf "    [32;01mswig_rb_test-shared                [0m swig_rb_test: link\n"
+	@printf "  [32;01mtest_c_shared                      [0m build test_c_shared\n"
+	@printf "    [32;01mtest_c_shared-build                [0m test_c_shared: build source files\n"
+	@printf "    [32;01mtest_c_shared-clean                [0m test_c_shared: clean files in this target\n"
+	@printf "    [32;01mtest_c_shared-init                 [0m test_c_shared: initialize for debug build\n"
+	@printf "    [32;01mtest_c_shared-link                 [0m test_c_shared: link\n"
+	@printf "    [32;01mtest_c_shared-run                  [0m test_c_shared: run executable\n"
+	@printf "  [32;01mtest_c_static                      [0m build test_c_static\n"
+	@printf "    [32;01mtest_c_static-build                [0m test_c_static: build source files\n"
+	@printf "    [32;01mtest_c_static-clean                [0m test_c_static: clean files in this target\n"
+	@printf "    [32;01mtest_c_static-init                 [0m test_c_static: initialize for debug build\n"
+	@printf "    [32;01mtest_c_static-link                 [0m test_c_static: link\n"
+	@printf "    [32;01mtest_c_static-run                  [0m test_c_static: run executable\n"
 	@printf "  [32;01mut                                 [0m build ut\n"
 	@printf "    [32;01mut-build                           [0m ut: build source files\n"
 	@printf "    [32;01mut-clean                           [0m ut: clean files in this target\n"
@@ -386,4 +916,12 @@ help:
 	@printf "    [32;01mut-init                            [0m ut: initialize for debug build\n"
 	@printf "    [32;01mut-link                            [0m ut: link\n"
 	@printf "    [32;01mut-run                             [0m ut: run executable\n"
+	@printf "  [32;01mut_cpip                            [0m build ut_cpip\n"
+	@printf "    [32;01mut_cpip-build                      [0m ut_cpip: build source files\n"
+	@printf "    [32;01mut_cpip-clean                      [0m ut_cpip: clean files in this target\n"
+	@printf "    [32;01mut_cpip-cov                        [0m ut_cpip: show coverage\n"
+	@printf "    [32;01mut_cpip-cov-reset                  [0m ut_cpip: reset coverage info\n"
+	@printf "    [32;01mut_cpip-init                       [0m ut_cpip: initialize for debug build\n"
+	@printf "    [32;01mut_cpip-link                       [0m ut_cpip: link\n"
+	@printf "    [32;01mut_cpip-run                        [0m ut_cpip: run executable\n"
 	@printf "\n"

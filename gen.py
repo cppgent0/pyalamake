@@ -275,6 +275,7 @@ def gen_swig_ruby():
     tgt.add_sources([
         'src5/example.i',  # defaults to .c
     ])
+
     # gen .so
     tgt = alamake.create('swig_rb_test', 'cpp-lib')
     tgt.set_type('shared')
@@ -290,7 +291,10 @@ def gen_swig_ruby():
         # TODO get ruby version automatically
         ruby_link_name = 'ruby.3.3'
         tgt.add_link_libraries(ruby_link_name)
-
+    elif alamake.gbl.os_name == 'win':
+        tgt.add_link_libraries(alamake.osal.ruby_link_libs())
+        # TODO convert to ucrt64 g++?
+        tgt.add_compile_options('-lucrt -lmsvcrt-os')
 
 # -------------------
 # generate SWIG examples for Python
@@ -302,6 +306,7 @@ def gen_swig_python():
     tgt.add_sources([
         'src5/example.i',
     ])
+
     # gen .so
     tgt = alamake.create('swig_py_test', 'cpp-lib')
     tgt.set_type('shared')
@@ -314,24 +319,12 @@ def gen_swig_python():
         # TODO get python version automatically
         tgt.add_link_libraries('python3.12')
     elif alamake.gbl.os_name == 'win':
-        # TODO
-        # tgt.add_link_directories('debug')
-        # tgt.add_link_libraries('python312')
-        #
-        # tgt2 = alamake.create('py_dll_to_a', 'manual')
-        # cmd = 'gendef /c/Users/micro/AppData/Local/Programs/Python/Python312/python312.dll'
-        # tgt2.add_command(cmd)
-        # cmd = 'mv python312.def debug/'
-        # tgt2.add_command(cmd)
-        # cmd = 'dlltool ' \
-        #       '--def "debug/python312.def" ' \
-        #       '--output-lib debug/libpython312.a'
-        # tgt2.add_command(cmd)
-        # # tgt2.add_command('gendef "/c/Users/micro/AppData/Local/Programs/Python/Python312/python312.dll"')
-        # # tgt2.add_command('dlltool --def python312.def --output-lib debug/libpython312.a')
-        # tgt2.set_help('generate a python312.arun sample manual commands')
-        # tgt2.add_dependency('log_static')
-        pass
+        tgt.add_link_options('-static-libgcc')
+        tgt.add_link_options('-static-libstdc++')
+        tgt.add_link_options('-Wl,-Bstatic -lwinpthread -Wl,-Bdynamic')
+
+        tgt.add_link_directories(alamake.osal.python_link_libs())
+        tgt.add_link_libraries('python312')
 
 
 # -------------------
@@ -420,42 +413,40 @@ gen_c_hello()
 
 # === C static library related
 gen_c_static_lib()
-# HERE
+gen_test_c_static()
 
-# gen_test_c_static()
-#
-# # === C shared library related
-# gen_c_shared_lib()
-# gen_test_c_shared()
-#
-# # === C++ app related
-# gen_cpp_hello()
-# gen_cpiptest(pkg)
-#
-# # === C++ static library related
-# gen_log_static_lib(pkg)
-# gen_log_test_static(pkg)
-#
-# # === C++ shared library related
-# gen_log_shared_lib(pkg)
-# gen_log_test_shared(pkg)
-#
-# gen_gtest_cpip(pkg)
-#
-# # === swig related
-# gen_swig_python()
-# gen_swig_ruby()
-# gen_swig_node()
-#
-# # === manual related
-# gen_manual()
-#
-# # === cfg related
-# # uncomment to test
-# # alamake.cfg_quiet_clean()
+# === C shared library related
+gen_c_shared_lib()
+gen_test_c_shared()
+
+# === C++ app related
+gen_cpp_hello()
+gen_cpiptest(pkg)
+
+# === C++ static library related
+gen_log_static_lib(pkg)
+gen_log_test_static(pkg)
+
+# === C++ shared library related
+gen_log_shared_lib(pkg)
+gen_log_test_shared(pkg)
+
+gen_gtest_cpip(pkg)
+
+# === swig related
+gen_swig_python()
+gen_swig_ruby()
+gen_swig_node()
+
+# === manual related
+gen_manual()
+
+# === cfg related
+# uncomment to test
+# alamake.cfg_quiet_clean()
 
 # === generate makefile for all targets
 alamake.makefile()
-#
+
 # double-check Makefile.xxx for " /y/" or " /c/"
-# check_bad_paths()
+check_bad_paths()

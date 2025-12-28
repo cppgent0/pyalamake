@@ -30,6 +30,31 @@ else
 fi
 
 # --------------------
+function check_static_lib() {
+  lib_path="$1"
+  echo "show statically linked ${ldd_cmd} $lib_path -->> start"
+  if [ "$OSTYPE" = "cygwin" ]; then
+    ar -t "$lib_path".a
+  else
+    ${ldd_cmd} "$lib_path".a
+  fi
+  echo "<<--end"
+}
+
+# --------------------
+function check_shared_lib() {
+  if [ "$OSTYPE" = "cygwin" ]; then
+    lib_path="$1".dll
+  else
+    lib_path="$1".so
+  fi
+
+  echo "show shared/dynamically linked ${ldd_cmd} $lib_path -->>start"
+  ${ldd_cmd} "$lib_path"
+  echo "<<-- end ----------"
+}
+
+# --------------------
 # ---- Main
 if [ "$1" = "clean" ]; then
    # clean existing files and re-gen Makefile
@@ -57,9 +82,7 @@ log_rc
 # (src6) static C lib
 log_highlight 'c_static_lib'
 make c_static
-echo "show statically linked ${ldd_cmd} debug/libc_static.a>>"
-${ldd_cmd} debug/libc_static.a
-echo "<<ldd"
+check_static_lib "debug/libc_static"
 
 make test_c_static
 make test_c_static-run
@@ -69,14 +92,11 @@ log_rc
 # (src6) shared/dynamically linked C lib
 log_highlight 'c_shared_lib'
 make c_shared
-echo "show shared/dynamically linked ${ldd_cmd} debug/libc_shared.so>>"
-${ldd_cmd} debug/libc_shared.so
-echo "<<ldd"
+check_shared_lib "debug/libc_shared"
 
 make test_c_shared
 LD_LIBRARY_PATH=./debug make test_c_shared-run
 log_rc
-
 
 # --------------------
 # (src1) simple C++ app
@@ -96,9 +116,7 @@ log_rc
 # (src4) static C++ lib using cpip logger
 log_highlight 'log_test_static'
 make log_static
-echo "show statically linked ${ldd_cmd} debug/liblog_static.a>>"
-${ldd_cmd} debug/liblog_static.a
-echo "<<ldd"
+check_static_lib "debug/liblog_static"
 
 make log_test_static
 make log_test_static-run
@@ -109,9 +127,7 @@ log_rc
 # note: needs LD_LIBRARY_PATH to put ./debug into the path for shared/dynamically linked libraries
 log_highlight 'log_test_shared'
 make log_shared
-echo "show shared linked ${ldd_cmd} debug/liblog_shared.so>>"
-${ldd_cmd} debug/liblog_shared.so
-echo "<<ldd"
+check_shared_lib "debug/liblog_shared"
 
 make log_test_shared
 LD_LIBRARY_PATH=./debug make log_test_shared-run
@@ -136,37 +152,40 @@ echo "     OSTYPE: $OSTYPE"
 
 # --------------------
 # SWIG python test
-if [ "$OSTYPE" = 'linux-gnu' ] || [  "$OSTYPE" = 'darwin24' ]; then
   log_highlight "SWIG - python"
-  # TODO for msys2 make py_dll_to_a
   make py_example
   make swig_py_test
-  mkdir -p debug/py
-  cp debug/libswig_py_test.so             debug/py/_example.so
-  # TODO for msys2: cp debug/libswig_py_test.dll debug/py/_example.dll
-  cp debug/py_example-dir/src5/example.py debug/py/example.py
+  check_shared_lib "debug/libswig_py_test"
+
+  mkdir -p debug/pydir
+  if [ "$OSTYPE" = 'linux-gnu' ] || [  "$OSTYPE" = 'darwin24' ]; then
+    cp debug/libswig_py_test.so   debug/pydir/_example.so
+  else
+    # win uses dll but renames to pyd, also requires winpthread dll
+    cp debug/libswig_py_test.dll  debug/pydir/_example.pyd
+    cp C:/msys64/ucrt64/bin/libwinpthread-1.dll  debug/pydir/
+  fi
+  cp debug/py_example-dir/src5/example.py debug/pydir/example.py
+  touch debug/pydir/__init__.py
+
   $pyexe auto_test.py
   log_rc
-else
-  log_highlight "SWIG - python: skipped"
-fi
 
-# --------------------
-# SWIG ruby test
-# TODO; fails on macos: if [ "$OSTYPE" = 'linux-gnu' ] || [  "$OSTYPE" = 'darwin24' ]; then
+## --------------------
+## SWIG ruby test
+## TODO; fails on macos: if [ "$OSTYPE" = 'linux-gnu' ] || [  "$OSTYPE" = 'darwin24' ]; then
 if [  "$OSTYPE" = 'linux-gnu' ]; then
   log_highlight "SWIG - ruby"
   make rb_example
   make swig_rb_test
-  mkdir -p debug/rb
-  if [ -f debug/libswig_rb_test.dll ]; then
-    cp debug/libswig_rb_test.dll debug/rb/example.dll
+  mkdir -p debug/rbdir
+  if [ "$OSTYPE" = "cygwin" ]; then
+    cp debug/libswig_rb_test.dll debug/rbdir/example.dll
   else
-    cp debug/libswig_rb_test.so debug/rb/example.so
+    cp debug/libswig_rb_test.so debug/rbdir/example.so
   fi
 
   # TODO: fails on macos
-  #  cp debug/libswig_rb_test.so debug/rb
   #  install_name_tool -change "debug/libswig_rb_test.so" "/Users/arrizza/projects/web/pyalamake/debug/rb/example.so" /Users/arrizza/projects/web/pyalamake/debug/rb/example.so
   #  echo "cmd: otool -L ./debug/rb/example.so"
   #  otool -L ./debug/rb/example.so

@@ -1,8 +1,11 @@
 # import serial
 # import time
 
+import platform, struct
+print(f"     Python Arch: {platform.architecture()[0]}")
+print(f"     Struct Arch: {struct.calcsize('P') * 8}-bit")
 # from tools.xplat_utils.os_specific import OsSpecific
-from debug.py import example
+from debug.pydir import example
 
 
 # --------------------
