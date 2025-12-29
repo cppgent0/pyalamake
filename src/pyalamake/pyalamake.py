@@ -518,6 +518,8 @@ class AlaMake:
         self._mf_lines.append(line)
 
     # --------------------
+    ## convert all makefile lines to use makefile variables when possible
+    # @return None
     def _convert_lines(self):
         in_main = False
         for lineno, line in enumerate(self._mf_lines):
@@ -546,6 +548,8 @@ class AlaMake:
 
     # --------------------
     ## save the makefile
+    # @param path   where to the save the lines
+    # @return None
     def _save(self, path):
         with open(path, 'w', encoding='utf-8', newline='\n') as fp:
             for line in self._mf_lines:

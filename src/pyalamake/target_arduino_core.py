@@ -162,6 +162,9 @@ class TargetArduinoCore(TargetBase):
         return src_files
 
     # --------------------
+    ## gather the core source files with the given pattern
+    # @param core_src_pattern   the pattern to use e.g. "*.c"
+    # return the source files as PathHandles
     def _gather_src_files(self, core_src_pattern):
         svc.gbl.mf_variables.set('PAM_ARD_CORE_SRC', self._core_src_dir.fixed)
         src_files = []
@@ -173,6 +176,10 @@ class TargetArduinoCore(TargetBase):
         return src_files
 
     # --------------------
+    ## generate the makefile lines to compile core source files
+    # @param src_files      a triplet of source files to generate for
+    # @param compiler       the compiler to use
+    # @param compiler_opts  additional compiler options to use
     def gen_core_src_compiles(self, src_files, compiler, compiler_opts):
         for short_src, mmd_inc, obj in sorted(src_files, key=lambda x: x[0].fixed):
             self._writeln(f'-include {mmd_inc.fixed}')

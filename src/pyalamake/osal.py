@@ -31,6 +31,9 @@ class Osal:
         return os.path.isdir(path)
 
     # --------------------
+    ## (deprecated) unfix a path
+    # @param path the path to unfix
+    # @return the unfixed path
     @classmethod
     def _unfix_path(cls, path):
         path = os.path.expanduser(path)

@@ -5,9 +5,13 @@ from .svc import svc
 
 
 # --------------------
+## a wrapper for paths used in a makefile
 class PathHandle:
     # --------------------
+    ## constructor. Load the given path and store variants of it
+    # @param path  the path to handle, may be a directory or file
     def __init__(self, path):
+        ## the raw path initially provided
         self._raw = path
 
         home = os.path.expanduser('~')
@@ -16,11 +20,13 @@ class PathHandle:
             home_pfx = home_pfx.replace('\\', '/')
             home_pfx = home_pfx.replace('//', '/')
 
+        ## the cleaned up path: all forward slashes, no home tilde, no duplicate backslashes
         self._fixed = path
         self._fixed = self._fixed.replace('~', home)
         self._fixed = self._fixed.replace('\\', '/')
         self._fixed = self._fixed.replace('//', '/')
 
+        ## the variant to use if it is going to be embedded in another path
         self._embedded = self._fixed
         if svc.gbl.os_name == 'win':
             # convert "stuff/c:/xx" to stuff/c/xx
@@ -38,16 +44,22 @@ class PathHandle:
             self._embedded = self._embedded.replace(home_pfx, 'os_home')
 
     # --------------------
+    ## return the embedded path
+    # @return the embedded path
     @property
     def embedded(self):
         return self._embedded
 
     # --------------------
+    ## return the fixed path
+    # @return the fixed path
     @property
     def fixed(self):
         return self._fixed
 
     # --------------------
+    ## return the raw path
+    # @return the raw path
     @property
     def raw(self):
         return self._raw
