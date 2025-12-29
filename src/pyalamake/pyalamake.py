@@ -506,8 +506,8 @@ class AlaMake:
         content += '\t@echo "Current platform:$(PLATFORM), uname:$(OS_NAME), OS:$(OS)"\n'
         path = 'Makefile'
         svc.log.highlight('generating root Makefile...')
-        with open(path, 'w', encoding='utf-8', newline='\n') as self._fp:
-            self._fp.write(content)
+        with open(path, 'w', encoding='utf-8', newline='\n') as fp:
+            fp.write(content)
 
     # --------------------
     ## write a line to the makefile
@@ -517,6 +517,7 @@ class AlaMake:
     def _writeln(self, line):
         self._mf_lines.append(line)
 
+    # --------------------
     def _convert_lines(self):
         in_main = False
         for lineno, line in enumerate(self._mf_lines):
@@ -537,11 +538,11 @@ class AlaMake:
                 if value in line:
                     self._mf_lines[lineno] = line.replace(value, f'$({name})')
                     break
-                    # if name == 'HOME':
-                    #     continue
-                    # svc.log.dbg(f'line:     {line}')
-                    # svc.log.dbg(f'   name : {name}')
-                    # svc.log.dbg(f'   value: {value}')
+                # if name == 'HOME':
+                #     continue
+                # svc.log.dbg(f'line:     {line}')
+                # svc.log.dbg(f'   name : {name}')
+                # svc.log.dbg(f'   value: {value}')
 
     # --------------------
     ## save the makefile

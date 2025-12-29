@@ -34,7 +34,7 @@ class TestTp080Pyalamake(unittest.TestCase):
 
     # --------------------
     # @pytest.mark.skip(reason='skip')
-    def test_tp080_pyalamake(self):
+    def test_tp080_pyalamake(self):  # pylint: disable=too-many-statements
         pth.proto.protocol('tp080', 'remaining pyalamake functions')
         pth.proto.add_objective('check the remaining functions in pyalamake main')
         pth.proto.add_precondition('do_install has been run')
@@ -93,7 +93,7 @@ class TestTp080Pyalamake(unittest.TestCase):
         if OsSpecific.os_name == 'macos':
             exp_port = '/dev/cu.usbserial-14140'
         else:
-            exp_port ='/dev/ttyUSB0'
+            exp_port = '/dev/ttyUSB0'
         pth.ver.verify_equal(exp_port, port)
 
         print('')  # fixes output when PASSED
@@ -101,4 +101,4 @@ class TestTp080Pyalamake(unittest.TestCase):
     # --------------------
     @pytest.fixture(autouse=True)
     def capfd(self, capfd):
-        self.captured = capfd
+        self.captured = capfd  # pylint: disable=attribute-defined-outside-init

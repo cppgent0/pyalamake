@@ -56,7 +56,7 @@ class TestTp017CLibStatic(unittest.TestCase):
         if OsSpecific.os_name == 'macos':
             pth.ver.verify_equal('gcc-15', tgt.compiler)
         else:
-            pth.ver.verify_equal('gcc', tgt.compiler)
+            pth.ver.verify_equal('$(PAM_GCC)', tgt.compiler)
         tgt.compiler = 'gcc-13'
         pth.ver.verify_equal('gcc-13', tgt.compiler)
         tgt.compiler = 'gcc'

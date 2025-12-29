@@ -27,7 +27,7 @@ class TargetGtest(TargetBase):
         ## list of object files
         self._objs = ''
         ## compiler to use
-        self._cxx = 'g++' # TODO this causes link errors; svc.osal.cpp_compiler() resolves to g++-15
+        self._cxx = 'g++'  # TODO this causes link errors; svc.osal.cpp_compiler() resolves to g++-15
 
         ## list of compile options
         self.add_compile_options([  # pylint: disable=E1101

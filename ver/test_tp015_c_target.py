@@ -33,7 +33,7 @@ class TestTp015CTarget(unittest.TestCase):
 
     # --------------------
     # @pytest.mark.skip(reason='skip')
-    def test_tp015_cpp_target(self):
+    def test_tp015_cpp_target(self):  # pylint: disable=too-many-statements
         pth.proto.protocol('tp015', 'gen for c targets')
         pth.proto.add_objective('check the generation of a C target')
         pth.proto.add_precondition('do_install has been run')
@@ -55,7 +55,7 @@ class TestTp015CTarget(unittest.TestCase):
         if OsSpecific.os_name == 'macos':
             pth.ver.verify_equal('gcc-15', tgt.compiler)
         else:
-            pth.ver.verify_equal('gcc', tgt.compiler)
+            pth.ver.verify_equal('$(PAM_GCC)', tgt.compiler)
         tgt.compiler = 'gcc-13'
         pth.ver.verify_equal('gcc-13', tgt.compiler)
         tgt.compiler = 'gcc'

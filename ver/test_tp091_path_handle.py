@@ -1,5 +1,6 @@
 import os
 import unittest
+
 from medver_pytest import pth
 
 from src.pyalamake.path_handle import PathHandle
@@ -19,6 +20,7 @@ class TestTp091PathHandle(unittest.TestCase):
 
     # -------------------
     def setUp(self):
+        self._home = None
         svc.helper.init_each_test(self)
 
     # -------------------
@@ -75,20 +77,19 @@ class TestTp091PathHandle(unittest.TestCase):
             ph = PathHandle('~\\debug\\other-dir')
             pth.ver.verify_equal('~\\debug\\other-dir', ph.raw)
             pth.ver.verify_equal(f'{self._home}/debug/other-dir', ph.fixed)
-            pth.ver.verify_equal(f'{self._home}/debug/other-dir', ph.embedded)
+            pth.ver.verify_equal('os_home/debug/other-dir', ph.embedded)
 
             # must be same line in other check_xx
             ph1 = PathHandle(ph.fixed + '/' + ard_lib_dir.embedded + '/Servo/src')
             pth.ver.verify_equal(f'{self._home}/debug/other-dir//home/userid/libraries/Servo/src', ph1.raw)
             pth.ver.verify_equal(f'{self._home}/debug/other-dir/home/userid/libraries/Servo/src', ph1.fixed)
-            pth.ver.verify_equal(f'{self._home}/debug/other-dir/home/userid/libraries/Servo/src', ph1.embedded)
+            pth.ver.verify_equal('os_home/debug/other-dir/home/userid/libraries/Servo/src', ph1.embedded)
 
             # must be same line in other check_xx
             ph2 = PathHandle(ph1.fixed + '\\' + 'servo.cpp')
             pth.ver.verify_equal(f'{self._home}/debug/other-dir/home/userid/libraries/Servo/src\\servo.cpp', ph2.raw)
             pth.ver.verify_equal(f'{self._home}/debug/other-dir/home/userid/libraries/Servo/src/servo.cpp', ph2.fixed)
-            pth.ver.verify_equal(f'{self._home}/debug/other-dir/home/userid/libraries/Servo/src/servo.cpp',
-                                 ph2.embedded)
+            pth.ver.verify_equal('os_home/debug/other-dir/home/userid/libraries/Servo/src/servo.cpp', ph2.embedded)
 
     # --------------------
     def _check_macos(self):
@@ -118,20 +119,19 @@ class TestTp091PathHandle(unittest.TestCase):
             ph = PathHandle('~\\debug\\other-dir')
             pth.ver.verify_equal('~\\debug\\other-dir', ph.raw)
             pth.ver.verify_equal(f'{self._home}/debug/other-dir', ph.fixed)
-            pth.ver.verify_equal(f'{self._home}/debug/other-dir', ph.embedded)
+            pth.ver.verify_equal('os_home/debug/other-dir', ph.embedded)
 
             # must be same line in other check_xx
             ph1 = PathHandle(ph.fixed + '/' + ard_lib_dir.embedded + '/Servo/src')
             pth.ver.verify_equal(f'{self._home}/debug/other-dir//home/userid/libraries/Servo/src', ph1.raw)
             pth.ver.verify_equal(f'{self._home}/debug/other-dir/home/userid/libraries/Servo/src', ph1.fixed)
-            pth.ver.verify_equal(f'{self._home}/debug/other-dir/home/userid/libraries/Servo/src', ph1.embedded)
+            pth.ver.verify_equal('os_home/debug/other-dir/home/userid/libraries/Servo/src', ph1.embedded)
 
             # must be same line in other check_xx
             ph2 = PathHandle(ph1.fixed + '\\' + 'servo.cpp')
             pth.ver.verify_equal(f'{self._home}/debug/other-dir/home/userid/libraries/Servo/src\\servo.cpp', ph2.raw)
             pth.ver.verify_equal(f'{self._home}/debug/other-dir/home/userid/libraries/Servo/src/servo.cpp', ph2.fixed)
-            pth.ver.verify_equal(f'{self._home}/debug/other-dir/home/userid/libraries/Servo/src/servo.cpp',
-                                 ph2.embedded)
+            pth.ver.verify_equal('os_home/debug/other-dir/home/userid/libraries/Servo/src/servo.cpp', ph2.embedded)
 
     # --------------------
     def _check_win(self):
@@ -139,7 +139,7 @@ class TestTp091PathHandle(unittest.TestCase):
         # mock being on windows/msys2
         svc.mut.gbl.os_name = 'win'
 
-        name = svc.mut.gbl.mf_variables.set_get('PAM_ARD_LIB_DIR', f'C:/Users/micro//libraries')
+        name = svc.mut.gbl.mf_variables.set_get('PAM_ARD_LIB_DIR', 'C:/Users/micro//libraries')
         pth.ver.verify_equal('$(PAM_ARD_LIB_DIR)', name)
         ard_lib_dir = PathHandle(svc.mut.gbl.mf_variables.get_value('PAM_ARD_LIB_DIR'))
         pth.ver.verify_equal('C:/Users/micro/libraries', ard_lib_dir.raw)

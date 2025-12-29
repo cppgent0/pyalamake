@@ -33,7 +33,7 @@ class TestTp012CppLibShared(unittest.TestCase):
 
     # --------------------
     # @pytest.mark.skip(reason='skip')
-    def test_tp012_cpp_lib_shared(self):
+    def test_tp012_cpp_lib_shared(self):  # pylint: disable=too-many-statements
         pth.proto.protocol('tp012', 'gen for cpp shared lib')
         pth.proto.add_objective('check the generation of a C++ shared lib target')
         pth.proto.add_precondition('do_install has been run')
@@ -54,7 +54,7 @@ class TestTp012CppLibShared(unittest.TestCase):
         if OsSpecific.os_name == 'macos':
             pth.ver.verify_equal('g++-15', tgt.compiler)
         else:
-            pth.ver.verify_equal('g++', tgt.compiler)
+            pth.ver.verify_equal('$(PAM_GPP)', tgt.compiler)
         tgt.compiler = 'cpp'
         pth.ver.verify_equal('cpp', tgt.compiler)
 

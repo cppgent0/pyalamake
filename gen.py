@@ -295,6 +295,7 @@ def gen_swig_ruby():
         # TODO convert to ucrt64 g++?
         tgt.add_compile_options('-lucrt -lmsvcrt-os')
 
+
 # -------------------
 # generate SWIG examples for Python
 def gen_swig_python():

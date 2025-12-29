@@ -1,7 +1,5 @@
-import os
-
-from .svc import svc
 from .path_handle import PathHandle
+from .svc import svc
 
 
 # --------------------

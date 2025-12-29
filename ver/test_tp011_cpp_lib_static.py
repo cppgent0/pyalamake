@@ -59,7 +59,7 @@ class TestTp011CppLibStatic(unittest.TestCase):
         if OsSpecific.os_name == 'macos':
             pth.ver.verify_equal('g++-15', tgt.compiler)
         else:
-            pth.ver.verify_equal('g++', tgt.compiler)
+            pth.ver.verify_equal('$(PAM_GPP)', tgt.compiler)
         tgt.compiler = 'cpp'
         pth.ver.verify_equal('cpp', tgt.compiler)
 

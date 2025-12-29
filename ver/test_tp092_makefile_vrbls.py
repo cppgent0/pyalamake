@@ -34,7 +34,7 @@ class TestTp092MakefileVrbls(unittest.TestCase):
     # @pytest.mark.skip(reason='skip')
     def test_tp092_mf_variables(self):  # pylint: disable=too-many-statements
         pth.proto.protocol('tp092', 'check makefile variables')
-        pth.proto.add_objective('check the creation and management of makefile varriables')
+        pth.proto.add_objective('check the creation and management of makefile variables')
         pth.proto.add_precondition('do_install has been run')
 
         # clean up from previous run
@@ -85,6 +85,7 @@ class TestTp092MakefileVrbls(unittest.TestCase):
                              svc.mut.ut_svc.log.ut_lines[0])
 
         exp_values = [
+            ['HOME', home],
             ['UT_01', 'ut_02_val2'],
         ]
         posn = 0

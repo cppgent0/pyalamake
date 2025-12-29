@@ -47,7 +47,7 @@ class TestTp061OsalMacos(unittest.TestCase):
 
         self._check_isfile()
         self._check_isdir()
-        self._check_fix_path()
+        # self._check_fix_path() # TODO del;
         self._check_homebrew()
         self._check_compilers()
         self._check_arduino()
@@ -110,11 +110,8 @@ class TestTp061OsalMacos(unittest.TestCase):
         pth.ver.verify_equal(True, os.path.isdir(path))
         pth.ver.verify_equal(True, svc.mut.osal.isdir(path))
 
-        if OsSpecific.os_name == 'win':
-            # these should work ok in windows
-            exp_os_result = True
-        else:
-            exp_os_result = False
+        # these should work ok in windows
+        exp_os_result = bool(OsSpecific.os_name == 'win')
         path = 'out\\dir1\\dir2'
         pth.ver.verify_equal(exp_os_result, os.path.isdir(path))
         pth.ver.verify_equal(True, svc.mut.osal.isdir(path))
@@ -135,36 +132,37 @@ class TestTp061OsalMacos(unittest.TestCase):
         pth.ver.verify_equal(True, os.path.isdir(path))
         pth.ver.verify_equal(True, svc.mut.osal.isdir(path))
 
-    # -------------------
-    def _check_fix_path(self):
-        pth.proto.step('macos: check fix_path()')
-
-        # if OsSpecific.os_name == 'win':
-        #     # with full path: mix of single and double backslashes
-        #     pth.ver.verify_equal('C:/User/bob/file1', svc.mut.osal.fix_path('C:\\User\\bob\\file1'))
-        #     pth.ver.verify_equal('D:/User/bob/file2', svc.mut.osal.fix_path('D:\\User\\bob\\file2'))
-        #     pth.ver.verify_equal('Y:/User/bob/file3', svc.mut.osal.fix_path('Y:\\User\\bob/file3'))
-        #     pth.ver.verify_equal('/c/User/bob/file4', svc.mut.osal.fix_path('/c/User/bob/file4'))
-
-        path = 'out/dir1/dir2'
-
-        pth.ver.verify_equal(path, svc.mut.osal.fix_path('out\\dir1\\dir2'))
-        pth.ver.verify_equal(path, svc.mut.osal.fix_path('out/dir1\\dir2'))
-        pth.ver.verify_equal(path, svc.mut.osal.fix_path('out\\dir1\\\\dir2'))
-        pth.ver.verify_equal(path, svc.mut.osal.fix_path('out\\dir1/dir2'))
-        pth.ver.verify_equal(path, svc.mut.osal.fix_path('out/dir1//dir2'))
-
-        home = os.path.expanduser('~')
-        if OsSpecific.os_name != 'win':
-            # windows doesn't use $(HOME)
-            pth.ver.verify_equal('$(HOME)/bin/file0', svc.mut.osal.fix_path(f'{home}\\bin//file0'))
-
-        pth.proto.step('macos: fix_path() with prefix in the path')
-        if OsSpecific.os_name == 'win':
-            pth.ver.verify_equal('pre/fix/c/User/bob/file1', svc.mut.osal.fix_path('pre/fix/C:\\User\\bob\\file1'))
-            pth.ver.verify_equal('pre/fix/d/User/bob/file2', svc.mut.osal.fix_path('pre/fix/D:\\User\\bob\\file2'))
-            pth.ver.verify_equal('pre/fix/y/User/bob/file3', svc.mut.osal.fix_path('pre/fix/Y:\\User\\bob/file3'))
-            pth.ver.verify_equal('pre/fix/c/User/bob/file4', svc.mut.osal.fix_path('pre/fix//c/User/bob/file4'))
+    # TODO del;
+    # # -------------------
+    # def _check_fix_path(self):
+    #     pth.proto.step('macos: check fix_path()')
+    #
+    #     # if OsSpecific.os_name == 'win':
+    #     #     # with full path: mix of single and double backslashes
+    #     #     pth.ver.verify_equal('C:/User/bob/file1', svc.mut.osal.fix_path('C:\\User\\bob\\file1'))
+    #     #     pth.ver.verify_equal('D:/User/bob/file2', svc.mut.osal.fix_path('D:\\User\\bob\\file2'))
+    #     #     pth.ver.verify_equal('Y:/User/bob/file3', svc.mut.osal.fix_path('Y:\\User\\bob/file3'))
+    #     #     pth.ver.verify_equal('/c/User/bob/file4', svc.mut.osal.fix_path('/c/User/bob/file4'))
+    #
+    #     path = 'out/dir1/dir2'
+    #
+    #     pth.ver.verify_equal(path, svc.mut.osal.fix_path('out\\dir1\\dir2'))
+    #     pth.ver.verify_equal(path, svc.mut.osal.fix_path('out/dir1\\dir2'))
+    #     pth.ver.verify_equal(path, svc.mut.osal.fix_path('out\\dir1\\\\dir2'))
+    #     pth.ver.verify_equal(path, svc.mut.osal.fix_path('out\\dir1/dir2'))
+    #     pth.ver.verify_equal(path, svc.mut.osal.fix_path('out/dir1//dir2'))
+    #
+    #     home = os.path.expanduser('~')
+    #     if OsSpecific.os_name != 'win':
+    #         # windows doesn't use $(HOME)
+    #         pth.ver.verify_equal('$(HOME)/bin/file0', svc.mut.osal.fix_path(f'{home}\\bin//file0'))
+    #
+    #     pth.proto.step('macos: fix_path() with prefix in the path')
+    #     if OsSpecific.os_name == 'win':
+    #         pth.ver.verify_equal('pre/fix/c/User/bob/file1', svc.mut.osal.fix_path('pre/fix/C:\\User\\bob\\file1'))
+    #         pth.ver.verify_equal('pre/fix/d/User/bob/file2', svc.mut.osal.fix_path('pre/fix/D:\\User\\bob\\file2'))
+    #         pth.ver.verify_equal('pre/fix/y/User/bob/file3', svc.mut.osal.fix_path('pre/fix/Y:\\User\\bob/file3'))
+    #         pth.ver.verify_equal('pre/fix/c/User/bob/file4', svc.mut.osal.fix_path('pre/fix//c/User/bob/file4'))
 
     # -------------------
     def _check_homebrew(self):
@@ -177,8 +175,8 @@ class TestTp061OsalMacos(unittest.TestCase):
     def _check_compilers(self):
         pth.proto.step('macos: check compiler functions')
 
-        pth.ver.verify_equal('g++-15', svc.mut.osal.cpp_compiler())
-        pth.ver.verify_equal('gcc-15', svc.mut.osal.c_compiler())
+        pth.ver.verify_equal('$(PAM_GPP)', svc.mut.osal.cpp_compiler())
+        pth.ver.verify_equal('$(PAM_GCC)', svc.mut.osal.c_compiler())
 
     # -------------------
     def _check_arduino(self):

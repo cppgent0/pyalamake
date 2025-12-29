@@ -67,4 +67,4 @@ class TestTp023CpipPkg(unittest.TestCase):
     # --------------------
     @pytest.fixture(autouse=True)
     def capfd(self, capfd):
-        self.captured = capfd
+        self.captured = capfd  # pylint: disable=attribute-defined-outside-init
