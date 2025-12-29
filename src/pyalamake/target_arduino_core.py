@@ -163,14 +163,13 @@ class TargetArduinoCore(TargetBase):
 
     # --------------------
     def _gather_src_files(self, core_src_pattern):
-        core_src_variable = svc.gbl.mf_variables.set_get('PAM_ARD_CORE_SRC', self._core_src_dir.fixed)
+        svc.gbl.mf_variables.set('PAM_ARD_CORE_SRC', self._core_src_dir.fixed)
         src_files = []
         for src in glob.glob(f'{self._core_src_dir.fixed}/{core_src_pattern}', recursive=True):
             src_ph = PathHandle(src)
             obj = PathHandle(src_ph.fixed.replace(self._core_src_dir.fixed, self._shared.coredir) + '.o')
             mmd_inc = PathHandle(src_ph.fixed.replace(self._core_src_dir.fixed, self._shared.coredir) + '.d')
-            short_src = PathHandle(src_ph.fixed.replace(self._core_src_dir.fixed, core_src_variable))
-            src_files.append((short_src, mmd_inc, obj))
+            src_files.append((src_ph, mmd_inc, obj))
         return src_files
 
     # --------------------

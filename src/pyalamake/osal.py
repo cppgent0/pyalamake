@@ -46,35 +46,6 @@ class Osal:
         path = path.replace('//', '/')
         return path
 
-    # # --------------------
-    # ## fix paths to be windows/msys2 compatible
-    # #
-    # # @param path   the path to fix
-    # # @return the fixed path
-    # @classmethod
-    # def fix_path(cls, path):
-    #     import inspect
-    #     print(f"@@@@@@ FIX_PATH: {inspect.stack()[1].filename} {inspect.stack()[1].lineno}")
-    #     print(f"@@@@@@ FIX_PATH: {inspect.stack()[1].function}(), path={path} ")
-    #     # path = os.path.expanduser(path)
-    #     path = path.replace('\\', '/')
-    #     path = path.replace('//', '/')
-    #     if svc.gbl.os_name == 'win':
-    #         # convert "stuff/c:/xx" to stuff/c/xx
-    #         # note: if the path starts with "c:/" then it is left as is
-    #         # make can handle c:/abc/def format as long as it is at the start of the path
-    #         m = re.search(r'(.*)/(.):/(.*)', path)
-    #         if m:
-    #             drive = m.group(2).lower()
-    #             path = f'{m.group(1)}/{drive}/{m.group(3)}'
-    #     else:
-    #         # DO NOT use HOME for windows; but okay for macos and ubuntu
-    #         home = os.path.expanduser('~')
-    #         if path.startswith(home) or path.startswith('~'):
-    #             path = path.replace(home, '$(HOME)')
-    #     path = path.replace('//', '/')
-    #     return path
-
     # --------------------
     ## get the homebrew link libraries root directory
     #
@@ -106,7 +77,7 @@ class Osal:
             comp = 'g++-15'
         else:
             comp = 'g++'
-        return comp
+        return svc.gbl.mf_variables.set_get('PAM_GPP', comp)
 
     # --------------------
     ## get C compiler per OS
@@ -117,7 +88,7 @@ class Osal:
             comp = 'gcc-15'
         else:
             comp = 'gcc'
-        return comp
+        return svc.gbl.mf_variables.set_get('PAM_GCC', comp)
 
     # --------------------
     ## get the root of the arduino cores, tools, etc.

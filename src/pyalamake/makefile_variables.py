@@ -14,6 +14,11 @@ class MakefileVariables:
         self._variables['HOME'] = home
 
     # --------------------
+    @property
+    def variables(self):
+        return self._variables
+
+    # --------------------
     def generator(self):
         return (
             (key, value)

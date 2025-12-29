@@ -27,7 +27,7 @@ class TargetGtest(TargetBase):
         ## list of object files
         self._objs = ''
         ## compiler to use
-        self._cxx = 'g++'
+        self._cxx = svc.osal.cpp_compiler()
 
         ## list of compile options
         self.add_compile_options([  # pylint: disable=E1101

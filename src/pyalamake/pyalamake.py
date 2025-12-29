@@ -26,8 +26,8 @@ class AlaMake:
         ## list of targets
         self._targets = []
 
-        ## the file pointer to the makefile
-        self._fp = None
+        ## the lines in the makefile
+        self._mf_lines = []
         ## the current target
         self._tgt = None
         ## the list of rules
@@ -323,13 +323,14 @@ class AlaMake:
             path = ut_path
         else:
             path = f'Makefile.{svc.gbl.os_name}'  # pragma: no cover ; not used in UTs
-        with open(path, 'w', encoding='utf-8', newline='\n') as self._fp:
-            svc.log.highlight(f'generating makefile {path}...')
-            self._gen_variables()
-            self._gen_rules()
-            self._gen_targets()
-            self._gen_clean()
-            self._gen_help()
+        svc.log.highlight(f'generating makefile {path}...')
+        self._gen_variables()
+        self._gen_rules()
+        self._gen_targets()
+        self._gen_clean()
+        self._gen_help()
+        self._convert_lines()
+        self._save(path)
         svc.log.line('done')
 
     # --------------------
@@ -436,14 +437,6 @@ class AlaMake:
         self._writeln('')
 
     # --------------------
-    ## write a line to the makefile
-    #
-    # @param line  the line to write
-    # @return None
-    def _writeln(self, line):
-        self._fp.write(line + '\n')
-
-    # --------------------
     ## add a line for target help
     #
     # @param target   the target
@@ -515,3 +508,44 @@ class AlaMake:
         svc.log.highlight('generating root Makefile...')
         with open(path, 'w', encoding='utf-8', newline='\n') as self._fp:
             self._fp.write(content)
+
+    # --------------------
+    ## write a line to the makefile
+    #
+    # @param line  the line to write
+    # @return None
+    def _writeln(self, line):
+        self._mf_lines.append(line)
+
+    def _convert_lines(self):
+        in_main = False
+        for lineno, line in enumerate(self._mf_lines):
+            if line.startswith('#'):
+                continue
+
+            if line.startswith('.PHONY'):
+                in_main = True
+                continue
+
+            if not in_main:
+                continue
+
+            # replace with the longest values
+            for name, value in sorted(svc.gbl.mf_variables.variables.items(),
+                                      key=lambda item: len(item[1]),
+                                      reverse=True):
+                if value in line:
+                    self._mf_lines[lineno] = line.replace(value, f'$({name})')
+                    break
+                    # if name == 'HOME':
+                    #     continue
+                    # svc.log.dbg(f'line:     {line}')
+                    # svc.log.dbg(f'   name : {name}')
+                    # svc.log.dbg(f'   value: {value}')
+
+    # --------------------
+    ## save the makefile
+    def _save(self, path):
+        with open(path, 'w', encoding='utf-8', newline='\n') as fp:
+            for line in self._mf_lines:
+                fp.write(line + '\n')

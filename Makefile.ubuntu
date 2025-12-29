@@ -10,6 +10,8 @@ PAM_AVR_GCC          := /home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/
 PAM_AVR_OBJCOPY      := /home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-objcopy
 PAM_CORE_INC0        := /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
 PAM_CORE_INC1        := /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard
+PAM_GCC              := gcc
+PAM_GPP              := g++
 
 .PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-static test_c_static test_c_static-init test_c_static-build test_c_static-link c_shared c_shared-init c_shared-build c_shared-shared test_c_shared test_c_shared-init test_c_shared-build test_c_shared-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-static log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link ut_cpip ut_cpip-init ut_cpip-build ut_cpip-link py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared js_example js_example-init js_example-gen man1 
 #-- build all
@@ -67,81 +69,81 @@ core-init:
 	@mkdir -p debug/core-dir
 
 -include debug/core-dir/CDC.cpp.d
-debug/core-dir/CDC.cpp.o: $(PAM_ARD_CORE_SRC)/CDC.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/CDC.cpp -o debug/core-dir/CDC.cpp.o
+debug/core-dir/CDC.cpp.o: $(PAM_CORE_INC0)/CDC.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/CDC.cpp -o debug/core-dir/CDC.cpp.o
 -include debug/core-dir/HardwareSerial.cpp.d
-debug/core-dir/HardwareSerial.cpp.o: $(PAM_ARD_CORE_SRC)/HardwareSerial.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/HardwareSerial.cpp -o debug/core-dir/HardwareSerial.cpp.o
+debug/core-dir/HardwareSerial.cpp.o: $(PAM_CORE_INC0)/HardwareSerial.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/HardwareSerial.cpp -o debug/core-dir/HardwareSerial.cpp.o
 -include debug/core-dir/HardwareSerial0.cpp.d
-debug/core-dir/HardwareSerial0.cpp.o: $(PAM_ARD_CORE_SRC)/HardwareSerial0.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/HardwareSerial0.cpp -o debug/core-dir/HardwareSerial0.cpp.o
+debug/core-dir/HardwareSerial0.cpp.o: $(PAM_CORE_INC0)/HardwareSerial0.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/HardwareSerial0.cpp -o debug/core-dir/HardwareSerial0.cpp.o
 -include debug/core-dir/HardwareSerial1.cpp.d
-debug/core-dir/HardwareSerial1.cpp.o: $(PAM_ARD_CORE_SRC)/HardwareSerial1.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/HardwareSerial1.cpp -o debug/core-dir/HardwareSerial1.cpp.o
+debug/core-dir/HardwareSerial1.cpp.o: $(PAM_CORE_INC0)/HardwareSerial1.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/HardwareSerial1.cpp -o debug/core-dir/HardwareSerial1.cpp.o
 -include debug/core-dir/HardwareSerial2.cpp.d
-debug/core-dir/HardwareSerial2.cpp.o: $(PAM_ARD_CORE_SRC)/HardwareSerial2.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/HardwareSerial2.cpp -o debug/core-dir/HardwareSerial2.cpp.o
+debug/core-dir/HardwareSerial2.cpp.o: $(PAM_CORE_INC0)/HardwareSerial2.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/HardwareSerial2.cpp -o debug/core-dir/HardwareSerial2.cpp.o
 -include debug/core-dir/HardwareSerial3.cpp.d
-debug/core-dir/HardwareSerial3.cpp.o: $(PAM_ARD_CORE_SRC)/HardwareSerial3.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/HardwareSerial3.cpp -o debug/core-dir/HardwareSerial3.cpp.o
+debug/core-dir/HardwareSerial3.cpp.o: $(PAM_CORE_INC0)/HardwareSerial3.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/HardwareSerial3.cpp -o debug/core-dir/HardwareSerial3.cpp.o
 -include debug/core-dir/IPAddress.cpp.d
-debug/core-dir/IPAddress.cpp.o: $(PAM_ARD_CORE_SRC)/IPAddress.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/IPAddress.cpp -o debug/core-dir/IPAddress.cpp.o
+debug/core-dir/IPAddress.cpp.o: $(PAM_CORE_INC0)/IPAddress.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/IPAddress.cpp -o debug/core-dir/IPAddress.cpp.o
 -include debug/core-dir/PluggableUSB.cpp.d
-debug/core-dir/PluggableUSB.cpp.o: $(PAM_ARD_CORE_SRC)/PluggableUSB.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/PluggableUSB.cpp -o debug/core-dir/PluggableUSB.cpp.o
+debug/core-dir/PluggableUSB.cpp.o: $(PAM_CORE_INC0)/PluggableUSB.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/PluggableUSB.cpp -o debug/core-dir/PluggableUSB.cpp.o
 -include debug/core-dir/Print.cpp.d
-debug/core-dir/Print.cpp.o: $(PAM_ARD_CORE_SRC)/Print.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/Print.cpp -o debug/core-dir/Print.cpp.o
+debug/core-dir/Print.cpp.o: $(PAM_CORE_INC0)/Print.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/Print.cpp -o debug/core-dir/Print.cpp.o
 -include debug/core-dir/Stream.cpp.d
-debug/core-dir/Stream.cpp.o: $(PAM_ARD_CORE_SRC)/Stream.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/Stream.cpp -o debug/core-dir/Stream.cpp.o
+debug/core-dir/Stream.cpp.o: $(PAM_CORE_INC0)/Stream.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/Stream.cpp -o debug/core-dir/Stream.cpp.o
 -include debug/core-dir/Tone.cpp.d
-debug/core-dir/Tone.cpp.o: $(PAM_ARD_CORE_SRC)/Tone.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/Tone.cpp -o debug/core-dir/Tone.cpp.o
+debug/core-dir/Tone.cpp.o: $(PAM_CORE_INC0)/Tone.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/Tone.cpp -o debug/core-dir/Tone.cpp.o
 -include debug/core-dir/USBCore.cpp.d
-debug/core-dir/USBCore.cpp.o: $(PAM_ARD_CORE_SRC)/USBCore.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/USBCore.cpp -o debug/core-dir/USBCore.cpp.o
+debug/core-dir/USBCore.cpp.o: $(PAM_CORE_INC0)/USBCore.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/USBCore.cpp -o debug/core-dir/USBCore.cpp.o
 -include debug/core-dir/WMath.cpp.d
-debug/core-dir/WMath.cpp.o: $(PAM_ARD_CORE_SRC)/WMath.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/WMath.cpp -o debug/core-dir/WMath.cpp.o
+debug/core-dir/WMath.cpp.o: $(PAM_CORE_INC0)/WMath.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/WMath.cpp -o debug/core-dir/WMath.cpp.o
 -include debug/core-dir/WString.cpp.d
-debug/core-dir/WString.cpp.o: $(PAM_ARD_CORE_SRC)/WString.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/WString.cpp -o debug/core-dir/WString.cpp.o
+debug/core-dir/WString.cpp.o: $(PAM_CORE_INC0)/WString.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/WString.cpp -o debug/core-dir/WString.cpp.o
 -include debug/core-dir/abi.cpp.d
-debug/core-dir/abi.cpp.o: $(PAM_ARD_CORE_SRC)/abi.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/abi.cpp -o debug/core-dir/abi.cpp.o
+debug/core-dir/abi.cpp.o: $(PAM_CORE_INC0)/abi.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/abi.cpp -o debug/core-dir/abi.cpp.o
 -include debug/core-dir/main.cpp.d
-debug/core-dir/main.cpp.o: $(PAM_ARD_CORE_SRC)/main.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/main.cpp -o debug/core-dir/main.cpp.o
+debug/core-dir/main.cpp.o: $(PAM_CORE_INC0)/main.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/main.cpp -o debug/core-dir/main.cpp.o
 -include debug/core-dir/new.cpp.d
-debug/core-dir/new.cpp.o: $(PAM_ARD_CORE_SRC)/new.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/new.cpp -o debug/core-dir/new.cpp.o
+debug/core-dir/new.cpp.o: $(PAM_CORE_INC0)/new.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/new.cpp -o debug/core-dir/new.cpp.o
 
 -include debug/core-dir/WInterrupts.c.d
-debug/core-dir/WInterrupts.c.o: $(PAM_ARD_CORE_SRC)/WInterrupts.c
-	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/WInterrupts.c -o debug/core-dir/WInterrupts.c.o
+debug/core-dir/WInterrupts.c.o: $(PAM_CORE_INC0)/WInterrupts.c
+	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/WInterrupts.c -o debug/core-dir/WInterrupts.c.o
 -include debug/core-dir/hooks.c.d
-debug/core-dir/hooks.c.o: $(PAM_ARD_CORE_SRC)/hooks.c
-	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/hooks.c -o debug/core-dir/hooks.c.o
+debug/core-dir/hooks.c.o: $(PAM_CORE_INC0)/hooks.c
+	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/hooks.c -o debug/core-dir/hooks.c.o
 -include debug/core-dir/wiring.c.d
-debug/core-dir/wiring.c.o: $(PAM_ARD_CORE_SRC)/wiring.c
-	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/wiring.c -o debug/core-dir/wiring.c.o
+debug/core-dir/wiring.c.o: $(PAM_CORE_INC0)/wiring.c
+	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/wiring.c -o debug/core-dir/wiring.c.o
 -include debug/core-dir/wiring_analog.c.d
-debug/core-dir/wiring_analog.c.o: $(PAM_ARD_CORE_SRC)/wiring_analog.c
-	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/wiring_analog.c -o debug/core-dir/wiring_analog.c.o
+debug/core-dir/wiring_analog.c.o: $(PAM_CORE_INC0)/wiring_analog.c
+	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/wiring_analog.c -o debug/core-dir/wiring_analog.c.o
 -include debug/core-dir/wiring_digital.c.d
-debug/core-dir/wiring_digital.c.o: $(PAM_ARD_CORE_SRC)/wiring_digital.c
-	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/wiring_digital.c -o debug/core-dir/wiring_digital.c.o
+debug/core-dir/wiring_digital.c.o: $(PAM_CORE_INC0)/wiring_digital.c
+	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/wiring_digital.c -o debug/core-dir/wiring_digital.c.o
 -include debug/core-dir/wiring_pulse.c.d
-debug/core-dir/wiring_pulse.c.o: $(PAM_ARD_CORE_SRC)/wiring_pulse.c
-	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/wiring_pulse.c -o debug/core-dir/wiring_pulse.c.o
+debug/core-dir/wiring_pulse.c.o: $(PAM_CORE_INC0)/wiring_pulse.c
+	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/wiring_pulse.c -o debug/core-dir/wiring_pulse.c.o
 -include debug/core-dir/wiring_shift.c.d
-debug/core-dir/wiring_shift.c.o: $(PAM_ARD_CORE_SRC)/wiring_shift.c
-	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_ARD_CORE_SRC)/wiring_shift.c -o debug/core-dir/wiring_shift.c.o
+debug/core-dir/wiring_shift.c.o: $(PAM_CORE_INC0)/wiring_shift.c
+	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/wiring_shift.c -o debug/core-dir/wiring_shift.c.o
 
 #-- core: compile arduino core source files
-core-build:  $(PAM_ARD_CORE_SRC)/CDC.cpp $(PAM_ARD_CORE_SRC)/HardwareSerial.cpp $(PAM_ARD_CORE_SRC)/HardwareSerial0.cpp $(PAM_ARD_CORE_SRC)/HardwareSerial1.cpp $(PAM_ARD_CORE_SRC)/HardwareSerial2.cpp $(PAM_ARD_CORE_SRC)/HardwareSerial3.cpp $(PAM_ARD_CORE_SRC)/IPAddress.cpp $(PAM_ARD_CORE_SRC)/PluggableUSB.cpp $(PAM_ARD_CORE_SRC)/Print.cpp $(PAM_ARD_CORE_SRC)/Stream.cpp $(PAM_ARD_CORE_SRC)/Tone.cpp $(PAM_ARD_CORE_SRC)/USBCore.cpp $(PAM_ARD_CORE_SRC)/WInterrupts.c $(PAM_ARD_CORE_SRC)/WMath.cpp $(PAM_ARD_CORE_SRC)/WString.cpp $(PAM_ARD_CORE_SRC)/abi.cpp $(PAM_ARD_CORE_SRC)/hooks.c $(PAM_ARD_CORE_SRC)/main.cpp $(PAM_ARD_CORE_SRC)/new.cpp $(PAM_ARD_CORE_SRC)/wiring.c $(PAM_ARD_CORE_SRC)/wiring_analog.c $(PAM_ARD_CORE_SRC)/wiring_digital.c $(PAM_ARD_CORE_SRC)/wiring_pulse.c $(PAM_ARD_CORE_SRC)/wiring_shift.c
+core-build:  $(PAM_CORE_INC0)/CDC.cpp $(PAM_CORE_INC0)/HardwareSerial.cpp $(PAM_CORE_INC0)/HardwareSerial0.cpp $(PAM_CORE_INC0)/HardwareSerial1.cpp $(PAM_CORE_INC0)/HardwareSerial2.cpp $(PAM_CORE_INC0)/HardwareSerial3.cpp $(PAM_CORE_INC0)/IPAddress.cpp $(PAM_CORE_INC0)/PluggableUSB.cpp $(PAM_CORE_INC0)/Print.cpp $(PAM_CORE_INC0)/Stream.cpp $(PAM_CORE_INC0)/Tone.cpp $(PAM_CORE_INC0)/USBCore.cpp $(PAM_CORE_INC0)/WInterrupts.c $(PAM_CORE_INC0)/WMath.cpp $(PAM_CORE_INC0)/WString.cpp $(PAM_CORE_INC0)/abi.cpp $(PAM_CORE_INC0)/hooks.c $(PAM_CORE_INC0)/main.cpp $(PAM_CORE_INC0)/new.cpp $(PAM_CORE_INC0)/wiring.c $(PAM_CORE_INC0)/wiring_analog.c $(PAM_CORE_INC0)/wiring_digital.c $(PAM_CORE_INC0)/wiring_pulse.c $(PAM_CORE_INC0)/wiring_shift.c
 
 #-- core: create arduino core library
 core-link: debug/core.a
@@ -189,16 +191,16 @@ blink-init:
 
 -include debug/blink-dir/src1/blink.cpp.d
 debug/blink-dir/src1/blink.cpp.o: src1/blink.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src1/blink.cpp -o debug/blink-dir/src1/blink.cpp.o
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I$(PAM_ARD_LIB_DIR)/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src1/blink.cpp -o debug/blink-dir/src1/blink.cpp.o
 -include debug/blink-dir/src1/common.cpp.d
 debug/blink-dir/src1/common.cpp.o: src1/common.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src1/common.cpp -o debug/blink-dir/src1/common.cpp.o
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I$(PAM_ARD_LIB_DIR)/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  src1/common.cpp -o debug/blink-dir/src1/common.cpp.o
 -include debug/blink-dir/os_home/Arduino/libraries/Servo/src/avr/Servo.cpp.d
-debug/blink-dir/os_home/Arduino/libraries/Servo/src/avr/Servo.cpp.o: /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp
-	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I/home/arrizza/Arduino/libraries/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp -o debug/blink-dir/os_home/Arduino/libraries/Servo/src/avr/Servo.cpp.o
+debug/blink-dir/os_home/Arduino/libraries/Servo/src/avr/Servo.cpp.o: $(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp
+	$(PAM_AVR_GCC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 -fno-exceptions -fno-threadsafe-statics -std=c++11 -g -Os -Wall -DARDUINO_ARCH_AVR  "-Isrc1" "-I$(PAM_ARD_LIB_DIR)/Servo/src"  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  $(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp -o debug/blink-dir/os_home/Arduino/libraries/Servo/src/avr/Servo.cpp.o
 
 #-- blink: build sketch
-blink-build: src1/blink.cpp src1/common.cpp /home/arrizza/Arduino/libraries/Servo/src/avr/Servo.cpp 
+blink-build: src1/blink.cpp src1/common.cpp $(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp 
 
 #-- blink: link sketch and core
 blink-link: core debug/blink.hex
@@ -274,16 +276,16 @@ ut-init:
 
 -include debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.d
 debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o: ut/mock_arduino/mock_arduino.cpp
-	g++ -MMD -c "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/mock_arduino/mock_arduino.cpp -o debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o
+	$(PAM_GPP) -MMD -c "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/mock_arduino/mock_arduino.cpp -o debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o
 -include debug/ut-dir/ut/ut_test1.cpp.d
 debug/ut-dir/ut/ut_test1.cpp.o: ut/ut_test1.cpp
-	g++ -MMD -c "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/ut_test1.cpp -o debug/ut-dir/ut/ut_test1.cpp.o
+	$(PAM_GPP) -MMD -c "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/ut_test1.cpp -o debug/ut-dir/ut/ut_test1.cpp.o
 
 #-- ut: build source files
 ut-build: debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
 
 debug/ut: debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
-	g++ debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o    -lgtest -lpthread -lgcov -lgtest_main  -o debug/ut
+	$(PAM_GPP) debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o    -lgtest -lpthread -lgcov -lgtest_main  -o debug/ut
 
 #-- ut: link
 ut-link: debug/ut ut-build
@@ -327,13 +329,13 @@ hello_c-init:
 
 -include debug/hello_c-dir/src6/hello.c.d
 debug/hello_c-dir/src6/hello.c.o: src6/hello.c
-	gcc -MMD -c "-Isrc6" "-Isrc1"  -D_GNU_SOURCE -std=c17  src6/hello.c -o debug/hello_c-dir/src6/hello.c.o
+	$(PAM_GCC) -MMD -c "-Isrc6" "-Isrc1"  -D_GNU_SOURCE -std=c17  src6/hello.c -o debug/hello_c-dir/src6/hello.c.o
 
 #-- hello_c: build source files
 hello_c-build: debug/hello_c-dir/src6/hello.c.o 
 
 debug/hello_c: debug/hello_c-dir/src6/hello.c.o 
-	gcc debug/hello_c-dir/src6/hello.c.o     -o debug/hello_c
+	$(PAM_GCC) debug/hello_c-dir/src6/hello.c.o     -o debug/hello_c
 
 #-- hello_c: link
 hello_c-link: debug/hello_c
@@ -357,7 +359,7 @@ c_static-init:
 
 -include debug/c_static-dir/src6/common.c.d
 debug/c_static-dir/src6/common.c.o: src6/common.c
-	gcc -MMD  -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/common.c -o debug/c_static-dir/src6/common.c.o
+	$(PAM_GCC) -MMD  -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/common.c -o debug/c_static-dir/src6/common.c.o
 
 #-- c_static: build source files
 c_static-build: debug/c_static-dir/src6/common.c.o 
@@ -383,13 +385,13 @@ test_c_static-init:
 
 -include debug/test_c_static-dir/src6/test_common.c.d
 debug/test_c_static-dir/src6/test_common.c.o: src6/test_common.c
-	gcc -MMD -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/test_common.c -o debug/test_c_static-dir/src6/test_common.c.o
+	$(PAM_GCC) -MMD -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/test_common.c -o debug/test_c_static-dir/src6/test_common.c.o
 
 #-- test_c_static: build source files
 test_c_static-build: debug/test_c_static-dir/src6/test_common.c.o 
 
 debug/test_c_static: debug/test_c_static-dir/src6/test_common.c.o 
-	gcc debug/test_c_static-dir/src6/test_common.c.o   -Ldebug  -lc_static  -o debug/test_c_static
+	$(PAM_GCC) debug/test_c_static-dir/src6/test_common.c.o   -Ldebug  -lc_static  -o debug/test_c_static
 
 #-- test_c_static: link
 test_c_static-link: debug/test_c_static
@@ -413,13 +415,13 @@ c_shared-init:
 
 -include debug/c_shared-dir/src6/common.c.d
 debug/c_shared-dir/src6/common.c.o: src6/common.c
-	gcc -MMD -fPIC  -c  -D_GNU_SOURCE -std=c17  src6/common.c -o debug/c_shared-dir/src6/common.c.o
+	$(PAM_GCC) -MMD -fPIC  -c  -D_GNU_SOURCE -std=c17  src6/common.c -o debug/c_shared-dir/src6/common.c.o
 
 #-- c_shared: build source files
 c_shared-build: debug/c_shared-dir/src6/common.c.o 
 
 debug/libc_shared.so: debug/c_shared-dir/src6/common.c.o 
-	gcc -MMD --shared -fPIC  debug/c_shared-dir/src6/common.c.o     -o debug/libc_shared.so
+	$(PAM_GCC) -MMD -shared  -fPIC  debug/c_shared-dir/src6/common.c.o    -o debug/libc_shared.so
 
 #-- c_shared: link
 c_shared-shared: debug/libc_shared.so
@@ -439,13 +441,13 @@ test_c_shared-init:
 
 -include debug/test_c_shared-dir/src6/test_common.c.d
 debug/test_c_shared-dir/src6/test_common.c.o: src6/test_common.c
-	gcc -MMD -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/test_common.c -o debug/test_c_shared-dir/src6/test_common.c.o
+	$(PAM_GCC) -MMD -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/test_common.c -o debug/test_c_shared-dir/src6/test_common.c.o
 
 #-- test_c_shared: build source files
 test_c_shared-build: debug/test_c_shared-dir/src6/test_common.c.o 
 
 debug/test_c_shared: debug/test_c_shared-dir/src6/test_common.c.o 
-	gcc debug/test_c_shared-dir/src6/test_common.c.o   -Ldebug  -lc_shared  -o debug/test_c_shared
+	$(PAM_GCC) debug/test_c_shared-dir/src6/test_common.c.o   -Ldebug  -lc_shared  -o debug/test_c_shared
 
 #-- test_c_shared: link
 test_c_shared-link: debug/test_c_shared
@@ -469,13 +471,13 @@ hello-init:
 
 -include debug/hello-dir/src1/hello.cpp.d
 debug/hello-dir/src1/hello.cpp.o: src1/hello.cpp
-	g++ -MMD -c "-Isrc1"  -D_GNU_SOURCE -std=c++20  src1/hello.cpp -o debug/hello-dir/src1/hello.cpp.o
+	$(PAM_GPP) -MMD -c "-Isrc1"  -D_GNU_SOURCE -std=c++20  src1/hello.cpp -o debug/hello-dir/src1/hello.cpp.o
 
 #-- hello: build source files
 hello-build: debug/hello-dir/src1/hello.cpp.o 
 
 debug/hello: debug/hello-dir/src1/hello.cpp.o 
-	g++ debug/hello-dir/src1/hello.cpp.o     -o debug/hello
+	$(PAM_GPP) debug/hello-dir/src1/hello.cpp.o     -o debug/hello
 
 #-- hello: link
 hello-link: debug/hello
@@ -500,16 +502,16 @@ cpiptest-init:
 
 -include debug/cpiptest-dir/src3/main.cpp.d
 debug/cpiptest-dir/src3/main.cpp.o: src3/main.cpp
-	g++ -MMD -c "-Isrc3" "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src3/main.cpp -o debug/cpiptest-dir/src3/main.cpp.o
+	$(PAM_GPP) -MMD -c "-Isrc3" "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  src3/main.cpp -o debug/cpiptest-dir/src3/main.cpp.o
 -include debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.d
-debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: /home/arrizza/projects/cpip/cpip/logger/logger.cpp
-	g++ -MMD -c "-Isrc3" "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /home/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
+debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/projects/cpip/cpip/logger/logger.cpp
+	$(PAM_GPP) -MMD -c "-Isrc3" "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- cpiptest: build source files
 cpiptest-build: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
 
 debug/cpiptest: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
-	g++ debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o     -o debug/cpiptest
+	$(PAM_GPP) debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o     -o debug/cpiptest
 
 #-- cpiptest: link
 cpiptest-link: debug/cpiptest
@@ -534,8 +536,8 @@ log_static-init:
 	@mkdir -p debug/log_static-dir/os_home/projects/cpip/cpip/logger
 
 -include debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.d
-debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: /home/arrizza/projects/cpip/cpip/logger/logger.cpp
-	g++ -MMD  -c "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /home/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
+debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/projects/cpip/cpip/logger/logger.cpp
+	$(PAM_GPP) -MMD  -c "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- log_static: build source files
 log_static-build: debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
@@ -561,13 +563,13 @@ log_test_static-init:
 
 -include debug/log_test_static-dir/src4/main.cpp.d
 debug/log_test_static-dir/src4/main.cpp.o: src4/main.cpp
-	g++ -MMD -c "-Isrc4" "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_static-dir/src4/main.cpp.o
+	$(PAM_GPP) -MMD -c "-Isrc4" "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_static-dir/src4/main.cpp.o
 
 #-- log_test_static: build source files
 log_test_static-build: debug/log_test_static-dir/src4/main.cpp.o 
 
 debug/log_test_static: debug/log_test_static-dir/src4/main.cpp.o 
-	g++ debug/log_test_static-dir/src4/main.cpp.o   -Ldebug  -llog_static  -o debug/log_test_static
+	$(PAM_GPP) debug/log_test_static-dir/src4/main.cpp.o   -Ldebug  -llog_static  -o debug/log_test_static
 
 #-- log_test_static: link
 log_test_static-link: debug/log_test_static
@@ -590,14 +592,14 @@ log_shared-init:
 	@mkdir -p debug/log_shared-dir/os_home/projects/cpip/cpip/logger
 
 -include debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.d
-debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: /home/arrizza/projects/cpip/cpip/logger/logger.cpp
-	g++ -MMD -fPIC  -c "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  /home/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
+debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/projects/cpip/cpip/logger/logger.cpp
+	$(PAM_GPP) -MMD -fPIC  -c "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- log_shared: build source files
 log_shared-build: debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
 
 debug/liblog_shared.so: debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
-	g++ -MMD --shared -fPIC  debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o     -o debug/liblog_shared.so
+	$(PAM_GPP) -MMD -shared  -fPIC  debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o    -o debug/liblog_shared.so
 
 #-- log_shared: link
 log_shared-shared: debug/liblog_shared.so
@@ -617,13 +619,13 @@ log_test_shared-init:
 
 -include debug/log_test_shared-dir/src4/main.cpp.d
 debug/log_test_shared-dir/src4/main.cpp.o: src4/main.cpp
-	g++ -MMD -c "-Isrc4" "-I/home/arrizza/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_shared-dir/src4/main.cpp.o
+	$(PAM_GPP) -MMD -c "-Isrc4" "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_shared-dir/src4/main.cpp.o
 
 #-- log_test_shared: build source files
 log_test_shared-build: debug/log_test_shared-dir/src4/main.cpp.o 
 
 debug/log_test_shared: debug/log_test_shared-dir/src4/main.cpp.o 
-	g++ debug/log_test_shared-dir/src4/main.cpp.o   -Ldebug  -llog_shared  -o debug/log_test_shared
+	$(PAM_GPP) debug/log_test_shared-dir/src4/main.cpp.o   -Ldebug  -llog_shared  -o debug/log_test_shared
 
 #-- log_test_shared: link
 log_test_shared-link: debug/log_test_shared
@@ -648,16 +650,16 @@ ut_cpip-init:
 
 -include debug/ut_cpip-dir/src7/ut_logger.cpp.d
 debug/ut_cpip-dir/src7/ut_logger.cpp.o: src7/ut_logger.cpp
-	g++ -MMD -c "-Isrc7" "-I/home/arrizza/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  src7/ut_logger.cpp -o debug/ut_cpip-dir/src7/ut_logger.cpp.o
+	$(PAM_GPP) -MMD -c "-Isrc7" "-I$(HOME)/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  src7/ut_logger.cpp -o debug/ut_cpip-dir/src7/ut_logger.cpp.o
 -include debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.d
-debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: /home/arrizza/projects/cpip/cpip/logger/logger.cpp
-	g++ -MMD -c "-Isrc7" "-I/home/arrizza/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  /home/arrizza/projects/cpip/cpip/logger/logger.cpp -o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
+debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/projects/cpip/cpip/logger/logger.cpp
+	$(PAM_GPP) -MMD -c "-Isrc7" "-I$(HOME)/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- ut_cpip: build source files
 ut_cpip-build: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
 
 debug/ut_cpip: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
-	g++ debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o    -lgtest -lpthread -lgcov -lgtest_main  -o debug/ut_cpip
+	$(PAM_GPP) debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o    -lgtest -lpthread -lgcov -lgtest_main  -o debug/ut_cpip
 
 #-- ut_cpip: link
 ut_cpip-link: debug/ut_cpip ut_cpip-build
@@ -715,13 +717,13 @@ swig_py_test-init:
 
 -include debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.d
 debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o: debug/py_example-dir/src5/example.i.cpp
-	g++ -MMD -fPIC  -c "-I/usr/include/python3.12"  -D_GNU_SOURCE -std=c++20  debug/py_example-dir/src5/example.i.cpp -o debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o
+	$(PAM_GPP) -MMD -fPIC  -c "-I/usr/include/python3.12"  -D_GNU_SOURCE -std=c++20  debug/py_example-dir/src5/example.i.cpp -o debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o
 
 #-- swig_py_test: build source files
 swig_py_test-build: debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
 
 debug/libswig_py_test.so: debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
-	g++ -MMD --shared -fPIC  debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o     -o debug/libswig_py_test.so
+	$(PAM_GPP) -MMD -shared  -fPIC  debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o    -o debug/libswig_py_test.so
 
 #-- swig_py_test: link
 swig_py_test-shared: debug/libswig_py_test.so
@@ -758,13 +760,13 @@ swig_rb_test-init:
 
 -include debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.d
 debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o: debug/rb_example-dir/src5/example.i.c
-	g++ -MMD -fPIC  -c "-I/usr/include/ruby-3.2.0" "-I/usr/include/x86_64-linux-gnu/ruby-3.2.0"  -D_GNU_SOURCE -std=c++20  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
+	$(PAM_GPP) -MMD -fPIC  -c "-I/usr/include/ruby-3.2.0" "-I/usr/include/x86_64-linux-gnu/ruby-3.2.0"  -D_GNU_SOURCE -std=c++20  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
 
 #-- swig_rb_test: build source files
 swig_rb_test-build: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
 
 debug/libswig_rb_test.so: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
-	g++ -MMD --shared -fPIC  debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o  -L/usr/lib    -o debug/libswig_rb_test.so
+	$(PAM_GPP) -MMD -shared  -fPIC  debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o  -L/usr/lib   -o debug/libswig_rb_test.so
 
 #-- swig_rb_test: link
 swig_rb_test-shared: debug/libswig_rb_test.so
