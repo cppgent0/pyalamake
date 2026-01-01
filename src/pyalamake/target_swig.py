@@ -131,6 +131,7 @@ class TargetSwig(TargetBase):
     def _gen_files(self):
         rule = f'{self.target}-gen'
         self.add_rule(rule)
+        tgt_deps = f'{self.target}-init '
 
         if self._cpp:
             extension = 'cpp'
@@ -158,5 +159,5 @@ class TargetSwig(TargetBase):
 
         self._writeln('')
 
-        self._gen_rule(rule, genned_files, f'{self.target}: genned source files')
+        self._gen_rule(rule, tgt_deps + genned_files, f'{self.target}: genned source files')
         self._writeln('')

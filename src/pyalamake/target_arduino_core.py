@@ -128,6 +128,7 @@ class TargetArduinoCore(TargetBase):
     def _gen_core_compile(self):
         rule = f'{self.target}-build'
         self.add_rule(rule)
+        tgt_deps = f'{self.target}-init '
 
         cpp_files = self._gen_core_cpp_compile()
         c_files = self._gen_core_c_compile()
@@ -136,12 +137,19 @@ class TargetArduinoCore(TargetBase):
         self.add_clean(f'{self._shared.core_tgt}-dir/*.o')
         self.add_clean(f'{self._shared.core_tgt}-dir/*.d')
 
-        src_deps = ''
-        for (short_src, _, _) in sorted(cpp_files + c_files, key=lambda x: x[0].fixed):
-            src_deps += f' {short_src.fixed}'
+        obj_deps = ''
+        for (_, _, obj) in sorted(cpp_files + c_files, key=lambda x: x[2].fixed):
+            obj_deps += f' {obj.fixed}'
 
-        self._gen_rule(rule, src_deps, f'{self.target}: compile arduino core source files')
+        self._gen_rule(rule, tgt_deps + obj_deps, f'{self.target}: compile arduino core source files')
         self._writeln('')
+        #
+        # src_deps = ''
+        # for (short_src, _, _) in sorted(cpp_files + c_files, key=lambda x: x[0].fixed):
+        #     src_deps += f' {short_src.fixed}'
+        #
+        # self._gen_rule(rule, src_deps, f'{self.target}: compile arduino core source files')
+        # self._writeln('')
 
     # --------------------
     ## generate list of source files for C++ compilation
@@ -198,8 +206,9 @@ class TargetArduinoCore(TargetBase):
     def _gen_core_link(self):
         rule = f'{self.target}-link'
         self.add_rule(rule)
+        tgt_deps = f'{self.target}-init '
 
-        self._gen_rule(rule, self._shared.corelib, f'{self.target}: create arduino core library')
+        self._gen_rule(rule, tgt_deps + self._shared.corelib, f'{self.target}: create arduino core library')
         self._writeln('')
 
         obj_deps = ''

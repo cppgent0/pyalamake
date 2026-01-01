@@ -197,9 +197,9 @@ class TargetArduino(TargetBase):
     def _gen_link(self):
         rule = f'{self.target}-link'
         self.add_rule(rule)
+        tgt_deps = f'{self.target}-init {self._shared.core_tgt} {self._hexfile}'
 
-        self._gen_rule(rule, f'{self._shared.core_tgt} {self._hexfile}',
-                       f'{self.target}: link sketch and core')
+        self._gen_rule(rule, tgt_deps, f'{self.target}: link sketch and core')
         self._writeln('')
 
         elffile_ph = PathHandle(self._elffile)
@@ -236,6 +236,7 @@ class TargetArduino(TargetBase):
     def _gen_upload(self):
         rule = f'{self.target}-upload'
         # don't add rule
+        tgt_deps = f'{self.target}-init {self.target}-link'
 
         avrdude_conf_dir = svc.gbl.mf_variables.set_get('PAM_AVRDUDE_CONF_DIR',
                                                         PathHandle(svc.osal.avrdude_conf_dir()).fixed)
@@ -245,7 +246,7 @@ class TargetArduino(TargetBase):
         avrdude_args = f'-C{avrdude_conf.fixed} -p{self._shared.mcu} -c{avrdude_protocol} ' \
                        f'-P{self._shared.avrdude_port} -b{self._shared.avrdude_baudrate}'
 
-        self._gen_rule(rule, f'{self.target}-link', f'{self.target}: upload to arduino')
+        self._gen_rule(rule, tgt_deps, f'{self.target}: upload to arduino')
         avrdude_path = f'{PathHandle(self._shared.avrdude_dir).fixed}/{PathHandle(self._shared.avrdude).embedded}'
         self._writeln(f'\t{avrdude_path} -v {avrdude_args} -D '
                       f'-Uflash:w:{PathHandle(self._hexfile).fixed}:i '

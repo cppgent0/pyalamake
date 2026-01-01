@@ -143,10 +143,10 @@ debug/core-dir/wiring_shift.c.o: $(PAM_CORE_INC0)/wiring_shift.c
 	$(PAM_AVR_CC) -MMD -c -ffunction-sections -fdata-sections -mmcu=atmega328p -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106  "-I$(PAM_CORE_INC0)"  "-I$(PAM_CORE_INC1)"  -g -Os -Wall  $(PAM_CORE_INC0)/wiring_shift.c -o debug/core-dir/wiring_shift.c.o
 
 #-- core: compile arduino core source files
-core-build:  $(PAM_CORE_INC0)/CDC.cpp $(PAM_CORE_INC0)/HardwareSerial.cpp $(PAM_CORE_INC0)/HardwareSerial0.cpp $(PAM_CORE_INC0)/HardwareSerial1.cpp $(PAM_CORE_INC0)/HardwareSerial2.cpp $(PAM_CORE_INC0)/HardwareSerial3.cpp $(PAM_CORE_INC0)/IPAddress.cpp $(PAM_CORE_INC0)/PluggableUSB.cpp $(PAM_CORE_INC0)/Print.cpp $(PAM_CORE_INC0)/Stream.cpp $(PAM_CORE_INC0)/Tone.cpp $(PAM_CORE_INC0)/USBCore.cpp $(PAM_CORE_INC0)/WInterrupts.c $(PAM_CORE_INC0)/WMath.cpp $(PAM_CORE_INC0)/WString.cpp $(PAM_CORE_INC0)/abi.cpp $(PAM_CORE_INC0)/hooks.c $(PAM_CORE_INC0)/main.cpp $(PAM_CORE_INC0)/new.cpp $(PAM_CORE_INC0)/wiring.c $(PAM_CORE_INC0)/wiring_analog.c $(PAM_CORE_INC0)/wiring_digital.c $(PAM_CORE_INC0)/wiring_pulse.c $(PAM_CORE_INC0)/wiring_shift.c
+core-build: core-init  debug/core-dir/CDC.cpp.o debug/core-dir/HardwareSerial.cpp.o debug/core-dir/HardwareSerial0.cpp.o debug/core-dir/HardwareSerial1.cpp.o debug/core-dir/HardwareSerial2.cpp.o debug/core-dir/HardwareSerial3.cpp.o debug/core-dir/IPAddress.cpp.o debug/core-dir/PluggableUSB.cpp.o debug/core-dir/Print.cpp.o debug/core-dir/Stream.cpp.o debug/core-dir/Tone.cpp.o debug/core-dir/USBCore.cpp.o debug/core-dir/WInterrupts.c.o debug/core-dir/WMath.cpp.o debug/core-dir/WString.cpp.o debug/core-dir/abi.cpp.o debug/core-dir/hooks.c.o debug/core-dir/main.cpp.o debug/core-dir/new.cpp.o debug/core-dir/wiring.c.o debug/core-dir/wiring_analog.c.o debug/core-dir/wiring_digital.c.o debug/core-dir/wiring_pulse.c.o debug/core-dir/wiring_shift.c.o
 
 #-- core: create arduino core library
-core-link: debug/core.a
+core-link: core-init debug/core.a
 
 debug/core.a:  debug/core-dir/CDC.cpp.o debug/core-dir/HardwareSerial.cpp.o debug/core-dir/HardwareSerial0.cpp.o debug/core-dir/HardwareSerial1.cpp.o debug/core-dir/HardwareSerial2.cpp.o debug/core-dir/HardwareSerial3.cpp.o debug/core-dir/IPAddress.cpp.o debug/core-dir/PluggableUSB.cpp.o debug/core-dir/Print.cpp.o debug/core-dir/Stream.cpp.o debug/core-dir/Tone.cpp.o debug/core-dir/USBCore.cpp.o debug/core-dir/WMath.cpp.o debug/core-dir/WString.cpp.o debug/core-dir/abi.cpp.o debug/core-dir/main.cpp.o debug/core-dir/new.cpp.o debug/core-dir/WInterrupts.c.o debug/core-dir/hooks.c.o debug/core-dir/wiring.c.o debug/core-dir/wiring_analog.c.o debug/core-dir/wiring_digital.c.o debug/core-dir/wiring_pulse.c.o debug/core-dir/wiring_shift.c.o
 	rm -f debug/core.a
@@ -203,7 +203,7 @@ debug/blink-dir/os_home/Arduino/libraries/Servo/src/avr/Servo.cpp.o: $(PAM_ARD_L
 blink-build: src1/blink.cpp src1/common.cpp $(PAM_ARD_LIB_DIR)/Servo/src/avr/Servo.cpp 
 
 #-- blink: link sketch and core
-blink-link: core debug/blink.hex
+blink-link: blink-init core debug/blink.hex
 
 debug/blink.elf: debug/blink-dir/src1/blink.cpp.o debug/blink-dir/src1/common.cpp.o debug/blink-dir/os_home/Arduino/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a
 	$(PAM_AVR_CC) -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink.elf debug/blink-dir/src1/blink.cpp.o debug/blink-dir/src1/common.cpp.o debug/blink-dir/os_home/Arduino/libraries/Servo/src/avr/Servo.cpp.o  debug/core.a -lm
@@ -215,7 +215,7 @@ debug/blink.hex: debug/blink.elf debug/blink.eep
 	$(PAM_AVR_OBJCOPY) -O ihex -R .eeprom debug/blink.elf debug/blink.hex
 
 #-- blink: upload to arduino
-blink-upload: blink-link
+blink-upload: blink-init blink-link
 	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -P/dev/ttyUSB0 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
 
 #-- blink: clean files in this target
@@ -243,7 +243,7 @@ debug/blink2-dir/src2/blink.cpp.o: src2/blink.cpp
 blink2-build: src2/blink.cpp 
 
 #-- blink2: link sketch and core
-blink2-link: core debug/blink2.hex
+blink2-link: blink2-init core debug/blink2.hex
 
 debug/blink2.elf: debug/blink2-dir/src2/blink.cpp.o  debug/core.a
 	$(PAM_AVR_CC) -Os -Wl,--gc-sections -mmcu=atmega328p -o debug/blink2.elf debug/blink2-dir/src2/blink.cpp.o  debug/core.a -lm
@@ -255,7 +255,7 @@ debug/blink2.hex: debug/blink2.elf debug/blink2.eep
 	$(PAM_AVR_OBJCOPY) -O ihex -R .eeprom debug/blink2.elf debug/blink2.hex
 
 #-- blink2: upload to arduino
-blink2-upload: blink2-link
+blink2-upload: blink2-init blink2-link
 	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -P/dev/ttyUSB0 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
 
 #-- blink2: clean files in this target
@@ -282,16 +282,16 @@ debug/ut-dir/ut/ut_test1.cpp.o: ut/ut_test1.cpp
 	$(PAM_GPP) -MMD -c "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/ut_test1.cpp -o debug/ut-dir/ut/ut_test1.cpp.o
 
 #-- ut: build source files
-ut-build: debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
+ut-build: ut-init debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
 
 debug/ut: debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
 	$(PAM_GPP) debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o    -lgtest -lpthread -lgcov -lgtest_main  -o debug/ut
 
 #-- ut: link
-ut-link: debug/ut ut-build
+ut-link: ut-init ut-build debug/ut
 
 #-- ut: show coverage
-ut-cov:
+ut-cov: ut-init 
 	gcovr --html-details --sort=uncovered-percent --print-summary -o debug/ut.html --filter src2 
 	@echo "see debug/ut.html" for HTML report
 
@@ -299,7 +299,7 @@ ut-cov:
 %:
 	@:
 #-- ut: run executable
-ut-run: ut-link
+ut-run: ut-init ut-link 
 	debug/ut $(filter-out $@,$(MAKECMDGOALS))
 
 #-- ut: reset coverage info
@@ -332,13 +332,13 @@ debug/hello_c-dir/src6/hello.c.o: src6/hello.c
 	$(PAM_GCC) -MMD -c "-Isrc6" "-Isrc1"  -D_GNU_SOURCE -std=c17  src6/hello.c -o debug/hello_c-dir/src6/hello.c.o
 
 #-- hello_c: build source files
-hello_c-build: debug/hello_c-dir/src6/hello.c.o 
+hello_c-build: hello_c-init debug/hello_c-dir/src6/hello.c.o 
 
 debug/hello_c: debug/hello_c-dir/src6/hello.c.o 
 	$(PAM_GCC) debug/hello_c-dir/src6/hello.c.o     -o debug/hello_c
 
 #-- hello_c: link
-hello_c-link: debug/hello_c
+hello_c-link: hello_c-init debug/hello_c
 
 #-- hello_c: run executable
 hello_c-run: hello_c-link
@@ -362,13 +362,13 @@ debug/c_static-dir/src6/common.c.o: src6/common.c
 	$(PAM_GCC) -MMD  -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/common.c -o debug/c_static-dir/src6/common.c.o
 
 #-- c_static: build source files
-c_static-build: debug/c_static-dir/src6/common.c.o 
+c_static-build: c_static-init debug/c_static-dir/src6/common.c.o 
 
 debug/libc_static.a: debug/c_static-dir/src6/common.c.o 
 	ar rcs debug/libc_static.a debug/c_static-dir/src6/common.c.o    
 
 #-- c_static: link
-c_static-static: debug/libc_static.a
+c_static-static: c_static-init debug/libc_static.a
 
 #-- c_static: clean files in this target
 c_static-clean:
@@ -388,13 +388,13 @@ debug/test_c_static-dir/src6/test_common.c.o: src6/test_common.c
 	$(PAM_GCC) -MMD -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/test_common.c -o debug/test_c_static-dir/src6/test_common.c.o
 
 #-- test_c_static: build source files
-test_c_static-build: debug/test_c_static-dir/src6/test_common.c.o 
+test_c_static-build: test_c_static-init debug/test_c_static-dir/src6/test_common.c.o 
 
 debug/test_c_static: debug/test_c_static-dir/src6/test_common.c.o 
 	$(PAM_GCC) debug/test_c_static-dir/src6/test_common.c.o   -Ldebug  -lc_static  -o debug/test_c_static
 
 #-- test_c_static: link
-test_c_static-link: debug/test_c_static
+test_c_static-link: test_c_static-init debug/test_c_static
 
 #-- test_c_static: run executable
 test_c_static-run: test_c_static-link
@@ -418,13 +418,13 @@ debug/c_shared-dir/src6/common.c.o: src6/common.c
 	$(PAM_GCC) -MMD -fPIC  -c  -D_GNU_SOURCE -std=c17  src6/common.c -o debug/c_shared-dir/src6/common.c.o
 
 #-- c_shared: build source files
-c_shared-build: debug/c_shared-dir/src6/common.c.o 
+c_shared-build: c_shared-init debug/c_shared-dir/src6/common.c.o 
 
 debug/libc_shared.so: debug/c_shared-dir/src6/common.c.o 
 	$(PAM_GCC) -MMD -shared  -fPIC  debug/c_shared-dir/src6/common.c.o    -o debug/libc_shared.so
 
 #-- c_shared: link
-c_shared-shared: debug/libc_shared.so
+c_shared-shared: c_shared-init debug/libc_shared.so
 
 #-- c_shared: clean files in this target
 c_shared-clean:
@@ -444,13 +444,13 @@ debug/test_c_shared-dir/src6/test_common.c.o: src6/test_common.c
 	$(PAM_GCC) -MMD -c "-Isrc6"  -D_GNU_SOURCE -std=c17  src6/test_common.c -o debug/test_c_shared-dir/src6/test_common.c.o
 
 #-- test_c_shared: build source files
-test_c_shared-build: debug/test_c_shared-dir/src6/test_common.c.o 
+test_c_shared-build: test_c_shared-init debug/test_c_shared-dir/src6/test_common.c.o 
 
 debug/test_c_shared: debug/test_c_shared-dir/src6/test_common.c.o 
 	$(PAM_GCC) debug/test_c_shared-dir/src6/test_common.c.o   -Ldebug  -lc_shared  -o debug/test_c_shared
 
 #-- test_c_shared: link
-test_c_shared-link: debug/test_c_shared
+test_c_shared-link: test_c_shared-init debug/test_c_shared
 
 #-- test_c_shared: run executable
 test_c_shared-run: test_c_shared-link
@@ -474,13 +474,13 @@ debug/hello-dir/src1/hello.cpp.o: src1/hello.cpp
 	$(PAM_GPP) -MMD -c "-Isrc1"  -D_GNU_SOURCE -std=c++20  src1/hello.cpp -o debug/hello-dir/src1/hello.cpp.o
 
 #-- hello: build source files
-hello-build: debug/hello-dir/src1/hello.cpp.o 
+hello-build: hello-init debug/hello-dir/src1/hello.cpp.o 
 
 debug/hello: debug/hello-dir/src1/hello.cpp.o 
 	$(PAM_GPP) debug/hello-dir/src1/hello.cpp.o     -o debug/hello
 
 #-- hello: link
-hello-link: debug/hello
+hello-link: hello-init debug/hello
 
 #-- hello: run executable
 hello-run: hello-link
@@ -508,13 +508,13 @@ debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/proje
 	$(PAM_GPP) -MMD -c "-Isrc3" "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- cpiptest: build source files
-cpiptest-build: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
+cpiptest-build: cpiptest-init debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
 
 debug/cpiptest: debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
 	$(PAM_GPP) debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o     -o debug/cpiptest
 
 #-- cpiptest: link
-cpiptest-link: debug/cpiptest
+cpiptest-link: cpiptest-init debug/cpiptest
 
 #-- cpiptest: run executable
 cpiptest-run: cpiptest-link
@@ -540,13 +540,13 @@ debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/pro
 	$(PAM_GPP) -MMD  -c "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- log_static: build source files
-log_static-build: debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
+log_static-build: log_static-init debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
 
 debug/liblog_static.a: debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
 	ar rcs debug/liblog_static.a debug/log_static-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o    
 
 #-- log_static: link
-log_static-static: debug/liblog_static.a
+log_static-static: log_static-init debug/liblog_static.a
 
 #-- log_static: clean files in this target
 log_static-clean:
@@ -566,13 +566,13 @@ debug/log_test_static-dir/src4/main.cpp.o: src4/main.cpp
 	$(PAM_GPP) -MMD -c "-Isrc4" "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_static-dir/src4/main.cpp.o
 
 #-- log_test_static: build source files
-log_test_static-build: debug/log_test_static-dir/src4/main.cpp.o 
+log_test_static-build: log_test_static-init debug/log_test_static-dir/src4/main.cpp.o 
 
 debug/log_test_static: debug/log_test_static-dir/src4/main.cpp.o 
 	$(PAM_GPP) debug/log_test_static-dir/src4/main.cpp.o   -Ldebug  -llog_static  -o debug/log_test_static
 
 #-- log_test_static: link
-log_test_static-link: debug/log_test_static
+log_test_static-link: log_test_static-init debug/log_test_static
 
 #-- log_test_static: run executable
 log_test_static-run: log_test_static-link
@@ -596,13 +596,13 @@ debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/pro
 	$(PAM_GPP) -MMD -fPIC  -c "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- log_shared: build source files
-log_shared-build: debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
+log_shared-build: log_shared-init debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
 
 debug/liblog_shared.so: debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
 	$(PAM_GPP) -MMD -shared  -fPIC  debug/log_shared-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o    -o debug/liblog_shared.so
 
 #-- log_shared: link
-log_shared-shared: debug/liblog_shared.so
+log_shared-shared: log_shared-init debug/liblog_shared.so
 
 #-- log_shared: clean files in this target
 log_shared-clean:
@@ -622,17 +622,17 @@ debug/log_test_shared-dir/src4/main.cpp.o: src4/main.cpp
 	$(PAM_GPP) -MMD -c "-Isrc4" "-I$(HOME)/projects/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_shared-dir/src4/main.cpp.o
 
 #-- log_test_shared: build source files
-log_test_shared-build: debug/log_test_shared-dir/src4/main.cpp.o 
+log_test_shared-build: log_test_shared-init debug/log_test_shared-dir/src4/main.cpp.o 
 
 debug/log_test_shared: debug/log_test_shared-dir/src4/main.cpp.o 
 	$(PAM_GPP) debug/log_test_shared-dir/src4/main.cpp.o   -Ldebug  -llog_shared  -o debug/log_test_shared
 
 #-- log_test_shared: link
-log_test_shared-link: debug/log_test_shared
+log_test_shared-link: log_test_shared-init debug/log_test_shared
 
 #-- log_test_shared: run executable
 log_test_shared-run: log_test_shared-link
-	@debug/log_test_shared $(filter-out $@,$(MAKECMDGOALS))
+	debug/log_test_shared $(filter-out $@,$(MAKECMDGOALS))
 
 #-- log_test_shared: clean files in this target
 log_test_shared-clean:
@@ -650,27 +650,27 @@ ut_cpip-init:
 
 -include debug/ut_cpip-dir/src7/ut_logger.cpp.d
 debug/ut_cpip-dir/src7/ut_logger.cpp.o: src7/ut_logger.cpp
-	$(PAM_GPP) -MMD -c "-Isrc7" "-I$(HOME)/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  src7/ut_logger.cpp -o debug/ut_cpip-dir/src7/ut_logger.cpp.o
+	g++ -MMD -c "-Isrc7" "-I$(HOME)/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  src7/ut_logger.cpp -o debug/ut_cpip-dir/src7/ut_logger.cpp.o
 -include debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.d
 debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/projects/cpip/cpip/logger/logger.cpp
-	$(PAM_GPP) -MMD -c "-Isrc7" "-I$(HOME)/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
+	g++ -MMD -c "-Isrc7" "-I$(HOME)/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- ut_cpip: build source files
-ut_cpip-build: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
+ut_cpip-build: ut_cpip-init debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
 
 debug/ut_cpip: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
 	$(PAM_GPP) debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o    -lgtest -lpthread -lgcov -lgtest_main  -o debug/ut_cpip
 
 #-- ut_cpip: link
-ut_cpip-link: debug/ut_cpip ut_cpip-build
+ut_cpip-link: ut_cpip-init ut_cpip-build debug/ut_cpip
 
 #-- ut_cpip: show coverage
-ut_cpip-cov:
+ut_cpip-cov: ut_cpip-init 
 	gcovr --html-details --sort=uncovered-percent --print-summary -o debug/ut_cpip.html --filter src7 
 	@echo "see debug/ut_cpip.html" for HTML report
 
 #-- ut_cpip: run executable
-ut_cpip-run: ut_cpip-link
+ut_cpip-run: ut_cpip-init ut_cpip-link 
 	debug/ut_cpip $(filter-out $@,$(MAKECMDGOALS))
 
 #-- ut_cpip: reset coverage info
@@ -702,7 +702,7 @@ debug/py_example-dir/src5/example.i.cpp: src5/example.i
 	swig -python -c++  -o debug/py_example-dir/src5/example.i.cpp src5/example.i 
 
 #-- py_example: genned source files
-py_example-gen: debug/py_example-dir/src5/example.i.cpp 
+py_example-gen: py_example-init debug/py_example-dir/src5/example.i.cpp 
 
 #-- py_example: clean files in this target
 py_example-clean:
@@ -720,13 +720,13 @@ debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o: debug/py_examp
 	$(PAM_GPP) -MMD -fPIC  -c "-I/usr/include/python3.12"  -D_GNU_SOURCE -std=c++20  debug/py_example-dir/src5/example.i.cpp -o debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o
 
 #-- swig_py_test: build source files
-swig_py_test-build: debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
+swig_py_test-build: swig_py_test-init debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
 
 debug/libswig_py_test.so: debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
 	$(PAM_GPP) -MMD -shared  -fPIC  debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o    -o debug/libswig_py_test.so
 
 #-- swig_py_test: link
-swig_py_test-shared: debug/libswig_py_test.so
+swig_py_test-shared: swig_py_test-init debug/libswig_py_test.so
 
 #-- swig_py_test: clean files in this target
 swig_py_test-clean:
@@ -745,7 +745,7 @@ debug/rb_example-dir/src5/example.i.c: src5/example.i
 	swig -ruby  -o debug/rb_example-dir/src5/example.i.c src5/example.i 
 
 #-- rb_example: genned source files
-rb_example-gen: debug/rb_example-dir/src5/example.i.c 
+rb_example-gen: rb_example-init debug/rb_example-dir/src5/example.i.c 
 
 #-- rb_example: clean files in this target
 rb_example-clean:
@@ -763,13 +763,13 @@ debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o: debug/rb_example
 	$(PAM_GPP) -MMD -fPIC  -c "-I/usr/include/ruby-3.2.0" "-I/usr/include/x86_64-linux-gnu/ruby-3.2.0"  -D_GNU_SOURCE -std=c++20  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
 
 #-- swig_rb_test: build source files
-swig_rb_test-build: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
+swig_rb_test-build: swig_rb_test-init debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
 
 debug/libswig_rb_test.so: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
 	$(PAM_GPP) -MMD -shared  -fPIC  debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o  -L/usr/lib   -o debug/libswig_rb_test.so
 
 #-- swig_rb_test: link
-swig_rb_test-shared: debug/libswig_rb_test.so
+swig_rb_test-shared: swig_rb_test-init debug/libswig_rb_test.so
 
 #-- swig_rb_test: clean files in this target
 swig_rb_test-clean:
@@ -788,7 +788,7 @@ debug/js_example-dir/src5/example.i.cpp: src5/example.i
 	swig -javascript -napi -c++  -o debug/js_example-dir/src5/example.i.cpp src5/example.i 
 
 #-- js_example: genned source files
-js_example-gen: debug/js_example-dir/src5/example.i.cpp 
+js_example-gen: js_example-init debug/js_example-dir/src5/example.i.cpp 
 
 #-- js_example: clean files in this target
 js_example-clean:

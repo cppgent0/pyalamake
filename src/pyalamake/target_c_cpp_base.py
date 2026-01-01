@@ -92,6 +92,7 @@ class TargetCCppBase(TargetBase):
     def _gen_app(self):
         rule = f'{self.target}-build'
         self.add_rule(rule)
+        tgt_deps = f'{self.target}-init '
 
         build_deps = ''
         for file in self.sources:  # pylint: disable=E1101
@@ -114,7 +115,7 @@ class TargetCCppBase(TargetBase):
 
         self._writeln('')
 
-        self._gen_rule(rule, self._objs, f'{self.target}: build source files')
+        self._gen_rule(rule, tgt_deps + self._objs, f'{self.target}: build source files')
         self._writeln('')
 
     # --------------------
@@ -124,6 +125,7 @@ class TargetCCppBase(TargetBase):
     def _gen_link(self):
         rule = f'{self.target}-link'
         self.add_rule(rule)
+        tgt_deps = f'{self.target}-init '
 
         exe = PathHandle(f'{svc.gbl.build_dir}/{self.target}')
         self._writeln(f'{exe.fixed}: {self._objs}')
@@ -134,7 +136,7 @@ class TargetCCppBase(TargetBase):
         ## see baseclass for definition of self.target
         self.add_clean(self.target)
 
-        self._gen_rule(rule, exe.fixed, f'{self.target}: link')
+        self._gen_rule(rule, tgt_deps + exe.fixed, f'{self.target}: link')
         self._writeln('')
 
     # --------------------

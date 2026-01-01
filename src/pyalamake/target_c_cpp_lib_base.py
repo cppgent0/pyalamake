@@ -114,6 +114,7 @@ class TargetCCppLibBase(TargetBase):
     def _gen_lib(self):
         rule = f'{self.target}-build'
         self.add_rule(rule)
+        tgt_deps = f'{self.target}-init '
 
         build_deps = ''
         for src_file in self.sources:  # pylint: disable=E1101
@@ -140,7 +141,7 @@ class TargetCCppLibBase(TargetBase):
 
         self._writeln('')
 
-        self._gen_rule(rule, self._objs, f'{self.target}: build source files')
+        self._gen_rule(rule, tgt_deps + self._objs, f'{self.target}: build source files')
         self._writeln('')
 
     # --------------------
@@ -150,6 +151,7 @@ class TargetCCppLibBase(TargetBase):
     def _gen_shared_library(self):
         rule = f'{self.target}-shared'
         self.add_rule(rule)
+        tgt_deps = f'{self.target}-init '
 
         if svc.gbl.os_name == 'win':  # pragma: no cover ; used only on windows
             extension = 'dll'
@@ -173,7 +175,7 @@ class TargetCCppLibBase(TargetBase):
         ## see baseclass for definition of self.target
         self.add_clean(lib_name)
 
-        self._gen_rule(rule, lib.fixed, f'{self.target}: link')
+        self._gen_rule(rule, tgt_deps + lib.fixed, f'{self.target}: link')
         self._writeln('')
 
     # --------------------
@@ -183,6 +185,7 @@ class TargetCCppLibBase(TargetBase):
     def _gen_static_library(self):
         rule = f'{self.target}-static'
         self.add_rule(rule)
+        tgt_deps = f'{self.target}-init '
 
         lib_name = f'lib{self.target}.a'
         lib = PathHandle(f'{svc.gbl.build_dir}/{lib_name}')
@@ -192,5 +195,5 @@ class TargetCCppLibBase(TargetBase):
         ## see baseclass for definition of self.target
         self.add_clean(lib_name)
 
-        self._gen_rule(rule, lib.fixed, f'{self.target}: link')
+        self._gen_rule(rule, tgt_deps + lib.fixed, f'{self.target}: link')
         self._writeln('')

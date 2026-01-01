@@ -157,6 +157,7 @@ class TargetGtest(TargetBase):
     def _gen_app(self):
         rule = f'{self.target}-build'
         self.add_rule(rule)
+        tgt_deps = f'{self.target}-init '
 
         build_deps = ''
         for file in self.sources:  # pylint: disable=E1101
@@ -181,7 +182,7 @@ class TargetGtest(TargetBase):
             build_deps += f'{file_ph.fixed} '
         self._writeln('')
 
-        self._gen_rule(rule, self._objs, f'{self.target}: build source files')
+        self._gen_rule(rule, tgt_deps + self._objs, f'{self.target}: build source files')
         self._writeln('')
 
     # --------------------
@@ -191,6 +192,7 @@ class TargetGtest(TargetBase):
     def _gen_link(self):
         rule = f'{self.target}-link'
         self.add_rule(rule)
+        tgt_deps = f'{self.target}-init {self.target}-build '
 
         exe = f'{svc.gbl.build_dir}/{self.target}'
         self._writeln(f'{exe}: {self._objs}')
@@ -199,7 +201,7 @@ class TargetGtest(TargetBase):
         ## see baseclass for definition of self.target
         self.add_clean(self.target)
 
-        self._gen_rule(rule, f'{exe} {self.target}-build', f'{self.target}: link')
+        self._gen_rule(rule, tgt_deps + exe, f'{self.target}: link')
         self._writeln('')
 
     # --------------------
@@ -209,6 +211,7 @@ class TargetGtest(TargetBase):
     def _gen_coverage(self):
         rule = f'{self.target}-cov'
         # don't add to rules
+        tgt_deps = f'{self.target}-init '
 
         report_page = f'{svc.gbl.build_dir}/{self.target}.html'
 
@@ -228,7 +231,7 @@ class TargetGtest(TargetBase):
         self.add_clean(f'{self.target}.css')
         self.add_clean(f'{self.target}.**.html')
 
-        self._gen_rule(rule, '', f'{self.target}: show coverage')
+        self._gen_rule(rule, tgt_deps, f'{self.target}: show coverage')
         self._writeln(f'\t{cmd}')
         self._writeln(f'\t@echo "see {report_page}" for HTML report')
         self._writeln('')
@@ -240,9 +243,10 @@ class TargetGtest(TargetBase):
     def _gen_run(self):
         rule = f'{self.target}-run'
         # don't add rule
+        tgt_deps = f'{self.target}-init {self.target}-link '
 
         self._gen_empty_rule()
         exe = f'{svc.gbl.build_dir}/{self.target}'
-        self._gen_rule(rule, f'{self.target}-link', f'{self.target}: run executable')
+        self._gen_rule(rule, tgt_deps, f'{self.target}: run executable')
         self._writeln(f'\t{exe} $(filter-out $@,$(MAKECMDGOALS))')
         self._writeln('')
