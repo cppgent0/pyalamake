@@ -632,7 +632,7 @@ log_test_shared-link: log_test_shared-init debug/log_test_shared
 
 #-- log_test_shared: run executable
 log_test_shared-run: log_test_shared-link
-	debug/log_test_shared $(filter-out $@,$(MAKECMDGOALS))
+	@debug/log_test_shared $(filter-out $@,$(MAKECMDGOALS))
 
 #-- log_test_shared: clean files in this target
 log_test_shared-clean:

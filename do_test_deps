@@ -54,140 +54,140 @@ function do_run_2steps() {
 
 # ==== Main ==================================
 
-## === test arduino apps
-#function run_arduino_app() {
-#  do_run "$1"        "$2"
-#  do_run "$1-init"   "$2"
-#  do_run "$1-build"  "$2"
-#  do_run "$1-link"   "$2"
-#  do_run "$1-upload" "$2"
-#  do_run "$1-clean"  "$2"
-#}
-#
-## run: none, init, build, link, upload, clean
-#targets=("blink" "blink2")
-#for tgt in "${targets[@]}"; do
-#  run_arduino_app "$tgt" use_clean
-#  run_arduino_app "$tgt" use_rm
-#done
-#
-## === test arduino core
-#function run_arduino_core() {
-#  do_run "$1"        "$2"
-#  do_run "$1-init"   "$2"
-#  do_run "$1-build"  "$2"
-#  do_run "$1-link"   "$2"
-#  do_run "$1-clean"  "$2"
-#}
-#
-## run: none, build, clean, init, link
-#targets=("core" )
-#for tgt in "${targets[@]}"; do
-#  run_arduino_core "$tgt" use_clean
-#  run_arduino_core "$tgt" use_rm
-#done
-#
-## === test c/c++ apps
-#function run_c_cpp_app() {
-#  do_run "$1"        "$2"
-#  do_run "$1-init"   "$2"
-#  do_run "$1-build"  "$2"
-#  do_run "$1-link"   "$2"
-#  do_run "$1-run"    "$2"
-#  do_run "$1-clean"  "$2"
-#}
-#
-## run: none, build, clean, init, link, run
-#targets=("hello" "hello_c" "cpiptest")
-#for tgt in "${targets[@]}"; do
-#  run_c_cpp_app "$tgt" use_clean
-#  run_c_cpp_app "$tgt" use_rm
-#done
-#
-## === test shared (.so/dll) libraries
-#function run_shared_lib() {
-#  do_run "$1"        "$2"
-#  do_run "$1-init"   "$2"
-#  do_run "$1-build"  "$2"
-#  do_run "$1-shared" "$2"
-#  do_run "$1-clean"  "$2"
-#}
-#
-## run: none, init, build, shared, clean
-#targets=("c_shared" "log_shared")
-#for tgt in "${targets[@]}"; do
-#  run_shared_lib "$tgt" use_clean
-#  run_shared_lib "$tgt" use_rm
-#done
-#
-## === test static (.a) libraries
-#function run_static_library() {
-#  do_run "$1"        "$2"
-#  do_run "$1-init"   "$2"
-#  do_run "$1-build"  "$2"
-#  do_run "$1-static" "$2"
-#  do_run "$1-clean"  "$2"
-#}
-#
-## run: none, init, build, static, clean
-#targets=("c_static" "log_static")
-#for tgt in "${targets[@]}"; do
-#  run_static_library "$tgt" use_clean
-#  run_static_library "$tgt" use_rm
-#done
-#
-## === test gtest
-#function run_gtest() {
-#  do_run "$1"           "$2"
-#  do_run "$1-cov-reset" "$2"
-#  do_run "$1-init"      "$2"
-#  do_run "$1-build"     "$2"
-#  do_run "$1-cov"       "$2"
-#  do_run "$1-link"      "$2"
-#  do_run "$1-run"       "$2"
-#  do_run "$1-clean"     "$2"
-#}
-#
-## run: none, build, clean, cov, cov-reset, init, link, run
-#targets=("ut" "ut_cpip")
-#for tgt in "${targets[@]}"; do
-#  run_gtest "$tgt" use_clean
-#  run_gtest "$tgt" use_rm
-#done
-#
-## === test swig gen (from .i)
-#function run_swig_gen() {
-#  do_run "$1"        "$2"
-#  do_run "$1-init"   "$2"
-#  do_run "$1-gen"    "$2"
-#  do_run "$1-clean"  "$2"
-#}
-#
-## run: none, clean, gen, init
-#targets=("py_example" "rb_example" "js_example")
-#for tgt in "${targets[@]}"; do
-#  run_swig_gen "$tgt" use_clean
-#  run_swig_gen "$tgt" use_rm
-#done
+# === test arduino apps
+function run_arduino_app() {
+  do_run "$1"        "$2"
+  do_run "$1-init"   "$2"
+  do_run "$1-build"  "$2"
+  do_run "$1-link"   "$2"
+  do_run "$1-upload" "$2"
+  do_run "$1-clean"  "$2"
+}
 
-# === test swig gen and create .so/.dll
+# run: none, init, build, link, upload, clean
+targets=("blink" "blink2")
+for tgt in "${targets[@]}"; do
+  run_arduino_app "$tgt" use_clean
+  run_arduino_app "$tgt" use_rm
+done
 
-## --------------------
-#function run_swig_tester() {
-#  do_run_2steps "$1"  "$2"        "$3"
-#  do_run_2steps "$1"  "$2-init"   "$3"
-#  do_run_2steps "$1"  "$2-build"  "$3"
-#  do_run_2steps "$1"  "$2-shared" "$3"
-#  do_run_2steps "$1"  "$2-clean"  "$3"
-#}
-#
-## run: none init build, clean, init, shared
-#run_swig_tester "py_example" "swig_py_test" use_clean
-#run_swig_tester "py_example" "swig_py_test" use_rm
-#run_swig_tester "rb_example" "swig_rb_test" use_clean
-#run_swig_tester "rb_example" "swig_rb_test" use_rm
+# === test arduino core
+function run_arduino_core() {
+  do_run "$1"        "$2"
+  do_run "$1-init"   "$2"
+  do_run "$1-build"  "$2"
+  do_run "$1-link"   "$2"
+  do_run "$1-clean"  "$2"
+}
 
-# === test swig gen and create .so/.dll
+# run: none, build, clean, init, link
+targets=("core" )
+for tgt in "${targets[@]}"; do
+  run_arduino_core "$tgt" use_clean
+  run_arduino_core "$tgt" use_rm
+done
+
+# === test c/c++ apps
+function run_c_cpp_app() {
+  do_run "$1"        "$2"
+  do_run "$1-init"   "$2"
+  do_run "$1-build"  "$2"
+  do_run "$1-link"   "$2"
+  do_run "$1-run"    "$2"
+  do_run "$1-clean"  "$2"
+}
+
+# run: none, build, clean, init, link, run
+targets=("hello" "hello_c" "cpiptest")
+for tgt in "${targets[@]}"; do
+  run_c_cpp_app "$tgt" use_clean
+  run_c_cpp_app "$tgt" use_rm
+done
+
+# === test shared (.so/dll) libraries
+function run_shared_lib() {
+  do_run "$1"        "$2"
+  do_run "$1-init"   "$2"
+  do_run "$1-build"  "$2"
+  do_run "$1-shared" "$2"
+  do_run "$1-clean"  "$2"
+}
+
+# run: none, init, build, shared, clean
+targets=("c_shared" "log_shared")
+for tgt in "${targets[@]}"; do
+  run_shared_lib "$tgt" use_clean
+  run_shared_lib "$tgt" use_rm
+done
+
+# === test static (.a) libraries
+function run_static_library() {
+  do_run "$1"        "$2"
+  do_run "$1-init"   "$2"
+  do_run "$1-build"  "$2"
+  do_run "$1-static" "$2"
+  do_run "$1-clean"  "$2"
+}
+
+# run: none, init, build, static, clean
+targets=("c_static" "log_static")
+for tgt in "${targets[@]}"; do
+  run_static_library "$tgt" use_clean
+  run_static_library "$tgt" use_rm
+done
+
+# === test gtest
+function run_gtest() {
+  do_run "$1"           "$2"
+  do_run "$1-cov-reset" "$2"
+  do_run "$1-init"      "$2"
+  do_run "$1-build"     "$2"
+  do_run "$1-cov"       "$2"
+  do_run "$1-link"      "$2"
+  do_run "$1-run"       "$2"
+  do_run "$1-clean"     "$2"
+}
+
+# run: none, build, clean, cov, cov-reset, init, link, run
+targets=("ut" "ut_cpip")
+for tgt in "${targets[@]}"; do
+  run_gtest "$tgt" use_clean
+  run_gtest "$tgt" use_rm
+done
+
+# === test swig gen (from .i)
+function run_swig_gen() {
+  do_run "$1"        "$2"
+  do_run "$1-init"   "$2"
+  do_run "$1-gen"    "$2"
+  do_run "$1-clean"  "$2"
+}
+
+# run: none, clean, gen, init
+targets=("py_example" "rb_example" "js_example")
+for tgt in "${targets[@]}"; do
+  run_swig_gen "$tgt" use_clean
+  run_swig_gen "$tgt" use_rm
+done
+
+ # === test swig gen and create .so/.dll
+
+# --------------------
+function run_swig_tester() {
+  do_run_2steps "$1"  "$2"        "$3"
+  do_run_2steps "$1"  "$2-init"   "$3"
+  do_run_2steps "$1"  "$2-build"  "$3"
+  do_run_2steps "$1"  "$2-shared" "$3"
+  do_run_2steps "$1"  "$2-clean"  "$3"
+}
+
+# run: none init build, clean, init, shared
+run_swig_tester "py_example" "swig_py_test" use_clean
+run_swig_tester "py_example" "swig_py_test" use_rm
+run_swig_tester "rb_example" "swig_rb_test" use_clean
+run_swig_tester "rb_example" "swig_rb_test" use_rm
+
+# === test shared/static libraries
 
 # --------------------
 function run_lib_tester() {
