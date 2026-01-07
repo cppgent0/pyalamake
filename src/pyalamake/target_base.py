@@ -216,9 +216,15 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
     def _gen_reset_coverage(self, reset_rule):
         self._gen_rule(reset_rule, '', f'{self.target}: reset coverage info')
 
+        quiet_pfx = ''
+        if svc.gbl.quiet_clean:
+            quiet_pfx = '@'
         for pattern in self._clean_cov:
             path = f'{PathHandle(svc.gbl.build_dir).fixed}/{pattern}'
-            self._writeln(f'\trm -f {path}')
+            if '*' in path and '**' not in path:
+                self._writeln(f'\t{quiet_pfx}rm -f $(wildcard {path})')
+            else:
+                self._writeln(f'\t{quiet_pfx}rm -f {path}')
         self._writeln('')
 
     # --------------------
@@ -246,7 +252,10 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
             quiet_pfx = '@'
         for pattern in patterns:
             path = PathHandle(f'{svc.gbl.build_dir}/{pattern}')
-            self._writeln(f'\t{quiet_pfx}rm -f {path.fixed}')
+            if '*' in path.fixed and '**' not in path.fixed:
+                self._writeln(f'\t{quiet_pfx}rm -f $(wildcard {path.fixed})')
+            else:
+                self._writeln(f'\t{quiet_pfx}rm -f {path.fixed}')
         self._writeln('')
 
     # --------------------

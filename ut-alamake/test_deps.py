@@ -1,5 +1,5 @@
+import sys
 import time
-
 from falcon_logger import FalconLogger
 
 from tools.xplat_utils.os_specific import OsSpecific
@@ -46,6 +46,8 @@ class App:
         self._log.line(f'   {"tgt types": <10}: {self._count_tgt_types: >3}')
         self._log.line(f'   {"variants": <10}: {self._count_variants: >3}')
         self._log.line(f'   {"elapsed": <10}: {round(elapsed, 1): >5.1f} seconds')
+
+        sys.exit(self._overallrc)
 
     # === test arduino apps
 
@@ -241,8 +243,7 @@ class App:
 
     # --------------------
     def do_run(self, tgt, clean_type):
-        self._count_variants += 1
-        self._lines = []
+        self.run_init()
         self._lines.append(f'---- make {tgt: <20} with: {clean_type}')
         self.do_clean(clean_type)
         self._run_cmd(f'make "{tgt}"')
@@ -251,8 +252,7 @@ class App:
 
     # --------------------
     def do_run_2steps(self, tgt1, tgt2, clean_type, lib_path):
-        self._count_variants += 1
-        self._lines = []
+        self.run_init()
         self._lines.append(f'---- make {tgt1}/{tgt2} with: {clean_type}')
         self.do_clean(clean_type)
         self._run_cmd(f'make "{tgt1}"')
@@ -264,6 +264,12 @@ class App:
         self._run_cmd(cmd)
 
         self._check_log()
+
+    # --------------------
+    def run_init(self):
+        self._count_variants += 1
+        self._lines = []
+        self._rc = 0
 
     # --------------------
     def do_clean(self, clean_type):
