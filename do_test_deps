@@ -1,217 +1,27 @@
-#! /usr/bin/env bash
-
-# --------------------
-# To run:
-#  ./do_test_deps
-OVERALLRC=O
+#! /bin/bash
 
 pyexe="unset"
 source tools/xplat_utils/set_common.sh
 
 # --------------------
-function log_highlight() {
-  $pyexe -c "s='$1'; len_dash=60 - max(len(s), 15); sfx='-' * len_dash; print(f'---- {s:<15} {sfx}')"
+# run dependencies
+function run_deps() {
+  cmn_log_start 'run test_deps'
+  $pyexe ut-alamake/test_deps.py
+  cmn_check_rc "${tag}"
 }
 
 # --------------------
-function log_rc() {
-  cmn_check_rc_nolog
-  echo "---- rc=$RC -----"
-  echo ""
-}
+# ---- Main
+tag="do_test_deps"
 
-# --------------------
-function do_clean() {
-  if [ "$1" = "use_clean" ]; then
-    make clean
-    log_rc
-  else
-    echo "rm -rf debug"
-    rm -rf debug
-  fi
-}
+# run tests
+cmn_main_setup "$tag"
 
-# --------------------
-function do_run() {
-  log_highlight "make $1 with: $2"
-  do_clean "$2"
-  make "$1"
-  log_rc
-}
+# don't run cmn_run_setup, it clears out coverage
+cmn_set_pythonpath
+# cmn_gen_files 'gen_constants' ''
+run_deps "$@"
 
-# --------------------
-function do_run_2steps() {
-  log_highlight "make $1/$2 with: $3"
-  do_clean "$3"
-  make "$1"
-  if [ "$4" == "" ]; then
-    make "$2"
-  else
-    LD_LIBRARY_PATH="./$4" make "$2"
-  fi
-  log_rc
-}
-
-# ==== Main ==================================
-
-# === test arduino apps
-function run_arduino_app() {
-  do_run "$1"        "$2"
-  do_run "$1-init"   "$2"
-  do_run "$1-build"  "$2"
-  do_run "$1-link"   "$2"
-  do_run "$1-upload" "$2"
-  do_run "$1-clean"  "$2"
-}
-
-# run: none, init, build, link, upload, clean
-targets=("blink" "blink2")
-for tgt in "${targets[@]}"; do
-  run_arduino_app "$tgt" use_clean
-  run_arduino_app "$tgt" use_rm
-done
-
-# === test arduino core
-function run_arduino_core() {
-  do_run "$1"        "$2"
-  do_run "$1-init"   "$2"
-  do_run "$1-build"  "$2"
-  do_run "$1-link"   "$2"
-  do_run "$1-clean"  "$2"
-}
-
-# run: none, build, clean, init, link
-targets=("core" )
-for tgt in "${targets[@]}"; do
-  run_arduino_core "$tgt" use_clean
-  run_arduino_core "$tgt" use_rm
-done
-
-# === test c/c++ apps
-function run_c_cpp_app() {
-  do_run "$1"        "$2"
-  do_run "$1-init"   "$2"
-  do_run "$1-build"  "$2"
-  do_run "$1-link"   "$2"
-  do_run "$1-run"    "$2"
-  do_run "$1-clean"  "$2"
-}
-
-# run: none, build, clean, init, link, run
-targets=("hello" "hello_c" "cpiptest")
-for tgt in "${targets[@]}"; do
-  run_c_cpp_app "$tgt" use_clean
-  run_c_cpp_app "$tgt" use_rm
-done
-
-# === test shared (.so/dll) libraries
-function run_shared_lib() {
-  do_run "$1"        "$2"
-  do_run "$1-init"   "$2"
-  do_run "$1-build"  "$2"
-  do_run "$1-shared" "$2"
-  do_run "$1-clean"  "$2"
-}
-
-# run: none, init, build, shared, clean
-targets=("c_shared" "log_shared")
-for tgt in "${targets[@]}"; do
-  run_shared_lib "$tgt" use_clean
-  run_shared_lib "$tgt" use_rm
-done
-
-# === test static (.a) libraries
-function run_static_library() {
-  do_run "$1"        "$2"
-  do_run "$1-init"   "$2"
-  do_run "$1-build"  "$2"
-  do_run "$1-static" "$2"
-  do_run "$1-clean"  "$2"
-}
-
-# run: none, init, build, static, clean
-targets=("c_static" "log_static")
-for tgt in "${targets[@]}"; do
-  run_static_library "$tgt" use_clean
-  run_static_library "$tgt" use_rm
-done
-
-# === test gtest
-function run_gtest() {
-  do_run "$1"           "$2"
-  do_run "$1-cov-reset" "$2"
-  do_run "$1-init"      "$2"
-  do_run "$1-build"     "$2"
-  do_run "$1-cov"       "$2"
-  do_run "$1-link"      "$2"
-  do_run "$1-run"       "$2"
-  do_run "$1-clean"     "$2"
-}
-
-# run: none, build, clean, cov, cov-reset, init, link, run
-targets=("ut" "ut_cpip")
-for tgt in "${targets[@]}"; do
-  run_gtest "$tgt" use_clean
-  run_gtest "$tgt" use_rm
-done
-
-# === test swig gen (from .i)
-function run_swig_gen() {
-  do_run "$1"        "$2"
-  do_run "$1-init"   "$2"
-  do_run "$1-gen"    "$2"
-  do_run "$1-clean"  "$2"
-}
-
-# run: none, clean, gen, init
-targets=("py_example" "rb_example" "js_example")
-for tgt in "${targets[@]}"; do
-  run_swig_gen "$tgt" use_clean
-  run_swig_gen "$tgt" use_rm
-done
-
- # === test swig gen and create .so/.dll
-
-# --------------------
-function run_swig_tester() {
-  do_run_2steps "$1"  "$2"        "$3"
-  do_run_2steps "$1"  "$2-init"   "$3"
-  do_run_2steps "$1"  "$2-build"  "$3"
-  do_run_2steps "$1"  "$2-shared" "$3"
-  do_run_2steps "$1"  "$2-clean"  "$3"
-}
-
-# run: none init build, clean, init, shared
-run_swig_tester "py_example" "swig_py_test" use_clean
-run_swig_tester "py_example" "swig_py_test" use_rm
-run_swig_tester "rb_example" "swig_rb_test" use_clean
-run_swig_tester "rb_example" "swig_rb_test" use_rm
-
-# === test shared/static libraries
-
-# --------------------
-function run_lib_tester() {
-  do_run_2steps "$1"  "$2"        "$3" "$4"
-  do_run_2steps "$1"  "$2-init"   "$3" "$4"
-  do_run_2steps "$1"  "$2-build"  "$3" "$4"
-  do_run_2steps "$1"  "$2-link"   "$3" "$4"
-  do_run_2steps "$1"  "$2-run"    "$3" "$4"
-  do_run_2steps "$1"  "$2-clean"  "$3" "$4"
-}
-
-# run: none, build, clean, init, link, run
-# --- shared libs
-run_lib_tester "log_shared" "log_test_shared" use_clean  debug
-run_lib_tester "log_shared" "log_test_shared" use_rm     debug
-run_lib_tester "c_shared"   "log_c_shared"    use_clean  debug
-run_lib_tester "c_shared"   "log_c_shared"    use_rm     debug
-# --- static libs
-run_lib_tester "log_static" "log_test_static" use_clean
-run_lib_tester "log_static" "log_test_static" use_rm
-run_lib_tester "c_static"   "log_c_static"    use_clean
-run_lib_tester "c_static"   "log_c_static"    use_rm
-
-echo ""
-make current_os
-echo "Overall rc: ${OVERALLRC}"
+cmn_log_overall "$tag"
 exit "${OVERALLRC}"
