@@ -1,10 +1,6 @@
 * website: [Website](https://arrizza.com/pyalamake.html)
 * installation: [Common Setup](https://arrizza.com/setup-common.html)
 
-```bash
-echo test1
-````
-
 ## Summary
 
 This Python module generates a multi-target Makefile for cross-platform projects all of which is compatible with
