@@ -56,7 +56,7 @@ class TestTp071TargetBaseMisc(unittest.TestCase):
             tgt.add_include_directories('/opt/homebrew/include')
         elif OsSpecific.os_name == 'win':
             tgt.add_include_directories('c:/msys64/mingw64/include')
-        else: # ubuntu
+        else:  # ubuntu
             tgt.add_include_directories('/usr/include')
         tgt.add_link_directories('link_dir4')
         tgt.check()

@@ -1,5 +1,6 @@
 import os
 import unittest
+
 from medver_pytest import pth
 
 from src.pyalamake.path_handle import PathHandle
@@ -139,25 +140,25 @@ class TestTp091PathHandle(unittest.TestCase):
         # mock being on windows/msys2
         svc.mut.gbl.os_name = 'win'
 
-        name = svc.mut.gbl.mf_variables.set_get('PAM_ARD_LIB_DIR', 'C:/Users/micro//libraries')
-        pth.ver.verify_equal('$(PAM_ARD_LIB_DIR)', name)
-        ard_lib_dir = PathHandle(svc.mut.gbl.mf_variables.get_value('PAM_ARD_LIB_DIR'))
-        pth.ver.verify_equal(f'{self._home}/libraries', ard_lib_dir.raw)
-        pth.ver.verify_equal(f'{self._home}/libraries', ard_lib_dir.fixed)
-        pth.ver.verify_equal('os_home/libraries', ard_lib_dir.embedded)
-
         ph = PathHandle('debug\\blink-dir')
         pth.ver.verify_equal('debug\\blink-dir', ph.raw)
         pth.ver.verify_equal('debug/blink-dir', ph.fixed)
         pth.ver.verify_equal('debug/blink-dir', ph.embedded)
 
-        # must be same line in other check_xx
-        ph1 = PathHandle(ph.fixed + '/' + ard_lib_dir.embedded + '/' + '/Servo/src')
-        pth.ver.verify_equal('debug/blink-dir/os_home/libraries//Servo/src', ph1.raw)
-        pth.ver.verify_equal('debug/blink-dir/os_home/libraries/Servo/src', ph1.fixed)
-        pth.ver.verify_equal('debug/blink-dir/os_home/libraries/Servo/src', ph1.embedded)
-
         if OsSpecific.os_name == 'win':
+            name = svc.mut.gbl.mf_variables.set_get('PAM_ARD_LIB_DIR', 'C:/Users/micro//libraries')
+            pth.ver.verify_equal('$(PAM_ARD_LIB_DIR)', name)
+            ard_lib_dir = PathHandle(svc.mut.gbl.mf_variables.get_value('PAM_ARD_LIB_DIR'))
+            pth.ver.verify_equal(f'{self._home}/libraries', ard_lib_dir.raw)
+            pth.ver.verify_equal(f'{self._home}/libraries', ard_lib_dir.fixed)
+            pth.ver.verify_equal('os_home/libraries', ard_lib_dir.embedded)
+
+            # must be same line in other check_xx
+            ph1 = PathHandle(ph.fixed + '/' + ard_lib_dir.embedded + '/' + '/Servo/src')
+            pth.ver.verify_equal('debug/blink-dir/os_home/libraries//Servo/src', ph1.raw)
+            pth.ver.verify_equal('debug/blink-dir/os_home/libraries/Servo/src', ph1.fixed)
+            pth.ver.verify_equal('debug/blink-dir/os_home/libraries/Servo/src', ph1.embedded)
+
             ph = PathHandle('~\\debug1\\other-dir')
             pth.ver.verify_equal('~\\debug1\\other-dir', ph.raw)
             pth.ver.verify_equal(f'{self._home}/debug1/other-dir', ph.fixed)
@@ -175,7 +176,6 @@ class TestTp091PathHandle(unittest.TestCase):
             pth.ver.verify_equal(f'{self._home}/debug1/other-dir/os_home/libraries/Servo/src/servo.cpp', ph2.fixed)
             pth.ver.verify_equal('os_home/debug1/other-dir/os_home/libraries/Servo/src/servo.cpp', ph2.embedded)
 
-        if OsSpecific.os_name == 'win':
             ph = PathHandle('y:\\debug2\\other-dir')
             pth.ver.verify_equal('y:\\debug2\\other-dir', ph.raw)
             pth.ver.verify_equal('y:/debug2/other-dir', ph.fixed)

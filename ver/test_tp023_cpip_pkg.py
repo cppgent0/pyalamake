@@ -1,6 +1,7 @@
 import os
-import pytest
 import unittest
+
+import pytest
 from medver_pytest import pth
 
 from tools.xplat_utils.os_specific import OsSpecific

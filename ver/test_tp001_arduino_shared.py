@@ -128,7 +128,7 @@ class TestTp001ArduinoShared(unittest.TestCase):
         if svc.mut.is_macos:
             pth.ver.verify_equal('$(PAM_ARD_LIB_DIR)', sh1.library_root, reqids=['srs-152'])
             pth.ver.verify_equal('$(PAM_AVRDUDE_DIR)', sh1.avrdude_dir)
-        else: # ubuntu and win
+        else:  # ubuntu and win
             pth.ver.verify_equal(svc.mut.osal.arduino_library_dir(), sh1.library_root, reqids=['srs-152'])
             pth.ver.verify_equal('$(PAM_AVRDUDE_DIR)', sh1.avrdude_dir)
 

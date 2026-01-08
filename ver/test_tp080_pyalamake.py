@@ -94,7 +94,7 @@ class TestTp080Pyalamake(unittest.TestCase):
             exp_port = '/dev/cu.usbserial-14140'
         elif OsSpecific.os_name == 'win':
             exp_port = 'COM3'
-        else: # ubuntu
+        else:  # ubuntu
             exp_port = '/dev/ttyUSB0'
         pth.ver.verify_equal(exp_port, port)
 
