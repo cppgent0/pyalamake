@@ -1,7 +1,5 @@
-import os.path
-import unittest
-
 import pytest
+import unittest
 from medver_pytest import pth
 
 from ver.helpers import svc
@@ -124,13 +122,8 @@ class TestTp001ArduinoShared(unittest.TestCase):
         # === tools
 
         # these are only for ubuntu based arduino
-        home = os.path.expanduser('~')
-        if svc.mut.is_macos:
-            pth.ver.verify_equal('$(PAM_ARD_LIB_DIR)', sh1.library_root, reqids=['srs-152'])
-            pth.ver.verify_equal('$(PAM_AVRDUDE_DIR)', sh1.avrdude_dir)
-        else:  # ubuntu and win
-            pth.ver.verify_equal(svc.mut.osal.arduino_library_dir(), sh1.library_root, reqids=['srs-152'])
-            pth.ver.verify_equal('$(PAM_AVRDUDE_DIR)', sh1.avrdude_dir)
+        pth.ver.verify_equal(svc.mut.osal.arduino_library_dir(), sh1.library_root, reqids=['srs-152'])
+        pth.ver.verify_equal('$(PAM_AVRDUDE_DIR)', sh1.avrdude_dir)
 
         tool_bin = svc.mut.osal.arduino_tools_dir()
         path = f'{svc.mut.osal.arduino_root_dir()}/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin'

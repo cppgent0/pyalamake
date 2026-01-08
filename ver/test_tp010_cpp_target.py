@@ -1,9 +1,7 @@
 import unittest
-
 from medver_pytest import pth
 
 from src.pyalamake.svc import svc as pamsvc
-from tools.xplat_utils.os_specific import OsSpecific
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
@@ -52,10 +50,7 @@ class TestTp010CppTarget(unittest.TestCase):
         pth.ver.verify_equal([], tgt.sources)  # initially empty
         pth.ver.verify_equal([], tgt.include_directories)  # initially empty
         pth.ver.verify_equal([], tgt.link_libraries)  # initially empty
-        if OsSpecific.os_name == 'macos':
-            pth.ver.verify_equal('g++-15', tgt.compiler)
-        else:
-            pth.ver.verify_equal('$(PAM_GPP)', tgt.compiler)
+        pth.ver.verify_equal('$(PAM_GPP)', tgt.compiler)
         tgt.compiler = 'cpp'
         pth.ver.verify_equal('cpp', tgt.compiler)
 

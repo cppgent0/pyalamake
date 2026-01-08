@@ -51,10 +51,7 @@ class TestTp016CLibShared(unittest.TestCase):
         pth.ver.verify_equal([], tgt.sources)  # initially empty
         pth.ver.verify_equal([], tgt.include_directories)  # initially empty
         pth.ver.verify_equal([], tgt.link_libraries)  # initially empty
-        if OsSpecific.os_name == 'macos':
-            pth.ver.verify_equal('gcc-15', tgt.compiler)
-        else:
-            pth.ver.verify_equal('$(PAM_GCC)', tgt.compiler)
+        pth.ver.verify_equal('$(PAM_GCC)', tgt.compiler)
         tgt.compiler = 'gcc-13'
         pth.ver.verify_equal('gcc-13', tgt.compiler)
         tgt.compiler = 'gcc'
