@@ -1,5 +1,6 @@
-import pytest
 import unittest
+
+import pytest
 from medver_pytest import pth
 
 from ver.helpers import svc
