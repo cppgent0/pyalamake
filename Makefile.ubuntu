@@ -178,8 +178,8 @@ debug/core.a:  debug/core-dir/CDC.cpp.o debug/core-dir/HardwareSerial.cpp.o debu
 #-- core: clean files in this target
 core-clean:
 	@rm -f debug/core.a
-	@rm -f debug/core-dir/*.o
-	@rm -f debug/core-dir/*.d
+	@rm -f $(wildcard debug/core-dir/*.o)
+	@rm -f $(wildcard debug/core-dir/*.d)
 
 # ==== blink
 
@@ -223,10 +223,10 @@ blink-clean:
 	@rm -f debug/blink.elf
 	@rm -f debug/blink.eep
 	@rm -f debug/blink.hex
-	@rm -f debug/blink-dir/src1/*.o
-	@rm -f debug/blink-dir/src1/*.d
-	@rm -f debug/blink-dir/os_home/Arduino/libraries/Servo/src/avr/*.o
-	@rm -f debug/blink-dir/os_home/Arduino/libraries/Servo/src/avr/*.d
+	@rm -f $(wildcard debug/blink-dir/src1/*.o)
+	@rm -f $(wildcard debug/blink-dir/src1/*.d)
+	@rm -f $(wildcard debug/blink-dir/os_home/Arduino/libraries/Servo/src/avr/*.o)
+	@rm -f $(wildcard debug/blink-dir/os_home/Arduino/libraries/Servo/src/avr/*.d)
 
 # ==== blink2
 
@@ -263,8 +263,8 @@ blink2-clean:
 	@rm -f debug/blink2.elf
 	@rm -f debug/blink2.eep
 	@rm -f debug/blink2.hex
-	@rm -f debug/blink2-dir/src2/*.o
-	@rm -f debug/blink2-dir/src2/*.d
+	@rm -f $(wildcard debug/blink2-dir/src2/*.o)
+	@rm -f $(wildcard debug/blink2-dir/src2/*.d)
 
 # ==== ut
 
@@ -304,17 +304,17 @@ ut-run: ut-init ut-link
 
 #-- ut: reset coverage info
 ut-cov-reset:
-	rm -f debug/ut-dir/ut/mock_arduino/*.gcda
-	rm -f debug/ut-dir/ut/*.gcda
+	@rm -f $(wildcard debug/ut-dir/ut/mock_arduino/*.gcda)
+	@rm -f $(wildcard debug/ut-dir/ut/*.gcda)
 
 #-- ut: clean files in this target
 ut-clean: ut-cov-reset
-	@rm -f debug/ut-dir/ut/mock_arduino/*.o
-	@rm -f debug/ut-dir/ut/mock_arduino/*.d
-	@rm -f debug/ut-dir/ut/mock_arduino/*.gcno
-	@rm -f debug/ut-dir/ut/*.o
-	@rm -f debug/ut-dir/ut/*.d
-	@rm -f debug/ut-dir/ut/*.gcno
+	@rm -f $(wildcard debug/ut-dir/ut/mock_arduino/*.o)
+	@rm -f $(wildcard debug/ut-dir/ut/mock_arduino/*.d)
+	@rm -f $(wildcard debug/ut-dir/ut/mock_arduino/*.gcno)
+	@rm -f $(wildcard debug/ut-dir/ut/*.o)
+	@rm -f $(wildcard debug/ut-dir/ut/*.d)
+	@rm -f $(wildcard debug/ut-dir/ut/*.gcno)
 	@rm -f debug/ut
 	@rm -f debug/ut.html
 	@rm -f debug/ut.css
@@ -346,8 +346,8 @@ hello_c-run: hello_c-link
 
 #-- hello_c: clean files in this target
 hello_c-clean:
-	@rm -f debug/hello_c-dir/src6/*.o
-	@rm -f debug/hello_c-dir/src6/*.d
+	@rm -f $(wildcard debug/hello_c-dir/src6/*.o)
+	@rm -f $(wildcard debug/hello_c-dir/src6/*.d)
 	@rm -f debug/hello_c
 
 # ==== c_static
@@ -372,8 +372,8 @@ c_static-static: c_static-init debug/libc_static.a
 
 #-- c_static: clean files in this target
 c_static-clean:
-	@rm -f debug/c_static-dir/src6/*.o
-	@rm -f debug/c_static-dir/src6/*.d
+	@rm -f $(wildcard debug/c_static-dir/src6/*.o)
+	@rm -f $(wildcard debug/c_static-dir/src6/*.d)
 	@rm -f debug/libc_static.a
 
 # ==== test_c_static
@@ -402,8 +402,8 @@ test_c_static-run: test_c_static-link
 
 #-- test_c_static: clean files in this target
 test_c_static-clean:
-	@rm -f debug/test_c_static-dir/src6/*.o
-	@rm -f debug/test_c_static-dir/src6/*.d
+	@rm -f $(wildcard debug/test_c_static-dir/src6/*.o)
+	@rm -f $(wildcard debug/test_c_static-dir/src6/*.d)
 	@rm -f debug/test_c_static
 
 # ==== c_shared
@@ -428,8 +428,8 @@ c_shared-shared: c_shared-init debug/libc_shared.so
 
 #-- c_shared: clean files in this target
 c_shared-clean:
-	@rm -f debug/c_shared-dir/src6/*.o
-	@rm -f debug/c_shared-dir/src6/*.d
+	@rm -f $(wildcard debug/c_shared-dir/src6/*.o)
+	@rm -f $(wildcard debug/c_shared-dir/src6/*.d)
 	@rm -f debug/libc_shared.so
 
 # ==== test_c_shared
@@ -458,8 +458,8 @@ test_c_shared-run: test_c_shared-link
 
 #-- test_c_shared: clean files in this target
 test_c_shared-clean:
-	@rm -f debug/test_c_shared-dir/src6/*.o
-	@rm -f debug/test_c_shared-dir/src6/*.d
+	@rm -f $(wildcard debug/test_c_shared-dir/src6/*.o)
+	@rm -f $(wildcard debug/test_c_shared-dir/src6/*.d)
 	@rm -f debug/test_c_shared
 
 # ==== hello
@@ -488,8 +488,8 @@ hello-run: hello-link
 
 #-- hello: clean files in this target
 hello-clean:
-	@rm -f debug/hello-dir/src1/*.o
-	@rm -f debug/hello-dir/src1/*.d
+	@rm -f $(wildcard debug/hello-dir/src1/*.o)
+	@rm -f $(wildcard debug/hello-dir/src1/*.d)
 	@rm -f debug/hello
 
 # ==== cpiptest
@@ -522,10 +522,10 @@ cpiptest-run: cpiptest-link
 
 #-- cpiptest: clean files in this target
 cpiptest-clean:
-	@rm -f debug/cpiptest-dir/src3/*.o
-	@rm -f debug/cpiptest-dir/src3/*.d
-	@rm -f debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/*.o
-	@rm -f debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/*.d
+	@rm -f $(wildcard debug/cpiptest-dir/src3/*.o)
+	@rm -f $(wildcard debug/cpiptest-dir/src3/*.d)
+	@rm -f $(wildcard debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/*.o)
+	@rm -f $(wildcard debug/cpiptest-dir/os_home/projects/cpip/cpip/logger/*.d)
 	@rm -f debug/cpiptest
 
 # ==== log_static
@@ -550,8 +550,8 @@ log_static-static: log_static-init debug/liblog_static.a
 
 #-- log_static: clean files in this target
 log_static-clean:
-	@rm -f debug/log_static-dir/os_home/projects/cpip/cpip/logger/*.o
-	@rm -f debug/log_static-dir/os_home/projects/cpip/cpip/logger/*.d
+	@rm -f $(wildcard debug/log_static-dir/os_home/projects/cpip/cpip/logger/*.o)
+	@rm -f $(wildcard debug/log_static-dir/os_home/projects/cpip/cpip/logger/*.d)
 	@rm -f debug/liblog_static.a
 
 # ==== log_test_static
@@ -580,8 +580,8 @@ log_test_static-run: log_test_static-link
 
 #-- log_test_static: clean files in this target
 log_test_static-clean:
-	@rm -f debug/log_test_static-dir/src4/*.o
-	@rm -f debug/log_test_static-dir/src4/*.d
+	@rm -f $(wildcard debug/log_test_static-dir/src4/*.o)
+	@rm -f $(wildcard debug/log_test_static-dir/src4/*.d)
 	@rm -f debug/log_test_static
 
 # ==== log_shared
@@ -606,8 +606,8 @@ log_shared-shared: log_shared-init debug/liblog_shared.so
 
 #-- log_shared: clean files in this target
 log_shared-clean:
-	@rm -f debug/log_shared-dir/os_home/projects/cpip/cpip/logger/*.o
-	@rm -f debug/log_shared-dir/os_home/projects/cpip/cpip/logger/*.d
+	@rm -f $(wildcard debug/log_shared-dir/os_home/projects/cpip/cpip/logger/*.o)
+	@rm -f $(wildcard debug/log_shared-dir/os_home/projects/cpip/cpip/logger/*.d)
 	@rm -f debug/liblog_shared.so
 
 # ==== log_test_shared
@@ -636,8 +636,8 @@ log_test_shared-run: log_test_shared-link
 
 #-- log_test_shared: clean files in this target
 log_test_shared-clean:
-	@rm -f debug/log_test_shared-dir/src4/*.o
-	@rm -f debug/log_test_shared-dir/src4/*.d
+	@rm -f $(wildcard debug/log_test_shared-dir/src4/*.o)
+	@rm -f $(wildcard debug/log_test_shared-dir/src4/*.d)
 	@rm -f debug/log_test_shared
 
 # ==== ut_cpip
@@ -675,17 +675,17 @@ ut_cpip-run: ut_cpip-init ut_cpip-link
 
 #-- ut_cpip: reset coverage info
 ut_cpip-cov-reset:
-	rm -f debug/ut_cpip-dir/src7/*.gcda
-	rm -f debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/*.gcda
+	@rm -f $(wildcard debug/ut_cpip-dir/src7/*.gcda)
+	@rm -f $(wildcard debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/*.gcda)
 
 #-- ut_cpip: clean files in this target
 ut_cpip-clean: ut_cpip-cov-reset
-	@rm -f debug/ut_cpip-dir/src7/*.o
-	@rm -f debug/ut_cpip-dir/src7/*.d
-	@rm -f debug/ut_cpip-dir/src7/*.gcno
-	@rm -f debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/*.o
-	@rm -f debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/*.d
-	@rm -f debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/*.gcno
+	@rm -f $(wildcard debug/ut_cpip-dir/src7/*.o)
+	@rm -f $(wildcard debug/ut_cpip-dir/src7/*.d)
+	@rm -f $(wildcard debug/ut_cpip-dir/src7/*.gcno)
+	@rm -f $(wildcard debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/*.o)
+	@rm -f $(wildcard debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/*.d)
+	@rm -f $(wildcard debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/*.gcno)
 	@rm -f debug/ut_cpip
 	@rm -f debug/ut_cpip.html
 	@rm -f debug/ut_cpip.css
@@ -706,7 +706,7 @@ py_example-gen: py_example-init debug/py_example-dir/src5/example.i.cpp
 
 #-- py_example: clean files in this target
 py_example-clean:
-	@rm -f debug/py_example-dir/src5/example.i.cpp/*.cpp
+	@rm -f $(wildcard debug/py_example-dir/src5/example.i.cpp/*.cpp)
 
 # ==== swig_py_test
 
@@ -730,8 +730,8 @@ swig_py_test-shared: swig_py_test-init debug/libswig_py_test.so
 
 #-- swig_py_test: clean files in this target
 swig_py_test-clean:
-	@rm -f debug/swig_py_test-dir/py_example-dir/src5/*.o
-	@rm -f debug/swig_py_test-dir/py_example-dir/src5/*.d
+	@rm -f $(wildcard debug/swig_py_test-dir/py_example-dir/src5/*.o)
+	@rm -f $(wildcard debug/swig_py_test-dir/py_example-dir/src5/*.d)
 	@rm -f debug/libswig_py_test.so
 
 # ==== rb_example
@@ -749,7 +749,7 @@ rb_example-gen: rb_example-init debug/rb_example-dir/src5/example.i.c
 
 #-- rb_example: clean files in this target
 rb_example-clean:
-	@rm -f debug/rb_example-dir/src5/example.i.c/*.c
+	@rm -f $(wildcard debug/rb_example-dir/src5/example.i.c/*.c)
 
 # ==== swig_rb_test
 
@@ -773,8 +773,8 @@ swig_rb_test-shared: swig_rb_test-init debug/libswig_rb_test.so
 
 #-- swig_rb_test: clean files in this target
 swig_rb_test-clean:
-	@rm -f debug/swig_rb_test-dir/rb_example-dir/src5/*.o
-	@rm -f debug/swig_rb_test-dir/rb_example-dir/src5/*.d
+	@rm -f $(wildcard debug/swig_rb_test-dir/rb_example-dir/src5/*.o)
+	@rm -f $(wildcard debug/swig_rb_test-dir/rb_example-dir/src5/*.d)
 	@rm -f debug/libswig_rb_test.so
 
 # ==== js_example
@@ -792,7 +792,7 @@ js_example-gen: js_example-init debug/js_example-dir/src5/example.i.cpp
 
 #-- js_example: clean files in this target
 js_example-clean:
-	@rm -f debug/js_example-dir/src5/example.i.cpp/*.cpp
+	@rm -f $(wildcard debug/js_example-dir/src5/example.i.cpp/*.cpp)
 
 # ==== man1
 #-- run sample manual commands
