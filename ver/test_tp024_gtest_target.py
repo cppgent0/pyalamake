@@ -49,7 +49,7 @@ class TestTp024GtestTarget(unittest.TestCase):
         pth.ver.verify_equal('gtest', tgt.target_type, reqids=['srs-130'])  # gtest exists
         pth.ver.verify_equal([], tgt.sources)  # initially empty
         if svc.mut.is_win:
-            inc_dirs = ['/c/msys64/mingw64/include']
+            inc_dirs = ['c:/msys64/mingw64/include']
         elif svc.mut.is_macos:
             inc_dirs = ['/opt/homebrew/Cellar/googletest/1.17.0/include']
         else:
@@ -65,7 +65,7 @@ class TestTp024GtestTarget(unittest.TestCase):
         # --- include dirs
         tgt.add_include_directories('inc1')  # add a string
         if svc.mut.is_win:
-            inc_dirs = ['/c/msys64/mingw64/include', 'inc1']
+            inc_dirs = ['c:/msys64/mingw64/include', 'inc1']
         elif svc.mut.is_macos:
             inc_dirs = ['/opt/homebrew/Cellar/googletest/1.17.0/include', 'inc1']
         else:
@@ -74,7 +74,7 @@ class TestTp024GtestTarget(unittest.TestCase):
 
         tgt.add_include_directories(['inc2', 'inc3'])  # add a list
         if svc.mut.is_win:
-            inc_dirs = ['/c/msys64/mingw64/include', 'inc1', 'inc2', 'inc3']
+            inc_dirs = ['c:/msys64/mingw64/include', 'inc1', 'inc2', 'inc3']
         elif svc.mut.is_macos:
             inc_dirs = ['/opt/homebrew/Cellar/googletest/1.17.0/include', 'inc1', 'inc2', 'inc3']
         else:

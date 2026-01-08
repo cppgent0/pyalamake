@@ -2,7 +2,9 @@
   <dictionary name="project">
     <words>
       <w>abrt</w>
+      <w>boardid</w>
       <w>osal</w>
+      <w>posn</w>
       <w>tgts</w>
       <w>xplat</w>
     </words>

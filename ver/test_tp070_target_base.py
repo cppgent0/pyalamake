@@ -66,7 +66,7 @@ class TestTp070TargetBase(unittest.TestCase):
         pth.ver.verify_equal(4, len(tgt.lines))
         pth.ver.verify_equal('#-- cpp2: clean files in this target', tgt.lines[0])
         pth.ver.verify_equal('cpp2-clean:', tgt.lines[1])
-        pth.ver.verify_equal('\trm -f debug/*.c', tgt.lines[2], reqids=['srs-102'])
+        pth.ver.verify_equal('\trm -f $(wildcard debug/*.c)', tgt.lines[2], reqids=['srs-102'])
         pth.ver.verify_equal('', tgt.lines[3])
 
         # --- sources

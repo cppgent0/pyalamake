@@ -1,9 +1,9 @@
 import os
-import unittest
-
 import pytest
+import unittest
 from medver_pytest import pth
 
+from tools.xplat_utils.os_specific import OsSpecific
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
@@ -45,10 +45,15 @@ class TestTp023CpipPkg(unittest.TestCase):
         pth.proto.step('check info for cpip.logger')
         pkg = svc.mut.find_package('cpip.logger')
         pth.ver.verify_not_none(pkg)
-        path = os.path.expanduser(os.path.join('~', 'projects', 'cpip'))
-        pth.ver.verify_equal(path, pkg.include_dir)
+        if OsSpecific.os_name == 'win':
+            path = 'y:/cpip'
+        else:
+            path = os.path.expanduser(os.path.join('~', 'projects', 'cpip'))
         src_path1 = os.path.join(path, 'cpip', 'logger', 'logger.h')
+        src_path1 = src_path1.replace('\\', '/')
         src_path2 = os.path.join(path, 'cpip', 'logger', 'logger.cpp')
+        src_path2 = src_path2.replace('\\', '/')
+        pth.ver.verify_equal(path, pkg.include_dir)
         pth.ver.verify_equal([src_path1, src_path2], pkg.src)
 
         pth.proto.step('check bad pkg name')

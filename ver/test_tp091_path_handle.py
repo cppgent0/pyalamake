@@ -1,6 +1,5 @@
 import os
 import unittest
-
 from medver_pytest import pth
 
 from src.pyalamake.path_handle import PathHandle
@@ -45,6 +44,7 @@ class TestTp091PathHandle(unittest.TestCase):
         svc.helper.del_makefile()
 
         self._home = os.path.expanduser('~')
+        self._home = self._home.replace('\\', '/')
         self._check_ubu()
         self._check_macos()
         self._check_win()
@@ -142,9 +142,9 @@ class TestTp091PathHandle(unittest.TestCase):
         name = svc.mut.gbl.mf_variables.set_get('PAM_ARD_LIB_DIR', 'C:/Users/micro//libraries')
         pth.ver.verify_equal('$(PAM_ARD_LIB_DIR)', name)
         ard_lib_dir = PathHandle(svc.mut.gbl.mf_variables.get_value('PAM_ARD_LIB_DIR'))
-        pth.ver.verify_equal('C:/Users/micro/libraries', ard_lib_dir.raw)
-        pth.ver.verify_equal('C:/Users/micro/libraries', ard_lib_dir.fixed)
-        pth.ver.verify_equal('C:/Users/micro/libraries', ard_lib_dir.embedded)
+        pth.ver.verify_equal(f'{self._home}/libraries', ard_lib_dir.raw)
+        pth.ver.verify_equal(f'{self._home}/libraries', ard_lib_dir.fixed)
+        pth.ver.verify_equal('os_home/libraries', ard_lib_dir.embedded)
 
         ph = PathHandle('debug\\blink-dir')
         pth.ver.verify_equal('debug\\blink-dir', ph.raw)
@@ -153,45 +153,42 @@ class TestTp091PathHandle(unittest.TestCase):
 
         # must be same line in other check_xx
         ph1 = PathHandle(ph.fixed + '/' + ard_lib_dir.embedded + '/' + '/Servo/src')
-        pth.ver.verify_equal('debug/blink-dir/C:/Users/micro/libraries//Servo/src', ph1.raw)
-        pth.ver.verify_equal('debug/blink-dir/c/Users/micro/libraries/Servo/src', ph1.fixed)
-        pth.ver.verify_equal('debug/blink-dir/c/Users/micro/libraries/Servo/src', ph1.embedded)
+        pth.ver.verify_equal('debug/blink-dir/os_home/libraries//Servo/src', ph1.raw)
+        pth.ver.verify_equal('debug/blink-dir/os_home/libraries/Servo/src', ph1.fixed)
+        pth.ver.verify_equal('debug/blink-dir/os_home/libraries/Servo/src', ph1.embedded)
 
         if OsSpecific.os_name == 'win':
             ph = PathHandle('~\\debug1\\other-dir')
             pth.ver.verify_equal('~\\debug1\\other-dir', ph.raw)
-            pth.ver.verify_equal('C:/Users/micro/debug1/other-dir', ph.fixed)
-            pth.ver.verify_equal('C:/Users/micro/debug1/other-dir', ph.embedded)
+            pth.ver.verify_equal(f'{self._home}/debug1/other-dir', ph.fixed)
+            pth.ver.verify_equal('os_home/debug1/other-dir', ph.embedded)
 
             # must be same line in other check_xx
             ph1 = PathHandle(ph.fixed + '/' + ard_lib_dir.embedded + '/Servo/src')
-            pth.ver.verify_equal('C:/Users/micro/debug1/other-dir/C:/Users/micro/libraries/Servo/src', ph1.raw)
-            pth.ver.verify_equal('C:/Users/micro/debug1/other-dir/c/Users/micro/libraries/Servo/src', ph1.fixed)
-            pth.ver.verify_equal('C:/Users/micro/debug1/other-dir/c/Users/micro/libraries/Servo/src', ph1.embedded)
+            pth.ver.verify_equal(f'{self._home}/debug1/other-dir/os_home/libraries/Servo/src', ph1.raw)
+            pth.ver.verify_equal(f'{self._home}/debug1/other-dir/os_home/libraries/Servo/src', ph1.fixed)
+            pth.ver.verify_equal('os_home/debug1/other-dir/os_home/libraries/Servo/src', ph1.embedded)
 
             # must be same line in other check_xx
             ph2 = PathHandle(ph1.fixed + '\\' + 'servo.cpp')
-            pth.ver.verify_equal('C:/Users/micro/debug1/other-dir/c/Users/micro/libraries/Servo/src\\servo.cpp',
-                                 ph2.raw)
-            pth.ver.verify_equal('C:/Users/micro/debug1/other-dir/c/Users/micro/libraries/Servo/src/servo.cpp',
-                                 ph2.fixed)
-            pth.ver.verify_equal('C:/Users/micro/debug1/other-dir/c/Users/micro/libraries/Servo/src/servo.cpp',
-                                 ph2.embedded)
+            pth.ver.verify_equal(f'{self._home}/debug1/other-dir/os_home/libraries/Servo/src\\servo.cpp', ph2.raw)
+            pth.ver.verify_equal(f'{self._home}/debug1/other-dir/os_home/libraries/Servo/src/servo.cpp', ph2.fixed)
+            pth.ver.verify_equal('os_home/debug1/other-dir/os_home/libraries/Servo/src/servo.cpp', ph2.embedded)
 
         if OsSpecific.os_name == 'win':
             ph = PathHandle('y:\\debug2\\other-dir')
             pth.ver.verify_equal('y:\\debug2\\other-dir', ph.raw)
             pth.ver.verify_equal('y:/debug2/other-dir', ph.fixed)
-            pth.ver.verify_equal('y:/debug2/other-dir', ph.embedded)
+            pth.ver.verify_equal('y/debug2/other-dir', ph.embedded)
 
             # must be same line in other check_xx
             ph1 = PathHandle(ph.fixed + '/' + ard_lib_dir.embedded + '/Servo/src')
-            pth.ver.verify_equal('y:/debug2/other-dir/C:/Users/micro/libraries/Servo/src', ph1.raw)
-            pth.ver.verify_equal('y:/debug2/other-dir/c/Users/micro/libraries/Servo/src', ph1.fixed)
-            pth.ver.verify_equal('y:/debug2/other-dir/c/Users/micro/libraries/Servo/src', ph1.embedded)
+            pth.ver.verify_equal('y:/debug2/other-dir/os_home/libraries/Servo/src', ph1.raw)
+            pth.ver.verify_equal('y:/debug2/other-dir/os_home/libraries/Servo/src', ph1.fixed)
+            pth.ver.verify_equal('y/debug2/other-dir/os_home/libraries/Servo/src', ph1.embedded)
 
             # must be same line in other check_xx
             ph2 = PathHandle(ph1.fixed + '\\' + 'servo.cpp')
-            pth.ver.verify_equal('y:/debug2/other-dir/c/Users/micro/libraries/Servo/src\\servo.cpp', ph2.raw)
-            pth.ver.verify_equal('y:/debug2/other-dir/c/Users/micro/libraries/Servo/src/servo.cpp', ph2.fixed)
-            pth.ver.verify_equal('y:/debug2/other-dir/c/Users/micro/libraries/Servo/src/servo.cpp', ph2.embedded)
+            pth.ver.verify_equal('y:/debug2/other-dir/os_home/libraries/Servo/src\\servo.cpp', ph2.raw)
+            pth.ver.verify_equal('y:/debug2/other-dir/os_home/libraries/Servo/src/servo.cpp', ph2.fixed)
+            pth.ver.verify_equal('y/debug2/other-dir/os_home/libraries/Servo/src/servo.cpp', ph2.embedded)

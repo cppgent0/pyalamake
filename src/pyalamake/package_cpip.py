@@ -1,3 +1,5 @@
+from typing import Any
+
 import os
 
 from .svc import svc
@@ -23,4 +25,10 @@ class PackageCpip:
         if pkginfo is None:
             svc.abort(f'could not find info for cpip package: {pkgname}')
 
+        pkginfo.include_dir = pkginfo.include_dir.replace('\\', '/')
+        pkginfo.include_dir = pkginfo.include_dir.replace('//', '/')
+        for posn, src_path in enumerate(pkginfo.src):
+            src_path = src_path.replace('\\', '/')
+            src_path = src_path.replace('//', '/')
+            pkginfo.src[posn] = src_path
         return pkginfo

@@ -103,6 +103,7 @@ class Osal:
             path = os.path.expanduser('~/Library/Arduino15')
         elif svc.gbl.os_name == 'win':
             path = os.path.expanduser('~/AppData/Local/Arduino15')
+            path = path.replace('\\', '/')
         else:  # ubuntu
             path = os.path.expanduser('~/.arduino15')
         # do not fix_path()
@@ -118,6 +119,7 @@ class Osal:
             path = os.path.expanduser('~/Library/Arduino15/libraries')
         elif svc.gbl.os_name == 'win':
             path = os.path.expanduser('~/AppData/Local/Arduino15/libraries')
+            path = path.replace('\\', '/')
         else:  # ubuntu
             path = os.path.expanduser('~/Arduino/libraries')
         # do not fix_path()

@@ -28,6 +28,10 @@ class PathHandle:
 
         ## the variant to use if it is going to be embedded in another path
         self._embedded = self._fixed
+        # print(f'home: {home_pfx} {self._embedded}')
+        if self._embedded.startswith(home_pfx):
+            # make the embedded paths more similar
+            self._embedded = self._embedded.replace(home_pfx, 'os_home')
         if svc.gbl.os_name == 'win':
             # convert "stuff/c:/xx" to stuff/c/xx
             # note: if the path starts with "c:/" then it is left as is
@@ -36,12 +40,10 @@ class PathHandle:
             if m:
                 drive = m.group(2).lower()
                 self._embedded = f'{m.group(1)}/{drive}/{m.group(3)}'
-                self._fixed = self._embedded
-
-        # print(f'home: {home_pfx} {self._embedded}')
-        if self._embedded.startswith(home_pfx):
-            # make the embedded paths more similar
-            self._embedded = self._embedded.replace(home_pfx, 'os_home')
+            m = re.search(r'(.):/(.*)', self._embedded)
+            if m:
+                drive = m.group(1).lower()
+                self._embedded = f'{drive}/{m.group(2)}'
 
     # --------------------
     ## return the embedded path

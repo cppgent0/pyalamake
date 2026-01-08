@@ -54,7 +54,9 @@ class TestTp071TargetBaseMisc(unittest.TestCase):
         tgt.add_include_directories('inc_dir3')
         if OsSpecific.os_name == 'macos':
             tgt.add_include_directories('/opt/homebrew/include')
-        else:
+        elif OsSpecific.os_name == 'win':
+            tgt.add_include_directories('c:/msys64/mingw64/include')
+        else: # ubuntu
             tgt.add_include_directories('/usr/include')
         tgt.add_link_directories('link_dir4')
         tgt.check()
@@ -63,7 +65,7 @@ class TestTp071TargetBaseMisc(unittest.TestCase):
         svc.mut.makefile(svc.helper.makefile_path)
 
         # for posn, line in enumerate(svc.mut.ut_svc.log.ut_lines):
-        #     print(f'line{posn}: {line}')
+        #     print(f'line{posn:<3}: {line}')
         pth.ver.verify_equal('WARN cpp3: include directory inc_dir3 not found',
                              svc.mut.ut_svc.log.ut_lines[2])
         pth.ver.verify_equal('WARN cpp3: include directory inc_dir3 not found',

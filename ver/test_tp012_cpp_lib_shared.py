@@ -88,9 +88,13 @@ class TestTp012CppLibShared(unittest.TestCase):
 
         pth.ver.verify_equal(['cpp_lib_name-init', 'cpp_lib_name-build', 'cpp_lib_name-shared'], tgt.rules)
         # targets to clean
+        if OsSpecific.os_name == 'win':
+            shared_ext = 'dll'
+        else:
+            shared_ext = 'so'
         pth.ver.verify_equal({'cpp_lib_name-dir/*.o': 1,  # obj files
                               'cpp_lib_name-dir/*.d': 1,  # dependency files
-                              'libcpp_lib_name.so': 1},  # shared lib
+                              f'libcpp_lib_name.{shared_ext}': 1},  # shared lib
                              tgt.clean)
 
         # --- make help

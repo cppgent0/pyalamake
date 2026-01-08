@@ -3,6 +3,7 @@ import unittest
 
 from medver_pytest import pth
 
+from tools.xplat_utils.os_specific import OsSpecific
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
@@ -53,12 +54,18 @@ class TestTp092MakefileVrbls(unittest.TestCase):
 
         pth.proto.step('unfix a path')
         home = os.path.expanduser('~')
+        home = home.replace('\\', '/')
         path = svc.mut.gbl.mf_variables.unfix_path('$(HOME)/test1')
         pth.ver.verify_equal(f'{home}/test1', path)
         path = svc.mut.gbl.mf_variables.unfix_path('/prefix/$(HOME)/test2')
-        pth.ver.verify_equal(f'/prefix{home}/test2', path)
+        if OsSpecific.os_name == 'win':
+            pfx = '/'
+        else:
+            # ubuntu and macos already have a leading '/' in home
+            pfx = ''
+        pth.ver.verify_equal(f'/prefix{pfx}{home}/test2', path)
         path = svc.mut.gbl.mf_variables.unfix_path('$(HOME)/prefix/$(HOME)/test3')
-        pth.ver.verify_equal(f'{home}/prefix{home}/test3', path)
+        pth.ver.verify_equal(f'{home}/prefix{pfx}{home}/test3', path)
 
         pth.proto.step('check set changes the value')
         svc.mut.ut_svc.log.ut_clear()
