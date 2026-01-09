@@ -5,7 +5,6 @@
 #  ./do_auto_test clean  # cleans, re-gens and makes all components, and then runs all tests
 #  ./do_auto_test        # run all tests
 # TODO: run this from python and check the output matches expected lines
-# TODO: add testing of arduino; using script
 OVERALLRC=O
 
 pyexe="unset"
@@ -69,9 +68,29 @@ fi
 
 
 # --------------------
-# Arduino: (TODO)
-#   src1 blink
+# Arduino:
+
+# --------------------
+log_highlight 'arduino: blink'
+make blink
+log_rc
+# make blink-upload
+# log_rc
+
+# --------------------
 #   src2 blink and UT for Arduino
+log_highlight 'arduino: blink2'
+make blink2
+log_rc
+log_highlight 'arduino: blink2 upload'
+make blink2
+log_rc
+make blink2-upload
+log_rc
+log_highlight 'arduino: blink2 ut'
+make ut
+make ut-run
+log_rc
 
 # --------------------
 # (src6) simple C app
