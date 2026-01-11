@@ -12,6 +12,7 @@ class PackageOpengl:
     # @param pkgname  the name of the package; default: opengl
     # @return ref to OpenGl info
     def find(self, pkgname):
+        # TODO: check if this works on macos & win/msys2
         svc.log.line(f'finding package: {pkgname}')
 
         @dataclass

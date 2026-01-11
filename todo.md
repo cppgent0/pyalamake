@@ -2,18 +2,17 @@
 
 #### hi:
 
-* check if other FQBNs work, Cirrent: arduino:avr:nano:cpu=atmega328old
-
-
-* convert all target_base and target_base_min to private variables where possible
-* add api.md:
-    * doc all public functions
-
-* ver: add target_c_lib
-* ver: add target_cpp_lib
-* ver: add target_swig
-* ver: add target_manual
-* ver: finish up pyalamake
+* check package opengl: make it work on macos & win/msys2
+* make common, internal functions private. replace all public variables with a @property if possible.
+    * target_base_min:
+        * [m] add_rule(rule)
+        * [m] add_clean(pattern)
+        * [p] rules
+        * [p] clean
+        * [p] help
+        * [m] gen_clean()
+        * [p] lines
+    * others in all targets and base classes
 
 * cfg.gbl: add release mode
     * add ability to pass a CLI param to ./do_gen
@@ -22,27 +21,24 @@
     * gtest should use Debug always
     * if set_release() is done and release exists, then a make clean is done?
 
-* do_ver?: add test "make --just-print all"
-* do_ver?: run makefile and check files created and cleaned in debug/*
-
+* add: ability to add manual commands to any target
+    * e.g. tgt.add_command('@echo abc')
+    * may need another arg location='start' or 'last' (i.e. prepend or append)
+    
 #### med
 
-* add: ability to add_dependency([targets]) (see target_manual)
+* check if other FQBNs work, Current: arduino:avr:nano:cpu=atmega328old
 * set_executable: change the final executable's filename. Current: the target name.
 * gen: warns if any of calls are missing; unique per target type
 * other cmake: these needed?
-    * target_precompile_headers()
     * add_compile_definitions()
     * target_compile_features()
+* do_ver?: add test "make --just-print all"
+* convert all target_base and target_base_min to private variables where possible
 
 #### lo:
 
-* fix logger to use class instance, not class methods
-* cross-platform:
-    * updates for win/msys2
-    * add equiv. to find_package to find Arduino and gtest
-
-* call make from gen.py; pass args to gen.py to make
+* call 'make' from gen.py; pass args to gen.py to make
 * check if Makefile needs to be genned:
     * gather all source files first; then gen all .o lines
     * use os.path.getmtime(file) to get epoch seconds of file modify times

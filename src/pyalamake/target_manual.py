@@ -52,10 +52,17 @@ class TargetManual(TargetBaseMin):
     # --------------------
     ## add a dependency to this target
     #
-    # @param dependency   name of another rule to invoke before this target
+    # @param deps   a list of rule names to invoke before this target
     # @return None
-    def add_dependency(self, dependency):
-        self._deps.append(dependency)
+    def add_dependency(self, deps):
+        if isinstance(deps, list):
+            pass
+        elif isinstance(deps, str):
+            # convert to a list
+            deps = [deps]
+        else:
+            svc.abort(f'add_dependency: can only add strings: {deps} is {type(deps)}')
+        self._deps.extend(deps)
 
     # --------------------
     ## set the description displayed in the help
