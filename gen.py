@@ -517,4 +517,4 @@ check_bad_paths()
 
 # uncomment to get report of methods/properties of targets used in this script
 gen_doc(alamake)
-report_doc()
+# report_doc()
