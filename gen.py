@@ -19,7 +19,6 @@ doc_lines = {}
 # used to help complete api.md
 def gen_doc(obj):
     import inspect
-    global doc_lines
     cls = obj.__class__
     clazz = cls.__name__
     if clazz in doc_lines:
@@ -46,7 +45,6 @@ def gen_doc(obj):
 # -------------------
 ## report all functions
 def report_doc():
-    global doc_lines
     sys.stdout.flush()
     alamake.log.raw('')
     alamake.log.raw('-------------------')
@@ -517,4 +515,4 @@ check_bad_paths()
 
 # uncomment to get report of methods/properties of targets used in this script
 gen_doc(alamake)
-# report_doc()
+report_doc()
