@@ -3,7 +3,7 @@
 #### hi:
 
 * check package opengl: make it work on macos & win/msys2
-* make common, internal functions private. replace all public variables with a @property if possible.
+* make common, internal functions private. replace all public variables with a property/fn if possible.
     * target_base_min:
         * [m] add_rule(rule)
         * [m] add_clean(pattern)
@@ -22,7 +22,7 @@
     * if set_release() is done and release exists, then a make clean is done?
 
 * add: ability to add manual commands to any target
-    * e.g. tgt.add_command('@echo abc')
+    * e.g. tgt.add_command('echo abc')
     * may need another arg location='start' or 'last' (i.e. prepend or append)
     
 #### med
