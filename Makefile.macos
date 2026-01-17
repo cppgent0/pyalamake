@@ -216,7 +216,7 @@ debug/blink.hex: debug/blink.elf debug/blink.eep
 
 #-- blink: upload to arduino
 blink-upload: blink-init blink-link
-	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -P/dev/cu.usbserial-14440 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
+	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -P/dev/cu.usbserial-14340 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
 
 #-- blink: clean files in this target
 blink-clean:
@@ -256,7 +256,7 @@ debug/blink2.hex: debug/blink2.elf debug/blink2.eep
 
 #-- blink2: upload to arduino
 blink2-upload: blink2-init blink2-link
-	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -P/dev/cu.usbserial-14440 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
+	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -P/dev/cu.usbserial-14340 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
 
 #-- blink2: clean files in this target
 blink2-clean:

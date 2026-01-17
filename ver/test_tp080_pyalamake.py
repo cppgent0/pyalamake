@@ -91,7 +91,7 @@ class TestTp080Pyalamake(unittest.TestCase):
 
         port = svc.mut.get_port('1A86:7523')
         if OsSpecific.os_name == 'macos':
-            exp_port = '/dev/cu.usbserial-14440'
+            exp_port = '/dev/cu.usbserial-14340'
         elif OsSpecific.os_name == 'win':
             exp_port = 'COM3'
         else:  # ubuntu
