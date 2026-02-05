@@ -6,8 +6,8 @@ from medver_pytest import pth
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
-
 # pylint: disable=protected-access, too-many-statements
+
 
 # -------------------
 class TestTp001ArduinoShared(unittest.TestCase):
@@ -156,13 +156,17 @@ class TestTp001ArduinoShared(unittest.TestCase):
         pth.ver.verify_equal('wiring', sh1.avrdude_protocol)
 
         # these are derived from the above
-        pth.ver.verify_equal('-MMD -c -ffunction-sections -fdata-sections -mmcu=atmega2560 '
-                             '-DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106',
-                             sh1.common_opts)
-        pth.ver.verify_equal('-MMD -c -ffunction-sections -fdata-sections -mmcu=atmega2560 '
-                             '-DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 '
-                             '-fno-exceptions -fno-threadsafe-statics -std=c++11',
-                             sh1.cpp_opts)
-        pth.ver.verify_equal('-MMD -c -ffunction-sections -fdata-sections -mmcu=atmega2560 '
-                             '-DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106',
-                             sh1.cc_opts)
+        pth.ver.verify_equal(
+            '-MMD -c -ffunction-sections -fdata-sections -mmcu=atmega2560 -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106',
+            sh1.common_opts,
+        )
+        pth.ver.verify_equal(
+            '-MMD -c -ffunction-sections -fdata-sections -mmcu=atmega2560 '
+            '-DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106 '
+            '-fno-exceptions -fno-threadsafe-statics -std=c++11',
+            sh1.cpp_opts,
+        )
+        pth.ver.verify_equal(
+            '-MMD -c -ffunction-sections -fdata-sections -mmcu=atmega2560 -DF_CPU=16000000L -DUSB_VID=null -DUSB_PID=null -DARDUINO=106',
+            sh1.cc_opts,
+        )

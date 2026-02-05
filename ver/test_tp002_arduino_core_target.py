@@ -67,8 +67,11 @@ class TestTp002ArduinoCoreTarget(unittest.TestCase):
 
         pth.ver.verify_equal(['core-init', 'core-build', 'core-link'], core.rules)
         # targets to clean
-        pth.ver.verify_equal({
-            'core.a': 1,  # core lib
-            'core-dir/*.o': 1,  # obj files
-            'core-dir/*.d': 1,  # obj files
-        }, core.clean)
+        pth.ver.verify_equal(
+            {
+                'core.a': 1,  # core lib
+                'core-dir/*.o': 1,  # obj files
+                'core-dir/*.d': 1,  # obj files
+            },
+            core.clean,
+        )

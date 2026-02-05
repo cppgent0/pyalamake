@@ -131,7 +131,8 @@ class Osal:
     # @return the arduino core's root source directory
     @classmethod
     def arduino_core_src_dir(cls):
-        path = f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino'
+        # path = f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino'
+        path = f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.7/cores/arduino'
         # do not fix_path()
         return path
 
@@ -142,8 +143,10 @@ class Osal:
     @classmethod
     def arduino_core_includes(cls):
         incs = [
-            f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino',
-            f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/variants/standard',
+            # f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino',
+            f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.7/cores/arduino',
+            # f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/variants/standard',
+            f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.7/variants/standard',
         ]
         # do not fix_path()
         return incs
@@ -163,7 +166,8 @@ class Osal:
     # @return the avrdude directory
     @classmethod
     def avrdude_dir(cls):
-        path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin'
+        # path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin'
+        path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/8.0.0-arduino1/bin'
         # do not fix_path()
         return path
 
@@ -173,7 +177,8 @@ class Osal:
     # @return the avrdude directory
     @classmethod
     def avrdude_conf_dir(cls):
-        path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
+        # path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
+        path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/8.0.0-arduino1/etc'
         # do not fix_path()
         return path
 
@@ -212,10 +217,7 @@ class Osal:
     # @return the list of include directories
     @classmethod
     def ruby_includes(cls):
-        incs = [
-            cls._get_ruby_inc1(),
-            cls._get_ruby_inc2()
-        ]
+        incs = [cls._get_ruby_inc1(), cls._get_ruby_inc2()]
 
         # do not fix_path()
         return incs
@@ -312,6 +314,7 @@ class Osal:
     @classmethod
     def python_includes(cls):
         import sysconfig
+
         incs = [sysconfig.get_path('include')]
         # do not fix_path()
         return incs
@@ -323,6 +326,7 @@ class Osal:
     @classmethod
     def python_link_libs(cls):
         import sysconfig
+
         if svc.gbl.os_name == 'win':
             libs = [sysconfig.get_config_var('installed_base'), 'c:/msys64/mingw64/lib']
         else:

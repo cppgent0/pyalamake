@@ -176,6 +176,7 @@ class AlaMake:
     # @param shared        (unused) whether this is a shared target
     def _create_cpp(self, target_name, shared=None):  # pylint: disable=unused-argument
         from .target_cpp import TargetCpp
+
         svc.log.line(f'create: {target_name}')
         return TargetCpp.create(self._targets, target_name)
 
@@ -186,6 +187,7 @@ class AlaMake:
     # @param shared        (unused) whether this is a shared target
     def _create_cpp_lib(self, target_name, shared=None):  # pylint: disable=unused-argument
         from .target_cpp_lib import TargetCppLib
+
         svc.log.line(f'create: {target_name}')
         return TargetCppLib.create(self._targets, target_name)
 
@@ -196,6 +198,7 @@ class AlaMake:
     # @param shared        (unused) whether this is a shared target
     def _create_c(self, target_name, shared=None):  # pylint: disable=unused-argument
         from .target_c import TargetC
+
         svc.log.line(f'create: {target_name}')
         return TargetC.create(self._targets, target_name)
 
@@ -206,6 +209,7 @@ class AlaMake:
     # @param shared        (unused) whether this is a shared target
     def _create_c_lib(self, target_name, shared=None):  # pylint: disable=unused-argument
         from .target_c_lib import TargetCLib
+
         svc.log.line(f'create: {target_name}')
         return TargetCLib.create(self._targets, target_name)
 
@@ -216,6 +220,7 @@ class AlaMake:
     # @param shared        (unused) whether this is a shared target
     def _create_gtest(self, target_name, shared=None):  # pylint: disable=unused-argument
         from .target_gtest import TargetGtest
+
         svc.log.line(f'create: {target_name}')
         return TargetGtest.create(self._targets, target_name)
 
@@ -227,6 +232,7 @@ class AlaMake:
     def _create_arduino(self, target_name, shared=None):
         svc.log.line(f'create: {target_name}')
         from .target_arduino import TargetArduino
+
         return TargetArduino.create(self._targets, target_name, shared=shared)
 
     # --------------------
@@ -237,6 +243,7 @@ class AlaMake:
     def _create_arduino_core(self, target_name, shared=None):
         svc.log.line(f'create: {target_name}')
         from .target_arduino_core import TargetArduinoCore
+
         return TargetArduinoCore.create(self._targets, target_name, shared=shared)
 
     # --------------------
@@ -246,6 +253,7 @@ class AlaMake:
     # @param shared        (unused) whether this is a shared target
     def _create_swig(self, target_name, shared=None):  # pylint: disable=unused-argument
         from .target_swig import TargetSwig
+
         svc.log.line(f'create: {target_name}')
         return TargetSwig.create(self._targets, target_name)
 
@@ -256,6 +264,7 @@ class AlaMake:
     # @param shared        (unused) whether this is a shared target
     def _create_manual(self, target_name, shared=None):  # pylint: disable=unused-argument
         from .target_manual import TargetManual
+
         svc.log.line(f'create: {target_name}')
         return TargetManual.create(self._targets, target_name)
 
@@ -292,6 +301,7 @@ class AlaMake:
 
         found_ports = []
         import serial.tools.list_ports
+
         ports = serial.tools.list_ports.comports()
         for port, desc, hwid in sorted(ports):
             if vid_pid in hwid:
@@ -534,9 +544,7 @@ class AlaMake:
                 continue
 
             # replace with the longest values
-            for name, value in sorted(svc.gbl.mf_variables.variables.items(),
-                                      key=lambda item: len(item[1]),
-                                      reverse=True):
+            for name, value in sorted(svc.gbl.mf_variables.variables.items(), key=lambda item: len(item[1]), reverse=True):
                 if value in line:
                     self._mf_lines[lineno] = line.replace(value, f'$({name})')
                     break

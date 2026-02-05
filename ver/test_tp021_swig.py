@@ -44,9 +44,11 @@ class TestTp021Swig(unittest.TestCase):
         tgt = svc.mut.create('swig_name', 'swig')
         tgt.engine('python')
         tgt.set_cpp()  # gens .cpp
-        tgt.add_sources([
-            'src5/example.i',
-        ])
+        tgt.add_sources(
+            [
+                'src5/example.i',
+            ]
+        )
         pth.ver.verify_equal('swig_name', tgt.target)
         pth.ver.verify_equal('swig', tgt.target_type, reqids=['srs-050'])  # swig exists
         # TODO add opts()
@@ -68,20 +70,19 @@ class TestTp021Swig(unittest.TestCase):
             svc.log.info(line)
         pth.ver.verify_equal(8, len(svc.log.ut_lines))
         pth.ver.verify_equal('Available targets:', svc.log.ut_lines[0])
-        pth.ver.verify_equal('  \x1b[32;01mall                              '
-                             '  \x1b[0m build all', svc.log.ut_lines[1])
-        pth.ver.verify_equal('  \x1b[32;01mclean                            '
-                             '  \x1b[0m clean files', svc.log.ut_lines[2])
-        pth.ver.verify_equal('  \x1b[32;01mhelp                             '
-                             '  \x1b[0m this help info', svc.log.ut_lines[3])
-        pth.ver.verify_equal('  \x1b[32;01mswig_name                      '
-                             '    \x1b[0m build swig_name', svc.log.ut_lines[4])
-        pth.ver.verify_equal('    \x1b[32;01mswig_name-clean                '
-                             '    \x1b[0m swig_name: clean files in this target', svc.log.ut_lines[5])
-        pth.ver.verify_equal('    \x1b[32;01mswig_name-gen                  '
-                             '    \x1b[0m swig_name: genned source files', svc.log.ut_lines[6])
-        pth.ver.verify_equal('    \x1b[32;01mswig_name-init                 '
-                             '    \x1b[0m swig_name: initialize for debug build', svc.log.ut_lines[7])
+        pth.ver.verify_equal('  \x1b[32;01mall                                \x1b[0m build all', svc.log.ut_lines[1])
+        pth.ver.verify_equal('  \x1b[32;01mclean                              \x1b[0m clean files', svc.log.ut_lines[2])
+        pth.ver.verify_equal('  \x1b[32;01mhelp                               \x1b[0m this help info', svc.log.ut_lines[3])
+        pth.ver.verify_equal('  \x1b[32;01mswig_name                          \x1b[0m build swig_name', svc.log.ut_lines[4])
+        pth.ver.verify_equal(
+            '    \x1b[32;01mswig_name-clean                    \x1b[0m swig_name: clean files in this target', svc.log.ut_lines[5]
+        )
+        pth.ver.verify_equal(
+            '    \x1b[32;01mswig_name-gen                      \x1b[0m swig_name: genned source files', svc.log.ut_lines[6]
+        )
+        pth.ver.verify_equal(
+            '    \x1b[32;01mswig_name-init                     \x1b[0m swig_name: initialize for debug build', svc.log.ut_lines[7]
+        )
 
         # TODO gen C
         # TODO gen ruby, jsc, v8, node, napi

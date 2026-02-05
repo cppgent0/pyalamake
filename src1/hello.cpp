@@ -25,7 +25,7 @@ int main(int argc, char** argv)
     std::cout << "! (from v" << version << ")" << std::endl;
 
     for (int i = 0; i < argc; ++i) {
-        std::cout << "arg[" <<  i << "] " << argv[i] << "\n";
+        std::cout << "arg[" << i << "] " << argv[i] << "\n";
     }
 
     return 0;

@@ -19,6 +19,7 @@ class PackageCpip:
             svc.abort('xplat_utils is not installed, aborting')
 
         from tools.xplat_utils import main
+
         pkginfo = main.svc.utils.cpip_get(pkgname)
         if pkginfo is None:
             svc.abort(f'could not find info for cpip package: {pkgname}')

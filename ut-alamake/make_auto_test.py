@@ -163,8 +163,7 @@ class AlaMakeAutoTest:
         self._log.info(f'   {"target": <20}:  {"done": >6} {"passed": >6}  {"rc": >6}')
         self._log.info(f'   {"-" * 20}   {"-" * 6} {"-" * 6} {"-" * 6}')
         for tgt, info in self._targets_todo.items():
-            self._log.info(f'   {tgt: <20}:  {str(info["done"]): >6} '
-                           f'{str(info["result"]): >6} {info["rc"]: >6}')
+            self._log.info(f'   {tgt: <20}:  {str(info["done"]): >6} {str(info["result"]): >6} {info["rc"]: >6}')
         self._log.raw('   <<')
 
 

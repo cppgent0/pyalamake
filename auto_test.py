@@ -4,8 +4,8 @@
 import platform
 import struct
 
-print(f"     Python Arch: {platform.architecture()[0]}")
-print(f"     Struct Arch: {struct.calcsize('P') * 8}-bit")
+print(f'     Python Arch: {platform.architecture()[0]}')
+print(f'     Struct Arch: {struct.calcsize("P") * 8}-bit')
 # from tools.xplat_utils.os_specific import OsSpecific
 from debug.pydir import example  # noqa: E402
 

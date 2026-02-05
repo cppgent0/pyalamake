@@ -6,8 +6,8 @@ from tools.xplat_utils.os_specific import OsSpecific
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
-
 # pylint: disable=protected-access, too-many-statements
+
 
 # -------------------
 class TestTp071TargetBaseMisc(unittest.TestCase):
@@ -66,7 +66,5 @@ class TestTp071TargetBaseMisc(unittest.TestCase):
 
         # for posn, line in enumerate(svc.mut.ut_svc.log.ut_lines):
         #     print(f'line{posn:<3}: {line}')
-        pth.ver.verify_equal('WARN cpp3: include directory inc_dir3 not found',
-                             svc.mut.ut_svc.log.ut_lines[2])
-        pth.ver.verify_equal('WARN cpp3: include directory inc_dir3 not found',
-                             svc.mut.ut_svc.log.ut_lines[7])
+        pth.ver.verify_equal('WARN cpp3: include directory inc_dir3 not found', svc.mut.ut_svc.log.ut_lines[2])
+        pth.ver.verify_equal('WARN cpp3: include directory inc_dir3 not found', svc.mut.ut_svc.log.ut_lines[7])

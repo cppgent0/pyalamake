@@ -39,7 +39,7 @@ This step ensures additional utilities and python modules are installed correctl
 ./do_install
 ```
 
-* **Expected**: no warnings or errors
+- **Expected**: no warnings or errors
 
 <br/><li><b>run doxygen</b></li>
 
@@ -50,8 +50,8 @@ This step generates the low-level documentation
 ./do_check  # check Doxyfile content
 ```
 
-* **Expected**: out/doxygen.txt is empty, has no warnings or errors
-* **Expected**: the out/(project-name).pdf contains full low-level documentation
+- **Expected**: out/doxygen.txt is empty, has no warnings or errors
+- **Expected**: the out/(project-name).pdf contains full low-level documentation
 
 <br/><li><b>run static analysis</b></li>
 
@@ -62,7 +62,7 @@ This step runs various static analysis tests
 ./do_lint ruff  # python linter
 ```
 
-* **Expected**: no warnings or errors
+- **Expected**: no warnings or errors
 
 <br/><li><b>run app</b></li>
 
@@ -71,10 +71,10 @@ This step ensures that the app runs correctly
 ```bash
 ./do_gen     # gen makefile
 ./do_build   # build debug
-./doit       # builds and runs debug for gcc 
+./doit       # builds and runs debug for gcc
 ```
 
-* **Expected**: no failures or other warnings, PASSED only
+- **Expected**: no failures or other warnings, PASSED only
 
 <br/><li><b>run verification</b></li>
 
@@ -83,12 +83,12 @@ This step ensures that the app runs correctly
 ./do_ut
 ```
 
-* **Expected**: out/ver/summary.pdf shows all requirements tested and passed
-* **Expected**: out/ver directory is created
-* **Expected**: out/coverage/index.html shows high coverage, typically 95% or better
+- **Expected**: out/ver/summary.pdf shows all requirements tested and passed
+- **Expected**: out/ver directory is created
+- **Expected**: out/coverage/index.html shows high coverage, typically 95% or better
 
 <br/><li><b>repeat these steps on the other OS platforms</b></li>
 
-* **Expected**: all OS platforms should behave the same
+- **Expected**: all OS platforms should behave the same
 
 </ol>

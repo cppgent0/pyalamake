@@ -2,11 +2,11 @@
 
 See ./gen.py for examples of how to declare the various targets.
 
-* It is possible to pass arguments to targets:
+- It is possible to pass arguments to targets:
 
 ```bash
 # to pass a CLI args to hello world app
-make hello-run arg1 arg2 
+make hello-run arg1 arg2
 
 # Note: to use "--arg" add an initial "--"
 make hello-run -- arg1 -arg2 --arg3
@@ -15,68 +15,68 @@ make hello-run -- arg1 -arg2 --arg3
 debug/hello arg1=22 arg2=23
 ```
 
-* Associated targets - these are "sub-targets" associated with the main target.
-    * Most targets that generate files have an associated "xx-clean" target.
-      this cleans up only the files that target generates
-    * compilable targets (e.g arduino, C/C++) have associated "xx-build" and "xx-link"target
-      these only run the compilation and link commands.
-    * executable targets (C/C++ but not libraries) have an associated "xx-run" target.
-      These run the executables on the current OS.
-    * most targets also have an associated "xx-init". This is used to create
-      build directories, etc. as needed for the other associated targets.
-    * unit test targets also have:
-        * "xx-cov-reset" to reset coverage information/files
-        * "xx-cov" to show the current coverage.
-          Open debug/xx.html in a browser for a gcov HTML report.
+- Associated targets - these are "sub-targets" associated with the main target.
+  - Most targets that generate files have an associated "xx-clean" target.
+    this cleans up only the files that target generates
+  - compilable targets (e.g arduino, C/C++) have associated "xx-build" and "xx-link"target
+    these only run the compilation and link commands.
+  - executable targets (C/C++ but not libraries) have an associated "xx-run" target.
+    These run the executables on the current OS.
+  - most targets also have an associated "xx-init". This is used to create
+    build directories, etc. as needed for the other associated targets.
+  - unit test targets also have:
+    - "xx-cov-reset" to reset coverage information/files
+    - "xx-cov" to show the current coverage.
+      Open debug/xx.html in a browser for a gcov HTML report.
 
-* Top-level targets
-    * help - shows all available targets
-    * all - makes all targets (but does not run them)
-    * clean - invokes all other tgt-clean targets
+- Top-level targets
+  - help - shows all available targets
+  - all - makes all targets (but does not run them)
+  - clean - invokes all other tgt-clean targets
 
-* manual related
-    * man1 - creates a target that has manually entered commands to run
-      (currently just does "echo"s)
+- manual related
+  - man1 - creates a target that has manually entered commands to run
+    (currently just does "echo"s)
 
-* Arduino related
-    * arduino targets have an associated upload target e.g. "blink-upload"
-    * core - creates an arduino core for a Nano Atmega328
-      Note: no "-upload" target
-    * blink - arduino sample that blinks the LED (see src1).
-      should blink random times (2 - 15) and random rate (0 - 255ms)
-    * blink2 - another arduino LED blinker (src2) to show that multiple arduino targets can be created.
-      Should blink 2 times.
-    * ut - uses Gtest and cross compiles src1 to test it
+- Arduino related
+  - arduino targets have an associated upload target e.g. "blink-upload"
+  - core - creates an arduino core for a Nano Atmega328
+    Note: no "-upload" target
+  - blink - arduino sample that blinks the LED (see src1).
+    should blink random times (2 - 15) and random rate (0 - 255ms)
+  - blink2 - another arduino LED blinker (src2) to show that multiple arduino targets can be created.
+    Should blink 2 times.
+  - ut - uses Gtest and cross compiles src1 to test it
 
-* C/C++ related
-    * hello - simple C++ app (see src1)
-    * hello_c - simple C app (see src6)
+- C/C++ related
+  - hello - simple C++ app (see src1)
+  - hello_c - simple C app (see src6)
 
-* CPIP related. CPIP is a set of source code I publish.
+- CPIP related. CPIP is a set of source code I publish.
   see "logger" in [CPIP](https://arrizza.com/web-cpip.html)
   ("CPIP" is a play on the Python pip package manager i.e. pip for C/C++)
-    * cpiptest - does a test of CPIP logger (see src3)
-    * ut_cpip - runs GTest UTs on CPIP logger
+  - cpiptest - does a test of CPIP logger (see src3)
+  - ut_cpip - runs GTest UTs on CPIP logger
 
-* C/C++ shared and static libraries (see src6)
-    * c_shared - creates a C .so/.dll library
-    * test_c_shared - sample code to use c_shared library
-    * c_static - creates a C .a library
-    * test_c_static - sample code to use c_static library
+- C/C++ shared and static libraries (see src6)
+  - c_shared - creates a C .so/.dll library
+  - test_c_shared - sample code to use c_shared library
+  - c_static - creates a C .a library
+  - test_c_static - sample code to use c_static library
 
-* CPIP logger related (see src4)
-    * log_shared - creates a shared library that wraps the CPIP logger
-    * log_test_shared - sample code to test log_shared
-    * log_static build - creates a static library that wraps the CPIP logger
-    * log_test_static - sample code to test log_static
+- CPIP logger related (see src4)
+  - log_shared - creates a shared library that wraps the CPIP logger
+  - log_test_shared - sample code to test log_shared
+  - log_static build - creates a static library that wraps the CPIP logger
+  - log_test_static - sample code to test log_static
 
-* SWIG related
-    * py_example - generates the python compatible source from SWIG .i  (see src5)
-    * swig_py_test - creates a python compatible shared library (see auto_test.py)
-    * rb_example - generates the ruby compatible source from SWIG .i  (see src5)
-    * swig_rb_test - creates a ruby compatible shared library (see auto_test.rb)
-    * js_example - - generates the NAPI compatible source from SWIG .i  (see src5)
-      Unfortunately, I have not been able to create a test of this file.
+- SWIG related
+  - py_example - generates the python compatible source from SWIG .i (see src5)
+  - swig_py_test - creates a python compatible shared library (see auto_test.py)
+  - rb_example - generates the ruby compatible source from SWIG .i (see src5)
+  - swig_rb_test - creates a ruby compatible shared library (see auto_test.rb)
+  - js_example - - generates the NAPI compatible source from SWIG .i (see src5)
+    Unfortunately, I have not been able to create a test of this file.
 
 ## updating gen.py
 
@@ -99,17 +99,17 @@ Creating an Arduino .hex requires 3 steps:
 
 #### 1) gen an Arduino Shared component
 
-* holds common, shared information like boardid, serial port, etc.
+- holds common, shared information like boardid, serial port, etc.
 
 #### 2) gen an Arduino Core
 
-* use the same shared component created above
-* holds the Arduino Core library compiled for the same boardid, etc.
+- use the same shared component created above
+- holds the Arduino Core library compiled for the same boardid, etc.
 
 #### 3) gen the Arduino App
 
-* use the same shared component created above
-* holds the Arduino app compiled for the same boardid etc.
+- use the same shared component created above
+- holds the Arduino app compiled for the same boardid etc.
 
 A shared component and core can be used with multiple Arduino targets.
 
@@ -121,7 +121,7 @@ sh1.set_boardid('nano-atmega328old')
 # sh1.set_boardid('uno')
 # sh1.set_boardid('megaadk')
 
-# on Ubuntu, different boards use different serial ports 
+# on Ubuntu, different boards use different serial ports
 if sh1.boardid in ['uno', 'megaadk']:
     sh1.set_avrdude_port('/dev/ttyACM0')
 else:

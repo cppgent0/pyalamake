@@ -108,8 +108,7 @@ class TargetCCppBase(TargetBase):
 
             self._writeln(f'-include {mmd_inc_ph.fixed}')
             self._writeln(f'{obj_ph.fixed}: {file_ph.fixed}')
-            self._writeln(f'\t{self._cxx} -MMD -c {self._inc_dirs} {self._compile_opts} '
-                          f'{file_ph.fixed} -o {obj_ph.fixed}')
+            self._writeln(f'\t{self._cxx} -MMD -c {self._inc_dirs} {self._compile_opts} {file_ph.fixed} -o {obj_ph.fixed}')
             self._objs += f'{obj_ph.fixed} '
             build_deps += f'{file_ph.fixed} '
 
@@ -130,8 +129,7 @@ class TargetCCppBase(TargetBase):
         exe = PathHandle(f'{svc.gbl.build_dir}/{self.target}')
         self._writeln(f'{exe.fixed}: {self._objs}')
         # FYI "-Xlinker -Map=debug/x.map" to see the contents
-        self._writeln(f'\t{self._cxx} {self._objs} {self._link_opts} {self._link_paths} {self._libs} '
-                      f'-o {exe.fixed}')
+        self._writeln(f'\t{self._cxx} {self._objs} {self._link_opts} {self._link_paths} {self._libs} -o {exe.fixed}')
         self._writeln('')
         ## see baseclass for definition of self.target
         self.add_clean(self.target)

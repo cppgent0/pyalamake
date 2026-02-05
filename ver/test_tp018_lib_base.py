@@ -50,9 +50,7 @@ class TestTp018LibBase(unittest.TestCase):
         pth.ver.verify_equal(SystemExit, excp.type, reqids=['srs-105'])  # sys.exit abort
 
         out, _ = self.captured.readouterr()
-        pth.ver.verify_equal('ABRT invalid library type, expected [\'static\', \'shared\', \'bundle\'], '
-                             'actual: bad_value',
-                             out.strip())
+        pth.ver.verify_equal("ABRT invalid library type, expected ['static', 'shared', 'bundle'], actual: bad_value", out.strip())
         print('')  # fixes output when PASSED
 
     # --------------------

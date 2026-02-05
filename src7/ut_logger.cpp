@@ -3,7 +3,6 @@
 #define private public
 #include "cpip/logger/logger.h"
 
-
 // ---------------------
 TEST(test1, simple)
 {

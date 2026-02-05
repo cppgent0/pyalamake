@@ -68,16 +68,14 @@ class TestTp003ArduinoTarget(unittest.TestCase):
         tgt.add_include_directories('inc1')  # add a string
         pth.ver.verify_equal(['inc1'], tgt.include_directories, reqids=['srs-003'])  # has added include dirs
         tgt.add_include_directories(['inc2', 'inc3'])  # add a list
-        pth.ver.verify_equal(['inc1', 'inc2', 'inc3'], tgt.include_directories,
-                             reqids=['srs-003'])  # has added include dirs
+        pth.ver.verify_equal(['inc1', 'inc2', 'inc3'], tgt.include_directories, reqids=['srs-003'])  # has added include dirs
         # TODO set_include_directories()
 
         # --- link libraries and files
         tgt.add_link_libraries('lib1')  # add a string
         pth.ver.verify_equal(['lib1'], tgt.link_libraries, reqids=['srs-005'])  # has added library
         tgt.add_link_libraries(['lib2', 'lib3'])  # add a list
-        pth.ver.verify_equal(['lib1', 'lib2', 'lib3'], tgt.link_libraries,
-                             reqids=['srs-005'])  # has added link libraries
+        pth.ver.verify_equal(['lib1', 'lib2', 'lib3'], tgt.link_libraries, reqids=['srs-005'])  # has added link libraries
         tgt.add_link_files('mylib')  # add a string
         pth.ver.verify_equal(['mylib'], tgt.link_files, reqids=['srs-006'])  # has added link libraries
 
@@ -86,13 +84,16 @@ class TestTp003ArduinoTarget(unittest.TestCase):
 
         pth.ver.verify_equal(['ino1-init', 'ino1-build', 'ino1-link'], tgt.rules)
         # targets to clean
-        pth.ver.verify_equal({
-            'ino1-dir/*.o': 1,  # obj files
-            'ino1-dir/*.d': 1,  # dependecy files
-            'ino1.eep': 1,  # eep for main exec
-            'ino1.elf': 1,  # elf for main exec
-            'ino1.hex': 1,  # main executable
-        }, tgt.clean)
+        pth.ver.verify_equal(
+            {
+                'ino1-dir/*.o': 1,  # obj files
+                'ino1-dir/*.d': 1,  # dependecy files
+                'ino1.eep': 1,  # eep for main exec
+                'ino1.elf': 1,  # elf for main exec
+                'ino1.hex': 1,  # main executable
+            },
+            tgt.clean,
+        )
 
         pth.proto.step('create arduino target without a shared component')
         with pytest.raises(SystemExit) as excp:

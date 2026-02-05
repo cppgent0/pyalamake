@@ -6,8 +6,8 @@ from medver_pytest import pth
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
-
 # pylint: disable=protected-access, too-many-statements
+
 
 # -------------------
 class TestTp024GtestTarget(unittest.TestCase):
@@ -87,16 +87,14 @@ class TestTp024GtestTarget(unittest.TestCase):
             link_libs = ['gtest', 'pthread', 'lib1']
         else:
             link_libs = ['gtest', 'pthread', 'gcov', 'lib1']
-        pth.ver.verify_equal(link_libs, tgt.link_libraries,
-                             reqids=['srs-005'])  # has added library
+        pth.ver.verify_equal(link_libs, tgt.link_libraries, reqids=['srs-005'])  # has added library
         tgt.add_link_libraries(['lib2', 'lib3'])  # add a list
 
         if svc.mut.is_macos:
             link_libs = ['gtest', 'pthread', 'lib1', 'lib2', 'lib3']
         else:
             link_libs = ['gtest', 'pthread', 'gcov', 'lib1', 'lib2', 'lib3']
-        pth.ver.verify_equal(link_libs, tgt.link_libraries,
-                             reqids=['srs-005'])  # has added link libraries
+        pth.ver.verify_equal(link_libs, tgt.link_libraries, reqids=['srs-005'])  # has added link libraries
         tgt.add_link_files('mylib')  # add a string
         pth.ver.verify_equal(['mylib'], tgt.link_files, reqids=['srs-006'])  # has added link libraries
 
@@ -111,15 +109,18 @@ class TestTp024GtestTarget(unittest.TestCase):
 
         pth.ver.verify_equal(['gtest_name-init', 'gtest_name-build', 'gtest_name-link'], tgt.rules)
         # targets to clean
-        pth.ver.verify_equal({
-            'gtest_name-dir/*.o': 1,  # obj files
-            'gtest_name-dir/*.d': 1,  # dependency files
-            'gtest_name-dir/*.gcno': 1,  # coverage
-            'gtest_name': 1,  # main executable
-            'gtest_name.html': 1,  # coverage report
-            'gtest_name.css': 1,  # coverage report
-            'gtest_name.**.html': 1,  # coverage report
-        }, tgt.clean)
+        pth.ver.verify_equal(
+            {
+                'gtest_name-dir/*.o': 1,  # obj files
+                'gtest_name-dir/*.d': 1,  # dependency files
+                'gtest_name-dir/*.gcno': 1,  # coverage
+                'gtest_name': 1,  # main executable
+                'gtest_name.html': 1,  # coverage report
+                'gtest_name.css': 1,  # coverage report
+                'gtest_name.**.html': 1,  # coverage report
+            },
+            tgt.clean,
+        )
 
         # --- invalide coverage dirs
         with pytest.raises(SystemExit) as excp:

@@ -7,9 +7,9 @@ from src.pyalamake.list_param import ListParam
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
-
 # pylint: disable=E1101
 # pylint: disable=R0903
+
 
 # -------------------
 class TestTp090ListParam(unittest.TestCase):
@@ -56,8 +56,7 @@ class TestTp090ListParam(unittest.TestCase):
 
         class App:
             def __init__(self):
-                self._src_files = ListParam('sources', 'path',
-                                            self, None, None)
+                self._src_files = ListParam('sources', 'path', self, None, None)
 
         app = App()
         self.captured.readouterr()
@@ -86,8 +85,7 @@ class TestTp090ListParam(unittest.TestCase):
 
         class App:
             def __init__(self):
-                self._src_files = ListParam('includes', 'path',
-                                            self, self._skip_if, None)
+                self._src_files = ListParam('includes', 'path', self, self._skip_if, None)
 
             def _skip_if(self, val):
                 return val.endswith('.cpp')
@@ -106,8 +104,7 @@ class TestTp090ListParam(unittest.TestCase):
             def __init__(self):
                 self.options = []
                 self.add_options = lambda x: x
-                self._opts_param = ListParam('options', 'string',
-                                             self, None, self._accum_fn)
+                self._opts_param = ListParam('options', 'string', self, None, self._accum_fn)
                 self.opts = ''
 
             def _accum_fn(self):
@@ -131,14 +128,12 @@ class TestTp090ListParam(unittest.TestCase):
                 self.options = []
                 self.add_options = lambda x: x
                 self.remove_options = lambda x: x
-                self._opts_param = ListParam('options', 'string',
-                                             self, None, None)
+                self._opts_param = ListParam('options', 'string', self, None, None)
 
                 self.options2 = []
                 self.add_options2 = lambda x: x
                 self.remove_options2 = lambda x: x
-                self._opts2_param = ListParam('options2', 'string',
-                                              self, None, self._accum_fn)
+                self._opts2_param = ListParam('options2', 'string', self, None, self._accum_fn)
                 self.opts2 = []
 
             def _accum_fn(self):
@@ -172,8 +167,7 @@ class TestTp090ListParam(unittest.TestCase):
             def __init__(self):
                 self.add_stuff = lambda x: x
                 self.remove_stuff = lambda x: x
-                self._opts_param = ListParam('stuff', 'string',
-                                             self, None, None)
+                self._opts_param = ListParam('stuff', 'string', self, None, None)
 
         # empty it
         self.captured.readouterr()
@@ -184,28 +178,28 @@ class TestTp090ListParam(unittest.TestCase):
             app.add_stuff(1.234)  # should raise excp
         pth.ver.verify_equal(SystemExit, excp.type)  # sys.exit abort
         out, _ = self.captured.readouterr()
-        pth.ver.verify_equal('ABRT stuff: can only add strings: 1.234 is <class \'float\'>', out.strip())
+        pth.ver.verify_equal("ABRT stuff: can only add strings: 1.234 is <class 'float'>", out.strip())
 
         self.captured.readouterr()
         with pytest.raises(SystemExit) as excp:
             app.add_stuff([2.345, 567])  # should raise excp
         pth.ver.verify_equal(SystemExit, excp.type)  # sys.exit abort
         out, _ = self.captured.readouterr()
-        pth.ver.verify_equal('ABRT stuff: accepts only str or list of str, 2.345 is <class \'float\'>', out.strip())
+        pth.ver.verify_equal("ABRT stuff: accepts only str or list of str, 2.345 is <class 'float'>", out.strip())
 
         self.captured.readouterr()
         with pytest.raises(SystemExit) as excp:
             app.remove_stuff(99)  # should raise excp
         pth.ver.verify_equal(SystemExit, excp.type)  # sys.exit abort
         out, _ = self.captured.readouterr()
-        pth.ver.verify_equal('ABRT stuff: can only remove strings: 99 is <class \'int\'>', out.strip())
+        pth.ver.verify_equal("ABRT stuff: can only remove strings: 99 is <class 'int'>", out.strip())
 
         self.captured.readouterr()
         with pytest.raises(SystemExit) as excp:
             app.remove_stuff([32, 2.345])  # should raise excp
         pth.ver.verify_equal(SystemExit, excp.type)  # sys.exit abort
         out, _ = self.captured.readouterr()
-        pth.ver.verify_equal('ABRT stuff: accepts only str or list of str, 32 is <class \'int\'>', out.strip())
+        pth.ver.verify_equal("ABRT stuff: accepts only str or list of str, 32 is <class 'int'>", out.strip())
 
     # --------------------
     def _check_bad_parm_type(self):
@@ -213,8 +207,7 @@ class TestTp090ListParam(unittest.TestCase):
 
         class App:
             def __init__(self):
-                self._opts_param = ListParam('stuff', 'junk',
-                                             self, None, None)
+                self._opts_param = ListParam('stuff', 'junk', self, None, None)
 
         self.captured.readouterr()
         with pytest.raises(SystemExit) as excp:

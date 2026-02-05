@@ -260,8 +260,7 @@ class App:
     # @return None
     def _run_swig_testers(self):
         self._count_tgt_types += 1
-        self._log.highlight('running swig testers'
-                            '')
+        self._log.highlight('running swig testers')
         self._run_swig_tester('py_example', 'swig_py_test', 'use_clean')
         self._run_swig_tester('py_example', 'swig_py_test', 'use_rm')
         self._run_swig_tester('rb_example', 'swig_rb_test', 'use_clean')

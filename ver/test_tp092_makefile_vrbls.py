@@ -81,15 +81,13 @@ class TestTp092MakefileVrbls(unittest.TestCase):
         name2 = svc.mut.gbl.mf_variables.get_use('UT_BAD1')
         pth.ver.verify_equal('$(UT_BAD1)', name2)
         pth.ver.verify_equal(1, len(svc.mut.ut_svc.log.ut_lines))
-        pth.ver.verify_equal('WARN get_use: Makefile variable: UT_BAD1 not in current list',
-                             svc.mut.ut_svc.log.ut_lines[0])
+        pth.ver.verify_equal('WARN get_use: Makefile variable: UT_BAD1 not in current list', svc.mut.ut_svc.log.ut_lines[0])
 
         svc.mut.ut_svc.log.ut_clear()
         value3 = svc.mut.gbl.mf_variables.get_value('UT_BAD2')
         pth.ver.verify_equal('', value3)
         pth.ver.verify_equal(1, len(svc.mut.ut_svc.log.ut_lines))
-        pth.ver.verify_equal('WARN get_value: Makefile variable: UT_BAD2 not in current list',
-                             svc.mut.ut_svc.log.ut_lines[0])
+        pth.ver.verify_equal('WARN get_value: Makefile variable: UT_BAD2 not in current list', svc.mut.ut_svc.log.ut_lines[0])
 
         exp_values = [
             ['HOME', home],

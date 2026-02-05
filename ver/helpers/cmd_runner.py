@@ -66,8 +66,7 @@ class CmdRunner:
     # @param working_dir the working directory, defaults to '.'
     # @return the thread handle
     def start_task_bg(self, tag, cmd, working_dir='.'):
-        self._thread = threading.Thread(target=self._runner,
-                                        args=(tag, cmd, working_dir))
+        self._thread = threading.Thread(target=self._runner, args=(tag, cmd, working_dir))
         self._thread.daemon = True
         self._thread.start()
         # wait for thread to start
@@ -83,15 +82,16 @@ class CmdRunner:
     # @param working_dir the working directory
     # @return the Popen process handle
     def _start_process(self, cmd, working_dir):
-        proc = subprocess.Popen(cmd,  # pylint: disable=consider-using-with
-                                shell=True,
-                                bufsize=0,
-                                universal_newlines=True,
-                                stdin=None,
-                                # stdout=subprocess.PIPE,
-                                stderr=subprocess.STDOUT,
-                                cwd=working_dir,
-                                )
+        proc = subprocess.Popen(  # pylint: disable=consider-using-with
+            cmd,
+            shell=True,
+            bufsize=0,
+            universal_newlines=True,
+            stdin=None,
+            # stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            cwd=working_dir,
+        )
         return proc
 
     # --------------------

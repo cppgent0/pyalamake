@@ -28,10 +28,7 @@ class MakefileVariables:
     ## generator for looping through the variables
     # @return the keys/values
     def generator(self):
-        return (
-            (key, value)
-            for key, value in self._variables.items()
-        )
+        return ((key, value) for key, value in self._variables.items())
 
     # --------------------
     ## set the name and value, then return the name

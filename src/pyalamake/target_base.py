@@ -25,9 +25,14 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
         ## stub for add_sources function
         self.add_sources = lambda x: x
         ## list of source files parameter
-        self._src_files_param = ListParam('sources', 'path',
-                                          ## see function _sources_skip_if()
-                                          self, self._sources_skip_if, None)
+        self._src_files_param = ListParam(
+            'sources',
+            'path',
+            ## see function _sources_skip_if()
+            self,
+            self._sources_skip_if,
+            None,
+        )
 
         ## list of include property
         self.include_directories = []
@@ -36,9 +41,14 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
         ## param string for include directories
         self._inc_dirs = ''
         ## list of include directories parameter
-        self._inc_dirs_param = ListParam('include_directories', 'path',
-                                         ## see function _update_inc_dirs
-                                         self, None, self._update_inc_dirs)
+        self._inc_dirs_param = ListParam(
+            'include_directories',
+            'path',
+            ## see function _update_inc_dirs
+            self,
+            None,
+            self._update_inc_dirs,
+        )
 
         ## stub for compile_options property
         self.compile_options = []
@@ -47,9 +57,14 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
         ## param string for compilation options
         self._compile_opts = ''
         ## list of compile options parameter
-        self._compile_opts_param = ListParam('compile_options', 'string',
-                                             ## see function _update_compile_opts
-                                             self, None, self._update_compile_opts)
+        self._compile_opts_param = ListParam(
+            'compile_options',
+            'string',
+            ## see function _update_compile_opts
+            self,
+            None,
+            self._update_compile_opts,
+        )
 
         # === link related
 
@@ -60,9 +75,14 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
         ## list of link options
         self._link_opts = ''
         ## list of link options parameter
-        self._link_opts_param = ListParam('link_options', 'string',
-                                          ## see function _update_link_opts
-                                          self, None, self._update_link_opts)
+        self._link_opts_param = ListParam(
+            'link_options',
+            'string',
+            ## see function _update_link_opts
+            self,
+            None,
+            self._update_link_opts,
+        )
 
         ## stub for add_link_libraries property
         self.link_libraries = []
@@ -75,13 +95,23 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
         ## param string for link libraries and files
         self._libs = ''
         ## list link libraries for this target; holds shortened library names i.e. no "lib" prefix, no ".a" extension
-        self._link_libs_param = ListParam('link_libraries', 'string',
-                                          ## see function _update_link_libs
-                                          self, None, self._update_link_libs)
+        self._link_libs_param = ListParam(
+            'link_libraries',
+            'string',
+            ## see function _update_link_libs
+            self,
+            None,
+            self._update_link_libs,
+        )
         ## list of paths to link files for this target; holds full path and library name
-        self._link_files_param = ListParam('link_files', 'path',
-                                           ## see function _update_link_libs
-                                           self, None, self._update_link_libs)
+        self._link_files_param = ListParam(
+            'link_files',
+            'path',
+            ## see function _update_link_libs
+            self,
+            None,
+            self._update_link_libs,
+        )
 
         ## stub for add_link_directories property
         self.link_directories = []
@@ -90,9 +120,14 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
         ## param string for link paths
         self._link_paths = ''
         ## list link directories this target;  holds paths to search for libraries
-        self._link_paths_param = ListParam('link_directories', 'path',
-                                           ## see function _update_link_libs
-                                           self, None, self._update_link_paths)
+        self._link_paths_param = ListParam(
+            'link_directories',
+            'path',
+            ## see function _update_link_libs
+            self,
+            None,
+            self._update_link_paths,
+        )
 
         ## info for cleaning the coverage generated
         self._clean_cov = {}

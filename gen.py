@@ -19,6 +19,7 @@ doc_lines = {}
 # used to help complete api.md
 def gen_doc(obj):
     import inspect
+
     cls = obj.__class__
     clazz = cls.__name__
     if clazz in doc_lines:
@@ -106,10 +107,12 @@ def gen_arduino_core(sh1):
 def gen_arduino_blink(sh1):
     tgt = alamake.create('blink', 'arduino', shared=sh1)
     gen_doc(tgt)
-    tgt.add_sources([
-        'src1/blink.cpp',
-        'src1/common.cpp',
-    ])
+    tgt.add_sources(
+        [
+            'src1/blink.cpp',
+            'src1/common.cpp',
+        ]
+    )
     tgt.add_include_directories(['src1'])
     tgt.add_library('Servo')
 
@@ -120,10 +123,12 @@ def gen_arduino_blink(sh1):
 def gen_arduino_blink2(sh1):
     tgt = alamake.create('blink2', 'arduino', shared=sh1)
     gen_doc(tgt)
-    tgt.add_sources([
-        'src2/blink.cpp',
-        # 'junk1', # uncomment; should give a warning
-    ])
+    tgt.add_sources(
+        [
+            'src2/blink.cpp',
+            # 'junk1', # uncomment; should give a warning
+        ]
+    )
     tgt.add_include_directories(['src2'])
 
 
@@ -136,14 +141,18 @@ def gen_gtest_ard():
     # add homebrew dirs if running on macOS
     tgt.add_homebrew()
 
-    tgt.add_include_directories([
-        'src2',
-        'ut/mock_arduino',
-    ])
-    tgt.add_sources([
-        'ut/mock_arduino/mock_arduino.cpp',
-        'ut/ut_test1.cpp',
-    ])
+    tgt.add_include_directories(
+        [
+            'src2',
+            'ut/mock_arduino',
+        ]
+    )
+    tgt.add_sources(
+        [
+            'ut/mock_arduino/mock_arduino.cpp',
+            'ut/ut_test1.cpp',
+        ]
+    )
 
     # note: library automatically has gtest, pthread and gcovr
     # uncomment to test add_link_files()
@@ -161,12 +170,16 @@ def gen_gtest_cpip(log_pkg):
     # add homebrew dirs if running on macOS
     tgt.add_homebrew()
 
-    tgt.add_include_directories([
-        'src7',
-    ])
-    tgt.add_sources([
-        'src7/ut_logger.cpp',
-    ])
+    tgt.add_include_directories(
+        [
+            'src7',
+        ]
+    )
+    tgt.add_sources(
+        [
+            'src7/ut_logger.cpp',
+        ]
+    )
 
     # note: library automatically has gtest, pthread and gcovr
     # uncomment to test add_link_files()
@@ -179,16 +192,19 @@ def gen_gtest_cpip(log_pkg):
 
 # === C apps from here on
 
+
 # -------------------
 # generate a simple C app to print to stdout
 def gen_c_hello():
     tgt = alamake.create('hello_c', 'c')
     gen_doc(tgt)
     tgt.add_include_directories(['src6'])
-    tgt.add_sources([
-        'src6/hello.c',
-        # 'junk2', # uncomment; should give a warning
-    ])
+    tgt.add_sources(
+        [
+            'src6/hello.c',
+            # 'junk2', # uncomment; should give a warning
+        ]
+    )
     tgt.add_include_directories(['src1'])
     alamake.log.line(f'C compiler: {tgt.compiler}')
 
@@ -211,9 +227,11 @@ def gen_test_c_static():
     gen_doc(tgt)
     tgt.add_include_directories(['src6'])
     tgt.add_include_directories(['src6'])
-    tgt.add_sources([
-        'src6/test_common.c',
-    ])
+    tgt.add_sources(
+        [
+            'src6/test_common.c',
+        ]
+    )
     tgt.add_link_directories(alamake.gbl.build_dir)
     tgt.add_link_libraries('c_static')
 
@@ -236,14 +254,17 @@ def gen_test_c_shared():
     gen_doc(tgt)
     tgt.add_include_directories(['src6'])
     tgt.add_include_directories(['src6'])
-    tgt.add_sources([
-        'src6/test_common.c',
-    ])
+    tgt.add_sources(
+        [
+            'src6/test_common.c',
+        ]
+    )
     tgt.add_link_libraries('c_shared')
     tgt.add_link_directories(alamake.gbl.build_dir)
 
 
 # === C++ apps from here on
+
 
 # -------------------
 # generate a simple C++ app to print to stdout
@@ -251,10 +272,12 @@ def gen_cpp_hello():
     tgt = alamake.create('hello', 'cpp')
     gen_doc(tgt)
     tgt.add_include_directories(['src1'])
-    tgt.add_sources([
-        'src1/hello.cpp',
-        # 'junk2', # uncomment; should give a warning
-    ])
+    tgt.add_sources(
+        [
+            'src1/hello.cpp',
+            # 'junk2', # uncomment; should give a warning
+        ]
+    )
     alamake.log.line(f'C++ compiler: {tgt.compiler}')
 
 
@@ -264,10 +287,12 @@ def gen_cpiptest(log_pkg):
     tgt = alamake.create('cpiptest', 'cpp')
     gen_doc(tgt)
     tgt.add_include_directories(['src3'])
-    tgt.add_sources([
-        'src3/main.cpp',
-        # 'junk2', # uncomment; should give a warning
-    ])
+    tgt.add_sources(
+        [
+            'src3/main.cpp',
+            # 'junk2', # uncomment; should give a warning
+        ]
+    )
 
     tgt.add_sources(log_pkg.src)
     tgt.add_include_directories(log_pkg.include_dir)
@@ -291,9 +316,11 @@ def gen_log_test_static(log_pkg):
     gen_doc(tgt)
     tgt.add_include_directories(['src4'])
     tgt.add_include_directories(log_pkg.include_dir)
-    tgt.add_sources([
-        'src4/main.cpp',
-    ])
+    tgt.add_sources(
+        [
+            'src4/main.cpp',
+        ]
+    )
     tgt.add_link_directories(alamake.gbl.build_dir)
     tgt.add_link_libraries('log_static')
 
@@ -317,9 +344,11 @@ def gen_log_test_shared(log_pkg):
     gen_doc(tgt)
     tgt.add_include_directories(['src4'])
     tgt.add_include_directories(log_pkg.include_dir)
-    tgt.add_sources([
-        'src4/main.cpp',
-    ])
+    tgt.add_sources(
+        [
+            'src4/main.cpp',
+        ]
+    )
     tgt.add_link_libraries('log_shared')
     # NOTE: no log_pkg.src here! Otherwise, the logger functions are compiled/linked in.
     tgt.add_link_directories(alamake.gbl.build_dir)
@@ -333,18 +362,22 @@ def gen_swig_ruby():
     tgt = alamake.create('rb_example', 'swig')
     gen_doc(tgt)
     tgt.engine('ruby')
-    tgt.add_sources([
-        'src5/example.i',  # defaults to .c
-    ])
+    tgt.add_sources(
+        [
+            'src5/example.i',  # defaults to .c
+        ]
+    )
 
     # gen .so
     tgt = alamake.create('swig_rb_test', 'cpp-lib')
     gen_doc(tgt)
     tgt.set_type('shared')
     tgt.compiler = alamake.osal.cpp_compiler()
-    tgt.add_sources([
-        'debug/rb_example-dir/src5/example.i.c'  # defaults to .c
-    ])
+    tgt.add_sources(
+        [
+            'debug/rb_example-dir/src5/example.i.c'  # defaults to .c
+        ]
+    )
     tgt.add_include_directories(alamake.osal.ruby_includes())
     tgt.add_link_directories(alamake.osal.ruby_link_dirs())
     if alamake.gbl.os_name == 'macos':
@@ -365,17 +398,17 @@ def gen_swig_python():
     gen_doc(tgt)
     tgt.engine('python')
     tgt.set_cpp()  # gens .cpp
-    tgt.add_sources([
-        'src5/example.i',
-    ])
+    tgt.add_sources(
+        [
+            'src5/example.i',
+        ]
+    )
 
     # gen .so
     tgt = alamake.create('swig_py_test', 'cpp-lib')
     gen_doc(tgt)
     tgt.set_type('shared')
-    tgt.add_sources([
-        'debug/py_example-dir/src5/example.i.cpp'
-    ])
+    tgt.add_sources(['debug/py_example-dir/src5/example.i.cpp'])
     tgt.add_include_directories(alamake.osal.python_includes())
     if alamake.gbl.os_name == 'macos':
         tgt.add_link_directories(alamake.osal.python_link_libs())
@@ -400,9 +433,11 @@ def gen_swig_node():
     gen_doc(tgt)
     tgt.engine('napi')  # others: v8, jsc, node
     tgt.set_cpp()
-    tgt.add_sources([
-        'src5/example.i',
-    ])
+    tgt.add_sources(
+        [
+            'src5/example.i',
+        ]
+    )
     # gen .so
     # TODO currently fails; because of unknown napi.h file
     # tgt = alamake.create('swig_js_test', 'cpp-lib')

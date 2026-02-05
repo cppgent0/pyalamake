@@ -21,6 +21,7 @@ class svc:  # pylint: disable=invalid-name
         if svc.log:
             svc.log.save()
         import sys
+
         print('')
         print(f'ABRT {msg}')
         sys.stdout.flush()

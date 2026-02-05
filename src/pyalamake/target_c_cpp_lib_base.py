@@ -134,8 +134,7 @@ class TargetCCppLibBase(TargetBase):
                 fpic = '-fPIC '
             else:
                 fpic = ''
-            self._writeln(f'\t{self._cxx} -MMD {fpic} -c {self._inc_dirs} {self._compile_opts} '
-                          f'{src_file_ph.fixed} -o {obj_ph.fixed}')
+            self._writeln(f'\t{self._cxx} -MMD {fpic} -c {self._inc_dirs} {self._compile_opts} {src_file_ph.fixed} -o {obj_ph.fixed}')
             self._objs += f'{obj_ph.fixed} '
             build_deps += f'{src_file_ph.fixed} '
 
@@ -168,9 +167,9 @@ class TargetCCppLibBase(TargetBase):
         lib_name = f'lib{self.target}.{extension}'
         lib = PathHandle(f'{svc.gbl.build_dir}/{lib_name}')
         self._writeln(f'{lib.fixed}: {self._objs}')
-        self._writeln(f'\t{self._cxx} -MMD -{self._lib_type} {self._link_opts} {fpic} {self._objs} {self._link_paths} '
-                      f'{self._libs} '
-                      f'-o {lib.fixed}')
+        self._writeln(
+            f'\t{self._cxx} -MMD -{self._lib_type} {self._link_opts} {fpic} {self._objs} {self._link_paths} {self._libs} -o {lib.fixed}'
+        )
         self._writeln('')
         ## see baseclass for definition of self.target
         self.add_clean(lib_name)

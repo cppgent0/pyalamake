@@ -179,9 +179,9 @@ class TargetArduino(TargetBase):
 
             self._writeln(f'-include {PathHandle(mmd_inc).fixed}')
             self._writeln(f'{obj_ph.fixed}: {file_ph.fixed}')
-            self._writeln(f'\t{self._shared.cpp} {self._shared.cpp_opts} '
-                          f'{self._compile_opts} {self._inc_dirs} '
-                          f'{file_ph.fixed} -o {obj_ph.fixed}')
+            self._writeln(
+                f'\t{self._shared.cpp} {self._shared.cpp_opts} {self._compile_opts} {self._inc_dirs} {file_ph.fixed} -o {obj_ph.fixed}'
+            )
             self._app_deps += f'{obj_ph.fixed} '
             build_deps += f'{file_ph.fixed} '
 
@@ -209,24 +209,26 @@ class TargetArduino(TargetBase):
 
         # creates the ELF
         self._writeln(f'{elffile_ph.fixed}: {self._app_deps} {corelib_ph.fixed}')
-        self._writeln(f'\t{self._shared.cc} -Os -Wl,--gc-sections -mmcu={self._shared.mcu} '
-                      f'-o {elffile_ph.fixed} '
-                      f'{self._app_deps} '
-                      f'{corelib_ph.fixed} -lm')
+        self._writeln(
+            f'\t{self._shared.cc} -Os -Wl,--gc-sections -mmcu={self._shared.mcu} '
+            f'-o {elffile_ph.fixed} '
+            f'{self._app_deps} '
+            f'{corelib_ph.fixed} -lm'
+        )
         self._writeln('')
 
         # creates the EEP
         self._writeln(f'{eepfile_ph.fixed}: {elffile_ph.fixed}')
-        self._writeln(f'\t{self._shared.obj_copy} -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load '
-                      f'--no-change-warnings --change-section-lma .eeprom=0 '
-                      f'{elffile_ph.fixed} {eepfile_ph.fixed}')
+        self._writeln(
+            f'\t{self._shared.obj_copy} -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load '
+            f'--no-change-warnings --change-section-lma .eeprom=0 '
+            f'{elffile_ph.fixed} {eepfile_ph.fixed}'
+        )
         self._writeln('')
 
         # creates the HEX
-        self._writeln(f'{hexfile_ph.fixed}: '
-                      f'{elffile_ph.fixed} {eepfile_ph.fixed}')
-        self._writeln(f'\t{self._shared.obj_copy} -O ihex -R .eeprom '
-                      f'{elffile_ph.fixed} {hexfile_ph.fixed}')
+        self._writeln(f'{hexfile_ph.fixed}: {elffile_ph.fixed} {eepfile_ph.fixed}')
+        self._writeln(f'\t{self._shared.obj_copy} -O ihex -R .eeprom {elffile_ph.fixed} {hexfile_ph.fixed}')
         self._writeln('')
 
     # --------------------
@@ -238,17 +240,20 @@ class TargetArduino(TargetBase):
         # don't add rule
         tgt_deps = f'{self.target}-init {self.target}-link'
 
-        avrdude_conf_dir = svc.gbl.mf_variables.set_get('PAM_AVRDUDE_CONF_DIR',
-                                                        PathHandle(svc.osal.avrdude_conf_dir()).fixed)
+        avrdude_conf_dir = svc.gbl.mf_variables.set_get('PAM_AVRDUDE_CONF_DIR', PathHandle(svc.osal.avrdude_conf_dir()).fixed)
         avrdude_conf = PathHandle(f'{avrdude_conf_dir}/avrdude.conf')
 
         avrdude_protocol = self._shared.avrdude_protocol
-        avrdude_args = f'-C{avrdude_conf.fixed} -p{self._shared.mcu} -c{avrdude_protocol} ' \
-                       f'-P{self._shared.avrdude_port} -b{self._shared.avrdude_baudrate}'
+        avrdude_args = (
+            f'-C{avrdude_conf.fixed} -p{self._shared.mcu} -c{avrdude_protocol} '
+            f'-P{self._shared.avrdude_port} -b{self._shared.avrdude_baudrate}'
+        )
 
         self._gen_rule(rule, tgt_deps, f'{self.target}: upload to arduino')
         avrdude_path = f'{PathHandle(self._shared.avrdude_dir).fixed}/{PathHandle(self._shared.avrdude).embedded}'
-        self._writeln(f'\t{avrdude_path} -v {avrdude_args} -D '
-                      f'-Uflash:w:{PathHandle(self._hexfile).fixed}:i '
-                      f'-Ueeprom:w:{PathHandle(self._eepfile).fixed}:i')
+        self._writeln(
+            f'\t{avrdude_path} -v {avrdude_args} -D '
+            f'-Uflash:w:{PathHandle(self._hexfile).fixed}:i '
+            f'-Ueeprom:w:{PathHandle(self._eepfile).fixed}:i'
+        )
         self._writeln('')

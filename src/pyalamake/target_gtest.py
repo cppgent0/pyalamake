@@ -30,11 +30,18 @@ class TargetGtest(TargetBase):
         self._cxx = 'g++'  # TODO this causes link errors; svc.osal.cpp_compiler() resolves to g++-15
 
         ## list of compile options
-        self.add_compile_options([  # pylint: disable=E1101
-            '-g', '-fdiagnostics-color=always', '-fprofile-arcs',
-            '-ftest-coverage', '-DGTEST_HAS_PTHREAD=1', '-std=gnu++20',
-            '-D_UCRT', '-D_GNU_SOURCE',
-        ])
+        self.add_compile_options(
+            [  # pylint: disable=E1101
+                '-g',
+                '-fdiagnostics-color=always',
+                '-fprofile-arcs',
+                '-ftest-coverage',
+                '-DGTEST_HAS_PTHREAD=1',
+                '-std=gnu++20',
+                '-D_UCRT',
+                '-D_GNU_SOURCE',
+            ]
+        )
 
         ## list of build directories
         self._build_dirs = {}
@@ -176,8 +183,7 @@ class TargetGtest(TargetBase):
 
             self._writeln(f'-include {mmd_inc_ph.fixed}')
             self._writeln(f'{obj_ph.fixed}: {file_ph.fixed}')
-            self._writeln(f'\t{self._cxx} -MMD -c {self._inc_dirs} {self._compile_opts} '
-                          f'{file_ph.fixed} -o {obj_ph.fixed}')
+            self._writeln(f'\t{self._cxx} -MMD -c {self._inc_dirs} {self._compile_opts} {file_ph.fixed} -o {obj_ph.fixed}')
             self._objs += f'{obj_ph.fixed} '
             build_deps += f'{file_ph.fixed} '
         self._writeln('')
@@ -215,11 +221,13 @@ class TargetGtest(TargetBase):
 
         report_page = f'{svc.gbl.build_dir}/{self.target}.html'
 
-        cmd = ('gcovr --html-details '  # show individual source files
-               # '--no-color '  # no color for text output; not used in Ubuntu 24.04 version
-               '--sort=uncovered-percent '  # sort source files based on percentage uncovered lines
-               '--print-summary '  # print summary to stdout
-               f'-o {report_page} ')  # location of report main page
+        cmd = (
+            'gcovr --html-details '  # show individual source files
+            # '--no-color '  # no color for text output; not used in Ubuntu 24.04 version
+            '--sort=uncovered-percent '  # sort source files based on percentage uncovered lines
+            '--print-summary '  # print summary to stdout
+            f'-o {report_page} '
+        )  # location of report main page
 
         if not self._cov_dirs:
             svc.log.warn('gen_coverage: cov_dirs is empty, use add_coverage()')

@@ -68,15 +68,13 @@ class TestTp010CppTarget(unittest.TestCase):
         tgt.add_include_directories('inc1')  # add a string
         pth.ver.verify_equal(['inc1'], tgt.include_directories, reqids=['srs-003'])  # has added include dirs
         tgt.add_include_directories(['inc2', 'inc3'])  # add a list
-        pth.ver.verify_equal(['inc1', 'inc2', 'inc3'], tgt.include_directories,
-                             reqids=['srs-003'])  # has added include dirs
+        pth.ver.verify_equal(['inc1', 'inc2', 'inc3'], tgt.include_directories, reqids=['srs-003'])  # has added include dirs
 
         # --- link libraries and files
         tgt.add_link_libraries('pthread')  # add a string
         pth.ver.verify_equal(['pthread'], tgt.link_libraries, reqids=['srs-005'])  # has added library
         tgt.add_link_libraries(['gcovr', 'other'])  # add a list
-        pth.ver.verify_equal(['pthread', 'gcovr', 'other'], tgt.link_libraries,
-                             reqids=['srs-005'])  # has added link libraries
+        pth.ver.verify_equal(['pthread', 'gcovr', 'other'], tgt.link_libraries, reqids=['srs-005'])  # has added link libraries
         tgt.add_link_files('mylib')  # add a string
         pth.ver.verify_equal(['mylib'], tgt.link_files, reqids=['srs-006'])  # has added link libraries
 
@@ -85,10 +83,14 @@ class TestTp010CppTarget(unittest.TestCase):
 
         pth.ver.verify_equal(['cpp_name-init', 'cpp_name-build', 'cpp_name-link'], tgt.rules)
         # targets to clean
-        pth.ver.verify_equal({'cpp_name-dir/*.o': 1,  # obj files
-                              'cpp_name-dir/*.d': 1,  # dependency files
-                              'cpp_name': 1},  # main executable
-                             tgt.clean)
+        pth.ver.verify_equal(
+            {
+                'cpp_name-dir/*.o': 1,  # obj files
+                'cpp_name-dir/*.d': 1,  # dependency files
+                'cpp_name': 1,
+            },  # main executable
+            tgt.clean,
+        )
 
         # --- make help
         pth.proto.step('check make help output')
@@ -99,21 +101,16 @@ class TestTp010CppTarget(unittest.TestCase):
             svc.log.info(line)
         pth.ver.verify_equal(10, len(svc.log.ut_lines))
         pth.ver.verify_equal('Available targets:', svc.log.ut_lines[0])
-        pth.ver.verify_equal('  \x1b[32;01mall                              '
-                             '  \x1b[0m build all', svc.log.ut_lines[1])
-        pth.ver.verify_equal('  \x1b[32;01mclean                            '
-                             '  \x1b[0m clean files', svc.log.ut_lines[2])
-        pth.ver.verify_equal('  \x1b[32;01mcpp_name                         '
-                             '  \x1b[0m build cpp_name', svc.log.ut_lines[3])
-        pth.ver.verify_equal('    \x1b[32;01mcpp_name-build                 '
-                             '    \x1b[0m cpp_name: build source files', svc.log.ut_lines[4])
-        pth.ver.verify_equal('    \x1b[32;01mcpp_name-clean                 '
-                             '    \x1b[0m cpp_name: clean files in this target', svc.log.ut_lines[5])
-        pth.ver.verify_equal('    \x1b[32;01mcpp_name-init                  '
-                             '    \x1b[0m cpp_name: initialize for debug build', svc.log.ut_lines[6])
-        pth.ver.verify_equal('    \x1b[32;01mcpp_name-link                  '
-                             '    \x1b[0m cpp_name: link', svc.log.ut_lines[7])
-        pth.ver.verify_equal('    \x1b[32;01mcpp_name-run                   '
-                             '    \x1b[0m cpp_name: run executable', svc.log.ut_lines[8])
-        pth.ver.verify_equal('  \x1b[32;01mhelp                             '
-                             '  \x1b[0m this help info', svc.log.ut_lines[9])
+        pth.ver.verify_equal('  \x1b[32;01mall                                \x1b[0m build all', svc.log.ut_lines[1])
+        pth.ver.verify_equal('  \x1b[32;01mclean                              \x1b[0m clean files', svc.log.ut_lines[2])
+        pth.ver.verify_equal('  \x1b[32;01mcpp_name                           \x1b[0m build cpp_name', svc.log.ut_lines[3])
+        pth.ver.verify_equal('    \x1b[32;01mcpp_name-build                     \x1b[0m cpp_name: build source files', svc.log.ut_lines[4])
+        pth.ver.verify_equal(
+            '    \x1b[32;01mcpp_name-clean                     \x1b[0m cpp_name: clean files in this target', svc.log.ut_lines[5]
+        )
+        pth.ver.verify_equal(
+            '    \x1b[32;01mcpp_name-init                      \x1b[0m cpp_name: initialize for debug build', svc.log.ut_lines[6]
+        )
+        pth.ver.verify_equal('    \x1b[32;01mcpp_name-link                      \x1b[0m cpp_name: link', svc.log.ut_lines[7])
+        pth.ver.verify_equal('    \x1b[32;01mcpp_name-run                       \x1b[0m cpp_name: run executable', svc.log.ut_lines[8])
+        pth.ver.verify_equal('  \x1b[32;01mhelp                               \x1b[0m this help info', svc.log.ut_lines[9])

@@ -67,14 +67,10 @@ class TestTp020Manual(unittest.TestCase):
             svc.log.info(line)
         pth.ver.verify_equal(5, len(svc.log.ut_lines))
         pth.ver.verify_equal('Available targets:', svc.log.ut_lines[0])
-        pth.ver.verify_equal('  \x1b[32;01mall                              '
-                             '  \x1b[0m build all', svc.log.ut_lines[1])
-        pth.ver.verify_equal('  \x1b[32;01mclean                            '
-                             '  \x1b[0m clean files', svc.log.ut_lines[2])
-        pth.ver.verify_equal('  \x1b[32;01mhelp                             '
-                             '  \x1b[0m this help info', svc.log.ut_lines[3])
-        pth.ver.verify_equal('  \x1b[32;01mmanual_name                      '
-                             '  \x1b[0m run manual_name', svc.log.ut_lines[4])
+        pth.ver.verify_equal('  \x1b[32;01mall                                \x1b[0m build all', svc.log.ut_lines[1])
+        pth.ver.verify_equal('  \x1b[32;01mclean                              \x1b[0m clean files', svc.log.ut_lines[2])
+        pth.ver.verify_equal('  \x1b[32;01mhelp                               \x1b[0m this help info', svc.log.ut_lines[3])
+        pth.ver.verify_equal('  \x1b[32;01mmanual_name                        \x1b[0m run manual_name', svc.log.ut_lines[4])
 
         # --- make run
         pth.proto.step('check run')

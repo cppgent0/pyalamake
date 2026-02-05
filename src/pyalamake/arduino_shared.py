@@ -170,13 +170,15 @@ class ArduinoShared:
         # set values based on board id
         self.f_cpu = info['build.f_cpu']
         self.mcu = info['build.mcu']
-        self.avrdude = info["upload.tool"]
+        self.avrdude = info['upload.tool']
         self.avrdude_baudrate = info['upload.speed']
         self.avrdude_protocol = info['upload.protocol']
 
-        self.common_opts = f'-MMD -c -ffunction-sections -fdata-sections ' \
-                           f'-mmcu={self.mcu} -DF_CPU={self.f_cpu}L ' \
-                           '-DUSB_VID=null -DUSB_PID=null -DARDUINO=106'
+        self.common_opts = (
+            f'-MMD -c -ffunction-sections -fdata-sections '
+            f'-mmcu={self.mcu} -DF_CPU={self.f_cpu}L '
+            '-DUSB_VID=null -DUSB_PID=null -DARDUINO=106'
+        )
         self.cpp_opts = f'{self.common_opts} -fno-exceptions -fno-threadsafe-statics -std=c++11'
         self.cc_opts = self.common_opts
 
@@ -216,6 +218,7 @@ class ArduinoShared:
             return
 
         import serial.tools.list_ports
+
         ports = serial.tools.list_ports.comports()
         foundit = False
         for found_port, desc, hwid in sorted(ports):

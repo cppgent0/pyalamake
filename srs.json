@@ -1,175 +1,175 @@
 {
-    //
-    // === 001 - 049: common compile targets e.g. target_base
-    "SRS-001": {
-        "tester": "auto",
-        "group": "common",
-        "desc": "The module shall default to the debug build"
-    },
-    "SRS-002": {
-        "tester": "auto",
-        "group": "common",
-        "desc": "The module shall provide an add_sources() to add one or more source files"
-    },
-    "SRS-003": {
-        "tester": "auto",
-        "group": "common",
-        "desc": "The module shall provide an add_include_directories() to add one or more include directories"
-    },
-    "SRS-004": {
-        "tester": "auto",
-        "group": "common",
-        "desc": "The module shall provide a method to get the pyalamake version"
-    },
-    "SRS-005": {
-        "tester": "auto",
-        "group": "common",
-        "desc": "The module shall provide an add_link_libraries() to add one or more link libraries"
-    },
-    "SRS-006": {
-        "tester": "auto",
-        "group": "common",
-        "desc": "The module shall provide an add_link_files() to add one or more link paths to a library"
-    },
-    //
-    // === 50 - 99: cpp module
-    "SRS-050": {
-        "tester": "auto",
-        "group": "cpp",
-        "desc": "The module shall provide a cpp target"
-    },
-    //
-    // === 100 - 119: Target Base
-    "SRS-100": {
-        "tester": "auto",
-        "group": "target-base",
-        "desc": "The initial values in common settings is empty"
-    },
-    "SRS-101": {
-        "tester": "auto",
-        "group": "target-base",
-        "desc": "The module shall generate dependency rules as needed"
-    },
-    "SRS-102": {
-        "tester": "auto",
-        "group": "target-base",
-        "desc": "The module shall generate rules to clean generated files as needed"
-    },
-    "SRS-103": {
-        "tester": "auto",
-        "group": "target-base",
-        "desc": "The module shall check a single or an array of sources given and abort otherwise"
-    },
-    "SRS-104": {
-        "tester": "auto",
-        "group": "target-base",
-        "desc": "The module shall check a single or an array of include directories given and abort otherwise"
-    },
-    "SRS-105": {
-        "tester": "auto",
-        "group": "target-base",
-        "desc": "The module shall check for duplicate target names and abort"
-    },
-    "SRS-106": {
-        "tester": "auto",
-        "group": "target-base",
-        "desc": "The module shall check a single or an array of link libraries given and abort otherwise"
-    },
-    "SRS-107": {
-        "tester": "auto",
-        "group": "target-base",
-        "desc": "The module shall check a single or an array of link files given and abort otherwise"
-    },
-    //
-    // === 120 - 129: Logger
-    "SRS-120": {
-        "tester": "auto",
-        "group": "logger",
-        "desc": "The module shall provide a mechanism to log information to stdout"
-    },
-    "SRS-121": {
-        "tester": "auto",
-        "group": "logger",
-        "desc": "The module shall provide a mechanism to turn of log information except for errors and bug lines"
-    },
-    //
-    // === 130 - 149: gtest targets
-    "SRS-130": {
-        "tester": "auto",
-        "group": "gtest",
-        "desc": "The module shall provide a gtest target"
-    },
-    "SRS-131": {
-        "tester": "auto",
-        "group": "gtest",
-        "desc": "The gtest target shall check a single or an array of include directories given and abort otherwise"
-    },
-    //
-    // === 150 - 159: arduino shared component
-    "SRS-150": {
-        "tester": "auto",
-        "group": "arduino_shared",
-        "desc": "The module shall provide an arduino_shared component"
-    },
-    "SRS-151": {
-        "tester": "auto",
-        "group": "arduino_shared",
-        "desc": "The initial values of arduino_shared component shall be None for all board, core and derived values"
-    },
-    "SRS-152": {
-        "tester": "auto",
-        "group": "arduino_shared",
-        "desc": "The initial values of arduino_shared component shall be set for platform specific directories"
-    },
-    "SRS-153": {
-        "tester": "auto",
-        "group": "arduino_shared",
-        "desc": "Setting the boardid() shall set all board related values and derived values"
-    },
-    "SRS-154": {
-        "tester": "auto",
-        "group": "arduino_shared",
-        "desc": "Creating an Arduino Core shall set all cored related values"
-    },
-    "SRS-155": {
-        "tester": "auto",
-        "group": "arduino_shared",
-        "desc": "Specifying an invalid boardid shall abort"
-    },
-    //
-    // === 160 - 169: arduino core target
-    "SRS-160": {
-        "tester": "auto",
-        "group": "arduino_core",
-        "desc": "The module shall provide an Arduino core target"
-    },
-    "SRS-161": {
-        "tester": "auto",
-        "group": "arduino_core",
-        "desc": "The arduino_shared component with a boardid and port value shall not abort when core is created and check() is called"
-    },
-    //
-    // === 170 - 179: arduino target
-    "SRS-170": {
-        "tester": "auto",
-        "group": "arduino",
-        "desc": "The module shall provide an Arduino target"
-    },
-    "SRS-171": {
-        "tester": "auto",
-        "group": "arduino",
-        "desc": "The module shall abort without an Arduino shared component"
-    },
-    //
-    // === 180 - 189: pyalamake, gbl, etc.
-    "SRS-180": {
-        "tester": "auto",
-        "group": "pyalamake",
-        "desc": "The module shall provide a method to name the build directory"
-    },
-    "SRS-181": {
-        "tester": "auto",
-        "group": "pyalamake",
-        "desc": "If given an invalid target type, the module shall abort"
-    }
+  //
+  // === 001 - 049: common compile targets e.g. target_base
+  "SRS-001": {
+    "tester": "auto",
+    "group": "common",
+    "desc": "The module shall default to the debug build"
+  },
+  "SRS-002": {
+    "tester": "auto",
+    "group": "common",
+    "desc": "The module shall provide an add_sources() to add one or more source files"
+  },
+  "SRS-003": {
+    "tester": "auto",
+    "group": "common",
+    "desc": "The module shall provide an add_include_directories() to add one or more include directories"
+  },
+  "SRS-004": {
+    "tester": "auto",
+    "group": "common",
+    "desc": "The module shall provide a method to get the pyalamake version"
+  },
+  "SRS-005": {
+    "tester": "auto",
+    "group": "common",
+    "desc": "The module shall provide an add_link_libraries() to add one or more link libraries"
+  },
+  "SRS-006": {
+    "tester": "auto",
+    "group": "common",
+    "desc": "The module shall provide an add_link_files() to add one or more link paths to a library"
+  },
+  //
+  // === 50 - 99: cpp module
+  "SRS-050": {
+    "tester": "auto",
+    "group": "cpp",
+    "desc": "The module shall provide a cpp target"
+  },
+  //
+  // === 100 - 119: Target Base
+  "SRS-100": {
+    "tester": "auto",
+    "group": "target-base",
+    "desc": "The initial values in common settings is empty"
+  },
+  "SRS-101": {
+    "tester": "auto",
+    "group": "target-base",
+    "desc": "The module shall generate dependency rules as needed"
+  },
+  "SRS-102": {
+    "tester": "auto",
+    "group": "target-base",
+    "desc": "The module shall generate rules to clean generated files as needed"
+  },
+  "SRS-103": {
+    "tester": "auto",
+    "group": "target-base",
+    "desc": "The module shall check a single or an array of sources given and abort otherwise"
+  },
+  "SRS-104": {
+    "tester": "auto",
+    "group": "target-base",
+    "desc": "The module shall check a single or an array of include directories given and abort otherwise"
+  },
+  "SRS-105": {
+    "tester": "auto",
+    "group": "target-base",
+    "desc": "The module shall check for duplicate target names and abort"
+  },
+  "SRS-106": {
+    "tester": "auto",
+    "group": "target-base",
+    "desc": "The module shall check a single or an array of link libraries given and abort otherwise"
+  },
+  "SRS-107": {
+    "tester": "auto",
+    "group": "target-base",
+    "desc": "The module shall check a single or an array of link files given and abort otherwise"
+  },
+  //
+  // === 120 - 129: Logger
+  "SRS-120": {
+    "tester": "auto",
+    "group": "logger",
+    "desc": "The module shall provide a mechanism to log information to stdout"
+  },
+  "SRS-121": {
+    "tester": "auto",
+    "group": "logger",
+    "desc": "The module shall provide a mechanism to turn of log information except for errors and bug lines"
+  },
+  //
+  // === 130 - 149: gtest targets
+  "SRS-130": {
+    "tester": "auto",
+    "group": "gtest",
+    "desc": "The module shall provide a gtest target"
+  },
+  "SRS-131": {
+    "tester": "auto",
+    "group": "gtest",
+    "desc": "The gtest target shall check a single or an array of include directories given and abort otherwise"
+  },
+  //
+  // === 150 - 159: arduino shared component
+  "SRS-150": {
+    "tester": "auto",
+    "group": "arduino_shared",
+    "desc": "The module shall provide an arduino_shared component"
+  },
+  "SRS-151": {
+    "tester": "auto",
+    "group": "arduino_shared",
+    "desc": "The initial values of arduino_shared component shall be None for all board, core and derived values"
+  },
+  "SRS-152": {
+    "tester": "auto",
+    "group": "arduino_shared",
+    "desc": "The initial values of arduino_shared component shall be set for platform specific directories"
+  },
+  "SRS-153": {
+    "tester": "auto",
+    "group": "arduino_shared",
+    "desc": "Setting the boardid() shall set all board related values and derived values"
+  },
+  "SRS-154": {
+    "tester": "auto",
+    "group": "arduino_shared",
+    "desc": "Creating an Arduino Core shall set all cored related values"
+  },
+  "SRS-155": {
+    "tester": "auto",
+    "group": "arduino_shared",
+    "desc": "Specifying an invalid boardid shall abort"
+  },
+  //
+  // === 160 - 169: arduino core target
+  "SRS-160": {
+    "tester": "auto",
+    "group": "arduino_core",
+    "desc": "The module shall provide an Arduino core target"
+  },
+  "SRS-161": {
+    "tester": "auto",
+    "group": "arduino_core",
+    "desc": "The arduino_shared component with a boardid and port value shall not abort when core is created and check() is called"
+  },
+  //
+  // === 170 - 179: arduino target
+  "SRS-170": {
+    "tester": "auto",
+    "group": "arduino",
+    "desc": "The module shall provide an Arduino target"
+  },
+  "SRS-171": {
+    "tester": "auto",
+    "group": "arduino",
+    "desc": "The module shall abort without an Arduino shared component"
+  },
+  //
+  // === 180 - 189: pyalamake, gbl, etc.
+  "SRS-180": {
+    "tester": "auto",
+    "group": "pyalamake",
+    "desc": "The module shall provide a method to name the build directory"
+  },
+  "SRS-181": {
+    "tester": "auto",
+    "group": "pyalamake",
+    "desc": "If given an invalid target type, the module shall abort"
+  }
 }

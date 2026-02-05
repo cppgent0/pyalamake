@@ -138,7 +138,7 @@ class TargetArduinoCore(TargetBase):
         self.add_clean(f'{self._shared.core_tgt}-dir/*.d')
 
         obj_deps = ''
-        for (_, _, obj) in sorted(cpp_files + c_files, key=lambda x: x[2].fixed):
+        for _, _, obj in sorted(cpp_files + c_files, key=lambda x: x[2].fixed):
             obj_deps += f' {obj.fixed}'
 
         self._gen_rule(rule, tgt_deps + obj_deps, f'{self.target}: compile arduino core source files')
@@ -192,9 +192,7 @@ class TargetArduinoCore(TargetBase):
         for short_src, mmd_inc, obj in sorted(src_files, key=lambda x: x[0].fixed):
             self._writeln(f'-include {mmd_inc.fixed}')
             self._writeln(f'{obj.fixed}: {short_src.fixed}')
-            self._writeln(f'\t{compiler} {compiler_opts} '
-                          f'{self._inc_dirs} {self._compile_opts} '
-                          f'{short_src.fixed} -o {obj.fixed}')
+            self._writeln(f'\t{compiler} {compiler_opts} {self._inc_dirs} {self._compile_opts} {short_src.fixed} -o {obj.fixed}')
             self._objs.append(obj)
 
         self._writeln('')

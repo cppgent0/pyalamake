@@ -1,15 +1,15 @@
 # pyalamake variables
 HOME                 := /Users/arrizza
-PAM_ARD_CORE_SRC     := /Users/arrizza/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
+PAM_ARD_CORE_SRC     := /Users/arrizza/Library/Arduino15/packages/arduino/hardware/avr/1.8.7/cores/arduino
 PAM_ARD_LIB_DIR      := /Users/arrizza/Library/Arduino15/libraries
-PAM_AVRDUDE_CONF_DIR := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc
-PAM_AVRDUDE_DIR      := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin
+PAM_AVRDUDE_CONF_DIR := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/etc
+PAM_AVRDUDE_DIR      := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/bin
 PAM_AVR_AR           := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-ar
 PAM_AVR_CC           := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc
 PAM_AVR_GCC          := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++
 PAM_AVR_OBJCOPY      := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-objcopy
-PAM_CORE_INC0        := /Users/arrizza/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino
-PAM_CORE_INC1        := /Users/arrizza/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard
+PAM_CORE_INC0        := /Users/arrizza/Library/Arduino15/packages/arduino/hardware/avr/1.8.7/cores/arduino
+PAM_CORE_INC1        := /Users/arrizza/Library/Arduino15/packages/arduino/hardware/avr/1.8.7/variants/standard
 PAM_GCC              := gcc-15
 PAM_GPP              := g++-15
 

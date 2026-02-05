@@ -179,19 +179,19 @@ class TestTp062OsalWin(unittest.TestCase):
         home = os.path.expanduser('~')
         pth.ver.verify_equal(f'{home}/.arduino15', svc.mut.osal.arduino_root_dir())
         pth.ver.verify_equal(f'{home}/Arduino/libraries', svc.mut.osal.arduino_library_dir())
-        pth.ver.verify_equal(f'{home}/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino',
-                             svc.mut.osal.arduino_core_src_dir())
-        pth.ver.verify_equal([
-            f'{home}/.arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino',
-            f'{home}/.arduino15/packages/arduino/hardware/avr/1.8.6/variants/standard',
-        ],
-            svc.mut.osal.arduino_core_includes())
-        pth.ver.verify_equal(f'{home}/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin',
-                             svc.mut.osal.arduino_tools_dir())
-        pth.ver.verify_equal(f'{home}/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin',
-                             svc.mut.osal.avrdude_dir())
-        pth.ver.verify_equal(f'{home}/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc',
-                             svc.mut.osal.avrdude_conf_dir())
+        pth.ver.verify_equal(f'{home}/.arduino15/packages/arduino/hardware/avr/1.8.7/cores/arduino', svc.mut.osal.arduino_core_src_dir())
+        pth.ver.verify_equal(
+            [
+                f'{home}/.arduino15/packages/arduino/hardware/avr/1.8.7/cores/arduino',
+                f'{home}/.arduino15/packages/arduino/hardware/avr/1.8.7/variants/standard',
+            ],
+            svc.mut.osal.arduino_core_includes(),
+        )
+        pth.ver.verify_equal(
+            f'{home}/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin', svc.mut.osal.arduino_tools_dir()
+        )
+        pth.ver.verify_equal(f'{home}/.arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/bin', svc.mut.osal.avrdude_dir())
+        pth.ver.verify_equal(f'{home}/.arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/etc', svc.mut.osal.avrdude_conf_dir())
 
     # -------------------
     def _check_gtest(self):
@@ -206,10 +206,7 @@ class TestTp062OsalWin(unittest.TestCase):
 
         if OsSpecific.os_name == 'win':
             # only run on actual platform
-            pth.ver.verify_equal([
-                '/usr/include/ruby-3.2.0',
-                '/usr/include/x86_64-linux-gnu/ruby-3.2.0'
-            ], svc.mut.osal.ruby_includes())
+            pth.ver.verify_equal(['/usr/include/ruby-3.2.0', '/usr/include/x86_64-linux-gnu/ruby-3.2.0'], svc.mut.osal.ruby_includes())
             pth.ver.verify_equal(['/usr/lib'], svc.mut.osal.ruby_link_dirs())
             pth.ver.verify_equal(['C:/Ruby33-x64/lib'], svc.mut.osal.ruby_link_libs())
 
@@ -219,6 +216,5 @@ class TestTp062OsalWin(unittest.TestCase):
 
         if OsSpecific.os_name == 'win':
             # only run on actual platform
-            pth.ver.verify_equal(['/usr/include/python3.12'],
-                                 svc.mut.osal.python_includes())
+            pth.ver.verify_equal(['/usr/include/python3.12'], svc.mut.osal.python_includes())
             pth.ver.verify_equal(['/usr/lib/x86_64-linux-gnu'], svc.mut.osal.python_link_libs())

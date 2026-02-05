@@ -4,7 +4,7 @@ export tag="do_install"
 if [ "$1" = "full" ]; then
   echo "---> ${tag}: Full mode ..."
   tools/xplat_utils/install/do_install_full_ubu_py
-  
+
   # repo ok: needs cpp/arduino build install as well
   tools/xplat_utils/install/do_install_build_common_ubu
   tools/xplat_utils/install/do_install_build_arduino_ubu

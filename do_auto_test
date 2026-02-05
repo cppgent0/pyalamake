@@ -58,14 +58,13 @@ function check_shared_lib() {
 # --------------------
 # ---- Main
 if [ "$1" = "clean" ]; then
-   # clean existing files and re-gen Makefile
-   rm -rf debug
-   ./do_gen
-   log_rc
-   make all
-   log_rc
+  # clean existing files and re-gen Makefile
+  rm -rf debug
+  ./do_gen
+  log_rc
+  make all
+  log_rc
 fi
-
 
 # --------------------
 # Arduino:
@@ -173,28 +172,28 @@ echo "     OSTYPE: $OSTYPE"
 
 # --------------------
 # SWIG python test
-  log_highlight "SWIG - python"
-  make py_example
-  make swig_py_test
-  check_shared_lib "debug/libswig_py_test"
+log_highlight "SWIG - python"
+make py_example
+make swig_py_test
+check_shared_lib "debug/libswig_py_test"
 
-  mkdir -p debug/pydir
-  if [ "$OSTYPE" = 'linux-gnu' ] || [  "$OSTYPE" = 'darwin24' ]; then
-    cp debug/libswig_py_test.so   debug/pydir/_example.so
-  else
-    # win uses dll but renames to pyd, also requires winpthread dll
-    cp debug/libswig_py_test.dll  debug/pydir/_example.pyd
-    cp C:/msys64/ucrt64/bin/libwinpthread-1.dll  debug/pydir/
-  fi
-  cp debug/py_example-dir/src5/example.py debug/pydir/example.py
-  touch debug/pydir/__init__.py
+mkdir -p debug/pydir
+if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ]; then
+  cp debug/libswig_py_test.so debug/pydir/_example.so
+else
+  # win uses dll but renames to pyd, also requires winpthread dll
+  cp debug/libswig_py_test.dll debug/pydir/_example.pyd
+  cp C:/msys64/ucrt64/bin/libwinpthread-1.dll debug/pydir/
+fi
+cp debug/py_example-dir/src5/example.py debug/pydir/example.py
+touch debug/pydir/__init__.py
 
-  $pyexe auto_test.py
-  log_rc
+$pyexe auto_test.py
+log_rc
 
 # --------------------
 # SWIG ruby test
-if [ "$OSTYPE" = 'linux-gnu' ] ||  [ "$OSTYPE" = 'darwin24' ]; then
+if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ]; then
   log_highlight "SWIG - ruby"
   make rb_example
   make swig_rb_test
@@ -228,7 +227,7 @@ fi
 
 # --------------------
 # node test
-if [  "$OSTYPE" = 'linux-gnu' ]; then
+if [ "$OSTYPE" = 'linux-gnu' ]; then
   log_highlight "SWIG - node (does not work)"
   make js_example
   # TODO Currently does not work.

@@ -168,9 +168,11 @@ class _CompileCmdJson(CompileCmdJsonBase):
             m = re.match(r'\$\((.*)\)', cmd)
             cmd = svc.gbl.mf_variables.get_value(m.group(1))
 
-        result = subprocess.run(f'which {cmd}',
-                                shell=True,  # Execute via shell
-                                capture_output=True,  # Capture stdout and stderr
-                                text=True,  # Decode output as string
-                                check=True)  # Raise error for non-zero exit codes
+        result = subprocess.run(
+            f'which {cmd}',
+            shell=True,  # Execute via shell
+            capture_output=True,  # Capture stdout and stderr
+            text=True,  # Decode output as string
+            check=True,
+        )  # Raise error for non-zero exit codes
         return result.stdout.strip()
