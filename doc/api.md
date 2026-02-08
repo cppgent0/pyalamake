@@ -30,7 +30,7 @@ This the main class. An instance of is defined as "alamake"
 
 #### Common functions
 
-- `log` - (property) instance of [FalconLogger](https://arrizza.com/python-falcon-logger.html)
+* `log` - (property) instance of [FalconLogger](https://arrizza.com/python-falcon-logger.html)
 
 ```text
     alamake.log.start('heading line')
@@ -38,12 +38,12 @@ This the main class. An instance of is defined as "alamake"
     alamake.log.dbg('debug line')
 ```
 
-- `find_package(pkgname)` - gets info about the defined package.
+* `find_package(pkgname)` - gets info about the defined package.
   Currently only supports CPIP packages and OpenGl.
 
   Has two fields:
-  - `src` - returns a list of source files
-  - `include_dir` - returns the include directory for any .h package files
+    * `src` - returns a list of source files
+    * `include_dir` - returns the include directory for any .h package files
 
 ```text
 pkg = alamake.find_package('cpip.logger')
@@ -52,20 +52,20 @@ some_tgt.add_sources(log_pkg.src)
 some_tgt.add_include_directories(log_pkg.include_dir)
 ```
 
-- create(target_name, target_type, shared=None) - creates a target
-  - `target_name` is a string with the target name you need
-  - `target_type` can be one of:
-    - "arduino-core" - an arduino core for a specific board type
-    - "arduino" - arduino app
-    - "c" - a C executable
-    - "c-lib" - a C shared or static library
-    - "cpp" - a C++ executable
-    - "cpp-lib" - a C++ shared or static library
-    - "gtest" - a unit test (C/C++)
-    - "manual" - a target that you define as you need
-    - "swig" - a SWIG target to generate a python, ruby sources
+* create(target_name, target_type, shared=None) - creates a target
+    * `target_name` is a string with the target name you need
+    * `target_type` can be one of:
+        * "arduino-core" - an arduino core for a specific board type
+        * "arduino" - arduino app
+        * "c" - a C executable
+        * "c-lib" - a C shared or static library
+        * "cpp" - a C++ executable
+        * "cpp-lib" - a C++ shared or static library
+        * "gtest" - a unit test (C/C++)
+        * "manual" - a target that you define as you need
+        * "swig" - a SWIG target to generate a python, ruby sources
 
-- create_arduino_shared() - generates a common base class for arduino apps.
+* create_arduino_shared() - generates a common base class for arduino apps.
   The data and config for arduino apps need to be shared with the core and any other files as well.
   the shared object stores that.
   If the makefile has targets for multiple arduino boards, then each board will have it's own shared object.
@@ -76,96 +76,96 @@ sh1 = alamake.create_arduino_shared()
 tgt = alamake.create('blink', 'arduino', shared=sh1)
 ```
 
-- makefile(ut_path=None) - used to generate the Makefiles into the current directory.
+* makefile(ut_path=None) - used to generate the Makefiles into the current directory.
   For CLion, the makefiles have to be in the root directory of the project.
   The ut_path is used for pyalamake unit tests so generated makefiles don't interfere with those.
 
-- get_port(vid_pid) - check if a USB port with VID/PID is currently plugged in and available.
+* get_port(vid_pid) - check if a USB port with VID/PID is currently plugged in and available.
   e.g. this is useful for arduino development.
 
-- osal - (property) Operating System Abstraction Layer. Holds a variety of values that are different across
+* osal - (property) Operating System Abstraction Layer. Holds a variety of values that are different across
   the ubuntu, macos and windows/msys2 OS.
   The following are available:
-  - isfile(path) - checks if the file exists. Handles OS slash differences, makefile variables, etc.
-  - isdir(path) - checks if the directory exists. Handles OS slash differences, makefile variables, etc.
-  - homebrew_link_dirs() - currently unused
-  - homebrew_inc_dirs() - currently unused
-  - cpp_compiler() - returns the C++ compiler to use
-  - c_compiler() - returns the C compiler to use
-  - arduino_root_dir() - returns path to arduino-cli root directory
-  - arduino_library_dir() - returns path to arduino-cli root directory to all libraries (e.g. Servo)
-  - arduino_core_src_dir() - returns path to the arduino-cli source file root directory
-  - arduino_tools_dir() - returns path to the arduino-cli tools root directory
-  - avrdude_conf_dir() - returns path to the arduino-cli avrdude.conf file
-  - gtest_includes() - returns list of additional include directories for GTest
-  - gtest_link_dirs() - returns list of additional link directories for GTest
-  - ruby_includes() - returns list of additional include directories for ruby
-  - ruby_link_dirs() - returns list of additional link directories for ruby
-  - python_includes() - returns list of additional include directories for python
-  - python_link_dirs() - returns list of additional link directories for python
+    * isfile(path) - checks if the file exists. Handles OS slash differences, makefile variables, etc.
+    * isdir(path) - checks if the directory exists. Handles OS slash differences, makefile variables, etc.
+    * homebrew_link_dirs() - currently unused
+    * homebrew_inc_dirs() - currently unused
+    * cpp_compiler() - returns the C++ compiler to use
+    * c_compiler() - returns the C compiler to use
+    * arduino_root_dir() - returns path to arduino-cli root directory
+    * arduino_library_dir() - returns path to arduino-cli root directory to all libraries (e.g. Servo)
+    * arduino_core_src_dir() - returns path to the arduino-cli source file root directory
+    * arduino_tools_dir() - returns path to the arduino-cli tools root directory
+    * avrdude_conf_dir() - returns path to the arduino-cli avrdude.conf file
+    * gtest_includes() - returns list of additional include directories for GTest
+    * gtest_link_dirs() - returns list of additional link directories for GTest
+    * ruby_includes() - returns list of additional include directories for ruby
+    * ruby_link_dirs() - returns list of additional link directories for ruby
+    * python_includes() - returns list of additional include directories for python
+    * python_link_dirs() - returns list of additional link directories for python
 
-- gbl - (property) holds various configuration objects and settings
+* gbl - (property) holds various configuration objects and settings
   The following are available:
-  - build_dir : the name of the build directory, currently "debug"
-  - set_build_dir(build_dir): set the build_dir value
-  - os_name : a tag for the OS name: 'win', 'macos', 'ubuntu' (eventually 'rpi')
+    * build_dir : the name of the build directory, currently "debug"
+    * set_build_dir(build_dir): set the build_dir value
+    * os_name : a tag for the OS name: 'win', 'macos', 'ubuntu' (eventually 'rpi')
     can be used `if alamake.gbl.os_name == 'macos': do_something_on_mac_only`
-  - quiet_clean: internal use only (see cfg_quite_clean below)
-  - gen_compile_commands: internal use only (see cfg_gen_compile_commands below)
-  - mf_variables: internal use only
-  - genned_empty_rule: internal use only
+    * quiet_clean: internal use only (see cfg_quite_clean below)
+    * gen_compile_commands: internal use only (see cfg_gen_compile_commands below)
+    * mf_variables: internal use only
+    * genned_empty_rule: internal use only
 
 #### Less common
 
-- abort(msg) - aborts the gen with the given message
-- cfg_gen_compile_commands(val=True) - if True, generates the compile_commands.json file. (used by CLion)
-- cfg_quiet_clean(val=True) - if True, then clean targets will not print the command as it executes
-- is_ubuntu - (property) is True if running on Ubuntu
-- is_macos - (property) is True if running on macos
-- is_win - (property) is True if running on windows/msys2. Future enhancement: add ability to run under Powershell.
-- is_rpi - (property) is True if running on macos (currently not tested/used!)
-- version - (property) returns pyalamake version string
-- ut_svc - (property) internal use only for pyalamake unit tests
+* abort(msg) - aborts the gen with the given message
+* cfg_gen_compile_commands(val=True) - if True, generates the compile_commands.json file. (used by CLion)
+* cfg_quiet_clean(val=True) - if True, then clean targets will not print the command as it executes
+* is_ubuntu - (property) is True if running on Ubuntu
+* is_macos - (property) is True if running on macos
+* is_win - (property) is True if running on windows/msys2. Future enhancement: add ability to run under Powershell.
+* is_rpi - (property) is True if running on macos (currently not tested/used!)
+* version - (property) returns pyalamake version string
+* ut_svc - (property) internal use only for pyalamake unit tests
 
 ## Common target functions
 
 These are public but are for internal use only. DO NOT USE. (They will be made private)
 
-- create(targets, target_name)
-- [m] gen_target()
-- [m] add_rule(rule)
-- [m] add_clean(pattern)
-- [m] gen_clean()
-- [p] rules
-- [p] clean
-- [p] help
-- [p] lines
+* create(targets, target_name)
+* [m] gen_target()
+* [m] add_rule(rule)
+* [m] add_clean(pattern)
+* [m] gen_clean()
+* [p] rules
+* [p] clean
+* [p] help
+* [p] lines
 
 ## Common compilable target functions
 
 #### Common functions
 
-- add_sources(str or list) - add 1 or more paths to source files to the current list
-- add_include_directories(str or list) - add 1 or more include directory paths to the current list
-- add_compile_options(str or list) - add 1 or more compiler options to the current list
-- add_link_options(str or list) - add 1 or more linker options to the current list
-- add_link_libraries(str or list) - add 1 or more link libraries to the current list
-- add_link_files(str or list) - add 1 or more path to files to link to the current list
-- add_link_directories(str or list) - add 1 or more paths to link directories to the current list
+* add_sources(str or list) - add 1 or more paths to source files to the current list
+* add_include_directories(str or list) - add 1 or more include directory paths to the current list
+* add_compile_options(str or list) - add 1 or more compiler options to the current list
+* add_link_options(str or list) - add 1 or more linker options to the current list
+* add_link_libraries(str or list) - add 1 or more link libraries to the current list
+* add_link_files(str or list) - add 1 or more path to files to link to the current list
+* add_link_directories(str or list) - add 1 or more paths to link directories to the current list
 
 #### Less Common
 
-- sources - (property) returns the current list of sources for this target
-- include_directories - (property) returns the current list of include directories for this target
-- compile_options - (property) returns the current list of compile options for this target
-- link_options - (property) returns the current list of link options for this target
-- link_libraries -(property) returns the current list of link libraries for this target
-- link files - (property) returns the current list of link files for this target
-- link_directories - (property) returns the current list of link directories for this target
+* sources - (property) returns the current list of sources for this target
+* include_directories - (property) returns the current list of include directories for this target
+* compile_options - (property) returns the current list of compile options for this target
+* link_options - (property) returns the current list of link options for this target
+* link_libraries -(property) returns the current list of link libraries for this target
+* link files - (property) returns the current list of link files for this target
+* link_directories - (property) returns the current list of link directories for this target
 
-- target - (property) returns the name of the target
-- target_type - (property) returns the target type e.g. 'cpp', 'c', etc.
-- add_homebrew() - (macos only) adds homebrew via add_link_directories and add_include_directories.
+* target - (property) returns the name of the target
+* target_type - (property) returns the target type e.g. 'cpp', 'c', etc.
+* add_homebrew() - (macos only) adds homebrew via add_link_directories and add_include_directories.
 
 ## C/C++ app targets
 
@@ -209,14 +209,14 @@ arg[3] c
 
 #### Common functions
 
-- create(target name, 'c') - create a C target
-- create(target name, 'cpp') - create a C++ target
-- compiler - the C or C++ compiler to use
-- see "Common compilable target functions" above
+* create(target name, 'c') - create a C target
+* create(target name, 'cpp') - create a C++ target
+* compiler - the C or C++ compiler to use
+* see "Common compilable target functions" above
 
 #### Less Common
 
-- check() - runs some basic checks e.g. do source files exist, paths to directories, etc.
+* check() - runs some basic checks e.g. do source files exist, paths to directories, etc.
 
 ## Gtest unit test apps
 
@@ -248,14 +248,14 @@ ut.add_coverage(['src'])
 
 #### Common functions
 
-- add_link_libraries('gtest_main') - adds the default gtest main library
-- add_coverage(str or list) - add 1 or more paths to directories to generate coverage for.
+* add_link_libraries('gtest_main') - adds the default gtest main library
+* add_coverage(str or list) - add 1 or more paths to directories to generate coverage for.
   Other files, even if compiled in, are not included in the coverage report.
-- see "Common compilable target functions" above
+* see "Common compilable target functions" above
 
 #### Less Common
 
-- check() - runs some basic checks e.g. do source files exist, paths to directories, etc.
+* check() - runs some basic checks e.g. do source files exist, paths to directories, etc.
 
 ## C/C++ static and shared libraries
 
@@ -273,16 +273,16 @@ alamake.log.line(f'shared C lib compiler   : {tgt.compiler}')
 
 #### Common functions
 
-- create(tgt name, 'c-lib') - for C libraries
-- create(tgt name, 'cpp-lib') - for C++ libraries
-- set_type('static') - (default) generates a static library (.a)
-- set_type('shared') - generates a shared library (.so/.dll)
-- see "Common compilable target functions" above
+* create(tgt name, 'c-lib') - for C libraries
+* create(tgt name, 'cpp-lib') - for C++ libraries
+* set_type('static') - (default) generates a static library (.a)
+* set_type('shared') - generates a shared library (.so/.dll)
+* see "Common compilable target functions" above
 
 #### Less Common
 
-- check() - runs some basic checks e.g. do source files exist, paths to directories, etc.
-- lib_type - (property) returns the library type ('static' or 'shared')
+* check() - runs some basic checks e.g. do source files exist, paths to directories, etc.
+* lib_type - (property) returns the library type ('static' or 'shared')
 
 ## Packages
 
@@ -291,8 +291,8 @@ A package is include files and either source files or pre-compiled libraries.
 
 Currently only these packages are recognized:
 
-- CPIP - see [CPIP](https://arrizza.com/web-cpip.html)
-- OpenGL - see `src/pyalamake/package_opengl.py`
+* CPIP - see [CPIP](https://arrizza.com/web-cpip.html)
+* OpenGL - see `src/pyalamake/package_opengl.py`
 
 An example of CPIP:
 
@@ -338,13 +338,13 @@ tgt.add_link_libraries(opengl.link_libs)
 
 #### Common functions
 
-- find_package('cpip.xx') - returns a struct with info about the 'xx' package
-  - include_dir - (property) the include directory
-  - src - (property) list of source files to compile
+* find_package('cpip.xx') - returns a struct with info about the 'xx' package
+    * include_dir - (property) the include directory
+    * src - (property) list of source files to compile
 
-- find_package('opengl') - returns a struct with info about OpenGL:
-  - include_dir - (property) the include directory
-  - link_libs - (property) list of link libraries
+* find_package('opengl') - returns a struct with info about OpenGL:
+    * include_dir - (property) the include directory
+    * link_libs - (property) list of link libraries
 
 ## Manual targets
 
@@ -361,14 +361,14 @@ tgt.add_dependency('log_static')
 
 #### Common functions
 
-- create(tgt name, 'manual') - to create a target
-- add_command(cmd) - add a command
-- add_dependency(deps) - a list of rule names that are dependencies
-- set_help(desc) - set description for this target; used in `make help`
+* create(tgt name, 'manual') - to create a target
+* add_command(cmd) - add a command
+* add_dependency(deps) - a list of rule names that are dependencies
+* set_help(desc) - set description for this target; used in `make help`
 
 #### Less Common
 
-- check() - callable, but currently does no checks
+* check() - callable, but currently does no checks
 
 ## SWIG target
 
@@ -431,28 +431,28 @@ These functions only apply to SWIG generation
 
 #### Common functions
 
-- create(tgt name, 'swig') - for swig gen targets
-- engine(arg) - sets the SWIG engine, use one of these:
-  - python => SWIG "-python"
-  - ruby => SWIG "-ruby"
-  - jsc => SWIG "-javascript -jsc"
-  - v8 => SWIG "-javascript -v8"
-  - node => SWIG "-javascript -node"
-  - napi => SWIG "-javascript -napi"
-- set_cpp() - generates C++ source files; default is C source files
+* create(tgt name, 'swig') - for swig gen targets
+* engine(arg) - sets the SWIG engine, use one of these:
+    * python => SWIG "-python"
+    * ruby => SWIG "-ruby"
+    * jsc => SWIG "-javascript -jsc"
+    * v8 => SWIG "-javascript -v8"
+    * node => SWIG "-javascript -node"
+    * napi => SWIG "-javascript -napi"
+* set_cpp() - generates C++ source files; default is C source files
 
 #### Less Common
 
-- check() - runs some basic checks e.g. do source files exist, paths to directories, etc.
-- opts(opts) - sets additional SWIG opts
+* check() - runs some basic checks e.g. do source files exist, paths to directories, etc.
+* opts(opts) - sets additional SWIG opts
 
 ## Arduino Shared config
 
 Generating an uploadable Arduino binary requires 3 steps:
 
-- generate an arduino shared configuration (not a target!)
-- generate an arduino Core using the shared configuration
-- generate an arduino ELF file using the shared configuration
+* generate an arduino shared configuration (not a target!)
+* generate an arduino Core using the shared configuration
+* generate an arduino ELF file using the shared configuration
 
 See [Arduino projects](https://arrizza.com/arduino.html) for a variety of these.
 
@@ -472,22 +472,22 @@ sh1.set_avrdude_port(port)
 
 #### Common functions
 
-- create_arduino_shared() - returns a default arduino shared
-- set_boardid(boardid) - sets the board id to use.
+* create_arduino_shared() - returns a default arduino shared
+* set_boardid(boardid) - sets the board id to use.
   use print_board_list() to see available board ids.
-- set_avrdude_port(port) - the USB/UART port to use for uploading to an arduino
+* set_avrdude_port(port) - the USB/UART port to use for uploading to an arduino
 
 #### Less Common
 
-- print_board_list() - shows list of acceptable board ids
-- check() - runs some basic checks e.g. do source files exist, paths to directories, etc.
-- ar - (property) the path to the AVR archiver to use
-- cc - (property) the path to the AVR C compiler to use
-- cpp - (property) the path to the AVR C++ compiler to use
-- obj_copy - (property) the AVR objcopy tool
-- avrdude_dir - (property) the path to the avrdude tool
-- core_includes - (property) list of include directories for the core
-- library_root- (property) the path to where the libraries files are held (e.g. Servo)
+* print_board_list() - shows list of acceptable board ids
+* check() - runs some basic checks e.g. do source files exist, paths to directories, etc.
+* ar - (property) the path to the AVR archiver to use
+* cc - (property) the path to the AVR C compiler to use
+* cpp - (property) the path to the AVR C++ compiler to use
+* obj_copy - (property) the AVR objcopy tool
+* avrdude_dir - (property) the path to the avrdude tool
+* core_includes - (property) list of include directories for the core
+* library_root- (property) the path to where the libraries files are held (e.g. Servo)
 
 ## Arduino Core target
 
@@ -506,11 +506,11 @@ This is to create ELFs for multiple, different Arduino boards.
 
 #### Common functions
 
-- create(tgt name, 'arduino-core', shared=sh_object) - to create a core target
+* create(tgt name, 'arduino-core', shared=sh_object) - to create a core target
 
 #### Less Common
 
-- check() - runs some basic checks e.g. do source files exist, paths to directories, etc.
+* check() - runs some basic checks e.g. do source files exist, paths to directories, etc.
 
 ## Arduino target
 
@@ -541,9 +541,9 @@ make blink-upload     # upload it to the arduino
 
 #### Common functions
 
-- create(tgt name, 'arduino', shared=sh_object) - to create a target
-- see "Common compilable target functions" above
+* create(tgt name, 'arduino', shared=sh_object) - to create a target
+* see "Common compilable target functions" above
 
 #### Less Common
 
-- check() - runs some basic checks e.g. do source files exist, paths to directories, etc.
+* check() - runs some basic checks e.g. do source files exist, paths to directories, etc.

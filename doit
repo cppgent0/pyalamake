@@ -5,6 +5,7 @@ source tools/xplat_utils/set_common.sh
 
 # --------------------
 # run it
+# shellcheck disable=SC2329
 function run_it() {
   # $1 can be 'release', 'debug' or 'nobuild'
   # TODO set up release mode
