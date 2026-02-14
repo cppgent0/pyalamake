@@ -38,7 +38,7 @@ Run the following in order:
     ./do_install
     ```
 
-   * **Expected**: no warnings or errors
+    * **Expected**: no warnings or errors
 
 1. **run doxygen**
 
@@ -56,10 +56,10 @@ Run the following in order:
 
     This step runs various static analysis tests
 
-```bash
-./do_lint       # python linter
-./do_lint ruff  # python linter
-```
+    ```bash
+    ./do_lint       # python linter
+    ./do_lint ruff  # python linter
+    ```
 
     * **Expected**: no warnings or errors
 
