@@ -63,6 +63,25 @@ Run the following in order:
 
     * **Expected**: no warnings or errors
 
+1. **run publish**
+
+    This step ensures the public version matches the current tested version
+
+    ```bash
+    # if necessary, update xplat.cfg with a new version string
+    ./do_publish
+    # for development; allow publish if even there are open git operations
+    ./do_publish allow
+
+    # wait 10s
+    ./do_update
+    # ... or repeat do_update until the new version is installed
+    ```
+
+    * **Expected**: no warnings or errors to stdout/stderr
+    * **Expected**: Pypi version should be the same the version as in lib/version.json
+    * **Expected**: this module's installed version should be the same the version as in lib/version.json
+
 1. **run the project**
 
     This step ensures the app runs correctly
