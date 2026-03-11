@@ -1,5 +1,5 @@
 [project]
-description = 'python module to generate Makefiles for arduino, GTest, /CC++, etc.'
+description = '$$desc$$'
 keywords = ['makefile', 'generation', 'python']
 
 classifiers = [

@@ -1,12 +1,9 @@
-#! /bin/bash
-pyexe="unset"
-source tools/xplat_utils/set_common.sh
-
+#! /usr/bin/env bash
+source tools/zpm_env quiet
 tag="do_3core"
-cmn_activate_env
 
 $pyexe gen_3cores.py
-cmn_check_rc_nolog "${tag}"
+zpm_check_rc_nolog
 
-cmn_log_overall "$tag"
+zpm_log_overall "$tag"
 exit "${OVERALLRC}"

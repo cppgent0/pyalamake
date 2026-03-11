@@ -1,27 +1,18 @@
-#! /bin/bash
-
-pyexe="unset"
-source tools/xplat_utils/set_common.sh
-
-# --------------------
-# run unit tests
-function run_ut() {
-  cmn_log_start 'run make tests'
-  $pyexe ut-alamake/make_auto_test.py
-  cmn_check_rc "${tag}"
-}
+#! /usr/bin/env bash
+source tools/zpm_env quiet
 
 # --------------------
 # ---- Main
 tag="do_ut_alamake"
 
-# run tests
-cmn_main_setup "$tag"
+# assumes that zpm mk-gen was run
 
-# don't run cmn_run_setup, it clears out coverage
-cmn_set_pythonpath
-cmn_gen_files 'gen_constants' ''
-run_ut "$@"
+zpm setup-gen-files
+zpm_set_pythonpath
 
-cmn_log_overall "$tag"
+zpm_log_start 'run make tests'
+$pyexe ut-alamake/make_auto_test.py
+zpm_check_rc "${tag}"
+
+zpm_log_overall "$tag"
 exit "${OVERALLRC}"

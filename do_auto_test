@@ -1,4 +1,5 @@
 #! /usr/bin/env bash
+source tools/zpm_env quiet
 
 # --------------------
 # To run:
@@ -7,9 +8,6 @@
 # TODO: run this from python and check the output matches expected lines
 OVERALLRC=O
 
-pyexe="unset"
-source tools/xplat_utils/set_common.sh
-
 # --------------------
 function log_highlight() {
   $pyexe -c "s='$1'; len_dash=60 - max(len(s), 15); sfx='-' * len_dash; print(f'---- {s:<15} {sfx}')"
@@ -17,7 +15,7 @@ function log_highlight() {
 
 # --------------------
 function log_rc() {
-  cmn_check_rc_nolog
+  zpm_check_rc_nolog
   echo "---- rc=$RC -----"
   echo ""
 }
@@ -60,9 +58,9 @@ function check_shared_lib() {
 if [ "$1" = "clean" ]; then
   # clean existing files and re-gen Makefile
   rm -rf debug
-  ./do_gen
+  zpm mk-gen
   log_rc
-  make all
+  zpm mk-build
   log_rc
 fi
 

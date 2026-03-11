@@ -13,7 +13,19 @@
   },
   "uno": {
     "name": "uno",
-    "fullname": "Arduino Uno",
+    "fullname": "Arduino UNO",
+    "upload.tool": "avrdude",
+    "upload.speed": "115200",
+    "build.mcu": "atmega328p",
+    "build.f_cpu": "16000000",
+    "build.board": "AVR_UNO",
+    "build.core": "arduino",
+    "build.variant": "standard",
+    "upload.protocol": "arduino"
+  },
+  "unomini": {
+    "name": "unomini",
+    "fullname": "Arduino UNO Mini",
     "upload.tool": "avrdude",
     "upload.speed": "115200",
     "build.mcu": "atmega328p",
@@ -432,24 +444,12 @@
   },
   "unowifi": {
     "name": "unowifi",
-    "fullname": "Arduino Uno WiFi",
+    "fullname": "Arduino UNO WiFi",
     "upload.tool": "avrdude",
     "upload.speed": "115200",
     "build.mcu": "atmega328p",
     "build.f_cpu": "16000000",
     "build.board": "AVR_UNO_WIFI_DEV_ED",
-    "build.core": "arduino",
-    "build.variant": "standard",
-    "upload.protocol": "arduino"
-  },
-  "unomini": {
-    "name": "unomini",
-    "fullname": "Arduino Uno Mini",
-    "upload.tool": "avrdude",
-    "upload.speed": "115200",
-    "build.mcu": "atmega328p",
-    "build.f_cpu": "16000000",
-    "build.board": "AVR_UNO",
     "build.core": "arduino",
     "build.variant": "standard",
     "upload.protocol": "arduino"

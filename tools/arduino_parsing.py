@@ -8,8 +8,8 @@ import re
 class App:
     # --------------------
     def __init__(self):
-        self._boards_txt = '/usr/share/arduino/hardware/arduino/avr/boards.txt'
-        self._boards_json = os.path.join('pyalamake', 'lib', 'boards.json')
+        self._boards_txt = os.path.expanduser('~/.arduino15/packages/arduino/hardware/avr/1.8.7/boards.txt')
+        self._boards_json = os.path.join('src', 'pyalamake', 'boards.json')
 
         self._name = ''
         self._subtypename = ''
@@ -38,7 +38,7 @@ class App:
         print('')
         print('---- generating boards.json')
         with open(self._boards_json, 'w', encoding='utf-8') as fp:
-            json.dump(self._all_info, fp, indent=4)
+            json.dump(self._all_info, fp, indent=2)
 
         if self._rc > 0:
             print(f'WARN check output for errors and warnings: rc:{self._rc}')
