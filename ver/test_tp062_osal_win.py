@@ -73,11 +73,11 @@ class TestTp062OsalWin(unittest.TestCase):
 
         if OsSpecific.os_name == 'win':
             # no drive, with backslashes or forward slashes
-            path = 'tools\\install\\do_install_ubu'
+            path = 'tools\\install\\zpm_install_extra_ubu'
             pth.ver.verify_equal(True, os.path.isfile(path))
             pth.ver.verify_equal(True, svc.mut.osal.isfile(path))
 
-        path = 'tools/install/do_install_ubu'
+        path = 'tools/install/zpm_install_extra_ubu'
         pth.ver.verify_equal(True, os.path.isfile(path))
         pth.ver.verify_equal(True, svc.mut.osal.isfile(path))
 
