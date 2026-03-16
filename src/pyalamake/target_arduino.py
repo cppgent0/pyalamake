@@ -179,9 +179,14 @@ class TargetArduino(TargetBase):
 
             self._writeln(f'-include {PathHandle(mmd_inc).fixed}')
             self._writeln(f'{obj_ph.fixed}: {file_ph.fixed}')
-            self._writeln(
-                f'\t{self._shared.cpp} {self._shared.cpp_opts} {self._compile_opts} {self._inc_dirs} {file_ph.fixed} -o {obj_ph.fixed}'
-            )
+            if file.endswith('.c'):
+                compiler = self._shared.cc
+                compiler_opts = self._shared.cc_opts
+            else:
+                compiler = self._shared.cpp
+                compiler_opts = self._shared.cpp_opts
+
+            self._writeln(f'\t{compiler} {compiler_opts} {self._compile_opts} {self._inc_dirs} {file_ph.fixed} -o {obj_ph.fixed}')
             self._app_deps += f'{obj_ph.fixed} '
             build_deps += f'{file_ph.fixed} '
 
