@@ -155,6 +155,20 @@ class _CompileCmdJson(CompileCmdJsonBase):
                 # first token is the command
                 token = self._get_full_path(token)
 
+            # print(f'@@@ line2: "{token}"')
+            if token.find('$(') != -1:
+                # print(f'@@@ line2 before: "{token}"')
+                m = re.search(r'\$\((.*?)\)', token)
+                val = svc.gbl.mf_variables.get_value(m.group(1))
+                # print(f'@@@ line2 val   : "{val}"')
+                token = token.replace(f'$({m.group(1)})', val)
+                # print(f'@@@ line2 after: {token}')
+
+            if token.startswith('-I/'):
+                # TODO how to check if the value is a system directory or not??
+                # currently assumes if the path starts with '/' then it is a system include
+                token = token.replace('-I', '-isystem')
+
             tokens.append(token)
         self._curr_cmd['arguments'] = tokens
 
@@ -164,9 +178,13 @@ class _CompileCmdJson(CompileCmdJsonBase):
     # @param cmd  the command to get info about
     # @return None
     def _get_full_path(self, cmd):
-        if cmd.startswith('$'):
-            m = re.match(r'\$\((.*)\)', cmd)
+        # print(f'@@@ get_full_path: {cmd}')
+
+        if cmd.find('$(') != -1:
+            # print(f'@@@ get_full_path before: {cmd}')
+            m = re.match(r'\$\((.*?)\)', cmd)
             cmd = svc.gbl.mf_variables.get_value(m.group(1))
+            # print(f'@@@ get_full_path after : {cmd}')
 
         result = subprocess.run(
             f'which {cmd}',
@@ -175,4 +193,5 @@ class _CompileCmdJson(CompileCmdJsonBase):
             text=True,  # Decode output as string
             check=True,
         )  # Raise error for non-zero exit codes
+        # print(f'@@@ get_full_path stdout: {result.stdout.strip()}')
         return result.stdout.strip()
