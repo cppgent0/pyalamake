@@ -459,10 +459,10 @@ disable=missing-docstring,         # using doxygen instead
         R0801,                     # refactoring warnings; comment out to show duplicate code
         import-outside-toplevel,   # newly added, can be ignored
         raw-checker-failed,        # new
-        bad-inline-option,         # new 
+        bad-inline-option,         # new
         locally-disabled,          # new
         file-ignored,              # new
-        suppressed-message,        # new 
+        suppressed-message,        # new
         useless-suppression,       # new
         deprecated-pragma,         # new
         use-symbolic-message-instead,  # new

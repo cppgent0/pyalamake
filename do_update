@@ -12,7 +12,7 @@ pip install --upgrade pip
 
 # check if anything else is out of date;
 # note: do not use "sync", it will overwrite the installs above
-zpm venv-install fast
+zpm env-install fast
 
 # update local cpip directory
 zpm cpip-pull
