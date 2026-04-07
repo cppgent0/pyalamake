@@ -1,3 +1,5 @@
+import os
+
 from .path_handle import PathHandle
 from .svc import svc
 from .target_base import TargetBase
@@ -79,11 +81,39 @@ class TargetArduino(TargetBase):
         if lib == 'Servo':
             svc.log.line(f'adding arduino library: {lib}')
             path = PathHandle(f'{self._shared.library_root}/Servo/src')
+            self._check_library_installed(path, lib)
             self.add_sources(f'{path.fixed}/avr/Servo.cpp')  # pylint: disable=E1101
             self.add_include_directories(path.fixed)  # pylint: disable=E1101
             self.add_compile_options('-DARDUINO_ARCH_AVR')  # pylint: disable=E1101
         else:
             svc.abort(f'{self.target} target_arduino: unknown arduino library: {lib}')
+
+    # --------------------
+    ## check if an arduino library is installed
+    #
+    # @param exp_path  the expected path to the library
+    # @param lib       the library to check
+    # @return None
+    def _check_library_installed(self, exp_path, lib):
+        # svc.log.dbg(f'@@@@ path:{path.fixed} isdir:{os.path.isdir(path.fixed)}')
+        if os.path.isdir(exp_path.fixed):
+            return
+
+        svc.log.highlight(f'arduino library: "{lib}" installing...')
+        rc, lines = svc.osal.run_cmd(['arduino-cli', 'lib', 'update-index'])
+        if rc != 0:
+            svc.log.output(lines)
+            svc.abort(f'arduino-cli update-index failed for "{lib}, rc={rc}')
+
+        rc, lines = svc.osal.run_cmd(['arduino-cli', 'lib', 'install', lib])
+        if rc != 0:
+            svc.log.output(lines)
+            svc.abort(f'arduino-cli install failed for "{lib}", rc={rc}')
+
+        if not os.path.isdir(exp_path.fixed):
+            svc.abort(f'arduino library install failed: "{lib}"')
+
+        svc.log.ok(f'arduino library: "{lib}" installed')
 
     # --------------------
     ## check various aspects of parameters

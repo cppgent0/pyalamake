@@ -15,12 +15,15 @@ class PackageCpip:
         pkgname = pkgname.replace('cpip.', '')
         svc.log.line(f'finding cpip package: {pkgname}')
 
-        if not svc.osal.isdir(os.path.join('tools', 'xplat_utils')):  # pragma: no cover ; defence only
+        if not svc.osal.isdir(os.path.join('tools', 'xplat_utils')):  # pragma: no cover ; for defense only
             svc.abort('xplat_utils is not installed, aborting')
 
-        from tools.xplat_utils import main
+        from tools.xplat_utils.zpm_utils import ZpmUtils
 
-        pkginfo = main.svc.utils.cpip_get(pkgname)
+        utils = ZpmUtils()
+        utils.load_svc('do_cpip')
+
+        pkginfo = utils.cpip_get(pkgname)
         if pkginfo is None:
             svc.abort(f'could not find info for cpip package: {pkgname}')
 

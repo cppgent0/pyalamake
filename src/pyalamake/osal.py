@@ -338,3 +338,18 @@ class Osal:
 
         # do not fix_path()
         return libs
+
+    # --------------------
+    ## run a command
+    # @param cmd    (list)  the command to run
+    # @return rc, output lines
+    @classmethod
+    def run_cmd(cls, cmd):
+        result = subprocess.run(
+            cmd,
+            capture_output=True,  # Capture stdout and stderr
+            text=True,  # Decode output as string
+            check=True,
+        )  # Raise error for non-zero exit codes
+        # print(f'@@@ osal.run_cmd rc={result.returncode} stdout: {result.stdout.strip()}')
+        return result.returncode, result.stdout.strip()
