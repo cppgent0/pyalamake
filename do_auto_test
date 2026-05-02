@@ -242,11 +242,9 @@ fi
 # --------------------
 # node test
 if [ "$OSTYPE" = 'linux-gnu' ]; then
-  log_highlight "SWIG - node (does not work)"
+  log_highlight "SWIG - node"
   make_tgt js_example
-  # TODO Currently does not work.
-  # swig does generate the file but the link fails.
-  make_tgt swig_js_test # currently fails
+  make_tgt swig_js_test
   check_shared_lib "debug/libswig_js_test"
 
   mkdir -p debug/jsdir
