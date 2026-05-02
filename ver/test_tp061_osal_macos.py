@@ -213,15 +213,17 @@ class TestTp061OsalMacos(unittest.TestCase):
         pth.proto.step('macos: check ruby functions')
 
         if OsSpecific.os_name == 'macos':
+            home = os.path.expanduser('~')
+            vfox_cache = f'{home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5'
             # only run on actual platform
             pth.ver.verify_equal(
                 [
-                    '/Users/arrizza/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0',
-                    '/Users/arrizza/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0/arm64-darwin23',
+                    f'{vfox_cache}/include/ruby-3.4.0',
+                    f'{vfox_cache}/include/ruby-3.4.0/arm64-darwin20',
                 ],
                 svc.mut.osal.ruby_includes(),
             )
-            pth.ver.verify_equal(['/Users/arrizza/.asdf/installs/ruby/3.3.5/lib'], svc.mut.osal.ruby_link_dirs())
+            pth.ver.verify_equal([f'{vfox_cache}/lib'], svc.mut.osal.ruby_link_dirs())
             pth.ver.verify_equal([], svc.mut.osal.ruby_link_libs())
 
     # -------------------

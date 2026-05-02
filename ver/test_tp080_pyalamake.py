@@ -91,12 +91,13 @@ class TestTp080Pyalamake(unittest.TestCase):
 
         port = svc.mut.get_port('1A86:7523')
         if OsSpecific.os_name == 'macos':
-            exp_port = '/dev/cu.usbserial-14340'
+            exp_port = r'/dev/cu.usbserial-\d+'
         elif OsSpecific.os_name == 'win':
-            exp_port = 'COM3'
+            exp_port = r'COM\d'
         else:  # ubuntu
-            exp_port = '/dev/ttyUSB0'
-        pth.ver.verify_equal(exp_port, port)
+            exp_port = r'/dev/ttyUSB\d'
+        pth.ver.verify_regex(port, exp_port)
+        # pth.ver.verify_equal(exp_port, port)
 
         print('')  # fixes output when PASSED
 

@@ -760,13 +760,13 @@ swig_rb_test-init:
 
 -include debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.d
 debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o: debug/rb_example-dir/src5/example.i.c
-	$(PAM_GPP) -MMD  -c "-I$(HOME)/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0" "-I$(HOME)/.asdf/installs/ruby/3.3.5/include/ruby-3.3.0/arm64-darwin23"  -D_GNU_SOURCE -std=c++20  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
+	$(PAM_GPP) -MMD  -c "-I$(HOME)/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0" "-I$(HOME)/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0/arm64-darwin20"  -D_GNU_SOURCE -std=c++20  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
 
 #-- swig_rb_test: build source files
 swig_rb_test-build: swig_rb_test-init debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
 
 debug/libswig_rb_test.bundle: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
-	$(PAM_GPP) -MMD -bundle -undefined dynamic_lookup   debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o  -L$(HOME)/.asdf/installs/ruby/3.3.5/lib  -lruby.3.3  -o debug/libswig_rb_test.bundle
+	$(PAM_GPP) -MMD -bundle -undefined dynamic_lookup   debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o  -L$(HOME)/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/lib  -lruby.3.4-static  -o debug/libswig_rb_test.bundle
 
 #-- swig_rb_test: link
 swig_rb_test-shared: swig_rb_test-init debug/libswig_rb_test.bundle

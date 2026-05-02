@@ -383,7 +383,7 @@ def gen_swig_ruby():
     if alamake.gbl.os_name == 'macos':
         tgt.set_type('bundle')
         tgt.add_link_options(['-undefined', 'dynamic_lookup'])
-        tgt.add_link_libraries('ruby.3.3')
+        tgt.add_link_libraries('ruby.3.4-static')
     elif alamake.gbl.os_name == 'win':
         tgt.add_link_libraries(alamake.osal.ruby_link_libs())
         # TODO convert to ucrt64 g++?
