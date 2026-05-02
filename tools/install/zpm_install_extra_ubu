@@ -5,5 +5,4 @@ echo
 printf "%-4s %-8s %s\n" "====" "starting:" "$tag"
 
 # repo ok:
-sudo apt install -y ruby-dev
 sudo apt install -y swig

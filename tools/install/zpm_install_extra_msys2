@@ -7,6 +7,3 @@ printf "%-4s %-8s %s\n" "====" "starting:" "$tag"
 # repo ok:
 # swig required for this repo
 winget install SWIG.SWIG
-# TODO del;
-# OPTS="--needed --noconfirm"
-# pacman -S $OPTS mingw-w64-x86_64-swig

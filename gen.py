@@ -355,6 +355,41 @@ def gen_log_test_shared(log_pkg):
 
 
 # -------------------
+# generate SWIG examples for Python
+def gen_swig_python():
+    # TODO currently fails under msys2/windows
+    tgt = alamake.create('py_example', 'swig')
+    gen_doc(tgt)
+    tgt.engine('python')
+    tgt.set_cpp()  # gens .cpp
+    tgt.add_sources(
+        [
+            'src5/example.i',
+        ]
+    )
+
+    # gen .so
+    tgt = alamake.create('swig_py_test', 'cpp-lib')
+    gen_doc(tgt)
+    tgt.set_type('shared')
+    tgt.add_sources(['debug/py_example-dir/src5/example.i.cpp'])
+    tgt.add_include_directories(alamake.osal.vfox_python_includes)
+    tgt.add_link_directories(alamake.osal.vfox_python_link_dirs)
+    # tgt.add_link_libraries(alamake.osal.vfox_python_libs)
+    # if alamake.gbl.os_name == 'macos':
+    #     tgt.add_link_directories(alamake.osal.vfox_python_link_dirs)
+    #     # TODO get python version automatically
+    #     tgt.add_link_libraries('python3.12')
+    # elif alamake.gbl.os_name == 'win':
+    #     tgt.add_link_options('-static-libgcc')
+    #     tgt.add_link_options('-static-libstdc++')
+    #     tgt.add_link_options('-Wl,-Bstatic -lwinpthread -Wl,-Bdynamic')
+
+    #     tgt.add_link_directories(alamake.osal.python_link_libs())
+    #     tgt.add_link_libraries('python312')
+
+
+# -------------------
 # generate SWIG examples for Ruby
 def gen_swig_ruby():
     # TODO currently fails under msys2/windows
@@ -378,49 +413,17 @@ def gen_swig_ruby():
             'debug/rb_example-dir/src5/example.i.c'  # defaults to .c
         ]
     )
-    tgt.add_include_directories(alamake.osal.ruby_includes())
-    tgt.add_link_directories(alamake.osal.ruby_link_dirs())
-    if alamake.gbl.os_name == 'macos':
-        tgt.set_type('bundle')
-        tgt.add_link_options(['-undefined', 'dynamic_lookup'])
-        tgt.add_link_libraries('ruby.3.4-static')
-    elif alamake.gbl.os_name == 'win':
-        tgt.add_link_libraries(alamake.osal.ruby_link_libs())
-        # TODO convert to ucrt64 g++?
-        tgt.add_compile_options('-lucrt -lmsvcrt-os')
-
-
-# -------------------
-# generate SWIG examples for Python
-def gen_swig_python():
-    # TODO currently fails under msys2/windows
-    tgt = alamake.create('py_example', 'swig')
-    gen_doc(tgt)
-    tgt.engine('python')
-    tgt.set_cpp()  # gens .cpp
-    tgt.add_sources(
-        [
-            'src5/example.i',
-        ]
-    )
-
-    # gen .so
-    tgt = alamake.create('swig_py_test', 'cpp-lib')
-    gen_doc(tgt)
-    tgt.set_type('shared')
-    tgt.add_sources(['debug/py_example-dir/src5/example.i.cpp'])
-    tgt.add_include_directories(alamake.osal.python_includes())
-    if alamake.gbl.os_name == 'macos':
-        tgt.add_link_directories(alamake.osal.python_link_libs())
-        # TODO get python version automatically
-        tgt.add_link_libraries('python3.12')
-    elif alamake.gbl.os_name == 'win':
-        tgt.add_link_options('-static-libgcc')
-        tgt.add_link_options('-static-libstdc++')
-        tgt.add_link_options('-Wl,-Bstatic -lwinpthread -Wl,-Bdynamic')
-
-        tgt.add_link_directories(alamake.osal.python_link_libs())
-        tgt.add_link_libraries('python312')
+    tgt.add_include_directories(alamake.osal.vfox_ruby_includes)
+    tgt.add_link_directories(alamake.osal.vfox_ruby_link_dirs)
+    # tgt.add_link_libraries(alamake.osal.vfox_ruby_libs)
+    # if alamake.gbl.os_name == 'macos':
+    #     tgt.set_type('bundle')
+    #     tgt.add_link_options(['-undefined', 'dynamic_lookup'])
+    #     tgt.add_link_libraries('ruby.3.4-static')
+    # elif alamake.gbl.os_name == 'win':
+    #     tgt.add_link_libraries(alamake.osal.ruby_link_libs())
+    #     # TODO convert to ucrt64 g++?
+    #     tgt.add_compile_options('-lucrt -lmsvcrt-os')
 
 
 # -------------------
@@ -431,7 +434,7 @@ def gen_swig_node():
     # TODO currently fails under ubuntu
     tgt = alamake.create('js_example', 'swig')
     gen_doc(tgt)
-    tgt.engine('napi')  # others: v8, jsc, node
+    tgt.engine('node')  # others: v8, jsc, node
     tgt.set_cpp()
     tgt.add_sources(
         [
@@ -440,15 +443,29 @@ def gen_swig_node():
     )
     # gen .so
     # TODO currently fails; because of unknown napi.h file
-    # tgt = alamake.create('swig_js_test', 'cpp-lib')
-    # gen_doc(tgt)
-    # tgt.set_type('shared')
-    # tgt.add_sources([
-    #     'debug/js_example-dir/src5/example.i.cxx'
-    # ])
-    # tgt.add_include_directories([
-    #     '~/.node-gyp/13.0.0-nightly20190802452b393c1f/include/node'
-    # ])
+    tgt = alamake.create('swig_js_test', 'cpp-lib')
+    gen_doc(tgt)
+    tgt.set_type('shared')
+    tgt.compiler = alamake.osal.cpp_compiler()
+    tgt.add_sources(['debug/js_example-dir/src5/example.i.cpp'])
+    tgt.add_include_directories(alamake.osal.vfox_nodejs_includes)
+
+    if alamake.gbl.os_name == 'ubuntu':
+        tgt.add_compile_options(
+            [
+                '-DBUILDING_NODE_EXTENSION',
+                '-DNODE_ADDON_API_DISABLE_CPP_EXCEPTIONS',
+            ]
+        )
+        tgt.add_link_options(['-rdynamic'])
+    # elif alamake.gbl.os_name == 'macos':
+    # tgt.add_compile_options(
+    #     [
+    #         '-DBUILDING_NODE_EXTENSION',
+    #         '-DNODE_ADDON_API_DISABLE_CPP_EXCEPTIONS',
+    #     ]
+    # )
+    #     tgt.add_link_options(['-undefined', 'dynamic_lookup'])
 
 
 # -------------------

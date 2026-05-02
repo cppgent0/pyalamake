@@ -1,4 +1,4 @@
-const example = require("./out/js/example.node");
+const example = require("./debug/jsdir/example.node");
 
 example.foo_int = 2;
 example.foo_double = 3;

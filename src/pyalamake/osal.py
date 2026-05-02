@@ -7,47 +7,11 @@ from .svc import svc
 
 # --------------------
 ## Operating System Abstraction Layer; provides functions to make cross-platform behavior similar
-class Osal:
-    # --------------------
-    ## check if a path to a file exists
-    # note: use this function instead of os.path.isfile otherwise it may fail on windows/msys2
-    #
-    # @param path   the path to fix
-    # @return the fixed path
-    @classmethod
-    def isfile(cls, path):
-        path = cls._unfix_path(path)
-        return os.path.isfile(path)
+class _MetaOsal(type):  # pylint: disable=too-many-public-methods
+    ## prefix for paths with home in them
+    _home = os.path.expanduser('~')
 
-    # --------------------
-    ## check if a path exists
-    # note: use this function instead of os.path.isdir otherwise it may fail on windows/msys2
-    #
-    # @param path   the path to fix
-    # @return the fixed path
-    @classmethod
-    def isdir(cls, path):
-        path = cls._unfix_path(path)
-        return os.path.isdir(path)
-
-    # --------------------
-    ## (deprecated) unfix a path
-    # @param path the path to unfix
-    # @return the unfixed path
-    @classmethod
-    def _unfix_path(cls, path):
-        path = os.path.expanduser(path)
-        path = svc.gbl.mf_variables.unfix_path(path)
-        if svc.gbl.os_name == 'win':
-            # assumes there is only one character and it is for a drive letter
-            # can only be done at the start of the path
-            m = re.search(r'^/(.)/(.*)', path)
-            if m:
-                drive = m.group(1).lower()
-                path = f'{drive}:/{m.group(2)}'
-        path = path.replace('\\', '/')
-        path = path.replace('//', '/')
-        return path
+    # === homebrew related
 
     # --------------------
     ## get the homebrew link libraries root directory
@@ -71,6 +35,8 @@ class Osal:
             # '/opt/homebrew/include',
         ]
 
+    # === C/C++ related
+
     # --------------------
     ## get C++ compiler per OS
     # @return C++ compiler
@@ -92,6 +58,8 @@ class Osal:
         else:
             comp = 'gcc'
         return svc.gbl.mf_variables.set_get('PAM_GCC', comp)
+
+    # === arduino related
 
     # --------------------
     ## get the root of the arduino cores, tools, etc.
@@ -182,6 +150,8 @@ class Osal:
         # do not fix_path()
         return path
 
+    # === gtest related
+
     # --------------------
     ## return default gtest include directories
     #
@@ -210,6 +180,54 @@ class Osal:
             dirs.append('/opt/homebrew/Cellar/googletest/1.17.0/lib')
         # do not fix_path()
         return dirs
+
+    # === python related
+
+    # --------------------
+    ## return default python include directories
+    #
+    # @return the list of include directories
+    @classmethod
+    def python_includes(cls):
+        import sysconfig
+
+        incs = [sysconfig.get_path('include')]
+        # do not fix_path()
+        return incs
+
+    # --------------------
+    ## return default link libraries needed for ruby
+    #
+    # @return the list of link libraries
+    @classmethod
+    def python_link_libs(cls):
+        import sysconfig
+
+        if svc.gbl.os_name == 'win':
+            libs = [sysconfig.get_config_var('installed_base'), 'c:/msys64/mingw64/lib']
+        else:
+            libs = [sysconfig.get_config_var('LIBDIR')]
+        # print(f"platlibdir    : {sysconfig.get_config_var('platlibdir')}")
+        # print(f"installed_base: {sysconfig.get_config_var('installed_base')}")
+        # print(f"platbase      : {sysconfig.get_config_var('platbase')}")
+        # libs = [sysconfig.get_config_var('prefix')]
+
+        # do not fix_path()
+        return libs
+
+    # --------------------
+    ## default include path(s) for python when installed using vfox
+    @property
+    def vfox_python_includes(cls):
+        return [f'{cls._home}/.vfox/cache/python/v-3.12.3/python-3.12.3/include/python3.12']
+
+    # --------------------
+    ## default library path(s) for python when installed using vfox
+    @property
+    def vfox_python_link_dirs(cls):
+        return [f'{cls._home}/.vfox/cache/python/v-3.12.3/python-3.12.3/lib']
+
+    # === ruby related
 
     # --------------------
     ## return default ruby include directories
@@ -308,36 +326,53 @@ class Osal:
         return libs
 
     # --------------------
-    ## return default python include directories
-    #
-    # @return the list of include directories
-    @classmethod
-    def python_includes(cls):
-        import sysconfig
-
-        incs = [sysconfig.get_path('include')]
-        # do not fix_path()
-        return incs
+    ## default include path(s) for ruby when installed using vfox
+    @property
+    def vfox_ruby_includes(cls):
+        return [
+            f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0/x86_64-linux',  # must be 1st
+            f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0',
+        ]
 
     # --------------------
-    ## return default link libraries needed for ruby
+    ## default library path(s) for ruby when installed using vfox
+    @property
+    def vfox_ruby_link_dirs(cls):
+        return [f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/lib']
+
+    # === nodejs related
+
+    # --------------------
+    ## default library path(s) for nodejs when installed using vfox
+    @property
+    def vfox_nodejs_includes(cls):
+        return [
+            f'{cls._home}/.vfox/cache/nodejs/v-21.5.0/nodejs-21.5.0/include/node',
+        ]
+
+    # === utility functions
+
+    # --------------------
+    ## check if a path to a file exists
+    # note: use this function instead of os.path.isfile otherwise it may fail on windows/msys2
     #
-    # @return the list of link libraries
+    # @param path   the path to fix
+    # @return the fixed path
     @classmethod
-    def python_link_libs(cls):
-        import sysconfig
+    def isfile(cls, path):
+        path = cls._unfix_path(path)
+        return os.path.isfile(path)
 
-        if svc.gbl.os_name == 'win':
-            libs = [sysconfig.get_config_var('installed_base'), 'c:/msys64/mingw64/lib']
-        else:
-            libs = [sysconfig.get_config_var('LIBDIR')]
-        # print(f"platlibdir    : {sysconfig.get_config_var('platlibdir')}")
-        # print(f"installed_base: {sysconfig.get_config_var('installed_base')}")
-        # print(f"platbase      : {sysconfig.get_config_var('platbase')}")
-        # libs = [sysconfig.get_config_var('prefix')]
-
-        # do not fix_path()
-        return libs
+    # --------------------
+    ## check if a path exists
+    # note: use this function instead of os.path.isdir otherwise it may fail on windows/msys2
+    #
+    # @param path   the path to fix
+    # @return the fixed path
+    @classmethod
+    def isdir(cls, path):
+        path = cls._unfix_path(path)
+        return os.path.isdir(path)
 
     # --------------------
     ## run a command
@@ -353,3 +388,28 @@ class Osal:
         )  # Raise error for non-zero exit codes
         # print(f'@@@ osal.run_cmd rc={result.returncode} stdout: {result.stdout.strip()}')
         return result.returncode, result.stdout.strip()
+
+    # --------------------
+    ## unfix a path
+    # @param path the path to unfix
+    # @return the unfixed path
+    @classmethod
+    def _unfix_path(cls, path):
+        path = os.path.expanduser(path)
+        path = svc.gbl.mf_variables.unfix_path(path)
+        if svc.gbl.os_name == 'win':
+            # assumes there is only one character and it is for a drive letter
+            # can only be done at the start of the path
+            m = re.search(r'^/(.)/(.*)', path)
+            if m:
+                drive = m.group(1).lower()
+                path = f'{drive}:/{m.group(2)}'
+        path = path.replace('\\', '/')
+        path = path.replace('//', '/')
+        return path
+
+
+# --------------------
+## public metaclass for Osal
+class Osal(metaclass=_MetaOsal):  # pylint: disable=too-few-public-methods
+    pass

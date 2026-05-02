@@ -8,6 +8,12 @@ source tools/zpm_env quiet
 # TODO: run this from python and check the output matches expected lines
 OVERALLRC=O
 
+if [ "$OSTYPE" = 'darwin24' ]; then
+  ldd_cmd="otool -L"
+else
+  ldd_cmd="ldd"
+fi
+
 # --------------------
 function log_highlight() {
   $pyexe -c "s='$1'; len_dash=60 - max(len(s), 15); sfx='-' * len_dash; print(f'---- {s:<15} {sfx}')"
@@ -16,31 +22,37 @@ function log_highlight() {
 # --------------------
 function log_rc() {
   zpm_check_rc_nolog
-  echo "---- rc=$RC -----"
+  echo "  -- rc=$RC -----"
   echo ""
+  if [[ $RC != 0 ]]; then
+    exit 1
+  fi
 }
 
-if [ "$OSTYPE" = 'darwin24' ]; then
-  ldd_cmd="otool -L"
-else
-  ldd_cmd="ldd"
-fi
+# --------------------
+function make_tgt() {
+  echo "  -- calling make $1 -->> start"
+  make $1
+  log_rc
+}
 
 # --------------------
 function check_static_lib() {
   lib_path="$1"
-  echo "show statically linked ${ldd_cmd} $lib_path -->> start"
+  echo "     show statically linked ${ldd_cmd} $lib_path -->> start"
   if [ "$OSTYPE" = "cygwin" ]; then
     ar -t "$lib_path".a
+    log_rc
   else
     # ${ldd_cmd} "$lib_path".a || true
     if file "$lib_path".a | grep -q "ar archive"; then
       echo "OK   confirmed static library:  $lib_path.a"
     else
       echo "ERR  not a static library: $lib_path.a"
+      exit 1
     fi
   fi
-  echo "<<-- end ----------"
+  echo "<<-- end"
 }
 
 # --------------------
@@ -52,18 +64,19 @@ function check_shared_lib() {
     exp_str="shared"
   else
     lib_path="$1".so
-    exp_str="ar archive"
+    exp_str="shared"
   fi
 
-  echo "show shared/dynamically linked ${ldd_cmd} $lib_path -->> start"
+  echo "     show shared/dynamically linked ${ldd_cmd} $lib_path -->> start"
   echo "ldd  : $($ldd_cmd $lib_path)"
   echo "file : $(file $lib_path)"
   if file "$lib_path" | grep -q "$exp_str"; then
     echo "OK   confirmed is a shared library: $lib_path"
   else
     echo "ERR  is a static library:  $lib_path"
+    exit 1
   fi
-  echo "<<-- end ----------"
+  echo "<<-- end"
 }
 
 # --------------------
@@ -82,99 +95,85 @@ fi
 
 # --------------------
 log_highlight 'arduino: blink'
-make blink
-log_rc
-# make blink-upload
-# log_rc
+make_tgt blink
+# make_tgt blink-upload
 
 # --------------------
 #   src2 blink and UT for Arduino
 log_highlight 'arduino: blink2'
-make blink2
-log_rc
+make_tgt blink2
 log_highlight 'arduino: blink2 upload'
-make blink2
-log_rc
-make blink2-upload
-log_rc
+make_tgt blink2-upload
 log_highlight 'arduino: blink2 ut'
-make ut
-make ut-run
-log_rc
+make_tgt ut
+make_tgt ut-run
 
 # --------------------
 # (src6) simple C app
 log_highlight 'hello_c (C)'
-make hello_c
-make hello_c-run
-log_rc
+make_tgt hello_c
+make_tgt hello_c-run
 
 # --------------------
 # (src6) static C lib
 log_highlight 'c_static_lib'
-make c_static
+make_tgt c_static
 check_static_lib "debug/libc_static"
 
-make test_c_static
-make test_c_static-run
-log_rc
+make_tgt test_c_static
+make_tgt test_c_static-run
 
 # --------------------
 # (src6) shared/dynamically linked C lib
 log_highlight 'c_shared_lib'
-make c_shared
+make_tgt c_shared
 check_shared_lib "debug/libc_shared"
 
-make test_c_shared
-LD_LIBRARY_PATH=./debug make test_c_shared-run
-log_rc
+make_tgt test_c_shared
+LD_LIBRARY_PATH=./debug make_tgt test_c_shared-run
+make_tgt
 
 # --------------------
 # (src1) simple C++ app
 log_highlight 'hello (C++)'
-make hello
-make hello-run
-log_rc
+make_tgt hello
+make_tgt hello-run
 
 # --------------------
 # (src3) cpiptest C++ app using CPIP logger
 log_highlight 'cpiptest'
-make cpiptest
-make cpiptest-run
-log_rc
+make_tgt cpiptest
+make_tgt cpiptest-run
 
 # --------------------
 # (src4) static C++ lib using cpip logger
 log_highlight 'log_test_static'
-make log_static
-# TODO fails; check_static_lib "debug/liblog_static"
+make_tgt log_static
+check_static_lib "debug/liblog_static"
 
-make log_test_static
-make log_test_static-run
-log_rc
+make_tgt log_test_static
+make_tgt log_test_static-run
 
 # --------------------
 # shared C++ lib using cpip logger
 # note: needs LD_LIBRARY_PATH to put ./debug into the path for shared/dynamically linked libraries
 log_highlight 'log_test_shared'
-make log_shared
+make_tgt log_shared
 check_shared_lib "debug/liblog_shared"
 
-make log_test_shared
-LD_LIBRARY_PATH=./debug make log_test_shared-run
-log_rc
+make_tgt log_test_shared
+LD_LIBRARY_PATH=./debug make_tgt log_test_shared-run
 
 # --------------------
 # gtest of cpip logger
-make ut_cpip
+make_tgt ut_cpip
 debug/ut_cpip
+log_rc
 
 # --------------------
 # (none) manual tests
 log_highlight 'manual'
-make man1
-make man1-run
-log_rc
+make_tgt man1
 
 # --------------------
 # (src5) SWIG tests
@@ -184,8 +183,8 @@ echo "     OSTYPE: $OSTYPE"
 # --------------------
 # SWIG python test
 log_highlight "SWIG - python"
-make py_example
-make swig_py_test
+make_tgt py_example
+make_tgt swig_py_test
 check_shared_lib "debug/libswig_py_test"
 
 mkdir -p debug/pydir
@@ -199,6 +198,7 @@ fi
 cp debug/py_example-dir/src5/example.py debug/pydir/example.py
 touch debug/pydir/__init__.py
 
+echo "    running auto_test.py -->> start"
 $pyexe auto_test.py
 log_rc
 
@@ -208,8 +208,8 @@ log_rc
 # if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ]; then
 if [ "$OSTYPE" = 'linux-gnu' ]; then
   log_highlight "SWIG - ruby"
-  make rb_example
-  make swig_rb_test
+  make_tgt rb_example
+  make_tgt swig_rb_test
   check_shared_lib "debug/libswig_rb_test"
 
   mkdir -p debug/rbdir
@@ -232,9 +232,9 @@ if [ "$OSTYPE" = 'linux-gnu' ]; then
   #  DYLD_PRINT_LIBRARIES=1 DYLD_PRINT_STATISTICS=1 ruby -e "require_relative './debug/rbdir/example.bundle'"
   #  ls -al debug/rbdir
 
-  # currently fails
-  # ruby auto_test.rb
-  # log_rc
+  echo "     calling auto_test.rb -->> start"
+  ruby auto_test.rb
+  log_rc
 else
   log_highlight "SWIG - ruby: skipped"
 fi
@@ -243,10 +243,22 @@ fi
 # node test
 if [ "$OSTYPE" = 'linux-gnu' ]; then
   log_highlight "SWIG - node (does not work)"
-  make js_example
+  make_tgt js_example
   # TODO Currently does not work.
   # swig does generate the file but the link fails.
-  # make swig_js_test  # currently fails
+  make_tgt swig_js_test # currently fails
+  check_shared_lib "debug/libswig_js_test"
+
+  mkdir -p debug/jsdir
+  if [ "$OSTYPE" = "cygwin" ]; then
+    cp debug/libswig_js_test.dll debug/jsdir/example.dll
+  elif [ "$OSTYPE" = "darwin24" ]; then
+    cp debug/libswig_js_test.bundle debug/jsdir/example.bundle
+  else
+    cp debug/libswig_js_test.so debug/jsdir/example.node
+  fi
+
+  node auto_test.js
   log_rc
 else
   log_highlight "SWIG - node: skipped"

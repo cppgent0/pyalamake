@@ -274,6 +274,7 @@
     "rubocop",
     "sdist",
     "subm",
+    "vfox",
     "venv",
     "virtualenv",
     "xplat",

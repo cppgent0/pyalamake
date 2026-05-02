@@ -5,5 +5,4 @@ echo
 printf "%-4s %-8s %s\n" "====" "starting:" "$tag"
 
 # repo ok:
-brew install ruby # currently 3.3.5
 brew install swig # currently 4.4.1
