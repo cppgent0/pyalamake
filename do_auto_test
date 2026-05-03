@@ -264,7 +264,7 @@ if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ]; then
   elif [ "$OSTYPE" = "darwin24" ]; then
     cp debug/libswig_js_test.bundle debug/jsdir/example.node
   else
-    cp debug/libswig_js_test.so debug/jsdir/example.so
+    cp debug/libswig_js_test.so debug/jsdir/example.node
   fi
 
   node auto_test.js
