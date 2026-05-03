@@ -227,6 +227,15 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     def vfox_python_link_dirs(cls):
         return [f'{cls._home}/.vfox/cache/python/v-3.12.3/python-3.12.3/lib']
 
+    # --------------------
+    ## default libraries for python when installed using vfox
+    # ubuntu: not used
+    # macos : needed
+    # win   : TODO
+    @property
+    def vfox_python_libs(cls):
+        return 'python3.12'
+
     # === ruby related
 
     # --------------------
@@ -329,16 +338,30 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     ## default include path(s) for ruby when installed using vfox
     @property
     def vfox_ruby_includes(cls):
-        return [
-            f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0/x86_64-linux',  # must be 1st
-            f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0',
-        ]
+        incs = []
+        # these must be first:
+        if svc.gbl.os_name == 'ubuntu':
+            incs.append(f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0/x86_64-linux')
+        elif svc.gbl.os_name == 'macos':
+            incs.append(f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0/arm64-darwin20')
+
+        incs.append(f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0')
+        return incs
 
     # --------------------
     ## default library path(s) for ruby when installed using vfox
     @property
     def vfox_ruby_link_dirs(cls):
         return [f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/lib']
+
+    # --------------------
+    ## default libraries for ruby when installed using vfox
+    # ubuntu: not used
+    # macos : needed
+    # win   : TODO
+    @property
+    def vfox_ruby_libs(cls):
+        return 'ruby.3.4-static'
 
     # === nodejs related
 
@@ -349,6 +372,15 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
         return [
             f'{cls._home}/.vfox/cache/nodejs/v-21.5.0/nodejs-21.5.0/include/node',
         ]
+
+    # --------------------
+    ## default libraries for ruby when installed using vfox
+    # ubuntu: not used
+    # macos : needed
+    # win   : TODO
+    @property
+    def vfox_nodejs_libs(cls):
+        return 'ruby.3.4-static'
 
     # === utility functions
 

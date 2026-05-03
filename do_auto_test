@@ -1,5 +1,7 @@
 #! /usr/bin/env bash
 source tools/zpm_env quiet
+eval "$(vfox activate bash)"
+# export pyexe=python3
 
 # --------------------
 # To run:
@@ -57,11 +59,12 @@ function check_static_lib() {
 
 # --------------------
 function check_shared_lib() {
+  local extension=${2:-.so}
   if [ "$OSTYPE" = "cygwin" ]; then
     lib_path="$1".dll
   elif [ "$OSTYPE" = "darwin24" ]; then
-    lib_path="$1".so
-    exp_str="shared"
+    lib_path="$1$extension"
+    exp_str="shared|bundle"
   else
     lib_path="$1".so
     exp_str="shared"
@@ -70,7 +73,7 @@ function check_shared_lib() {
   echo "     show shared/dynamically linked ${ldd_cmd} $lib_path -->> start"
   echo "ldd  : $($ldd_cmd $lib_path)"
   echo "file : $(file $lib_path)"
-  if file "$lib_path" | grep -q "$exp_str"; then
+  if file "$lib_path" | grep -qE "$exp_str"; then
     echo "OK   confirmed is a shared library: $lib_path"
   else
     echo "ERR  is a static library:  $lib_path"
@@ -205,12 +208,16 @@ log_rc
 # --------------------
 # SWIG ruby test
 # TODO currently fails on macos
-# if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ]; then
-if [ "$OSTYPE" = 'linux-gnu' ]; then
+if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ]; then
+  # if [ "$OSTYPE" = 'linux-gnu' ]; then
   log_highlight "SWIG - ruby"
   make_tgt rb_example
   make_tgt swig_rb_test
-  check_shared_lib "debug/libswig_rb_test"
+  if [ "$OSTYPE" = "darwin24" ]; then
+    check_shared_lib "debug/libswig_rb_test" ".bundle"
+  else
+    check_shared_lib "debug/libswig_rb_test"
+  fi
 
   mkdir -p debug/rbdir
   if [ "$OSTYPE" = "cygwin" ]; then
@@ -222,8 +229,8 @@ if [ "$OSTYPE" = 'linux-gnu' ]; then
   fi
 
   # for debug on macos
-  #  echo "cmd: otool -D ./debug/rbdir/example.bundle"
-  #  install_name_tool -change "debug/libswig_rb_test.bundle" "/Users/arrizza/projects/web/pyalamake/debug/rbdir/example.bundle" /Users/arrizza/projects/web/pyalamake/debug/rbdir/example.bundle
+  # echo "cmd: otool -D ./debug/rbdir/example.bundle"
+  # install_name_tool -change "debug/libswig_rb_test.bundle" "/Users/arrizza/projects/web/pyalamake/debug/rbdir/example.bundle" /Users/arrizza/projects/web/pyalamake/debug/rbdir/example.bundle
   #  echo "cmd: otool -L ./debug/rbdir/example.bundle"
   #  otool -L ./debug/rbdir/example.bundle
   #  echo "cmd: file ./debug/rbdir/example.bundle"
@@ -240,20 +247,24 @@ else
 fi
 
 # --------------------
-# node test
-if [ "$OSTYPE" = 'linux-gnu' ]; then
-  log_highlight "SWIG - node"
+# nodejs test
+if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ]; then
+  log_highlight "SWIG - nodejs"
   make_tgt js_example
   make_tgt swig_js_test
-  check_shared_lib "debug/libswig_js_test"
+  if [ "$OSTYPE" = "darwin24" ]; then
+    check_shared_lib "debug/libswig_js_test" ".bundle"
+  else
+    check_shared_lib "debug/libswig_js_test"
+  fi
 
   mkdir -p debug/jsdir
   if [ "$OSTYPE" = "cygwin" ]; then
     cp debug/libswig_js_test.dll debug/jsdir/example.dll
   elif [ "$OSTYPE" = "darwin24" ]; then
-    cp debug/libswig_js_test.bundle debug/jsdir/example.bundle
+    cp debug/libswig_js_test.bundle debug/jsdir/example.node
   else
-    cp debug/libswig_js_test.so debug/jsdir/example.node
+    cp debug/libswig_js_test.so debug/jsdir/example.so
   fi
 
   node auto_test.js

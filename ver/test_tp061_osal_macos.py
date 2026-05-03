@@ -218,12 +218,12 @@ class TestTp061OsalMacos(unittest.TestCase):
             # only run on actual platform
             pth.ver.verify_equal(
                 [
-                    f'{vfox_cache}/include/ruby-3.4.0',
                     f'{vfox_cache}/include/ruby-3.4.0/arm64-darwin20',
+                    f'{vfox_cache}/include/ruby-3.4.0',
                 ],
-                svc.mut.osal.ruby_includes(),
+                svc.mut.osal.vfox_ruby_includes,
             )
-            pth.ver.verify_equal([f'{vfox_cache}/lib'], svc.mut.osal.ruby_link_dirs())
+            pth.ver.verify_equal([f'{vfox_cache}/lib'], svc.mut.osal.vfox_ruby_link_dirs)
             pth.ver.verify_equal([], svc.mut.osal.ruby_link_libs())
 
     # -------------------
@@ -232,10 +232,7 @@ class TestTp061OsalMacos(unittest.TestCase):
 
         if OsSpecific.os_name == 'macos':
             # only run on actual platform
-            pth.ver.verify_equal(
-                ['/opt/homebrew/opt/python@3.12/Frameworks/Python.framework/Versions/3.12/include/python3.12'],
-                svc.mut.osal.python_includes(),
-            )
-            pth.ver.verify_equal(
-                ['/opt/homebrew/opt/python@3.12/Frameworks/Python.framework/Versions/3.12/lib'], svc.mut.osal.python_link_libs()
-            )
+            home = os.path.expanduser('~')
+            vfox_cache = f'{home}/.vfox/cache/python/v-3.12.3/python-3.12.3'
+            pth.ver.verify_equal([f'{vfox_cache}/include/python3.12'], svc.mut.osal.vfox_python_includes)
+            pth.ver.verify_equal([f'{vfox_cache}/lib'], svc.mut.osal.python_link_libs())

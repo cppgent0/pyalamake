@@ -5,5 +5,4 @@ echo
 printf "%-4s %-8s %s\n" "====" "starting:" "$tag"
 
 # repo ok:
-# swig required for this repo
 winget install SWIG.SWIG

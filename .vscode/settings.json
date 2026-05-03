@@ -1,4 +1,6 @@
 {
+  // common vscode
+  "explorer.autoReveal": false,
   // uses these for skipping formatting or associating with correct formatter
   "files.associations": {
     "rubocop.yml": "skip-formatting",
