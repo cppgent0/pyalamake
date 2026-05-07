@@ -240,4 +240,10 @@ if [[ "$1" = "env-install" ]]; then
   exit 0
 fi
 
+if [[ ! -L "$XPLAT_LOCAL_DIR" ]]; then
+  echo "ERR  dir is not a softlink: $XPLAT_LOCAL_DIR"
+  echo "ERR run 'zpm xplat-install'"
+  exit 0
+fi
+
 "$XPLAT_LOCAL_DIR/zpm_ubu_main" "$@"
