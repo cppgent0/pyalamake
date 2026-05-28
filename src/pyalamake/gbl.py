@@ -1,5 +1,4 @@
-import os
-import sys
+from tools.xplat_utils.pyosal import pyosal
 
 
 # --------------------
@@ -24,18 +23,7 @@ class Gbl:
     ## constructor
     def __init__(self):
         ## holds the current OS name
-        self.os_name = 'unknown'
-        # NOTE: has to use os.path.isfile here since the current OS is unknown
-        if os.path.isfile('/sys/firmware/devicetree/base/model'):  # pragma: no cover
-            self.os_name = 'rpi'
-        elif sys.platform == 'win32':  # pragma: no cover
-            self.os_name = 'win'
-        elif sys.platform == 'darwin':  # pragma: no cover
-            self.os_name = 'macos'
-        elif sys.platform == 'linux':
-            self.os_name = 'ubuntu'
-        else:
-            print(f'unrecognized OS: "{sys.platform}"')  # pragma: no cover ; defence only
+        self.os_name = pyosal.os_name
 
     # --------------------
     ## override the default build directory name

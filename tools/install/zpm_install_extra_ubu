@@ -5,4 +5,9 @@ echo
 printf "%-4s %-8s %s\n" "====" "starting:" "$tag"
 
 # repo ok:
+source tools/xplat_utils/install/install-common.sh
+
+VERSION="24.16.0"
+vfox_install nodejs "$VERSION"
+
 sudo apt install -y swig

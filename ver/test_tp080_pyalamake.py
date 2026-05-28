@@ -4,7 +4,6 @@ import unittest
 import pytest
 from medver_pytest import pth
 
-from tools.xplat_utils.os_specific import OsSpecific
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
@@ -90,9 +89,9 @@ class TestTp080Pyalamake(unittest.TestCase):
         pth.ver.verify_is_none(port)
 
         port = svc.mut.get_port('1A86:7523')
-        if OsSpecific.os_name == 'macos':
+        if svc.pyosal.os_name == 'macos':
             exp_port = r'/dev/cu.usbserial-\d+'
-        elif OsSpecific.os_name == 'win':
+        elif svc.pyosal.os_name == 'msys2':
             exp_port = r'COM\d'
         else:  # ubuntu
             exp_port = r'/dev/ttyUSB\d'

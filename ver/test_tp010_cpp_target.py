@@ -97,7 +97,7 @@ class TestTp010CppTarget(unittest.TestCase):
         rc, out = svc.helper.run_make('help')
         pth.ver.verify_equal(0, rc)
 
-        for line in out.split('\n'):
+        for line in out:
             svc.log.info(line)
         pth.ver.verify_equal(10, len(svc.log.ut_lines))
         pth.ver.verify_equal('Available targets:', svc.log.ut_lines[0])

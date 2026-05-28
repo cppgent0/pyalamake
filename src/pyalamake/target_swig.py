@@ -58,7 +58,7 @@ class TargetSwig(TargetBase):
     # @return None
     def engine(self, arg):
         if arg == 'ruby':
-            self._engine = '-ruby'
+            self._engine = '-ruby -c++'
         elif arg == 'python':
             self._engine = '-python'
         elif arg == 'jsc':

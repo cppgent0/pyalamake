@@ -3,7 +3,6 @@ import unittest
 
 from medver_pytest import pth
 
-from tools.xplat_utils.os_specific import OsSpecific
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
@@ -43,7 +42,7 @@ class TestTp062OsalWin(unittest.TestCase):
         svc.helper.del_makefile()
 
         # mock being on windows/msys2
-        svc.mut.gbl.os_name = 'win'
+        svc.mut.gbl.os_name = 'msys2'
 
         self._check_isfile()
         self._check_isdir()
@@ -55,7 +54,7 @@ class TestTp062OsalWin(unittest.TestCase):
     def _check_isfile(self):
         pth.proto.step('win: check os.path.isfile no variables')
 
-        if OsSpecific.os_name == 'win':
+        if svc.pyosal.os_name == 'msys2':
             # should work ok on windows/msys2
             # --- fully expanded
             path = os.path.expanduser('y:/cpip/cpip/logger/logger.cpp')
@@ -64,14 +63,14 @@ class TestTp062OsalWin(unittest.TestCase):
 
             # --- msys2 compatible
             path = '/y/cpip/cpip/logger/logger.cpp'
-            pth.ver.verify_equal(False, os.path.isfile(path))
+            pth.ver.verify_equal(True, os.path.isfile(path))
             pth.ver.verify_equal(True, svc.mut.osal.isfile(path))
 
         path = './README.md'
         pth.ver.verify_equal(True, os.path.isfile(path))
         pth.ver.verify_equal(True, svc.mut.osal.isfile(path))
 
-        if OsSpecific.os_name == 'win':
+        if svc.pyosal.os_name == 'msys2':
             # no drive, with backslashes or forward slashes
             path = 'tools\\install\\zpm_install_extra_ubu'
             pth.ver.verify_equal(True, os.path.isfile(path))
@@ -98,7 +97,7 @@ class TestTp062OsalWin(unittest.TestCase):
         pth.ver.verify_equal(True, svc.mut.osal.isdir(path))
 
         # these should work ok in windows
-        exp_os_result = bool(OsSpecific.os_name == 'win')
+        exp_os_result = bool(svc.pyosal.os_name == 'msys2')
 
         path = 'out\\dir1\\dir2'
         pth.ver.verify_equal(exp_os_result, os.path.isdir(path))
@@ -120,9 +119,9 @@ class TestTp062OsalWin(unittest.TestCase):
         pth.ver.verify_equal(True, os.path.isdir(path))
         pth.ver.verify_equal(True, svc.mut.osal.isdir(path))
 
-        if OsSpecific.os_name == 'win':
+        if svc.pyosal.os_name == 'msys2':
             path = '/c/Users'
-            pth.ver.verify_equal(False, os.path.isdir(path))
+            pth.ver.verify_equal(True, os.path.isdir(path))
             pth.ver.verify_equal(True, svc.mut.osal.isdir(path))
 
     # TODO del;
@@ -130,7 +129,7 @@ class TestTp062OsalWin(unittest.TestCase):
     # def _check_fix_path(self):
     #     pth.proto.step('win: check fix_path()')
     #
-    #     if OsSpecific.os_name == 'win':
+    #     if svc.pyosal.os_name == 'msys2':
     #         # mix of single and double backslashes
     #         pth.ver.verify_equal('C:/User/bob/file1', svc.mut.osal.fix_path('C:\\User\\bob\\file1'))
     #         pth.ver.verify_equal('D:/User/bob/file2', svc.mut.osal.fix_path('D:\\User\\bob\\file2'))
@@ -146,13 +145,13 @@ class TestTp062OsalWin(unittest.TestCase):
     #     pth.ver.verify_equal(path, svc.mut.osal.fix_path('out/dir1//dir2'))
     #
     #     home = os.path.expanduser('~')
-    #     if OsSpecific.os_name != 'win':
+    #     if svc.pyosal.os_name != 'msys2':
     #         # windows doesn't use $(HOME)
     #         home = os.path.expanduser('~')
     #         pth.ver.verify_equal(f'{home}/bin/file0', svc.mut.osal.fix_path(f'{home}\\bin//file0'))
     #
     #     pth.proto.step('win: fix_path() with prefix in the path')
-    #     if OsSpecific.os_name == 'win':
+    #     if svc.pyosal.os_name == 'msys2':
     #         pth.ver.verify_equal('pre/fix/c/User/bob/file1', svc.mut.osal.fix_path('pre/fix/C:\\User\\bob\\file1'))
     #         pth.ver.verify_equal('pre/fix/d/User/bob/file2', svc.mut.osal.fix_path('pre/fix/D:\\User\\bob\\file2'))
     #         pth.ver.verify_equal('pre/fix/y/User/bob/file3', svc.mut.osal.fix_path('pre/fix/Y:\\User\\bob/file3'))
@@ -204,7 +203,7 @@ class TestTp062OsalWin(unittest.TestCase):
     def _check_ruby(self):
         pth.proto.step('win: check ruby functions')
 
-        if OsSpecific.os_name == 'win':
+        if svc.pyosal.os_name == 'msys2':
             # only run on actual platform
             pth.ver.verify_equal(['/usr/include/ruby-3.2.0', '/usr/include/x86_64-linux-gnu/ruby-3.2.0'], svc.mut.osal.ruby_includes())
             pth.ver.verify_equal(['/usr/lib'], svc.mut.osal.ruby_link_dirs())
@@ -214,7 +213,7 @@ class TestTp062OsalWin(unittest.TestCase):
     def _check_python(self):
         pth.proto.step('win: check python functions')
 
-        if OsSpecific.os_name == 'win':
+        if svc.pyosal.os_name == 'msys2':
             # only run on actual platform
             pth.ver.verify_equal(['/usr/include/python3.12'], svc.mut.osal.python_includes())
             pth.ver.verify_equal(['/usr/lib/x86_64-linux-gnu'], svc.mut.osal.python_link_libs())

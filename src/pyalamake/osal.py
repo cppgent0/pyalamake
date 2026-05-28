@@ -42,7 +42,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return C++ compiler
     @classmethod
     def cpp_compiler(cls):
-        if svc.gbl.os_name == 'macos':
+        if svc.pyosal.os_name == 'macos':
             comp = 'g++-15'
         else:
             comp = 'g++'
@@ -53,7 +53,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return C compiler
     @classmethod
     def c_compiler(cls):
-        if svc.gbl.os_name == 'macos':
+        if svc.pyosal.os_name == 'macos':
             comp = 'gcc-15'
         else:
             comp = 'gcc'
@@ -67,9 +67,9 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the root arduino directory
     @classmethod
     def arduino_root_dir(cls):
-        if svc.gbl.os_name == 'macos':
+        if svc.pyosal.os_name == 'macos':
             path = os.path.expanduser('~/Library/Arduino15')
-        elif svc.gbl.os_name == 'win':
+        elif svc.pyosal.os_name == 'msys2':
             path = os.path.expanduser('~/AppData/Local/Arduino15')
             path = path.replace('\\', '/')
         else:  # ubuntu
@@ -83,9 +83,10 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the root arduino library directory
     @classmethod
     def arduino_library_dir(cls):
-        if svc.gbl.os_name == 'macos':
+        # TODO use arduino_root_dir?
+        if svc.pyosal.os_name == 'macos':
             path = os.path.expanduser('~/Library/Arduino15/libraries')
-        elif svc.gbl.os_name == 'win':
+        elif svc.pyosal.os_name == 'msys2':
             path = os.path.expanduser('~/AppData/Local/Arduino15/libraries')
             path = path.replace('\\', '/')
         else:  # ubuntu
@@ -99,8 +100,11 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the arduino core's root source directory
     @classmethod
     def arduino_core_src_dir(cls):
-        # path = f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino'
-        path = f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.7/cores/arduino'
+        # TODO get these using arduinocli
+        if svc.pyosal.os_name == 'msys2':
+            path = f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.8/cores/arduino'
+        else:
+            path = f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.7/cores/arduino'
         # do not fix_path()
         return path
 
@@ -110,12 +114,17 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the list of include directories
     @classmethod
     def arduino_core_includes(cls):
-        incs = [
-            # f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/cores/arduino',
-            f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.7/cores/arduino',
-            # f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.6/variants/standard',
-            f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.7/variants/standard',
-        ]
+        # TODO get these using arduinocli
+        if svc.pyosal.os_name == 'msys2':
+            incs = [
+                f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.8/cores/arduino',
+                f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.8/variants/standard',
+            ]
+        else:
+            incs = [
+                f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.7/cores/arduino',
+                f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.7/variants/standard',
+            ]
         # do not fix_path()
         return incs
 
@@ -125,6 +134,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the tools directory
     @classmethod
     def arduino_tools_dir(cls):
+        # TODO get this using arduinocli
         path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin'
         return path
 
@@ -134,7 +144,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the avrdude directory
     @classmethod
     def avrdude_dir(cls):
-        # path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/bin'
+        # TODO get this using arduinocli
         path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/8.0.0-arduino1/bin'
         # do not fix_path()
         return path
@@ -145,7 +155,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the avrdude directory
     @classmethod
     def avrdude_conf_dir(cls):
-        # path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/6.3.0-arduino17/etc'
+        # TODO get this using arduinocli
         path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/8.0.0-arduino1/etc'
         # do not fix_path()
         return path
@@ -159,9 +169,9 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     @classmethod
     def gtest_includes(cls):
         incs = []
-        if svc.gbl.os_name == 'win':
+        if svc.pyosal.os_name == 'msys2':
             incs.append('c:/msys64/mingw64/include')
-        elif svc.gbl.os_name == 'macos':
+        elif svc.pyosal.os_name == 'macos':
             incs.append('/opt/homebrew/Cellar/googletest/1.17.0/include')
 
         # do not fix_path()
@@ -174,9 +184,9 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     @classmethod
     def gtest_link_dirs(cls):
         dirs = []
-        if svc.gbl.os_name == 'win':
+        if svc.pyosal.os_name == 'msys2':
             dirs.append('c:/msys64/mingw64/lib')
-        elif svc.gbl.os_name == 'macos':
+        elif svc.pyosal.os_name == 'macos':
             dirs.append('/opt/homebrew/Cellar/googletest/1.17.0/lib')
         # do not fix_path()
         return dirs
@@ -189,6 +199,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the list of include directories
     @classmethod
     def python_includes(cls):
+        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.python_includes()')
         import sysconfig
 
         incs = [sysconfig.get_path('include')]
@@ -201,9 +212,10 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the list of link libraries
     @classmethod
     def python_link_libs(cls):
+        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.python_link_libs()')
         import sysconfig
 
-        if svc.gbl.os_name == 'win':
+        if svc.pyosal.os_name == 'msys2':
             libs = [sysconfig.get_config_var('installed_base'), 'c:/msys64/mingw64/lib']
         else:
             libs = [sysconfig.get_config_var('LIBDIR')]
@@ -219,21 +231,27 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     ## default include path(s) for python when installed using vfox
     @property
     def vfox_python_includes(cls):
+        if svc.pyosal.os_name in ['msys2']:
+            return [f'{cls._home}/.vfox/cache/python/v-3.12.3/python-3.12.3/include']
         return [f'{cls._home}/.vfox/cache/python/v-3.12.3/python-3.12.3/include/python3.12']
 
     # --------------------
     ## default library path(s) for python when installed using vfox
     @property
     def vfox_python_link_dirs(cls):
+        if svc.pyosal.os_name in ['msys2']:
+            return [f'{cls._home}/.vfox/cache/python/v-3.12.3/python-3.12.3/libs']
         return [f'{cls._home}/.vfox/cache/python/v-3.12.3/python-3.12.3/lib']
 
     # --------------------
     ## default libraries for python when installed using vfox
     # ubuntu: not used
     # macos : needed
-    # win   : TODO
+    # win   : needed
     @property
     def vfox_python_libs(cls):
+        if svc.pyosal.os_name in ['msys2']:
+            return 'python312'
         return 'python3.12'
 
     # === ruby related
@@ -244,6 +262,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the list of include directories
     @classmethod
     def ruby_includes(cls):
+        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.ruby_includes()')
         incs = [cls._get_ruby_inc1(), cls._get_ruby_inc2()]
 
         # do not fix_path()
@@ -255,17 +274,19 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return path
     @classmethod
     def _get_ruby_inc1(cls):
+        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.ruby_inc1()')
         cmd = ['ruby', '-rrbconfig', '-e', 'puts RbConfig::CONFIG["rubyhdrdir"]']
         result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
         lines = result.stdout.strip().splitlines()
         if lines:
             inc1 = lines[0].strip()
         else:
-            if svc.gbl.os_name == 'macos':
+            if svc.pyosal.os_name == 'macos':
                 inc1 = '/opt/homebrew/Cellar/ruby/3.3.5/include/ruby-3.3.0'
-            elif svc.gbl.os_name == 'ubuntu':
+            elif svc.pyosal.os_name == 'ubuntu':
                 inc1 = '/usr/include/ruby-3.2.0'
-            else:
+            else:  # 'msys2'
+                # TODO get from vfox
                 # TODO del; check if these work in msys2
                 #  C:/Ruby33-x64/include/ruby-3.3.0
                 inc1 = 'unknown_inc1'
@@ -277,17 +298,18 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return path
     @classmethod
     def _get_ruby_inc2(cls):
+        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.ruby_inc2()')
         cmd = ['ruby', '-rrbconfig', '-e', 'puts RbConfig::CONFIG["rubyarchhdrdir"]']
         result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
         lines = result.stdout.strip().splitlines()
         if lines:
             inc2 = lines[0].strip()
         else:
-            if svc.gbl.os_name == 'macos':
+            if svc.pyosal.os_name == 'macos':
                 inc2 = '/opt/homebrew/Cellar/ruby/3.3.5/include/ruby-3.3.0'
-            elif svc.gbl.os_name == 'ubuntu':
+            elif svc.pyosal.os_name == 'ubuntu':
                 inc2 = '/usr/include/x86_64-linux-gnu/ruby-3.2.0'
-            else:
+            else:  # 'wini'
                 inc2 = 'C:/ruby/include/ruby-3.3.0/x64-mingw-ucrt'
         return inc2
 
@@ -297,6 +319,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the list of link directories
     @classmethod
     def ruby_link_dirs(cls):
+        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.ruby_link_dirs()')
         dirs = [cls._get_ruby_lib()]
 
         # do not fix_path()
@@ -308,14 +331,15 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return link library
     @classmethod
     def _get_ruby_lib(cls):
+        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.get_ruby_lib()')
         cmd = ['ruby', '-rrbconfig', '-e', 'puts RbConfig::CONFIG["libdir"]']
         result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
         lines = result.stdout.strip().splitlines()
         if lines:
             lib = lines[0].strip()
-        elif svc.gbl.os_name == 'macos':
+        elif svc.pyosal.os_name == 'macos':
             lib = '/opt/homebrew/Cellar/ruby/3.3.5/lib'
-        elif svc.gbl.os_name == 'win':
+        elif svc.pyosal.os_name == 'msys2':
             lib = 'C:/ruby/lib'
         else:  # ubuntu
             lib = '/usr/lib'
@@ -328,8 +352,9 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the list of link libraries
     @classmethod
     def ruby_link_libs(cls):
+        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.ruby_link_libs()')
         libs = []
-        if svc.gbl.os_name == 'win':
+        if svc.pyosal.os_name == 'msys2':
             libs.append('x64-ucrt-ruby330.dll')
         # do not fix_path()
         return libs
@@ -340,10 +365,12 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     def vfox_ruby_includes(cls):
         incs = []
         # these must be first:
-        if svc.gbl.os_name == 'ubuntu':
+        if svc.pyosal.os_name == 'ubuntu':
             incs.append(f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0/x86_64-linux')
-        elif svc.gbl.os_name == 'macos':
+        elif svc.pyosal.os_name == 'macos':
             incs.append(f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0/arm64-darwin20')
+        elif svc.pyosal.os_name == 'msys2':
+            incs.append(f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0/x64-mingw-ucrt')
 
         incs.append(f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0')
         return incs
@@ -358,9 +385,11 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     ## default libraries for ruby when installed using vfox
     # ubuntu: not used
     # macos : needed
-    # win   : TODO
+    # win   : needed
     @property
     def vfox_ruby_libs(cls):
+        if svc.pyosal.os_name == 'msys2':
+            return 'x64-ucrt-ruby340.dll'
         return 'ruby.3.4-static'
 
     # === nodejs related
@@ -370,17 +399,23 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     @property
     def vfox_nodejs_includes(cls):
         return [
-            f'{cls._home}/.vfox/cache/nodejs/v-21.5.0/nodejs-21.5.0/include/node',
+            f'{cls._home}/.vfox/cache/nodejs/v-24.16.0/nodejs-24.16.0/include/node',
         ]
+
+    # --------------------
+    ## default library path(s) for ruby when installed using vfox
+    @property
+    def vfox_nodejs_link_dirs(cls):
+        return [f'{cls._home}/.vfox/cache/nodejs/v-24.16.0/nodejs-24.16.0']
 
     # --------------------
     ## default libraries for ruby when installed using vfox
     # ubuntu: not used
     # macos : needed
-    # win   : TODO
+    # win   : needed
     @property
     def vfox_nodejs_libs(cls):
-        return 'ruby.3.4-static'
+        return 'node'
 
     # === utility functions
 
@@ -412,6 +447,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return rc, output lines
     @classmethod
     def run_cmd(cls, cmd):
+        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.run_cmd()')
         result = subprocess.run(
             cmd,
             capture_output=True,  # Capture stdout and stderr
@@ -429,7 +465,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     def _unfix_path(cls, path):
         path = os.path.expanduser(path)
         path = svc.gbl.mf_variables.unfix_path(path)
-        if svc.gbl.os_name == 'win':
+        if svc.pyosal.os_name == 'msys2':
             # assumes there is only one character and it is for a drive letter
             # can only be done at the start of the path
             m = re.search(r'^/(.)/(.*)', path)

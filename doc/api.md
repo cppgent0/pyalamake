@@ -108,7 +108,7 @@ tgt = alamake.create('blink', 'arduino', shared=sh1)
   The following are available:
     * build_dir : the name of the build directory, currently "debug"
     * set_build_dir(build_dir): set the build_dir value
-    * os_name : a tag for the OS name: 'win', 'macos', 'ubuntu' (eventually 'rpi')
+    * os_name : a tag for the OS name: 'msys2', 'macos', 'ubuntu' (eventually 'rpi')
     can be used `if alamake.gbl.os_name == 'macos': do_something_on_mac_only`
     * quiet_clean: internal use only (see cfg_quite_clean below)
     * gen_compile_commands: internal use only (see cfg_gen_compile_commands below)

@@ -50,6 +50,7 @@ dist
 *.log
 build
 /build/*
+/node_modules/*
 
 # local environment
 # note xplat_utils: since it's a softlink, no trailing slash!

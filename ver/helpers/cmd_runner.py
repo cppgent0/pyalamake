@@ -4,8 +4,6 @@ import time
 
 import psutil
 
-from tools.xplat_utils.os_specific import OsSpecific
-from tools.xplat_utils.utils_ps import UtilsPs
 from ver.helpers import svc
 
 
@@ -20,17 +18,6 @@ class CmdRunner:
         self._thread = None
         ## flag indicating if the thread is running or not
         self._finished = False
-
-    # --------------------
-    ## run a cmd and returns the rc and output
-    #
-    # @param cmd            the bash command to run
-    # @return tuple: (return code, a string delimited by newlines)
-    def run_cmd(self, cmd):
-        msys2 = OsSpecific.os_name == 'win'
-        ps = UtilsPs()
-        rc, out = ps.run_cmd(cmd, msys2=msys2)
-        return rc, out
 
     # --------------------
     ## stop the background running process

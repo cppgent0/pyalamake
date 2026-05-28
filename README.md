@@ -93,7 +93,7 @@ OK   do_arduino_install: install rc=0 Servo
   It will generate two files:
     * Makefile - a top level makefile that handles including the correct
     makefile for the current OS.
-    * One of Makefile.ubuntu, Makefile.macos, Makefile.win - the OS specific makefile
+    * One of Makefile.ubuntu, Makefile.macos, Makefile.msys2 - the OS specific makefile
 
 * run `make help` to confirm that all of the targets have been generated
 * run `make xx` to run build a specific target.

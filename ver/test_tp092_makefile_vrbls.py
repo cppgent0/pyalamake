@@ -3,7 +3,6 @@ import unittest
 
 from medver_pytest import pth
 
-from tools.xplat_utils.os_specific import OsSpecific
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
@@ -58,7 +57,7 @@ class TestTp092MakefileVrbls(unittest.TestCase):
         path = svc.mut.gbl.mf_variables.unfix_path('$(HOME)/test1')
         pth.ver.verify_equal(f'{home}/test1', path)
         path = svc.mut.gbl.mf_variables.unfix_path('/prefix/$(HOME)/test2')
-        if OsSpecific.os_name == 'win':
+        if svc.pyosal.os_name == 'msys2':
             pfx = '/'
         else:
             # ubuntu and macos already have a leading '/' in home

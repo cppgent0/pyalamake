@@ -5,4 +5,22 @@ echo
 printf "%-4s %-8s %s\n" "====" "starting:" "$tag"
 
 # repo ok:
+source tools/xplat_utils/install/install-common.sh
+
+VERSION="24.16.0"
+dst="./out/node-v${VERSION}-headers.tar.xz"
+vfox_install nodejs "$VERSION"
+curl -L -o "$dst" "https://nodejs.org/download/release/v${VERSION}/node-v${VERSION}-headers.tar.xz"
+tar -xf "$dst" -C ./out
+cp -r "out/node-v${VERSION}/include/" "$HOME/.vfox/cache/nodejs/v-${VERSION}/nodejs-${VERSION}/"
+
+npm install node-addon-api
+
+dst="./out/node.lib"
+curl -L -o "$dst" "https://nodejs.org/download/release/v24.16.0/win-x64/node.lib"
+cp -r "$dst" "$HOME/.vfox/cache/nodejs/v-${VERSION}/nodejs-${VERSION}/"
+
 winget install SWIG.SWIG
+if [ $? -eq 43 ]; then
+  exit 0
+fi

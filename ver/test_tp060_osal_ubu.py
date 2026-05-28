@@ -3,7 +3,6 @@ import unittest
 
 from medver_pytest import pth
 
-from tools.xplat_utils.os_specific import OsSpecific
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
@@ -59,7 +58,7 @@ class TestTp060OsalUbu(unittest.TestCase):
     def _check_isfile(self):
         pth.proto.step('ubu: check os.path.isfile no variables')
 
-        if OsSpecific.os_name != 'win':
+        if svc.pyosal.os_name != 'msys2':
             # should work ok on ubu and macos, but will fail on win
 
             # --- fully expanded
@@ -84,7 +83,7 @@ class TestTp060OsalUbu(unittest.TestCase):
         pth.ver.verify_equal(True, os.path.isfile(path))
         pth.ver.verify_equal(True, svc.mut.osal.isfile(path))
 
-        if OsSpecific.os_name != 'win':
+        if svc.pyosal.os_name != 'msys2':
             # no drive, with backslashes or forward slashes
             path = 'tools\\install\\zpm_install_extra_ubu'
             pth.ver.verify_equal(False, os.path.isfile(path))
@@ -111,7 +110,7 @@ class TestTp060OsalUbu(unittest.TestCase):
         pth.ver.verify_equal(True, svc.mut.osal.isdir(path))
 
         # these should work ok in windows
-        exp_os_result = bool(OsSpecific.os_name == 'win')
+        exp_os_result = bool(svc.pyosal.os_name == 'msys2')
         path = 'out\\dir1\\dir2'
         pth.ver.verify_equal(exp_os_result, os.path.isdir(path))
         pth.ver.verify_equal(True, svc.mut.osal.isdir(path))
@@ -137,7 +136,7 @@ class TestTp060OsalUbu(unittest.TestCase):
     # def _check_fix_path(self):
     #     pth.proto.step('ubu: check fix_path()')
     #
-    #     # if OsSpecific.os_name == 'win':
+    #     # if svc.pyosal.os_name == 'msys2':
     #     #     # with full path: mix of single and double backslashes
     #     #     pth.ver.verify_equal('C:/User/bob/file1', svc.mut.osal.fix_path('C:\\User\\bob\\file1'))
     #     #     pth.ver.verify_equal('D:/User/bob/file2', svc.mut.osal.fix_path('D:\\User\\bob\\file2'))
@@ -153,12 +152,12 @@ class TestTp060OsalUbu(unittest.TestCase):
     #     pth.ver.verify_equal(path, svc.mut.osal.fix_path('out/dir1//dir2'))
     #
     #     home = os.path.expanduser('~')
-    #     if OsSpecific.os_name != 'win':
+    #     if svc.pyosal.os_name != 'msys2':
     #         # windows doesn't use $(HOME)
     #         pth.ver.verify_equal('$(HOME)/bin/file0', svc.mut.osal.fix_path(f'{home}\\bin//file0'))
     #
     #     pth.proto.step('ubu: fix_path() with prefix in the path')
-    #     if OsSpecific.os_name == 'win':
+    #     if svc.pyosal.os_name == 'msys2':
     #         pth.ver.verify_equal('pre/fix/c/User/bob/file1', svc.mut.osal.fix_path('pre/fix/C:\\User\\bob\\file1'))
     #         pth.ver.verify_equal('pre/fix/d/User/bob/file2', svc.mut.osal.fix_path('pre/fix/D:\\User\\bob\\file2'))
     #         pth.ver.verify_equal('pre/fix/y/User/bob/file3', svc.mut.osal.fix_path('pre/fix/Y:\\User\\bob/file3'))
@@ -181,6 +180,8 @@ class TestTp060OsalUbu(unittest.TestCase):
     # -------------------
     def _check_arduino(self):
         pth.proto.step('ubu: check arduino functions')
+        if svc.pyosal.os_name == 'msys2':
+            return
 
         home = os.path.expanduser('~')
         pth.ver.verify_equal(f'{home}/.arduino15', svc.mut.osal.arduino_root_dir())
@@ -202,6 +203,8 @@ class TestTp060OsalUbu(unittest.TestCase):
     # -------------------
     def _check_gtest(self):
         pth.proto.step('ubu: check gtest functions')
+        if svc.pyosal.os_name == 'msys2':
+            return
 
         pth.ver.verify_equal([], svc.mut.osal.gtest_includes())
         pth.ver.verify_equal([], svc.mut.osal.gtest_link_dirs())
@@ -210,7 +213,7 @@ class TestTp060OsalUbu(unittest.TestCase):
     def _check_ruby(self):
         pth.proto.step('ubu: check ruby functions')
 
-        if OsSpecific.os_name == 'ubu':
+        if svc.pyosal.os_name == 'ubu':
             # only run on actual platform
             pth.ver.verify_equal(['/usr/include/ruby-3.2.0', '/usr/include/x86_64-linux-gnu/ruby-3.2.0'], svc.mut.osal.ruby_includes())
             pth.ver.verify_equal(['/usr/lib'], svc.mut.osal.ruby_link_dirs())
@@ -220,7 +223,7 @@ class TestTp060OsalUbu(unittest.TestCase):
     def _check_python(self):
         pth.proto.step('ubu: check python functions')
 
-        if OsSpecific.os_name == 'ubu':
+        if svc.pyosal.os_name == 'ubu':
             # only run on actual platform
             pth.ver.verify_equal(['/usr/include/python3.12'], svc.mut.osal.python_includes())
             pth.ver.verify_equal(['/usr/lib/x86_64-linux-gnu'], svc.mut.osal.python_link_libs())

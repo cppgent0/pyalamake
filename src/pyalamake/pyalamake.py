@@ -1,5 +1,7 @@
 from falcon_logger import FalconLogger
 
+from tools.xplat_utils.pyosal import pyosal
+
 from .arduino_shared import ArduinoShared
 from .compile_cmd_json import CompileCmdJson
 from .constants_version import ConstantsVersion
@@ -22,6 +24,7 @@ class AlaMake:
         svc.gbl = Gbl()
         svc.gbl.mf_variables = MakefileVariables()
         svc.osal = Osal  # not an instance, it is the class
+        svc.pyosal = pyosal
 
         ## list of targets
         self._targets = []
@@ -46,25 +49,33 @@ class AlaMake:
     ## return True if OS is RPI
     @property
     def is_rpi(self):
-        return svc.gbl.os_name == 'rpi'
+        return svc.pyosal.os_name == 'rpi'
 
     # --------------------
-    ## return True if OS is Windows/Msys2
+    ## return True if OS is Window powershell (future)
     @property
     def is_win(self):
-        return svc.gbl.os_name == 'win'
+        # TODO deprecated
+        svc.log.warn('@@>>@@ DEPRECATED alamake.is_win; use is_msys2')
+        return svc.pyosal.os_name == 'msys2'
+
+    # --------------------
+    ## return True if OS is Msys2
+    @property
+    def is_msys2(self):
+        return svc.pyosal.os_name == 'msys2'
 
     # --------------------
     ## return True if OS is macoOS
     @property
     def is_macos(self):
-        return svc.gbl.os_name == 'macos'
+        return svc.pyosal.os_name == 'macos'
 
     # --------------------
     ## return True if OS is Ubuntu
     @property
     def is_ubuntu(self):
-        return svc.gbl.os_name == 'ubuntu'
+        return svc.pyosal.os_name == 'ubuntu'
 
     # --------------------
     ## return the version string for pyalamake
@@ -324,7 +335,7 @@ class AlaMake:
     # @param ut_path  (UT only) the path to the makefile to generate; default: Makefile
     # @return None
     def makefile(self, ut_path=None):
-        svc.log.start(f'generating makefile for OS {svc.gbl.os_name}...')
+        svc.log.start(f'generating makefile for OS {svc.pyosal.os_name}...')
 
         self._gather_targets()
 
@@ -332,7 +343,7 @@ class AlaMake:
         if ut_path:  # pragma: no cover ; only path used in UTs
             path = ut_path
         else:
-            path = f'Makefile.{svc.gbl.os_name}'  # pragma: no cover ; not used in UTs
+            path = f'Makefile.{svc.pyosal.os_name}'  # pragma: no cover ; not used in UTs
         svc.log.highlight(f'generating makefile {path}...')
         self._gen_variables()
         self._gen_rules()
@@ -486,11 +497,11 @@ class AlaMake:
         content += '    OS_NAME := $(shell  c:/msys64/usr/bin/uname.exe -s)\n'
         content += '    ifeq ($(findstring MINGW64,$(OS_NAME)),MINGW64)\n'
         content += '        PLATFORM := msys2\n'
-        content += '        include Makefile.win\n'
+        content += '        include Makefile.msys2\n'
         content += '    else ifeq ($(findstring MSYS,$(OS_NAME)),MSYS)\n'
         content += '        # for CLion\n'
         content += '        PLATFORM := msys2\n'
-        content += '        include Makefile.win\n'
+        content += '        include Makefile.msys2\n'
         content += '    else\n'
         content += '        # Handle other operating systems or raise an error\n'
         content += '        $(error Unsupported windows OS: "$(OS_NAME)")\n'

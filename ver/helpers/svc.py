@@ -8,3 +8,5 @@ pytself = None
 
 # module under test
 mut = None
+
+pyosal = None

@@ -16,7 +16,7 @@ class PathHandle:
 
         home = os.path.expanduser('~')
         home_pfx = home
-        if svc.gbl.os_name == 'win':
+        if svc.pyosal.os_name == 'msys2':
             home_pfx = home_pfx.replace('\\', '/')
             home_pfx = home_pfx.replace('//', '/')
 
@@ -32,7 +32,7 @@ class PathHandle:
         if self._embedded.startswith(home_pfx):
             # make the embedded paths more similar
             self._embedded = self._embedded.replace(home_pfx, 'os_home')
-        if svc.gbl.os_name == 'win':
+        if svc.pyosal.os_name == 'msys2':
             # convert "stuff/c:/xx" to stuff/c/xx
             # note: if the path starts with "c:/" then it is left as is
             # make can handle c:/abc/def format as long as it is at the start of the path

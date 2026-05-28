@@ -10,6 +10,9 @@ class svc:  # pylint: disable=invalid-name
     ## holds OS Abstraction Layer
     osal = None
 
+    ## holds common OS commands
+    pyosal = None
+
     # --------------------
     ## abort the current script.
     # Note: do not use logging here since it may fail to write correctly
@@ -20,9 +23,13 @@ class svc:  # pylint: disable=invalid-name
     def abort(cls, msg='abort occurred, exiting'):
         if svc.log:
             svc.log.save()
-        import sys
 
-        print('')
-        print(f'ABRT {msg}')
-        sys.stdout.flush()
-        sys.exit(1)
+        if svc.pyosal:
+            svc.pyosal.abort(msg)
+        else:
+            import sys
+
+            print(f'ABRT {msg}')
+            sys.stdout.flush()
+            sys.stdout.buffer.flush()
+            sys.exit(1)

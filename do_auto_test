@@ -134,7 +134,6 @@ check_shared_lib "debug/libc_shared"
 
 make_tgt test_c_shared
 LD_LIBRARY_PATH=./debug make_tgt test_c_shared-run
-make_tgt
 
 # --------------------
 # (src1) simple C++ app
@@ -194,9 +193,8 @@ mkdir -p debug/pydir
 if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ]; then
   cp debug/libswig_py_test.so debug/pydir/_example.so
 else
-  # win uses dll but renames to pyd, also requires winpthread dll
+  # win uses dll but renames to pyd
   cp debug/libswig_py_test.dll debug/pydir/_example.pyd
-  cp C:/msys64/ucrt64/bin/libwinpthread-1.dll debug/pydir/
 fi
 cp debug/py_example-dir/src5/example.py debug/pydir/example.py
 touch debug/pydir/__init__.py
@@ -208,8 +206,7 @@ log_rc
 # --------------------
 # SWIG ruby test
 # TODO currently fails on macos
-if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ]; then
-  # if [ "$OSTYPE" = 'linux-gnu' ]; then
+if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ] || [ "$OSTYPE" = "cygwin" ]; then
   log_highlight "SWIG - ruby"
   make_tgt rb_example
   make_tgt swig_rb_test
@@ -221,7 +218,8 @@ if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ]; then
 
   mkdir -p debug/rbdir
   if [ "$OSTYPE" = "cygwin" ]; then
-    cp debug/libswig_rb_test.dll debug/rbdir/example.dll
+    # windows requires the .so extension
+    cp debug/libswig_rb_test.dll debug/rbdir/example.so
   elif [ "$OSTYPE" = "darwin24" ]; then
     cp debug/libswig_rb_test.bundle debug/rbdir/example.bundle
   else
@@ -248,7 +246,7 @@ fi
 
 # --------------------
 # nodejs test
-if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ]; then
+if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ] || [ "$OSTYPE" = "cygwin" ]; then
   log_highlight "SWIG - nodejs"
   make_tgt js_example
   make_tgt swig_js_test
@@ -260,7 +258,7 @@ if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ]; then
 
   mkdir -p debug/jsdir
   if [ "$OSTYPE" = "cygwin" ]; then
-    cp debug/libswig_js_test.dll debug/jsdir/example.dll
+    cp debug/libswig_js_test.dll debug/jsdir/example.node
   elif [ "$OSTYPE" = "darwin24" ]; then
     cp debug/libswig_js_test.bundle debug/jsdir/example.node
   else

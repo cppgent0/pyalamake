@@ -4,9 +4,8 @@ import shutil
 from falcon_logger import FalconLogger
 
 from src.pyalamake import AlaMake
-from tools.xplat_utils.os_specific import OsSpecific
+from tools.xplat_utils.pyosal import pyosal
 from ver.helpers import svc
-from ver.helpers.cmd_runner import CmdRunner
 
 logger = FalconLogger(max_entries=1, loop_delay=0.001, mode='immediate')
 logger.set_format('prefix')
@@ -20,7 +19,7 @@ class Helper:
     # --------------------
     ## constructor
     def __init__(self):
-        OsSpecific.init()
+        pass
 
     # --------------------
     ## initialize
@@ -32,6 +31,7 @@ class Helper:
         svc.mut = AlaMake()
         svc.mut.ut_svc.log = FalconLogger(mode='ut')
         svc.mut.ut_svc.log.set_format('prefix')
+        svc.pyosal = pyosal
 
     # --------------------
     ## terminate
@@ -61,16 +61,15 @@ class Helper:
     # --------------------
     @property
     def os_name(self):
-        return OsSpecific.os_name
+        return svc.pyosal.os_name
 
     # --------------------
     ## run make with the given args
     #
     # @return None
     def run_make(self, args):
-        crun = CmdRunner()
-        cmd = f'make -f {self.makefile_path} {args}'
-        return crun.run_cmd(cmd)
+        cmd = ['make', '-f', self.makefile_path, args]
+        return svc.pyosal.run_cmd(cmd, quiet=True)
 
     # --------------------
     ## delete build directory (default: debug)

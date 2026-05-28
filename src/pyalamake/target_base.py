@@ -208,7 +208,7 @@ class TargetBase(TargetBaseMin):  # pylint: disable=too-many-instance-attributes
     #
     # @return None
     def add_homebrew(self):
-        if svc.gbl.os_name == 'macos':  # pragma: no cover ; only used on macos
+        if svc.pyosal.os_name == 'macos':  # pragma: no cover ; only used on macos
             self.add_link_directories(svc.osal.homebrew_link_dirs())  # pylint: disable=E1101
             self.add_include_directories(svc.osal.homebrew_inc_dirs())  # pylint: disable=E1101
 

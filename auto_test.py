@@ -1,12 +1,20 @@
 # import serial
 # import time
 
+import os
 import platform
 import struct
+import sys
+from pathlib import Path
 
 print(f'     Python Arch: {platform.architecture()[0]}')
 print(f'     Struct Arch: {struct.calcsize("P") * 8}-bit')
-# from tools.xplat_utils.os_specific import OsSpecific
+
+if sys.platform == 'win32':
+    dll_path = Path(__file__).parent / 'debug' / 'pydir'
+    os.add_dll_directory(str(dll_path.resolve()))
+    # also requires winpthread and other dlls
+    os.add_dll_directory('C:/msys64/ucrt64/bin')
 from debug.pydir import example  # noqa: E402
 
 
@@ -25,8 +33,7 @@ class App:
     #
     # @return None
     def init(self):
-        # OsSpecific.init()
-        # if OsSpecific.os_name == 'macos':
+        # if pyosal.os_name == 'macos':
         #     port = '/dev/tty.usbserial-113240'
         # else:
         #     port = '/dev/ttyUSB0'

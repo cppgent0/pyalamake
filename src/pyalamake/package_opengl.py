@@ -14,7 +14,7 @@ class PackageOpengl:
     def find(self, pkgname):
         svc.log.line(f'finding package: {pkgname}')
 
-        if svc.gbl.os_name == 'ubuntu':
+        if svc.pyosal.os_name == 'ubuntu':
             #
             @dataclass
             class OpenGl:
@@ -23,7 +23,7 @@ class PackageOpengl:
                 link_dir = []  # not needed
                 link_options = []  # not needed
 
-        elif svc.gbl.os_name == 'macos':
+        elif svc.pyosal.os_name == 'macos':
             # TODO use this for include_dir: brew --prefix freeglut
             @dataclass
             class OpenGl:

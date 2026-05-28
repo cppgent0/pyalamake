@@ -3,7 +3,6 @@ import unittest
 from medver_pytest import pth
 
 from src.pyalamake.svc import svc as pamsvc
-from tools.xplat_utils.os_specific import OsSpecific
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
@@ -83,7 +82,7 @@ class TestTp012CppLibShared(unittest.TestCase):
 
         pth.ver.verify_equal(['cpp_lib_name-init', 'cpp_lib_name-build', 'cpp_lib_name-shared'], tgt.rules)
         # targets to clean
-        if OsSpecific.os_name == 'win':
+        if svc.pyosal.os_name == 'msys2':
             shared_ext = 'dll'
         else:
             shared_ext = 'so'
@@ -101,7 +100,7 @@ class TestTp012CppLibShared(unittest.TestCase):
         rc, out = svc.helper.run_make('help')
         pth.ver.verify_equal(0, rc)
 
-        for line in out.split('\n'):
+        for line in out:
             svc.log.info(line)
         pth.ver.verify_equal(9, len(svc.log.ut_lines))
         pth.ver.verify_equal('Available targets:', svc.log.ut_lines[0])

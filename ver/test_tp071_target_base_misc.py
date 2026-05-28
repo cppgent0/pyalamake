@@ -2,7 +2,6 @@ import unittest
 
 from medver_pytest import pth
 
-from tools.xplat_utils.os_specific import OsSpecific
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
@@ -52,9 +51,9 @@ class TestTp071TargetBaseMisc(unittest.TestCase):
         tgt.add_compile_options('-comp_opt=1')
         tgt.add_link_options('-link_opt=2')
         tgt.add_include_directories('inc_dir3')
-        if OsSpecific.os_name == 'macos':
+        if svc.pyosal.os_name == 'macos':
             tgt.add_include_directories('/opt/homebrew/include')
-        elif OsSpecific.os_name == 'win':
+        elif svc.pyosal.os_name == 'msys2':
             tgt.add_include_directories('c:/msys64/mingw64/include')
         else:  # ubuntu
             tgt.add_include_directories('/usr/include')

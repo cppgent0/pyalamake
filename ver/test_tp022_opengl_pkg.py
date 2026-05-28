@@ -2,7 +2,6 @@ import unittest
 
 from medver_pytest import pth
 
-from tools.xplat_utils.os_specific import OsSpecific
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
@@ -45,11 +44,11 @@ class TestTp022OpenglPkg(unittest.TestCase):
 
         pkg = svc.mut.find_package('opengl')
         pth.ver.verify_not_none(pkg)
-        if OsSpecific.os_name == 'ubu':
+        if svc.pyosal.os_name == 'ubu':
             pth.ver.verify_equal('/usr/include', pkg.include_dir)
             pth.ver.verify_equal(['glut', 'GLU', 'GL'], pkg.link_libs)
 
-        if OsSpecific.os_name == 'macos':
+        if svc.pyosal.os_name == 'macos':
             pth.ver.verify_equal([], pkg.include_dir)
             pth.ver.verify_equal([], pkg.link_libs)
             pth.ver.verify_equal(

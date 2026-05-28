@@ -130,7 +130,7 @@ class TargetCCppLibBase(TargetBase):
 
             self._writeln(f'-include {mmd_inc_ph.fixed}')
             self._writeln(f'{obj_ph.fixed}: {src_file_ph.fixed}')
-            if self._lib_type == 'shared' and svc.gbl.os_name != 'win':
+            if self._lib_type == 'shared' and svc.pyosal.os_name != 'msys2':
                 fpic = '-fPIC '
             else:
                 fpic = ''
@@ -152,10 +152,10 @@ class TargetCCppLibBase(TargetBase):
         self.add_rule(rule)
         tgt_deps = f'{self.target}-init '
 
-        if svc.gbl.os_name == 'win':  # pragma: no cover ; used only on windows
+        if svc.pyosal.os_name == 'msys2':  # pragma: no cover ; used only on windows
             extension = 'dll'
             fpic = ''
-        elif svc.gbl.os_name == 'macos':
+        elif svc.pyosal.os_name == 'macos':
             fpic = ''
             if self._lib_type == 'bundle':
                 extension = 'bundle'

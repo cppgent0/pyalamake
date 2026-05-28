@@ -4,7 +4,6 @@ import unittest
 import pytest
 from medver_pytest import pth
 
-from tools.xplat_utils.os_specific import OsSpecific
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
@@ -46,8 +45,8 @@ class TestTp023CpipPkg(unittest.TestCase):
         pth.proto.step('check info for cpip.logger')
         pkg = svc.mut.find_package('cpip.logger')
         pth.ver.verify_not_none(pkg)
-        if OsSpecific.os_name == 'win':
-            path = 'y:/cpip'
+        if svc.pyosal.os_name == 'msys2':
+            path = '/y/cpip'
         else:
             path = os.path.expanduser(os.path.join('~', 'projects', 'cpip'))
         src_path1 = os.path.join(path, 'cpip', 'logger', 'logger.h')

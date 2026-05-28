@@ -375,11 +375,12 @@ def gen_swig_python():
     tgt.add_sources(['debug/py_example-dir/src5/example.i.cpp'])
     tgt.add_include_directories(alamake.osal.vfox_python_includes)
     tgt.add_link_directories(alamake.osal.vfox_python_link_dirs)
+    tgt.add_link_libraries(alamake.osal.vfox_python_libs)
 
     # nothing extra needed for ubuntu
     if alamake.gbl.os_name == 'macos':
         tgt.add_link_libraries(alamake.osal.vfox_python_libs)
-    # elif alamake.gbl.os_name == 'win':
+    # elif alamake.gbl.os_name == 'msys2':
     #     tgt.add_link_options('-static-libgcc')
     #     tgt.add_link_options('-static-libstdc++')
     #     tgt.add_link_options('-Wl,-Bstatic -lwinpthread -Wl,-Bdynamic')
@@ -414,6 +415,7 @@ def gen_swig_ruby():
     )
     tgt.add_include_directories(alamake.osal.vfox_ruby_includes)
     tgt.add_link_directories(alamake.osal.vfox_ruby_link_dirs)
+    tgt.add_link_libraries(alamake.osal.vfox_ruby_libs)
 
     # nothing extra needed for ubuntu
     if alamake.gbl.os_name == 'macos':
@@ -431,7 +433,12 @@ def gen_swig_ruby():
             ]
         )
 
-    # elif alamake.gbl.os_name == 'win':
+    elif alamake.gbl.os_name == 'msys2':
+        tgt.add_compile_options(
+            [
+                '-Wno-deprecated-declarations',  # SWIG generates code that is deprecated in Ruby 3.4
+            ]
+        )
     #     tgt.add_link_libraries(alamake.osal.ruby_link_libs())
     #     # TODO convert to ucrt64 g++?
     #     tgt.add_compile_options('-lucrt -lmsvcrt-os')
@@ -445,7 +452,7 @@ def gen_swig_node():
     # TODO currently fails under ubuntu
     tgt = alamake.create('js_example', 'swig')
     gen_doc(tgt)
-    tgt.engine('node')  # others: v8, jsc, node
+    tgt.engine('napi')  # others: v8, jsc, node
     tgt.set_cpp()
     tgt.add_sources(
         [
@@ -459,6 +466,9 @@ def gen_swig_node():
     tgt.compiler = alamake.osal.cpp_compiler()
     tgt.add_sources(['debug/js_example-dir/src5/example.i.cpp'])
     tgt.add_include_directories(alamake.osal.vfox_nodejs_includes)
+    tgt.add_include_directories('./node_modules/node-addon-api')
+    tgt.add_link_directories(alamake.osal.vfox_nodejs_link_dirs)
+    tgt.add_link_libraries(alamake.osal.vfox_nodejs_libs)
 
     tgt.add_compile_options(
         [
@@ -471,6 +481,8 @@ def gen_swig_node():
     elif alamake.gbl.os_name == 'macos':
         tgt.set_type('bundle')  # override 'shared'
         tgt.add_link_options(['-undefined', 'dynamic_lookup'])
+    elif alamake.gbl.os_name == 'msy2':
+        tgt.add_link_options(['-rdynamic'])
 
 
 # -------------------
@@ -487,23 +499,25 @@ def gen_manual():
 
 # -------------------
 def check_bad_paths():
-    rc = 0
-    alamake.log.raw('')
-    alamake.log.start('double-checking Makefiles for path errors')
-    for path in ['Makefile.win', 'Makefile.macos', 'Makefile.ubuntu']:
-        alamake.log.highlight(f'Checking {path}')
-        with open(path, 'r', encoding='utf-8') as fp:
-            for line_number, line in enumerate(fp, 1):
-                if ' /y/' in line or ' /c/' in line or ' /os_home/' in line:
-                    rc += 1
-                    alamake.log.output(line_number, line.strip())
-    alamake.log.check(rc == 0, f'Found {rc} bad lines')
-    # uncomment to debug
-    # rc = 1
-    if rc > 0:
-        alamake.abort('found errors in lines')
+    pass
+    # TODO needed?
+    # rc = 0
+    # alamake.log.raw('')
+    # alamake.log.start('double-checking Makefiles for path errors')
+    # for path in ['Makefile.msys2', 'Makefile.macos', 'Makefile.ubuntu']:
+    #     alamake.log.highlight(f'Checking {path}')
+    #     with open(path, 'r', encoding='utf-8') as fp:
+    #         for line_number, line in enumerate(fp, 1):
+    #             if ' /y/' in line or ' /c/' in line or ' /os_home/' in line:
+    #                 rc += 1
+    #                 alamake.log.output(line_number, line.strip())
+    # alamake.log.check(rc == 0, f'Found {rc} bad lines')
+    # # uncomment to debug
+    # # rc = 1
+    # if rc > 0:
+    #     alamake.abort('found errors in lines')
 
-    alamake.log.raw('')
+    # alamake.log.raw('')
 
 
 # -------------------

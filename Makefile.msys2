@@ -1,6 +1,6 @@
 # pyalamake variables
 HOME                 := C:/Users/micro
-PAM_ARD_CORE_SRC     := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.7/cores/arduino
+PAM_ARD_CORE_SRC     := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino
 PAM_ARD_LIB_DIR      := C:/Users/micro/AppData/Local/Arduino15/libraries
 PAM_AVRDUDE_CONF_DIR := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/etc
 PAM_AVRDUDE_DIR      := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/bin
@@ -8,14 +8,14 @@ PAM_AVR_AR           := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/
 PAM_AVR_CC           := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc
 PAM_AVR_GCC          := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++
 PAM_AVR_OBJCOPY      := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-objcopy
-PAM_CORE_INC0        := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.7/cores/arduino
-PAM_CORE_INC1        := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.7/variants/standard
+PAM_CORE_INC0        := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino
+PAM_CORE_INC1        := C:/Users/micro/AppData/Local/Arduino15/packages/arduino/hardware/avr/1.8.8/variants/standard
 PAM_GCC              := gcc
 PAM_GPP              := g++
 
-.PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-static test_c_static test_c_static-init test_c_static-build test_c_static-link c_shared c_shared-init c_shared-build c_shared-shared test_c_shared test_c_shared-init test_c_shared-build test_c_shared-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-static log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link ut_cpip ut_cpip-init ut_cpip-build ut_cpip-link py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared js_example js_example-init js_example-gen man1 
+.PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-static test_c_static test_c_static-init test_c_static-build test_c_static-link c_shared c_shared-init c_shared-build c_shared-shared test_c_shared test_c_shared-init test_c_shared-build test_c_shared-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-static log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link ut_cpip ut_cpip-init ut_cpip-build ut_cpip-link py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared js_example js_example-init js_example-gen swig_js_test swig_js_test-init swig_js_test-build swig_js_test-shared man1 
 #-- build all
-all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-static test_c_static test_c_static-init test_c_static-build test_c_static-link c_shared c_shared-init c_shared-build c_shared-shared test_c_shared test_c_shared-init test_c_shared-build test_c_shared-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-static log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link ut_cpip ut_cpip-init ut_cpip-build ut_cpip-link py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared js_example js_example-init js_example-gen man1 
+all:  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-static test_c_static test_c_static-init test_c_static-build test_c_static-link c_shared c_shared-init c_shared-build c_shared-shared test_c_shared test_c_shared-init test_c_shared-build test_c_shared-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-static log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link ut_cpip ut_cpip-init ut_cpip-build ut_cpip-link py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared js_example js_example-init js_example-gen swig_js_test swig_js_test-init swig_js_test-build swig_js_test-shared man1 
 #-- build core
 core: core-init core-build core-link
 #-- build blink
@@ -58,6 +58,8 @@ rb_example: rb_example-init rb_example-gen
 swig_rb_test: swig_rb_test-init swig_rb_test-build swig_rb_test-shared
 #-- build js_example
 js_example: js_example-init js_example-gen
+#-- build swig_js_test
+swig_js_test: swig_js_test-init swig_js_test-build swig_js_test-shared
 #-- build man1
 man1:
 
@@ -216,7 +218,7 @@ debug/blink.hex: debug/blink.elf debug/blink.eep
 
 #-- blink: upload to arduino
 blink-upload: blink-init blink-link
-	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -PCOM3 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
+	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -PCOM6 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
 
 #-- blink: clean files in this target
 blink-clean:
@@ -256,7 +258,7 @@ debug/blink2.hex: debug/blink2.elf debug/blink2.eep
 
 #-- blink2: upload to arduino
 blink2-upload: blink2-init blink2-link
-	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -PCOM3 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
+	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -PCOM6 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
 
 #-- blink2: clean files in this target
 blink2-clean:
@@ -502,10 +504,10 @@ cpiptest-init:
 
 -include debug/cpiptest-dir/src3/main.cpp.d
 debug/cpiptest-dir/src3/main.cpp.o: src3/main.cpp
-	$(PAM_GPP) -MMD -c "-Isrc3" "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  src3/main.cpp -o debug/cpiptest-dir/src3/main.cpp.o
+	$(PAM_GPP) -MMD -c "-Isrc3" "-I/y/cpip"  -D_GNU_SOURCE -std=c++20  src3/main.cpp -o debug/cpiptest-dir/src3/main.cpp.o
 -include debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.d
-debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o: y:/cpip/cpip/logger/logger.cpp
-	$(PAM_GPP) -MMD -c "-Isrc3" "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  y:/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o
+debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o: /y/cpip/cpip/logger/logger.cpp
+	$(PAM_GPP) -MMD -c "-Isrc3" "-I/y/cpip"  -D_GNU_SOURCE -std=c++20  /y/cpip/cpip/logger/logger.cpp -o debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o
 
 #-- cpiptest: build source files
 cpiptest-build: cpiptest-init debug/cpiptest-dir/src3/main.cpp.o debug/cpiptest-dir/y/cpip/cpip/logger/logger.cpp.o 
@@ -536,8 +538,8 @@ log_static-init:
 	@mkdir -p debug/log_static-dir/y/cpip/cpip/logger
 
 -include debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.d
-debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o: y:/cpip/cpip/logger/logger.cpp
-	$(PAM_GPP) -MMD  -c "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  y:/cpip/cpip/logger/logger.cpp -o debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o
+debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o: /y/cpip/cpip/logger/logger.cpp
+	$(PAM_GPP) -MMD  -c "-I/y/cpip"  -D_GNU_SOURCE -std=c++20  /y/cpip/cpip/logger/logger.cpp -o debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o
 
 #-- log_static: build source files
 log_static-build: log_static-init debug/log_static-dir/y/cpip/cpip/logger/logger.cpp.o 
@@ -563,7 +565,7 @@ log_test_static-init:
 
 -include debug/log_test_static-dir/src4/main.cpp.d
 debug/log_test_static-dir/src4/main.cpp.o: src4/main.cpp
-	$(PAM_GPP) -MMD -c "-Isrc4" "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_static-dir/src4/main.cpp.o
+	$(PAM_GPP) -MMD -c "-Isrc4" "-I/y/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_static-dir/src4/main.cpp.o
 
 #-- log_test_static: build source files
 log_test_static-build: log_test_static-init debug/log_test_static-dir/src4/main.cpp.o 
@@ -592,8 +594,8 @@ log_shared-init:
 	@mkdir -p debug/log_shared-dir/y/cpip/cpip/logger
 
 -include debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.d
-debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o: y:/cpip/cpip/logger/logger.cpp
-	$(PAM_GPP) -MMD  -c "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  y:/cpip/cpip/logger/logger.cpp -o debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o
+debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o: /y/cpip/cpip/logger/logger.cpp
+	$(PAM_GPP) -MMD  -c "-I/y/cpip"  -D_GNU_SOURCE -std=c++20  /y/cpip/cpip/logger/logger.cpp -o debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o
 
 #-- log_shared: build source files
 log_shared-build: log_shared-init debug/log_shared-dir/y/cpip/cpip/logger/logger.cpp.o 
@@ -619,7 +621,7 @@ log_test_shared-init:
 
 -include debug/log_test_shared-dir/src4/main.cpp.d
 debug/log_test_shared-dir/src4/main.cpp.o: src4/main.cpp
-	$(PAM_GPP) -MMD -c "-Isrc4" "-Iy:/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_shared-dir/src4/main.cpp.o
+	$(PAM_GPP) -MMD -c "-Isrc4" "-I/y/cpip"  -D_GNU_SOURCE -std=c++20  src4/main.cpp -o debug/log_test_shared-dir/src4/main.cpp.o
 
 #-- log_test_shared: build source files
 log_test_shared-build: log_test_shared-init debug/log_test_shared-dir/src4/main.cpp.o 
@@ -650,10 +652,10 @@ ut_cpip-init:
 
 -include debug/ut_cpip-dir/src7/ut_logger.cpp.d
 debug/ut_cpip-dir/src7/ut_logger.cpp.o: src7/ut_logger.cpp
-	$(PAM_GPP) -MMD -c "-Ic:/msys64/mingw64/include" "-Isrc7" "-Iy:/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  src7/ut_logger.cpp -o debug/ut_cpip-dir/src7/ut_logger.cpp.o
+	$(PAM_GPP) -MMD -c "-Ic:/msys64/mingw64/include" "-Isrc7" "-I/y/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  src7/ut_logger.cpp -o debug/ut_cpip-dir/src7/ut_logger.cpp.o
 -include debug/ut_cpip-dir/y/cpip/cpip/logger/logger.cpp.d
-debug/ut_cpip-dir/y/cpip/cpip/logger/logger.cpp.o: y:/cpip/cpip/logger/logger.cpp
-	$(PAM_GPP) -MMD -c "-Ic:/msys64/mingw64/include" "-Isrc7" "-Iy:/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  y:/cpip/cpip/logger/logger.cpp -o debug/ut_cpip-dir/y/cpip/cpip/logger/logger.cpp.o
+debug/ut_cpip-dir/y/cpip/cpip/logger/logger.cpp.o: /y/cpip/cpip/logger/logger.cpp
+	$(PAM_GPP) -MMD -c "-Ic:/msys64/mingw64/include" "-Isrc7" "-I/y/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  /y/cpip/cpip/logger/logger.cpp -o debug/ut_cpip-dir/y/cpip/cpip/logger/logger.cpp.o
 
 #-- ut_cpip: build source files
 ut_cpip-build: ut_cpip-init debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/y/cpip/cpip/logger/logger.cpp.o 
@@ -717,13 +719,13 @@ swig_py_test-init:
 
 -include debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.d
 debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o: debug/py_example-dir/src5/example.i.cpp
-	$(PAM_GPP) -MMD  -c "-I$(HOME)/AppData/Local/Programs/Python/Python312/Include"  -D_GNU_SOURCE -std=c++20  debug/py_example-dir/src5/example.i.cpp -o debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o
+	$(PAM_GPP) -MMD  -c "-I$(HOME)/.vfox/cache/python/v-3.12.3/python-3.12.3/include"  -D_GNU_SOURCE -std=c++20  debug/py_example-dir/src5/example.i.cpp -o debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o
 
 #-- swig_py_test: build source files
 swig_py_test-build: swig_py_test-init debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
 
 debug/libswig_py_test.dll: debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
-	$(PAM_GPP) -MMD -shared -static-libgcc -static-libstdc++ -Wl,-Bstatic -lwinpthread -Wl,-Bdynamic   debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o  -L$(HOME)/AppData/Local/Programs/Python/Python312 -Lc:/msys64/mingw64/lib  -lpython312  -o debug/libswig_py_test.dll
+	$(PAM_GPP) -MMD -shared   debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o  -L$(HOME)/.vfox/cache/python/v-3.12.3/python-3.12.3/libs  -lpython312  -o debug/libswig_py_test.dll
 
 #-- swig_py_test: link
 swig_py_test-shared: swig_py_test-init debug/libswig_py_test.dll
@@ -742,7 +744,7 @@ rb_example-init:
 	@mkdir -p debug/rb_example-dir/src5
 
 debug/rb_example-dir/src5/example.i.c: src5/example.i
-	swig -ruby  -o debug/rb_example-dir/src5/example.i.c src5/example.i 
+	swig -ruby -c++  -o debug/rb_example-dir/src5/example.i.c src5/example.i 
 
 #-- rb_example: genned source files
 rb_example-gen: rb_example-init debug/rb_example-dir/src5/example.i.c 
@@ -760,13 +762,13 @@ swig_rb_test-init:
 
 -include debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.d
 debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o: debug/rb_example-dir/src5/example.i.c
-	$(PAM_GPP) -MMD  -c "-IC:/ruby/include/ruby-3.3.0" "-IC:/ruby/include/ruby-3.3.0/x64-mingw-ucrt"  -D_GNU_SOURCE -std=c++20 -lucrt -lmsvcrt-os  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
+	$(PAM_GPP) -MMD  -c "-I$(HOME)/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0/x64-mingw-ucrt" "-I$(HOME)/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0"  -D_GNU_SOURCE -std=c++20 -Wno-deprecated-declarations  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
 
 #-- swig_rb_test: build source files
 swig_rb_test-build: swig_rb_test-init debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
 
 debug/libswig_rb_test.dll: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
-	$(PAM_GPP) -MMD -shared   debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o  -LC:/ruby/lib  -lx64-ucrt-ruby330.dll  -o debug/libswig_rb_test.dll
+	$(PAM_GPP) -MMD -shared   debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o  -L$(HOME)/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/lib  -lx64-ucrt-ruby340.dll  -o debug/libswig_rb_test.dll
 
 #-- swig_rb_test: link
 swig_rb_test-shared: swig_rb_test-init debug/libswig_rb_test.dll
@@ -794,6 +796,32 @@ js_example-gen: js_example-init debug/js_example-dir/src5/example.i.cpp
 js_example-clean:
 	@rm -f $(wildcard debug/js_example-dir/src5/example.i.cpp/*.cpp)
 
+# ==== swig_js_test
+
+#-- swig_js_test: initialize for debug build
+swig_js_test-init:
+	@mkdir -p debug
+	@mkdir -p debug/swig_js_test-dir/debug/js_example-dir/src5
+
+-include debug/swig_js_test-dir/debug/js_example-dir/src5/example.i.cpp.d
+debug/swig_js_test-dir/debug/js_example-dir/src5/example.i.cpp.o: debug/js_example-dir/src5/example.i.cpp
+	$(PAM_GPP) -MMD  -c "-I$(HOME)/.vfox/cache/nodejs/v-24.16.0/nodejs-24.16.0/include/node" "-I./node_modules/node-addon-api"  -D_GNU_SOURCE -std=c++20 -DBUILDING_NODE_EXTENSION -DNODE_ADDON_API_DISABLE_CPP_EXCEPTIONS  debug/js_example-dir/src5/example.i.cpp -o debug/swig_js_test-dir/debug/js_example-dir/src5/example.i.cpp.o
+
+#-- swig_js_test: build source files
+swig_js_test-build: swig_js_test-init debug/swig_js_test-dir/debug/js_example-dir/src5/example.i.cpp.o 
+
+debug/libswig_js_test.dll: debug/swig_js_test-dir/debug/js_example-dir/src5/example.i.cpp.o 
+	$(PAM_GPP) -MMD -shared   debug/swig_js_test-dir/debug/js_example-dir/src5/example.i.cpp.o  -L$(HOME)/.vfox/cache/nodejs/v-24.16.0/nodejs-24.16.0  -lnode  -o debug/libswig_js_test.dll
+
+#-- swig_js_test: link
+swig_js_test-shared: swig_js_test-init debug/libswig_js_test.dll
+
+#-- swig_js_test: clean files in this target
+swig_js_test-clean:
+	@rm -f $(wildcard debug/swig_js_test-dir/js_example-dir/src5/*.o)
+	@rm -f $(wildcard debug/swig_js_test-dir/js_example-dir/src5/*.d)
+	@rm -f debug/libswig_js_test.dll
+
 # ==== man1
 #-- run sample manual commands
 man1: log_static
@@ -801,7 +829,7 @@ man1: log_static
 	@echo "line2 - sample command line"
 
 #-- clean files
-clean: core-clean blink-clean blink2-clean ut-clean hello_c-clean c_static-clean test_c_static-clean c_shared-clean test_c_shared-clean hello-clean cpiptest-clean log_static-clean log_test_static-clean log_shared-clean log_test_shared-clean ut_cpip-clean py_example-clean swig_py_test-clean rb_example-clean swig_rb_test-clean js_example-clean man1-clean 
+clean: core-clean blink-clean blink2-clean ut-clean hello_c-clean c_static-clean test_c_static-clean c_shared-clean test_c_shared-clean hello-clean cpiptest-clean log_static-clean log_test_static-clean log_shared-clean log_test_shared-clean ut_cpip-clean py_example-clean swig_py_test-clean rb_example-clean swig_rb_test-clean js_example-clean swig_js_test-clean man1-clean 
 
 help:
 	@printf "Available targets:\n"
@@ -888,6 +916,11 @@ help:
 	@printf "    [32;01mrb_example-clean                   [0m rb_example: clean files in this target\n"
 	@printf "    [32;01mrb_example-gen                     [0m rb_example: genned source files\n"
 	@printf "    [32;01mrb_example-init                    [0m rb_example: initialize for debug build\n"
+	@printf "  [32;01mswig_js_test                       [0m build swig_js_test\n"
+	@printf "    [32;01mswig_js_test-build                 [0m swig_js_test: build source files\n"
+	@printf "    [32;01mswig_js_test-clean                 [0m swig_js_test: clean files in this target\n"
+	@printf "    [32;01mswig_js_test-init                  [0m swig_js_test: initialize for debug build\n"
+	@printf "    [32;01mswig_js_test-shared                [0m swig_js_test: link\n"
 	@printf "  [32;01mswig_py_test                       [0m build swig_py_test\n"
 	@printf "    [32;01mswig_py_test-build                 [0m swig_py_test: build source files\n"
 	@printf "    [32;01mswig_py_test-clean                 [0m swig_py_test: clean files in this target\n"

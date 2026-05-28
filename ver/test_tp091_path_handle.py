@@ -4,7 +4,6 @@ import unittest
 from medver_pytest import pth
 
 from src.pyalamake.path_handle import PathHandle
-from tools.xplat_utils.os_specific import OsSpecific
 from ver.helpers import svc
 from ver.helpers.helper import Helper
 
@@ -74,7 +73,7 @@ class TestTp091PathHandle(unittest.TestCase):
         pth.ver.verify_equal('debug/blink-dir/home/userid/libraries/Servo/src', ph1.fixed)
         pth.ver.verify_equal('debug/blink-dir/home/userid/libraries/Servo/src', ph1.embedded)
 
-        if OsSpecific.os_name == 'ubuntu':
+        if svc.pyosal.os_name == 'ubuntu':
             ph = PathHandle('~\\debug\\other-dir')
             pth.ver.verify_equal('~\\debug\\other-dir', ph.raw)
             pth.ver.verify_equal(f'{self._home}/debug/other-dir', ph.fixed)
@@ -116,7 +115,7 @@ class TestTp091PathHandle(unittest.TestCase):
         pth.ver.verify_equal('debug/blink-dir/home/userid/libraries/Servo/src', ph1.fixed)
         pth.ver.verify_equal('debug/blink-dir/home/userid/libraries/Servo/src', ph1.embedded)
 
-        if OsSpecific.os_name == 'ubuntu':
+        if svc.pyosal.os_name == 'ubuntu':
             ph = PathHandle('~\\debug\\other-dir')
             pth.ver.verify_equal('~\\debug\\other-dir', ph.raw)
             pth.ver.verify_equal(f'{self._home}/debug/other-dir', ph.fixed)
@@ -138,14 +137,14 @@ class TestTp091PathHandle(unittest.TestCase):
     def _check_win(self):
         pth.proto.step('check conversions work in win')
         # mock being on windows/msys2
-        svc.mut.gbl.os_name = 'win'
+        svc.mut.gbl.os_name = 'msys2'
 
         ph = PathHandle('debug\\blink-dir')
         pth.ver.verify_equal('debug\\blink-dir', ph.raw)
         pth.ver.verify_equal('debug/blink-dir', ph.fixed)
         pth.ver.verify_equal('debug/blink-dir', ph.embedded)
 
-        if OsSpecific.os_name == 'win':
+        if svc.pyosal.os_name == 'msys2':
             name = svc.mut.gbl.mf_variables.set_get('PAM_ARD_LIB_DIR', 'C:/Users/micro//libraries')
             pth.ver.verify_equal('$(PAM_ARD_LIB_DIR)', name)
             ard_lib_dir = PathHandle(svc.mut.gbl.mf_variables.get_value('PAM_ARD_LIB_DIR'))

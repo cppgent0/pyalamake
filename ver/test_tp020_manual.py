@@ -63,7 +63,7 @@ class TestTp020Manual(unittest.TestCase):
         pth.ver.verify_equal(0, rc)
 
         svc.log.ut_clear()
-        for line in out.split('\n'):
+        for line in out:
             svc.log.info(line)
         pth.ver.verify_equal(5, len(svc.log.ut_lines))
         pth.ver.verify_equal('Available targets:', svc.log.ut_lines[0])
@@ -77,7 +77,7 @@ class TestTp020Manual(unittest.TestCase):
         rc, out = svc.helper.run_make('manual_name')
         pth.ver.verify_equal(0, rc)
         svc.log.ut_clear()
-        for line in out.split('\n'):
+        for line in out:
             svc.log.info(line)
         pth.ver.verify_equal(2, len(svc.log.ut_lines))
         pth.ver.verify_equal('manual_name line1', svc.log.ut_lines[0])
