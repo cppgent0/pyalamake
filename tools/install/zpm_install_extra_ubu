@@ -7,7 +7,14 @@ printf "%-4s %-8s %s\n" "====" "starting:" "$tag"
 # repo ok:
 source tools/xplat_utils/install/install-common.sh
 
+tools/xplat_utils/install/do_install_build_common_ubu
+tools/xplat_utils/install/do_install_full_ubu_py
+tools/xplat_utils/install/do_install_ruby_ubu
+tools/xplat_utils/install/do_install_build_arduino_ubu
+
 VERSION="24.16.0"
 vfox_install nodejs "$VERSION"
+
+npm install node-addon-api
 
 sudo apt install -y swig

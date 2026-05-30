@@ -101,10 +101,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     @classmethod
     def arduino_core_src_dir(cls):
         # TODO get these using arduinocli
-        if svc.pyosal.os_name == 'msys2':
-            path = f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.8/cores/arduino'
-        else:
-            path = f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.7/cores/arduino'
+        path = f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.8/cores/arduino'
         # do not fix_path()
         return path
 
@@ -115,16 +112,10 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     @classmethod
     def arduino_core_includes(cls):
         # TODO get these using arduinocli
-        if svc.pyosal.os_name == 'msys2':
-            incs = [
-                f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.8/cores/arduino',
-                f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.8/variants/standard',
-            ]
-        else:
-            incs = [
-                f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.7/cores/arduino',
-                f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.7/variants/standard',
-            ]
+        incs = [
+            f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.8/cores/arduino',
+            f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.8/variants/standard',
+        ]
         # do not fix_path()
         return incs
 
@@ -365,14 +356,15 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     def vfox_ruby_includes(cls):
         incs = []
         # these must be first:
+        root_dir = f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0'
         if svc.pyosal.os_name == 'ubuntu':
-            incs.append(f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0/x86_64-linux')
+            incs.append(f'{root_dir}/x86_64-linux')
         elif svc.pyosal.os_name == 'macos':
-            incs.append(f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0/arm64-darwin20')
+            incs.append(f'{root_dir}/arm64-darwin20')
         elif svc.pyosal.os_name == 'msys2':
-            incs.append(f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0/x64-mingw-ucrt')
+            incs.append(f'{root_dir}//x64-mingw-ucrt')
 
-        incs.append(f'{cls._home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0')
+        incs.append(root_dir)
         return incs
 
     # --------------------
@@ -390,6 +382,9 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     def vfox_ruby_libs(cls):
         if svc.pyosal.os_name == 'msys2':
             return 'x64-ucrt-ruby340.dll'
+        if svc.pyosal.os_name == 'ubuntu':
+            return 'ruby-static'
+        # macos:
         return 'ruby.3.4-static'
 
     # === nodejs related

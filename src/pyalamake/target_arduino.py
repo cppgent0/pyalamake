@@ -151,7 +151,7 @@ class TargetArduino(TargetBase):
     # @param _lib  unused
     # @return None
     def _add_pkg_wire(self, _lib):
-        path = PathHandle(f'{svc.osal.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.7/libraries/Wire/src')
+        path = PathHandle(f'{svc.osal.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.8/libraries/Wire/src')
         # built-in package, no installation
         self.add_sources(
             [
@@ -166,7 +166,7 @@ class TargetArduino(TargetBase):
     # @param _lib  unused
     # @return None
     def _add_pkg_spi(self, _lib):
-        path = PathHandle(f'{svc.osal.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.7/libraries/SPI/src')
+        path = PathHandle(f'{svc.osal.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.8/libraries/SPI/src')
         # built-in package, no installation
         self.add_sources(f'{path.fixed}/SPI.cpp')
         self.add_include_directories(path.fixed)  # pylint: disable=E1101

@@ -1,6 +1,6 @@
 # pyalamake variables
 HOME                 := /home/arrizza
-PAM_ARD_CORE_SRC     := /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.7/cores/arduino
+PAM_ARD_CORE_SRC     := /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino
 PAM_ARD_LIB_DIR      := /home/arrizza/Arduino/libraries
 PAM_AVRDUDE_CONF_DIR := /home/arrizza/.arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/etc
 PAM_AVRDUDE_DIR      := /home/arrizza/.arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/bin
@@ -8,8 +8,8 @@ PAM_AVR_AR           := /home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/
 PAM_AVR_CC           := /home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc
 PAM_AVR_GCC          := /home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++
 PAM_AVR_OBJCOPY      := /home/arrizza/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-objcopy
-PAM_CORE_INC0        := /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.7/cores/arduino
-PAM_CORE_INC1        := /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.7/variants/standard
+PAM_CORE_INC0        := /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino
+PAM_CORE_INC1        := /home/arrizza/.arduino15/packages/arduino/hardware/avr/1.8.8/variants/standard
 PAM_GCC              := gcc
 PAM_GPP              := g++
 
@@ -725,7 +725,7 @@ debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o: debug/py_examp
 swig_py_test-build: swig_py_test-init debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
 
 debug/libswig_py_test.so: debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o 
-	$(PAM_GPP) -MMD -shared  -fPIC  debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o  -L$(HOME)/.vfox/cache/python/v-3.12.3/python-3.12.3/lib   -o debug/libswig_py_test.so
+	$(PAM_GPP) -MMD -shared  -fPIC  debug/swig_py_test-dir/debug/py_example-dir/src5/example.i.cpp.o  -L$(HOME)/.vfox/cache/python/v-3.12.3/python-3.12.3/lib  -lpython3.12  -o debug/libswig_py_test.so
 
 #-- swig_py_test: link
 swig_py_test-shared: swig_py_test-init debug/libswig_py_test.so
@@ -744,7 +744,7 @@ rb_example-init:
 	@mkdir -p debug/rb_example-dir/src5
 
 debug/rb_example-dir/src5/example.i.c: src5/example.i
-	swig -ruby  -o debug/rb_example-dir/src5/example.i.c src5/example.i 
+	swig -ruby -c++  -o debug/rb_example-dir/src5/example.i.c src5/example.i 
 
 #-- rb_example: genned source files
 rb_example-gen: rb_example-init debug/rb_example-dir/src5/example.i.c 
@@ -762,13 +762,13 @@ swig_rb_test-init:
 
 -include debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.d
 debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o: debug/rb_example-dir/src5/example.i.c
-	$(PAM_GPP) -MMD -fPIC  -c "-I$(HOME)/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0/x86_64-linux" "-I$(HOME)/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0"  -D_GNU_SOURCE -std=c++20  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
+	$(PAM_GPP) -MMD -fPIC  -c "-I$(HOME)/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0/x86_64-linux" "-I$(HOME)/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0"  -D_GNU_SOURCE -std=c++20 -Wno-deprecated-declarations -Wno-attribute-warning  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
 
 #-- swig_rb_test: build source files
 swig_rb_test-build: swig_rb_test-init debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
 
 debug/libswig_rb_test.so: debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 
-	$(PAM_GPP) -MMD -shared  -fPIC  debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o  -L$(HOME)/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/lib   -o debug/libswig_rb_test.so
+	$(PAM_GPP) -MMD -shared  -fPIC  debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o    -o debug/libswig_rb_test.so
 
 #-- swig_rb_test: link
 swig_rb_test-shared: swig_rb_test-init debug/libswig_rb_test.so
@@ -787,7 +787,7 @@ js_example-init:
 	@mkdir -p debug/js_example-dir/src5
 
 debug/js_example-dir/src5/example.i.cpp: src5/example.i
-	swig -javascript -node -c++  -o debug/js_example-dir/src5/example.i.cpp src5/example.i 
+	swig -javascript -napi -c++  -o debug/js_example-dir/src5/example.i.cpp src5/example.i 
 
 #-- js_example: genned source files
 js_example-gen: js_example-init debug/js_example-dir/src5/example.i.cpp 
@@ -805,7 +805,7 @@ swig_js_test-init:
 
 -include debug/swig_js_test-dir/debug/js_example-dir/src5/example.i.cpp.d
 debug/swig_js_test-dir/debug/js_example-dir/src5/example.i.cpp.o: debug/js_example-dir/src5/example.i.cpp
-	$(PAM_GPP) -MMD -fPIC  -c "-I$(HOME)/.vfox/cache/nodejs/v-21.5.0/nodejs-21.5.0/include/node"  -D_GNU_SOURCE -std=c++20 -DBUILDING_NODE_EXTENSION -DNODE_ADDON_API_DISABLE_CPP_EXCEPTIONS  debug/js_example-dir/src5/example.i.cpp -o debug/swig_js_test-dir/debug/js_example-dir/src5/example.i.cpp.o
+	$(PAM_GPP) -MMD -fPIC  -c "-I$(HOME)/.vfox/cache/nodejs/v-24.16.0/nodejs-24.16.0/include/node" "-I./node_modules/node-addon-api"  -D_GNU_SOURCE -std=c++20 -DBUILDING_NODE_EXTENSION -DNODE_ADDON_API_DISABLE_CPP_EXCEPTIONS  debug/js_example-dir/src5/example.i.cpp -o debug/swig_js_test-dir/debug/js_example-dir/src5/example.i.cpp.o
 
 #-- swig_js_test: build source files
 swig_js_test-build: swig_js_test-init debug/swig_js_test-dir/debug/js_example-dir/src5/example.i.cpp.o 

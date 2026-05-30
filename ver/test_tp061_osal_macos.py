@@ -180,19 +180,19 @@ class TestTp061OsalMacos(unittest.TestCase):
     # -------------------
     def _check_arduino(self):
         pth.proto.step('macos: check arduino functions')
-        if svc.pyosal.os_name == 'msys2':
+        if svc.pyosal.os_name in ['msys2', 'ubuntu']:
             return
 
         home = os.path.expanduser('~')
         pth.ver.verify_equal(f'{home}/Library/Arduino15', svc.mut.osal.arduino_root_dir())
         pth.ver.verify_equal(f'{home}/Library/Arduino15/libraries', svc.mut.osal.arduino_library_dir())
         pth.ver.verify_equal(
-            f'{home}/Library/Arduino15/packages/arduino/hardware/avr/1.8.7/cores/arduino', svc.mut.osal.arduino_core_src_dir()
+            f'{home}/Library/Arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino', svc.mut.osal.arduino_core_src_dir()
         )
         pth.ver.verify_equal(
             [
-                f'{home}/Library/Arduino15/packages/arduino/hardware/avr/1.8.7/cores/arduino',
-                f'{home}/Library/Arduino15/packages/arduino/hardware/avr/1.8.7/variants/standard',
+                f'{home}/Library/Arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino',
+                f'{home}/Library/Arduino15/packages/arduino/hardware/avr/1.8.8/variants/standard',
             ],
             svc.mut.osal.arduino_core_includes(),
         )
@@ -205,7 +205,7 @@ class TestTp061OsalMacos(unittest.TestCase):
     # -------------------
     def _check_gtest(self):
         pth.proto.step('macos: check gtest functions')
-        if svc.pyosal.os_name == 'msys2':
+        if svc.pyosal.os_name in ['msys2', 'ubuntu']:
             return
 
         pth.ver.verify_equal(['/opt/homebrew/Cellar/googletest/1.17.0/include'], svc.mut.osal.gtest_includes())

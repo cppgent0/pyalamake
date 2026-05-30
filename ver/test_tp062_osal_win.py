@@ -178,11 +178,11 @@ class TestTp062OsalWin(unittest.TestCase):
         home = os.path.expanduser('~')
         pth.ver.verify_equal(f'{home}/.arduino15', svc.mut.osal.arduino_root_dir())
         pth.ver.verify_equal(f'{home}/Arduino/libraries', svc.mut.osal.arduino_library_dir())
-        pth.ver.verify_equal(f'{home}/.arduino15/packages/arduino/hardware/avr/1.8.7/cores/arduino', svc.mut.osal.arduino_core_src_dir())
+        pth.ver.verify_equal(f'{home}/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino', svc.mut.osal.arduino_core_src_dir())
         pth.ver.verify_equal(
             [
-                f'{home}/.arduino15/packages/arduino/hardware/avr/1.8.7/cores/arduino',
-                f'{home}/.arduino15/packages/arduino/hardware/avr/1.8.7/variants/standard',
+                f'{home}/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino',
+                f'{home}/.arduino15/packages/arduino/hardware/avr/1.8.8/variants/standard',
             ],
             svc.mut.osal.arduino_core_includes(),
         )

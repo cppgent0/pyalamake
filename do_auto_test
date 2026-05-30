@@ -222,7 +222,7 @@ if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ] || [ "$OSTYPE" = "c
     cp debug/libswig_rb_test.dll debug/rbdir/example.so
   elif [ "$OSTYPE" = "darwin24" ]; then
     cp debug/libswig_rb_test.bundle debug/rbdir/example.bundle
-  else
+  else # ubuntu
     cp debug/libswig_rb_test.so debug/rbdir/example.so
   fi
 

@@ -7,6 +7,8 @@ printf "%-4s %-8s %s\n" "====" "starting:" "$tag"
 # repo ok:
 source tools/xplat_utils/install/install-common.sh
 
+tools/xplat_utils/install/do_install_ruby_msys2
+
 VERSION="24.16.0"
 dst="./out/node-v${VERSION}-headers.tar.xz"
 vfox_install nodejs "$VERSION"

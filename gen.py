@@ -414,10 +414,11 @@ def gen_swig_ruby():
         ]
     )
     tgt.add_include_directories(alamake.osal.vfox_ruby_includes)
-    tgt.add_link_directories(alamake.osal.vfox_ruby_link_dirs)
-    tgt.add_link_libraries(alamake.osal.vfox_ruby_libs)
+    if alamake.gbl.os_name in ['macos', 'msys2']:
+        # these not needed in ubuntu
+        tgt.add_link_directories(alamake.osal.vfox_ruby_link_dirs)
+        tgt.add_link_libraries(alamake.osal.vfox_ruby_libs)
 
-    # nothing extra needed for ubuntu
     if alamake.gbl.os_name == 'macos':
         tgt.set_type('bundle')  # override 'shared'
         tgt.add_link_options(
@@ -426,22 +427,13 @@ def gen_swig_ruby():
                 'dynamic_lookup',  # to ensure the link works
             ]
         )
-        tgt.add_compile_options(
-            [
-                '-Wno-deprecated-declarations',  # SWIG generates code that is deprecated in Ruby 3.4
-                '-Wno-attribute-warning',  # using older Ruby structures
-            ]
-        )
 
-    elif alamake.gbl.os_name == 'msys2':
-        tgt.add_compile_options(
-            [
-                '-Wno-deprecated-declarations',  # SWIG generates code that is deprecated in Ruby 3.4
-            ]
-        )
-    #     tgt.add_link_libraries(alamake.osal.ruby_link_libs())
-    #     # TODO convert to ucrt64 g++?
-    #     tgt.add_compile_options('-lucrt -lmsvcrt-os')
+    tgt.add_compile_options(
+        [
+            '-Wno-deprecated-declarations',  # SWIG generates code that is deprecated in Ruby 3.4
+            '-Wno-attribute-warning',  # using older Ruby structures
+        ]
+    )
 
 
 # -------------------
@@ -467,15 +459,11 @@ def gen_swig_node():
     tgt.add_sources(['debug/js_example-dir/src5/example.i.cpp'])
     tgt.add_include_directories(alamake.osal.vfox_nodejs_includes)
     tgt.add_include_directories('./node_modules/node-addon-api')
-    tgt.add_link_directories(alamake.osal.vfox_nodejs_link_dirs)
-    tgt.add_link_libraries(alamake.osal.vfox_nodejs_libs)
+    if alamake.gbl.os_name in ['macos', 'msys2']:
+        # these not needed in ubuntu
+        tgt.add_link_directories(alamake.osal.vfox_nodejs_link_dirs)
+        tgt.add_link_libraries(alamake.osal.vfox_nodejs_libs)
 
-    tgt.add_compile_options(
-        [
-            '-DBUILDING_NODE_EXTENSION',
-            '-DNODE_ADDON_API_DISABLE_CPP_EXCEPTIONS',
-        ]
-    )
     if alamake.gbl.os_name == 'ubuntu':
         tgt.add_link_options(['-rdynamic'])
     elif alamake.gbl.os_name == 'macos':
@@ -483,6 +471,13 @@ def gen_swig_node():
         tgt.add_link_options(['-undefined', 'dynamic_lookup'])
     elif alamake.gbl.os_name == 'msy2':
         tgt.add_link_options(['-rdynamic'])
+
+    tgt.add_compile_options(
+        [
+            '-DBUILDING_NODE_EXTENSION',
+            '-DNODE_ADDON_API_DISABLE_CPP_EXCEPTIONS',
+        ]
+    )
 
 
 # -------------------
