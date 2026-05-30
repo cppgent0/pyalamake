@@ -357,7 +357,6 @@ def gen_log_test_shared(log_pkg):
 # -------------------
 # generate SWIG examples for Python
 def gen_swig_python():
-    # TODO currently fails under msys2/windows
     tgt = alamake.create('py_example', 'swig')
     gen_doc(tgt)
     tgt.engine('python')
@@ -380,20 +379,11 @@ def gen_swig_python():
     # nothing extra needed for ubuntu
     if alamake.gbl.os_name == 'macos':
         tgt.add_link_libraries(alamake.osal.vfox_python_libs)
-    # elif alamake.gbl.os_name == 'msys2':
-    #     tgt.add_link_options('-static-libgcc')
-    #     tgt.add_link_options('-static-libstdc++')
-    #     tgt.add_link_options('-Wl,-Bstatic -lwinpthread -Wl,-Bdynamic')
-
-    #     tgt.add_link_directories(alamake.osal.python_link_libs())
-    #     tgt.add_link_libraries('python312')
 
 
 # -------------------
 # generate SWIG examples for Ruby
 def gen_swig_ruby():
-    # TODO currently fails under msys2/windows
-    # TODO Ruby currently fails under macos
     tgt = alamake.create('rb_example', 'swig')
     gen_doc(tgt)
     tgt.engine('ruby')
@@ -439,9 +429,6 @@ def gen_swig_ruby():
 # -------------------
 # generate SWIG examples for Node/Javascript
 def gen_swig_node():
-    # TODO currently fails under msys2/windows
-    # TODO currently fails under macos
-    # TODO currently fails under ubuntu
     tgt = alamake.create('js_example', 'swig')
     gen_doc(tgt)
     tgt.engine('napi')  # others: v8, jsc, node

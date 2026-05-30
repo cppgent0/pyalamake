@@ -762,7 +762,7 @@ swig_rb_test-init:
 
 -include debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.d
 debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o: debug/rb_example-dir/src5/example.i.c
-	$(PAM_GPP) -MMD  -c "-I$(HOME)/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0/x64-mingw-ucrt" "-I$(HOME)/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0"  -D_GNU_SOURCE -std=c++20 -Wno-deprecated-declarations  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
+	$(PAM_GPP) -MMD  -c "-I$(HOME)/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0/x64-mingw-ucrt" "-I$(HOME)/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5/include/ruby-3.4.0"  -D_GNU_SOURCE -std=c++20 -Wno-deprecated-declarations -Wno-attribute-warning  debug/rb_example-dir/src5/example.i.c -o debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o
 
 #-- swig_rb_test: build source files
 swig_rb_test-build: swig_rb_test-init debug/swig_rb_test-dir/debug/rb_example-dir/src5/example.i.c.o 

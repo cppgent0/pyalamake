@@ -205,7 +205,6 @@ log_rc
 
 # --------------------
 # SWIG ruby test
-# TODO currently fails on macos
 if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ] || [ "$OSTYPE" = "cygwin" ]; then
   log_highlight "SWIG - ruby"
   make_tgt rb_example
