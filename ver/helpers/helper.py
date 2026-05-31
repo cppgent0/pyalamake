@@ -2,9 +2,9 @@ import os
 import shutil
 
 from falcon_logger import FalconLogger
+from pyosal import pyosal
 
 from src.pyalamake import AlaMake
-from tools.xplat_utils.pyosal import pyosal
 from ver.helpers import svc
 
 logger = FalconLogger(max_entries=1, loop_delay=0.001, mode='immediate')

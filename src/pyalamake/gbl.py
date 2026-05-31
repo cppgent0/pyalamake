@@ -1,4 +1,4 @@
-from tools.xplat_utils.pyosal import pyosal
+from pyosal import pyosal
 
 
 # --------------------

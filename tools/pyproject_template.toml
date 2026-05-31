@@ -15,6 +15,7 @@ classifiers = [
 # additional packages to install
 dependencies = [
     'falcon-logger',
+    'pyosal',
 ]
 
 # common values

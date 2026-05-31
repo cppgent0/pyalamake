@@ -1,6 +1,5 @@
 from falcon_logger import FalconLogger
-
-from tools.xplat_utils.pyosal import pyosal
+from pyosal import pyosal
 
 from .arduino_shared import ArduinoShared
 from .compile_cmd_json import CompileCmdJson
