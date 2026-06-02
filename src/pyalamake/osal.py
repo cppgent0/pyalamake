@@ -95,13 +95,35 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
         return path
 
     # --------------------
+    ## get the root of the arduino libraries
+    #
+    # @return the root arduino library directory
+    @classmethod
+    def arduino_avr_root_dir(cls):
+        # TODO get these using arduinocli
+        path = f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.8'
+        # do not fix_path()
+        return path
+
+    # --------------------
+    ## get the library directory for arduino built-in libraries e.g. Wire
+    #
+    # @return the arduino built-in library root directory
+    @classmethod
+    def arduino_builtin_root_dir(cls):
+        # TODO get these using arduinocli
+        path = f'{cls.arduino_avr_root_dir()}/libraries'
+        # do not fix_path()
+        return path
+
+    # --------------------
     ## get the library directory for arduino core source files
     #
     # @return the arduino core's root source directory
     @classmethod
     def arduino_core_src_dir(cls):
         # TODO get these using arduinocli
-        path = f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.8/cores/arduino'
+        path = f'{cls.arduino_avr_root_dir()}/cores/arduino'
         # do not fix_path()
         return path
 
@@ -113,8 +135,8 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     def arduino_core_includes(cls):
         # TODO get these using arduinocli
         incs = [
-            f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.8/cores/arduino',
-            f'{cls.arduino_root_dir()}/packages/arduino/hardware/avr/1.8.8/variants/standard',
+            cls.arduino_core_src_dir(),
+            f'{cls.arduino_avr_root_dir()}/variants/standard',
         ]
         # do not fix_path()
         return incs
@@ -134,9 +156,20 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     #
     # @return the avrdude directory
     @classmethod
+    def avrdude_root_dir(cls):
+        # TODO get this using arduinocli
+        path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/8.0.0-arduino1'
+        # do not fix_path()
+        return path
+
+    # --------------------
+    ## get the directory for avrdude.conf
+    #
+    # @return the avrdude directory
+    @classmethod
     def avrdude_dir(cls):
         # TODO get this using arduinocli
-        path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/8.0.0-arduino1/bin'
+        path = f'{cls.avrdude_root_dir()}/bin'
         # do not fix_path()
         return path
 
@@ -147,7 +180,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     @classmethod
     def avrdude_conf_dir(cls):
         # TODO get this using arduinocli
-        path = f'{cls.arduino_root_dir()}/packages/arduino/tools/avrdude/8.0.0-arduino1/etc'
+        path = f'{cls.avrdude_root_dir()}/etc'
         # do not fix_path()
         return path
 

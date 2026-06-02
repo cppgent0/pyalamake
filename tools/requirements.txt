@@ -1,3 +1,2 @@
 # proj ok; not a cpp/arduino app but does use pyserial
 pyserial
-pyosal
