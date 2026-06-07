@@ -223,7 +223,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the list of include directories
     @classmethod
     def python_includes(cls):
-        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.python_includes()')
+        svc.log.warn('@@>>@@ !DEPRECATE!: pyalamake.python_includes()')
         import sysconfig
 
         incs = [sysconfig.get_path('include')]
@@ -236,7 +236,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the list of link libraries
     @classmethod
     def python_link_libs(cls):
-        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.python_link_libs()')
+        svc.log.warn('@@>>@@ !DEPRECATE!: pyalamake.python_link_libs()')
         import sysconfig
 
         if svc.pyosal.os_name == 'msys2':
@@ -286,7 +286,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the list of include directories
     @classmethod
     def ruby_includes(cls):
-        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.ruby_includes()')
+        svc.log.warn('@@>>@@ !DEPRECATE!: pyalamake.ruby_includes()')
         incs = [cls._get_ruby_inc1(), cls._get_ruby_inc2()]
 
         # do not fix_path()
@@ -298,7 +298,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return path
     @classmethod
     def _get_ruby_inc1(cls):
-        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.ruby_inc1()')
+        svc.log.warn('@@>>@@ !DEPRECATE!: pyalamake.ruby_inc1()')
         cmd = ['ruby', '-rrbconfig', '-e', 'puts RbConfig::CONFIG["rubyhdrdir"]']
         result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
         lines = result.stdout.strip().splitlines()
@@ -322,7 +322,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return path
     @classmethod
     def _get_ruby_inc2(cls):
-        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.ruby_inc2()')
+        svc.log.warn('@@>>@@ !DEPRECATE!: pyalamake.ruby_inc2()')
         cmd = ['ruby', '-rrbconfig', '-e', 'puts RbConfig::CONFIG["rubyarchhdrdir"]']
         result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
         lines = result.stdout.strip().splitlines()
@@ -343,7 +343,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the list of link directories
     @classmethod
     def ruby_link_dirs(cls):
-        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.ruby_link_dirs()')
+        svc.log.warn('@@>>@@ !DEPRECATE!: pyalamake.ruby_link_dirs()')
         dirs = [cls._get_ruby_lib()]
 
         # do not fix_path()
@@ -355,7 +355,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return link library
     @classmethod
     def _get_ruby_lib(cls):
-        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.get_ruby_lib()')
+        svc.log.warn('@@>>@@ !DEPRECATE!: pyalamake.get_ruby_lib()')
         cmd = ['ruby', '-rrbconfig', '-e', 'puts RbConfig::CONFIG["libdir"]']
         result = subprocess.run(cmd, capture_output=True, text=True, check=True, shell=False)
         lines = result.stdout.strip().splitlines()
@@ -376,7 +376,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the list of link libraries
     @classmethod
     def ruby_link_libs(cls):
-        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.ruby_link_libs()')
+        svc.log.warn('@@>>@@ !DEPRECATE!: pyalamake.ruby_link_libs()')
         libs = []
         if svc.pyosal.os_name == 'msys2':
             libs.append('x64-ucrt-ruby330.dll')
@@ -475,7 +475,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return rc, output lines
     @classmethod
     def run_cmd(cls, cmd):
-        svc.log.warn('@@>>@@ DEPRECATE: pyalamake.run_cmd()')
+        svc.log.warn('@@>>@@ !DEPRECATE!: pyalamake.run_cmd()')
         result = subprocess.run(
             cmd,
             capture_output=True,  # Capture stdout and stderr

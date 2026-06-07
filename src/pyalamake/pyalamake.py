@@ -55,7 +55,7 @@ class AlaMake:
     @property
     def is_win(self):
         # TODO deprecated
-        svc.log.warn('@@>>@@ DEPRECATED alamake.is_win; use is_msys2')
+        svc.log.warn('@@>>@@ !DEPRECATED! alamake.is_win; use is_msys2')
         return svc.pyosal.os_name == 'msys2'
 
     # --------------------

@@ -376,9 +376,9 @@ def gen_swig_python():
     tgt.add_link_directories(alamake.osal.vfox_python_link_dirs)
     tgt.add_link_libraries(alamake.osal.vfox_python_libs)
 
-    # nothing extra needed for ubuntu
-    if alamake.gbl.os_name == 'macos':
-        tgt.add_link_libraries(alamake.osal.vfox_python_libs)
+    # TODO del; check if this is needed
+    # if alamake.gbl.os_name == 'macos':
+    #     tgt.add_link_libraries(alamake.osal.vfox_python_libs)
 
 
 # -------------------
