@@ -209,8 +209,9 @@ class TestTp060OsalUbu(unittest.TestCase):
             pth.ver.verify_equal([], svc.mut.osal.gtest_includes())
             pth.ver.verify_equal([], svc.mut.osal.gtest_link_dirs())
         elif svc.pyosal.os_name in ['macos']:
-            pth.ver.verify_equal(['/opt/homebrew/Cellar/googletest/1.17.0/include'], svc.mut.osal.gtest_includes())
-            pth.ver.verify_equal(['/opt/homebrew/Cellar/googletest/1.17.0/lib'], svc.mut.osal.gtest_link_dirs())
+            gt_root = '/opt/homebrew/Cellar/googletest/1.17.0'
+            pth.ver.verify_equal([f'{gt_root}/include'], svc.mut.osal.gtest_includes())
+            pth.ver.verify_equal([f'{gt_root}/lib'], svc.mut.osal.gtest_link_dirs())
 
     # -------------------
     def _check_ruby(self):
@@ -218,15 +219,26 @@ class TestTp060OsalUbu(unittest.TestCase):
 
         if svc.pyosal.os_name == 'ubuntu':
             # only run on actual platform
-            pth.ver.verify_equal(['/usr/include/ruby-3.2.0', '/usr/include/x86_64-linux-gnu/ruby-3.2.0'], svc.mut.osal.ruby_includes())
-            pth.ver.verify_equal(['/usr/lib'], svc.mut.osal.ruby_link_dirs())
+            home = os.path.expanduser('~')
+            rb_root = f'{home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5'
+            pth.ver.verify_equal(
+                [
+                    f'{rb_root}/include/ruby-3.4.0',
+                    f'{rb_root}/include/ruby-3.4.0/x86_64-linux',
+                ],
+                svc.mut.osal.ruby_includes(),
+            )
+            pth.ver.verify_equal([f'{rb_root}/lib'], svc.mut.osal.ruby_link_dirs())
             pth.ver.verify_equal([], svc.mut.osal.ruby_link_libs())
 
     # -------------------
     def _check_python(self):
         pth.proto.step('ubu: check python functions')
 
-        if svc.pyosal.os_name == 'ubu':
+        if svc.pyosal.os_name == 'ubuntu':
             # only run on actual platform
-            pth.ver.verify_equal(['/usr/include/python3.12'], svc.mut.osal.python_includes())
-            pth.ver.verify_equal(['/usr/lib/x86_64-linux-gnu'], svc.mut.osal.python_link_libs())
+            home = os.path.expanduser('~')
+            py_root = f'{home}/.vfox/sdks/python'
+            pth.ver.verify_equal([f'{py_root}/include/python3.12'], svc.mut.osal.python_includes())
+            py_root = f'{home}/.vfox/cache/python/v-3.12.3/python-3.12.3'
+            pth.ver.verify_equal([f'{py_root}/lib'], svc.mut.osal.python_link_libs())
