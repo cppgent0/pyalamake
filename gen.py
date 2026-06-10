@@ -404,12 +404,14 @@ def gen_swig_ruby():
         ]
     )
     tgt.add_include_directories(alamake.osal.vfox_ruby_includes)
-    if alamake.gbl.os_name in ['macos', 'msys2']:
+    if alamake.gbl.os_name in ['msys2']:
         # these not needed in ubuntu
         tgt.add_link_directories(alamake.osal.vfox_ruby_link_dirs)
         tgt.add_link_libraries(alamake.osal.vfox_ruby_libs)
 
     if alamake.gbl.os_name == 'macos':
+        # tgt.add_link_directories(alamake.osal.vfox_ruby_link_dirs)
+        # tgt.add_link_libraries(alamake.osal.vfox_ruby_libs)
         tgt.set_type('bundle')  # override 'shared'
         tgt.add_link_options(
             [
@@ -446,7 +448,7 @@ def gen_swig_node():
     tgt.add_sources(['debug/js_example-dir/src5/example.i.cpp'])
     tgt.add_include_directories(alamake.osal.vfox_nodejs_includes)
     tgt.add_include_directories('./node_modules/node-addon-api')
-    if alamake.gbl.os_name in ['macos', 'msys2']:
+    if alamake.gbl.os_name in ['msys2']:
         # these not needed in ubuntu
         tgt.add_link_directories(alamake.osal.vfox_nodejs_link_dirs)
         tgt.add_link_libraries(alamake.osal.vfox_nodejs_libs)

@@ -180,40 +180,43 @@ class TestTp060OsalUbu(unittest.TestCase):
     # -------------------
     def _check_arduino(self):
         pth.proto.step('ubu: check arduino functions')
-        if svc.pyosal.os_name == 'msys2':
-            return
-
         home = os.path.expanduser('~')
-        pth.ver.verify_equal(f'{home}/.arduino15', svc.mut.osal.arduino_root_dir())
-        pth.ver.verify_equal(f'{home}/Arduino/libraries', svc.mut.osal.arduino_library_dir())
-        pth.ver.verify_equal(f'{home}/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino', svc.mut.osal.arduino_core_src_dir())
+        if svc.pyosal.os_name == 'macos':
+            exp_root = f'{home}/Library/Arduino15'
+            exp_lib_root = f'{home}/Library/Arduino15/libraries'
+        else:  # ubuntu
+            exp_root = f'{home}/.arduino15'
+            exp_lib_root = f'{home}/Arduino/libraries'
+
+        pth.ver.verify_equal(exp_root, svc.mut.osal.arduino_root_dir())
+        pth.ver.verify_equal(exp_lib_root, svc.mut.osal.arduino_library_dir())
+        pth.ver.verify_equal(f'{exp_root}/packages/arduino/hardware/avr/1.8.8/cores/arduino', svc.mut.osal.arduino_core_src_dir())
         pth.ver.verify_equal(
             [
-                f'{home}/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino',
-                f'{home}/.arduino15/packages/arduino/hardware/avr/1.8.8/variants/standard',
+                f'{exp_root}/packages/arduino/hardware/avr/1.8.8/cores/arduino',
+                f'{exp_root}/packages/arduino/hardware/avr/1.8.8/variants/standard',
             ],
             svc.mut.osal.arduino_core_includes(),
         )
-        pth.ver.verify_equal(
-            f'{home}/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin', svc.mut.osal.arduino_tools_dir()
-        )
-        pth.ver.verify_equal(f'{home}/.arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/bin', svc.mut.osal.avrdude_dir())
-        pth.ver.verify_equal(f'{home}/.arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/etc', svc.mut.osal.avrdude_conf_dir())
+        pth.ver.verify_equal(f'{exp_root}/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin', svc.mut.osal.arduino_tools_dir())
+        pth.ver.verify_equal(f'{exp_root}/packages/arduino/tools/avrdude/8.0.0-arduino1/bin', svc.mut.osal.avrdude_dir())
+        pth.ver.verify_equal(f'{exp_root}/packages/arduino/tools/avrdude/8.0.0-arduino1/etc', svc.mut.osal.avrdude_conf_dir())
 
     # -------------------
     def _check_gtest(self):
         pth.proto.step('ubu: check gtest functions')
-        if svc.pyosal.os_name == 'msys2':
-            return
-
-        pth.ver.verify_equal([], svc.mut.osal.gtest_includes())
-        pth.ver.verify_equal([], svc.mut.osal.gtest_link_dirs())
+        if svc.pyosal.os_name in ['ubuntu']:
+            pth.ver.verify_equal([], svc.mut.osal.gtest_includes())
+            pth.ver.verify_equal([], svc.mut.osal.gtest_link_dirs())
+        elif svc.pyosal.os_name in ['macos']:
+            pth.ver.verify_equal(['/opt/homebrew/Cellar/googletest/1.17.0/include'], svc.mut.osal.gtest_includes())
+            pth.ver.verify_equal(['/opt/homebrew/Cellar/googletest/1.17.0/lib'], svc.mut.osal.gtest_link_dirs())
 
     # -------------------
     def _check_ruby(self):
         pth.proto.step('ubu: check ruby functions')
 
-        if svc.pyosal.os_name == 'ubu':
+        if svc.pyosal.os_name == 'ubuntu':
             # only run on actual platform
             pth.ver.verify_equal(['/usr/include/ruby-3.2.0', '/usr/include/x86_64-linux-gnu/ruby-3.2.0'], svc.mut.osal.ruby_includes())
             pth.ver.verify_equal(['/usr/lib'], svc.mut.osal.ruby_link_dirs())
