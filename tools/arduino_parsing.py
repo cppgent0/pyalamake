@@ -8,7 +8,7 @@ import re
 class App:
     # --------------------
     def __init__(self):
-        self._boards_txt = os.path.expanduser('~/.arduino15/packages/arduino/hardware/avr/1.8.7/boards.txt')
+        self._boards_txt = os.path.expanduser('~/.arduino15/packages/arduino/hardware/avr/1.8.8/boards.txt')
         self._boards_json = os.path.join('src', 'pyalamake', 'boards.json')
 
         self._name = ''

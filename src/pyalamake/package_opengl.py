@@ -36,7 +36,7 @@ class PackageOpengl:
                 ]
 
         else:
-
+            # for MSYS2
             @dataclass
             class OpenGl:
                 pass
