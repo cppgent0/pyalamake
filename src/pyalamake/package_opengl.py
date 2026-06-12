@@ -39,11 +39,9 @@ class PackageOpengl:
             # for MSYS2
             @dataclass
             class OpenGl:
-                pass
-                # TODO: set up for win/msys2
-                # include_dir = []
-                # link_libs = []
-                # link_dir = []
-                # link_options = []
+                include_dir = []
+                link_libs = ['freeglut', 'opengl32', 'glu32', 'gdi32', 'winmm']
+                link_dir = []  # not needed
+                link_options = []  # not needed
 
         return OpenGl

@@ -181,9 +181,13 @@ class TestTp060OsalUbu(unittest.TestCase):
     def _check_arduino(self):
         pth.proto.step('ubu: check arduino functions')
         home = os.path.expanduser('~')
+        home = home.replace('\\', '/')
         if svc.pyosal.os_name == 'macos':
             exp_root = f'{home}/Library/Arduino15'
             exp_lib_root = f'{home}/Library/Arduino15/libraries'
+        elif svc.pyosal.os_name == 'msys2':
+            exp_root = f'{home}/AppData/Local/Arduino15'
+            exp_lib_root = f'{home}/AppData/Local/Arduino15/libraries'
         else:  # ubuntu
             exp_root = f'{home}/.arduino15'
             exp_lib_root = f'{home}/Arduino/libraries'
