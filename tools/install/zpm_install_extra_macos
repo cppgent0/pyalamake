@@ -1,12 +1,8 @@
 #! /usr/bin/env zsh
-export tag="zpm_install_extra_macos"
-
-echo
-printf "%-4s %-8s %s\n" "====" "starting:" "$tag"
-
-# repo ok:
+# shellcheck disable=SC1091
 source tools/xplat_utils/install/install-common.sh
 
+# repo ok:
 tools/xplat_utils/install/do_install_ruby_macos
 
 VERSION="24.16.0"

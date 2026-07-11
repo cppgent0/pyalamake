@@ -1,12 +1,8 @@
 #! /usr/bin/env bash
-export tag="zpm_install_extra_ubu"
-
-echo
-printf "%-4s %-8s %s\n" "====" "starting:" "$tag"
-
-# repo ok:
+# shellcheck disable=SC1091
 source tools/xplat_utils/install/install-common.sh
 
+# repo ok:
 tools/xplat_utils/install/do_install_build_common_ubu
 tools/xplat_utils/install/do_install_full_ubu_py
 tools/xplat_utils/install/do_install_ruby_ubu

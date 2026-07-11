@@ -376,10 +376,6 @@ def gen_swig_python():
     tgt.add_link_directories(alamake.osal.vfox_python_link_dirs)
     tgt.add_link_libraries(alamake.osal.vfox_python_libs)
 
-    # TODO del; check if this is needed
-    # if alamake.gbl.os_name == 'macos':
-    #     tgt.add_link_libraries(alamake.osal.vfox_python_libs)
-
 
 # -------------------
 # generate SWIG examples for Ruby
@@ -410,8 +406,6 @@ def gen_swig_ruby():
         tgt.add_link_libraries(alamake.osal.vfox_ruby_libs)
 
     if alamake.gbl.os_name == 'macos':
-        # tgt.add_link_directories(alamake.osal.vfox_ruby_link_dirs)
-        # tgt.add_link_libraries(alamake.osal.vfox_ruby_libs)
         tgt.set_type('bundle')  # override 'shared'
         tgt.add_link_options(
             [
@@ -449,7 +443,7 @@ def gen_swig_node():
     tgt.add_include_directories(alamake.osal.vfox_nodejs_includes)
     tgt.add_include_directories('./node_modules/node-addon-api')
     if alamake.gbl.os_name in ['msys2']:
-        # these not needed in ubuntu
+        # these not needed in ubuntu or macos
         tgt.add_link_directories(alamake.osal.vfox_nodejs_link_dirs)
         tgt.add_link_libraries(alamake.osal.vfox_nodejs_libs)
 
