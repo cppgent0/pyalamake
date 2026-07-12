@@ -13,4 +13,4 @@ vfox_install nodejs "$VERSION"
 
 npm install node-addon-api
 
-sudo apt install -y swig
+apt_install swig

@@ -10,4 +10,5 @@ vfox_install nodejs "$VERSION"
 
 npm install node-addon-api
 
-brew install swig # currently 4.4.1
+# currently 4.4.1
+brew_install swig
