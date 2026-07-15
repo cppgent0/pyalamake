@@ -10,8 +10,8 @@ PAM_AVR_GCC          := /Users/arrizza/Library/Arduino15/packages/arduino/tools/
 PAM_AVR_OBJCOPY      := /Users/arrizza/Library/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-objcopy
 PAM_CORE_INC0        := /Users/arrizza/Library/Arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino
 PAM_CORE_INC1        := /Users/arrizza/Library/Arduino15/packages/arduino/hardware/avr/1.8.8/variants/standard
-PAM_GCC              := gcc-15
-PAM_GPP              := g++-15
+PAM_GCC              := gcc
+PAM_GPP              := g++
 
 .PHONY : all clean help  core core-init core-build core-link blink blink-init blink-build blink-link blink2 blink2-init blink2-build blink2-link ut ut-init ut-build ut-link hello_c hello_c-init hello_c-build hello_c-link c_static c_static-init c_static-build c_static-static test_c_static test_c_static-init test_c_static-build test_c_static-link c_shared c_shared-init c_shared-build c_shared-shared test_c_shared test_c_shared-init test_c_shared-build test_c_shared-link hello hello-init hello-build hello-link cpiptest cpiptest-init cpiptest-build cpiptest-link log_static log_static-init log_static-build log_static-static log_test_static log_test_static-init log_test_static-build log_test_static-link log_shared log_shared-init log_shared-build log_shared-shared log_test_shared log_test_shared-init log_test_shared-build log_test_shared-link ut_cpip ut_cpip-init ut_cpip-build ut_cpip-link py_example py_example-init py_example-gen swig_py_test swig_py_test-init swig_py_test-build swig_py_test-shared rb_example rb_example-init rb_example-gen swig_rb_test swig_rb_test-init swig_rb_test-build swig_rb_test-shared js_example js_example-init js_example-gen swig_js_test swig_js_test-init swig_js_test-build swig_js_test-shared man1 
 #-- build all
@@ -218,7 +218,7 @@ debug/blink.hex: debug/blink.elf debug/blink.eep
 
 #-- blink: upload to arduino
 blink-upload: blink-init blink-link
-	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -P/dev/cu.usbserial-1141240 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
+	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -P/dev/cu.usbserial-141140 -b57600 -D -Uflash:w:debug/blink.hex:i -Ueeprom:w:debug/blink.eep:i
 
 #-- blink: clean files in this target
 blink-clean:
@@ -258,7 +258,7 @@ debug/blink2.hex: debug/blink2.elf debug/blink2.eep
 
 #-- blink2: upload to arduino
 blink2-upload: blink2-init blink2-link
-	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -P/dev/cu.usbserial-1141240 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
+	$(PAM_AVRDUDE_DIR)/avrdude -v -C$(PAM_AVRDUDE_CONF_DIR)/avrdude.conf -patmega328p -carduino -P/dev/cu.usbserial-141140 -b57600 -D -Uflash:w:debug/blink2.hex:i -Ueeprom:w:debug/blink2.eep:i
 
 #-- blink2: clean files in this target
 blink2-clean:
@@ -278,16 +278,16 @@ ut-init:
 
 -include debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.d
 debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o: ut/mock_arduino/mock_arduino.cpp
-	g++ -MMD -c "-I/opt/homebrew/Cellar/googletest/1.17.0/include" "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/mock_arduino/mock_arduino.cpp -o debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o
+	$(PAM_GPP) -MMD -c "-I/opt/homebrew/Cellar/googletest/1.17.0/include" "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/mock_arduino/mock_arduino.cpp -o debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o
 -include debug/ut-dir/ut/ut_test1.cpp.d
 debug/ut-dir/ut/ut_test1.cpp.o: ut/ut_test1.cpp
-	g++ -MMD -c "-I/opt/homebrew/Cellar/googletest/1.17.0/include" "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/ut_test1.cpp -o debug/ut-dir/ut/ut_test1.cpp.o
+	$(PAM_GPP) -MMD -c "-I/opt/homebrew/Cellar/googletest/1.17.0/include" "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/ut_test1.cpp -o debug/ut-dir/ut/ut_test1.cpp.o
 
 #-- ut: build source files
 ut-build: ut-init debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
 
 debug/ut: debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
-	g++ debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o  --coverage  -L/opt/homebrew/Cellar/googletest/1.17.0/lib  -lgtest -lpthread -lgtest_main  -o debug/ut
+	$(PAM_GPP) debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o  --coverage  -L/opt/homebrew/Cellar/googletest/1.17.0/lib  -lgtest -lpthread -lgtest_main  -o debug/ut
 
 #-- ut: link
 ut-link: ut-init ut-build debug/ut
@@ -661,7 +661,7 @@ debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/projec
 ut_cpip-build: ut_cpip-init debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
 
 debug/ut_cpip: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
-	g++ debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o  --coverage  -L/opt/homebrew/Cellar/googletest/1.17.0/lib  -lgtest -lpthread -lgtest_main  -o debug/ut_cpip
+	$(PAM_GPP) debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o  --coverage  -L/opt/homebrew/Cellar/googletest/1.17.0/lib  -lgtest -lpthread -lgtest_main  -o debug/ut_cpip
 
 #-- ut_cpip: link
 ut_cpip-link: ut_cpip-init ut_cpip-build debug/ut_cpip

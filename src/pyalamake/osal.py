@@ -42,10 +42,12 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return C++ compiler
     @classmethod
     def cpp_compiler(cls):
-        if svc.pyosal.os_name == 'macos':
-            comp = 'g++-15'
-        else:
-            comp = 'g++'
+        # TODO del;
+        # if svc.pyosal.os_name == 'macos':
+        #     comp = 'g++-15'
+        # else:
+        #     comp = 'g++'
+        comp = 'g++'
         return svc.gbl.mf_variables.set_get('PAM_GPP', comp)
 
     # --------------------
@@ -53,10 +55,12 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return C compiler
     @classmethod
     def c_compiler(cls):
-        if svc.pyosal.os_name == 'macos':
-            comp = 'gcc-15'
-        else:
-            comp = 'gcc'
+        # TODO del;
+        # if svc.pyosal.os_name == 'macos':
+        #     comp = 'gcc-15'
+        # else:
+        #     comp = 'gcc'
+        comp = 'gcc'
         return svc.gbl.mf_variables.set_get('PAM_GCC', comp)
 
     # === arduino related
