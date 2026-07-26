@@ -114,6 +114,7 @@ def gen_arduino_blink(sh1):
         ]
     )
     tgt.add_include_directories(['src1'])
+    # Servo not needed, but it tests to install, inclusion and compilation of it
     tgt.add_library('Servo')
 
 

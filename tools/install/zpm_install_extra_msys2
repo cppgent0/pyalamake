@@ -15,6 +15,9 @@ curl -L -o "$dst" "https://nodejs.org/download/release/v${VERSION}/node-v${VERSI
 tar -xf "$dst" -C ./out
 cp -r "out/node-v${VERSION}/include/" "$HOME/.vfox/cache/nodejs/v-${VERSION}/nodejs-${VERSION}/"
 
+# pick up path changes
+eval "$(vfox activate bash)"
+
 npm install node-addon-api
 
 dst="./out/node.lib"
