@@ -53,6 +53,7 @@ class TestTp060OsalUbu(unittest.TestCase):
         self._check_gtest()
         self._check_ruby()
         self._check_python()
+        self._check_nodejs()
 
     # -------------------
     def _check_isfile(self):
@@ -227,13 +228,13 @@ class TestTp060OsalUbu(unittest.TestCase):
             rb_root = f'{home}/.vfox/cache/ruby/v-3.4.5/ruby-3.4.5'
             pth.ver.verify_equal(
                 [
-                    f'{rb_root}/include/ruby-3.4.0',
                     f'{rb_root}/include/ruby-3.4.0/x86_64-linux',
+                    f'{rb_root}/include/ruby-3.4.0',
                 ],
-                svc.mut.osal.ruby_includes(),
+                svc.mut.osal.vfox_ruby_includes,
             )
-            pth.ver.verify_equal([f'{rb_root}/lib'], svc.mut.osal.ruby_link_dirs())
-            pth.ver.verify_equal([], svc.mut.osal.ruby_link_libs())
+            pth.ver.verify_equal([f'{rb_root}/lib'], svc.mut.osal.vfox_ruby_link_dirs)
+            pth.ver.verify_equal('ruby-static', svc.mut.osal.vfox_ruby_libs)
 
     # -------------------
     def _check_python(self):
@@ -242,7 +243,21 @@ class TestTp060OsalUbu(unittest.TestCase):
         if svc.pyosal.os_name == 'ubuntu':
             # only run on actual platform
             home = os.path.expanduser('~')
-            py_root = f'{home}/.vfox/sdks/python'
-            pth.ver.verify_equal([f'{py_root}/include/python3.12'], svc.mut.osal.python_includes())
+
             py_root = f'{home}/.vfox/cache/python/v-3.12.3/python-3.12.3'
-            pth.ver.verify_equal([f'{py_root}/lib'], svc.mut.osal.python_link_libs())
+            pth.ver.verify_equal([f'{py_root}/include/python3.12'], svc.mut.osal.vfox_python_includes)
+            pth.ver.verify_equal([f'{py_root}/lib'], svc.mut.osal.vfox_python_link_dirs)
+            pth.ver.verify_equal('python3.12', svc.mut.osal.vfox_python_libs)
+
+    # -------------------
+    def _check_nodejs(self):
+        pth.proto.step('ubu: check nodejs functions')
+
+        if svc.pyosal.os_name == 'ubuntu':
+            # only run on actual platform
+            home = os.path.expanduser('~')
+
+            py_root = f'{home}/.vfox/cache/nodejs/v-24.16.0/nodejs-24.16.0'
+            pth.ver.verify_equal([f'{py_root}/include/node'], svc.mut.osal.vfox_nodejs_includes)
+            pth.ver.verify_equal([f'{py_root}'], svc.mut.osal.vfox_nodejs_link_dirs)
+            pth.ver.verify_equal('node', svc.mut.osal.vfox_nodejs_libs)

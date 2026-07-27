@@ -435,13 +435,13 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
         ]
 
     # --------------------
-    ## default library path(s) for ruby when installed using vfox
+    ## default library path(s) for nodejs when installed using vfox
     @property
     def vfox_nodejs_link_dirs(cls):
         return [f'{cls._home}/.vfox/cache/nodejs/v-24.16.0/nodejs-24.16.0']
 
     # --------------------
-    ## default libraries for ruby when installed using vfox
+    ## default libraries for nodejs when installed using vfox
     # ubuntu: not used
     # macos : needed
     # win   : needed
