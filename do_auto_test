@@ -8,9 +8,9 @@ eval "$(vfox activate bash)"
 #  ./do_auto_test clean  # cleans, re-gens and makes all components, and then runs all tests
 #  ./do_auto_test        # run all tests
 # TODO: run this from python and check the output matches expected lines
-OVERALLRC=O
+OVERALLRC=0
 
-if [ "$OSTYPE" = 'darwin24' ]; then
+if [[ "$OSTYPE" = darwin* ]]; then
   ldd_cmd="otool -L"
 else
   ldd_cmd="ldd"
@@ -62,7 +62,7 @@ function check_shared_lib() {
   local extension=${2:-.so}
   if [ "$OSTYPE" = "cygwin" ]; then
     lib_path="$1".dll
-  elif [ "$OSTYPE" = "darwin24" ]; then
+  elif [[ "$OSTYPE" = darwin* ]]; then
     lib_path="$1$extension"
     exp_str="shared|bundle"
   else
@@ -190,7 +190,7 @@ make_tgt swig_py_test
 check_shared_lib "debug/libswig_py_test"
 
 mkdir -p debug/pydir
-if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ]; then
+if [ "$OSTYPE" = 'linux-gnu' ] || [[ "$OSTYPE" = darwin* ]]; then
   cp debug/libswig_py_test.so debug/pydir/_example.so
 else
   # win uses dll but renames to pyd
@@ -205,70 +205,62 @@ log_rc
 
 # --------------------
 # SWIG ruby test
-if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ] || [ "$OSTYPE" = "cygwin" ]; then
-  log_highlight "SWIG - ruby"
-  make_tgt rb_example
-  make_tgt swig_rb_test
-  if [ "$OSTYPE" = "darwin24" ]; then
-    check_shared_lib "debug/libswig_rb_test" ".bundle"
-  else
-    check_shared_lib "debug/libswig_rb_test"
-  fi
-
-  mkdir -p debug/rbdir
-  if [ "$OSTYPE" = "cygwin" ]; then
-    # windows requires the .so extension
-    cp debug/libswig_rb_test.dll debug/rbdir/example.so
-  elif [ "$OSTYPE" = "darwin24" ]; then
-    cp debug/libswig_rb_test.bundle debug/rbdir/example.bundle
-  else # ubuntu
-    cp debug/libswig_rb_test.so debug/rbdir/example.so
-  fi
-
-  # for debug on macos
-  # echo "cmd: otool -D ./debug/rbdir/example.bundle"
-  # install_name_tool -change "debug/libswig_rb_test.bundle" "/Users/arrizza/projects/web/pyalamake/debug/rbdir/example.bundle" /Users/arrizza/projects/web/pyalamake/debug/rbdir/example.bundle
-  #  echo "cmd: otool -L ./debug/rbdir/example.bundle"
-  #  otool -L ./debug/rbdir/example.bundle
-  #  echo "cmd: file ./debug/rbdir/example.bundle"
-  #  file ./debug/rbdir/example.bundle
-  #  echo "cmd: DYLD_PRINT_LIBRARIES=1 DYLD_PRINT_STATISTICS=1 ruby -e \"require_relative './debug/rbdir/example.bundle'\""
-  #  DYLD_PRINT_LIBRARIES=1 DYLD_PRINT_STATISTICS=1 ruby -e "require_relative './debug/rbdir/example.bundle'"
-  #  ls -al debug/rbdir
-
-  echo "     calling auto_test.rb -->> start"
-  ruby auto_test.rb
-  log_rc
+log_highlight "SWIG - ruby"
+make_tgt rb_example
+make_tgt swig_rb_test
+if [[ "$OSTYPE" = darwin* ]]; then
+  check_shared_lib "debug/libswig_rb_test" ".bundle"
 else
-  log_highlight "SWIG - ruby: skipped"
+  check_shared_lib "debug/libswig_rb_test"
 fi
+
+mkdir -p debug/rbdir
+if [ "$OSTYPE" = "cygwin" ]; then
+  # windows requires the .so extension
+  cp debug/libswig_rb_test.dll debug/rbdir/example.so
+elif [[ "$OSTYPE" = darwin* ]]; then
+  cp debug/libswig_rb_test.bundle debug/rbdir/example.bundle
+else # ubuntu
+  cp debug/libswig_rb_test.so debug/rbdir/example.so
+fi
+
+# for debug on macos
+# echo "cmd: otool -D ./debug/rbdir/example.bundle"
+# install_name_tool -change "debug/libswig_rb_test.bundle" "/Users/arrizza/projects/web/pyalamake/debug/rbdir/example.bundle" /Users/arrizza/projects/web/pyalamake/debug/rbdir/example.bundle
+#  echo "cmd: otool -L ./debug/rbdir/example.bundle"
+#  otool -L ./debug/rbdir/example.bundle
+#  echo "cmd: file ./debug/rbdir/example.bundle"
+#  file ./debug/rbdir/example.bundle
+#  echo "cmd: DYLD_PRINT_LIBRARIES=1 DYLD_PRINT_STATISTICS=1 ruby -e \"require_relative './debug/rbdir/example.bundle'\""
+#  DYLD_PRINT_LIBRARIES=1 DYLD_PRINT_STATISTICS=1 ruby -e "require_relative './debug/rbdir/example.bundle'"
+#  ls -al debug/rbdir
+
+echo "     calling auto_test.rb -->> start"
+ruby auto_test.rb
+log_rc
 
 # --------------------
 # nodejs test
-if [ "$OSTYPE" = 'linux-gnu' ] || [ "$OSTYPE" = 'darwin24' ] || [ "$OSTYPE" = "cygwin" ]; then
-  log_highlight "SWIG - nodejs"
-  make_tgt js_example
-  make_tgt swig_js_test
-  if [ "$OSTYPE" = "darwin24" ]; then
-    check_shared_lib "debug/libswig_js_test" ".bundle"
-  else
-    check_shared_lib "debug/libswig_js_test"
-  fi
-
-  mkdir -p debug/jsdir
-  if [ "$OSTYPE" = "cygwin" ]; then
-    cp debug/libswig_js_test.dll debug/jsdir/example.node
-  elif [ "$OSTYPE" = "darwin24" ]; then
-    cp debug/libswig_js_test.bundle debug/jsdir/example.node
-  else
-    cp debug/libswig_js_test.so debug/jsdir/example.node
-  fi
-
-  node auto_test.js
-  log_rc
+log_highlight "SWIG - nodejs"
+make_tgt js_example
+make_tgt swig_js_test
+if [[ "$OSTYPE" = darwin2* ]]; then
+  check_shared_lib "debug/libswig_js_test" ".bundle"
 else
-  log_highlight "SWIG - node: skipped"
+  check_shared_lib "debug/libswig_js_test"
 fi
+
+mkdir -p debug/jsdir
+if [ "$OSTYPE" = "cygwin" ]; then
+  cp debug/libswig_js_test.dll debug/jsdir/example.node
+elif [[ "$OSTYPE" = darwin* ]]; then
+  cp debug/libswig_js_test.bundle debug/jsdir/example.node
+else
+  cp debug/libswig_js_test.so debug/jsdir/example.node
+fi
+
+node auto_test.js
+log_rc
 
 echo ""
 make current_os
