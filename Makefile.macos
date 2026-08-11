@@ -278,16 +278,16 @@ ut-init:
 
 -include debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.d
 debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o: ut/mock_arduino/mock_arduino.cpp
-	$(PAM_GPP) -MMD -c "-I/opt/homebrew/Cellar/googletest/1.17.0/include" "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/mock_arduino/mock_arduino.cpp -o debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o
+	$(PAM_GPP) -MMD -c "-I/opt/homebrew/Cellar/googletest/1.18.0/include" "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/mock_arduino/mock_arduino.cpp -o debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o
 -include debug/ut-dir/ut/ut_test1.cpp.d
 debug/ut-dir/ut/ut_test1.cpp.o: ut/ut_test1.cpp
-	$(PAM_GPP) -MMD -c "-I/opt/homebrew/Cellar/googletest/1.17.0/include" "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/ut_test1.cpp -o debug/ut-dir/ut/ut_test1.cpp.o
+	$(PAM_GPP) -MMD -c "-I/opt/homebrew/Cellar/googletest/1.18.0/include" "-Isrc2" "-Iut/mock_arduino"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  ut/ut_test1.cpp -o debug/ut-dir/ut/ut_test1.cpp.o
 
 #-- ut: build source files
 ut-build: ut-init debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
 
 debug/ut: debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o 
-	$(PAM_GPP) debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o  --coverage  -L/opt/homebrew/Cellar/googletest/1.17.0/lib  -lgtest -lpthread -lgtest_main  -o debug/ut
+	$(PAM_GPP) debug/ut-dir/ut/mock_arduino/mock_arduino.cpp.o debug/ut-dir/ut/ut_test1.cpp.o  --coverage  -L/opt/homebrew/Cellar/googletest/1.18.0/lib  -lgtest -lpthread -lgtest_main  -o debug/ut
 
 #-- ut: link
 ut-link: ut-init ut-build debug/ut
@@ -652,16 +652,16 @@ ut_cpip-init:
 
 -include debug/ut_cpip-dir/src7/ut_logger.cpp.d
 debug/ut_cpip-dir/src7/ut_logger.cpp.o: src7/ut_logger.cpp
-	g++ -MMD -c "-I/opt/homebrew/Cellar/googletest/1.17.0/include" "-Isrc7" "-I$(HOME)/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  src7/ut_logger.cpp -o debug/ut_cpip-dir/src7/ut_logger.cpp.o
+	g++ -MMD -c "-I/opt/homebrew/Cellar/googletest/1.18.0/include" "-Isrc7" "-I$(HOME)/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  src7/ut_logger.cpp -o debug/ut_cpip-dir/src7/ut_logger.cpp.o
 -include debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.d
 debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o: $(HOME)/projects/cpip/cpip/logger/logger.cpp
-	g++ -MMD -c "-I/opt/homebrew/Cellar/googletest/1.17.0/include" "-Isrc7" "-I$(HOME)/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
+	g++ -MMD -c "-I/opt/homebrew/Cellar/googletest/1.18.0/include" "-Isrc7" "-I$(HOME)/projects/cpip"  -g -fdiagnostics-color=always -fprofile-arcs -ftest-coverage -DGTEST_HAS_PTHREAD=1 -std=gnu++20 -D_UCRT -D_GNU_SOURCE  $(HOME)/projects/cpip/cpip/logger/logger.cpp -o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o
 
 #-- ut_cpip: build source files
 ut_cpip-build: ut_cpip-init debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
 
 debug/ut_cpip: debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o 
-	$(PAM_GPP) debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o  --coverage  -L/opt/homebrew/Cellar/googletest/1.17.0/lib  -lgtest -lpthread -lgtest_main  -o debug/ut_cpip
+	$(PAM_GPP) debug/ut_cpip-dir/src7/ut_logger.cpp.o debug/ut_cpip-dir/os_home/projects/cpip/cpip/logger/logger.cpp.o  --coverage  -L/opt/homebrew/Cellar/googletest/1.18.0/lib  -lgtest -lpthread -lgtest_main  -o debug/ut_cpip
 
 #-- ut_cpip: link
 ut_cpip-link: ut_cpip-init ut_cpip-build debug/ut_cpip

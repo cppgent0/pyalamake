@@ -200,7 +200,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
         if svc.pyosal.os_name == 'msys2':
             incs.append('c:/msys64/mingw64/include')
         elif svc.pyosal.os_name == 'macos':
-            incs.append('/opt/homebrew/Cellar/googletest/1.17.0/include')
+            incs.append('/opt/homebrew/Cellar/googletest/1.18.0/include')
 
         # do not fix_path()
         return incs
@@ -215,7 +215,7 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
         if svc.pyosal.os_name == 'msys2':
             dirs.append('c:/msys64/mingw64/lib')
         elif svc.pyosal.os_name == 'macos':
-            dirs.append('/opt/homebrew/Cellar/googletest/1.17.0/lib')
+            dirs.append('/opt/homebrew/Cellar/googletest/1.18.0/lib')
         # do not fix_path()
         return dirs
 

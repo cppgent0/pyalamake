@@ -214,7 +214,7 @@ class TestTp060OsalUbu(unittest.TestCase):
             pth.ver.verify_equal([], svc.mut.osal.gtest_includes())
             pth.ver.verify_equal([], svc.mut.osal.gtest_link_dirs())
         elif svc.pyosal.os_name in ['macos']:
-            gt_root = '/opt/homebrew/Cellar/googletest/1.17.0'
+            gt_root = '/opt/homebrew/Cellar/googletest/1.18.0'
             pth.ver.verify_equal([f'{gt_root}/include'], svc.mut.osal.gtest_includes())
             pth.ver.verify_equal([f'{gt_root}/lib'], svc.mut.osal.gtest_link_dirs())
 

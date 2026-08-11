@@ -208,8 +208,8 @@ class TestTp061OsalMacos(unittest.TestCase):
         if svc.pyosal.os_name in ['msys2', 'ubuntu']:
             return
 
-        pth.ver.verify_equal(['/opt/homebrew/Cellar/googletest/1.17.0/include'], svc.mut.osal.gtest_includes())
-        pth.ver.verify_equal(['/opt/homebrew/Cellar/googletest/1.17.0/lib'], svc.mut.osal.gtest_link_dirs())
+        pth.ver.verify_equal(['/opt/homebrew/Cellar/googletest/1.18.0/include'], svc.mut.osal.gtest_includes())
+        pth.ver.verify_equal(['/opt/homebrew/Cellar/googletest/1.18.0/lib'], svc.mut.osal.gtest_link_dirs())
 
     # -------------------
     def _check_ruby(self):
