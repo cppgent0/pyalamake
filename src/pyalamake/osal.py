@@ -10,6 +10,8 @@ from .svc import svc
 class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     ## prefix for paths with home in them
     _home = os.path.expanduser('~')
+    ## gtest include paths
+    _gtest_inc = []
 
     # === homebrew related
 
@@ -196,14 +198,24 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     # @return the list of include directories
     @classmethod
     def gtest_includes(cls):
-        incs = []
-        if svc.pyosal.os_name == 'msys2':
-            incs.append('c:/msys64/mingw64/include')
-        elif svc.pyosal.os_name == 'macos':
-            incs.append('/opt/homebrew/Cellar/googletest/1.18.0/include')
+        if not cls._gtest_inc:
+            # rc, lines = svc.pyosal.run_cmd(['pkg-config', '--cflags', 'gtest'], quiet=True)
+            # if rc == 0 and len(lines) > 0:
+            #     for line in lines:
+            #         line = line.strip()
+            #         svc.log.dbg(f'added gtest_include: {line}')
+            #         # e.g. "-I/opt/homebrew/Cellar/googletest/1.18.0/include -DGTEST_HAS_PTHREAD=1"
+            #         cls._gtest_inc.append(line)
+            # else:
+            if svc.pyosal.os_name == 'msys2':
+                cls._gtest_inc.append('c:/msys64/mingw64/include')
+            elif svc.pyosal.os_name == 'macos':
+                cls._gtest_inc.append('/opt/homebrew/Cellar/googletest/1.18.0/include')
 
+        # TODO ubuntu: sudo apt install pkg-config
+        # TODO use: pkg-config --cflags gtest
         # do not fix_path()
-        return incs
+        return cls._gtest_inc
 
     # --------------------
     ## return default gtest link directories
@@ -212,9 +224,20 @@ class _MetaOsal(type):  # pylint: disable=too-many-public-methods
     @classmethod
     def gtest_link_dirs(cls):
         dirs = []
+        # rc, lines = svc.pyosal.run_cmd(['pkg-config', '-libs', 'gtest'], quiet=True)
+        # if rc == 0 and len(lines) > 0:
+        #     for line in lines:
+        #         line = line.strip()
+        #         svc.log.dbg(f'added gtest_link_dir: {line}')
+        #         # e.g. "-L/opt/homebrew/Cellar/googletest/1.18.0/lib -lgtest"
+        #         cls._gtest_inc.append(line)
+        # else:
+
         if svc.pyosal.os_name == 'msys2':
+            # TODO use: pkg-config --libs gtest_main
             dirs.append('c:/msys64/mingw64/lib')
         elif svc.pyosal.os_name == 'macos':
+            # TODO use: pkg-config --libs gtest_main
             dirs.append('/opt/homebrew/Cellar/googletest/1.18.0/lib')
         # do not fix_path()
         return dirs

@@ -3,6 +3,8 @@
 source tools/xplat_utils/install/install-common.sh
 
 # repo ok:
+brew_install pkgconf
+
 tools/xplat_utils/install/do_install_ruby_macos
 
 VERSION="24.16.0"
