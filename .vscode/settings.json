@@ -35,7 +35,7 @@
   "prettier.documentSelectors": ["**/.editorconfig"],
   "prettier.printWidth": 140,
   // === python
-  "python-envs.defaultEnvManager": "ms-python.python:system",
+  "python-envs.defaultEnvManager": "ms-python.python:venv",
   "python-envs.workspaceSearchPaths": ["%USERPROFILE%/.local/share/xplat-common"],
   "python.analysis.typeCheckingMode": "off",
   "[python]": {
