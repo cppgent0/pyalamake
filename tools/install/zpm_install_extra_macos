@@ -11,9 +11,9 @@ VERSION="24.16.0"
 vfox_install nodejs "$VERSION"
 
 # pick up path changes
-eval "$(vfox activate bash)"
+eval "$(vfox activate zsh)"
 
-npm install node-addon-api
+npm install node-addon-api --no-audit --verbose
 
 # currently 4.4.1
 brew_install swig
