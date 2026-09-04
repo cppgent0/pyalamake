@@ -17,7 +17,7 @@ cp -r "out/node-v${VERSION}/include/" "$HOME/.vfox/cache/nodejs/v-${VERSION}/nod
 # pick up path changes
 eval "$(vfox activate bash)"
 
-npm install node-addon-api
+npm install node-addon-api --no-audit --verbose
 
 dst="./out/node.lib"
 curl -L -o "$dst" "https://nodejs.org/download/release/v24.16.0/win-x64/node.lib"
