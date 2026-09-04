@@ -16,6 +16,6 @@ vfox_install nodejs "$VERSION"
 # pick up path changes
 eval "$(vfox activate bash)"
 
-npm install node-addon-api --no-audit --verbose
+basic_npm_install
 
 apt_install swig
